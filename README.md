@@ -105,6 +105,8 @@ npm run test:learning
 npm run build
 ```
 
+`npm run build` 使用 `tsconfig.build.json` 检查应用源码和生成的路由类型。Hostinger 可以单独检出 Web 仓库完成构建。本地 `npm run typecheck` 继续使用包含测试的 `tsconfig.json`，部分测试需要同级的 Supabase 仓库。
+
 新增或移动源码后运行 npm run learning:refresh，评审两仓库生成的模块归属与文档，再运行学习检查。只读检查不会自动修复或重置环境。
 
 [本地验收清单](docs/onboarding/reference/verification-2026-11-11-current-candidate.md)记录应用生产构建、两仓库可执行回归、服务检查和仍待验收的原测试入口。

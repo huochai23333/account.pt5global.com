@@ -23,6 +23,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  typescript: {
+    // 托管平台只检出 Web 仓库。生产构建检查应用和路由类型，本地开发继续使用含测试的完整配置。
+    tsconfigPath: process.env.NODE_ENV === "production" ? "tsconfig.build.json" : "tsconfig.json",
+  },
   allowedDevOrigins: ["127.0.0.1", "::1"],
   experimental: {
     // 托管构建机可能报告远高于套餐限额的 CPU 数量；限制页面构建进程，避免耗尽可创建的线程。
