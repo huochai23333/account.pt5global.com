@@ -175,6 +175,18 @@ export function installGenericTemplateAdapter() {
       element.dispatchEvent(new Event("input", { bubbles: true }));
       element.dispatchEvent(new Event("change", { bubbles: true }));
     }
+    // 报价单把粘贴的照片保存在隐藏输入框里。直接恢复输入值不会触发粘贴事件，
+    // 需要让原模板先重建照片和商品链接，再按保存的位置核对图片。
+    const quotation = host as typeof host & {
+      renderPhoto?: (cell: HTMLTableCellElement, source: string) => void;
+    };
+    if (typeof quotation.renderPhoto === "function") {
+      for (const input of document.querySelectorAll<HTMLInputElement>('input.f-imgdata[type="hidden"]')) {
+        const cell = input.closest("td");
+        if (cell && /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/.test(input.value))
+          quotation.renderPhoto(cell, input.value);
+      }
+    }
     for (const item of state.images) {
       const element = locate(item.path);
       if (!(element instanceof HTMLImageElement)) throw Error("restore_image");
