@@ -1,12 +1,16 @@
 type ProfileWriteExpectation = {
   city: string;
   name?: string;
+  chineseName?: string;
+  englishName?: string;
   userId: string;
 };
 
 type ProfileRequestExpectation = {
   city?: string;
   name?: string;
+  chineseName?: string;
+  englishName?: string;
   requestId?: string;
   status: "approved" | "pending" | "rejected";
 };
@@ -20,6 +24,8 @@ export function requireProfileWriteReceipt(
   if (
     receipt.user_id !== expected.userId ||
     receipt.city !== expected.city ||
+    (expected.chineseName !== undefined && receipt.chinese_name !== expected.chineseName) ||
+    (expected.englishName !== undefined && receipt.english_name !== expected.englishName) ||
     (expected.name !== undefined && receipt.name !== expected.name)
   ) {
     throw new Error("个人资料保存结果与提交内容不一致。");
@@ -37,6 +43,8 @@ export function requireProfileRequestReceipt(
     !receipt.id ||
     receipt.status !== expected.status ||
     (expected.requestId !== undefined && receipt.id !== expected.requestId) ||
+    (expected.chineseName !== undefined && receipt.requested_chinese_name !== expected.chineseName) ||
+    (expected.englishName !== undefined && receipt.requested_english_name !== expected.englishName) ||
     (expected.name !== undefined && receipt.requested_name !== expected.name) ||
     (expected.city !== undefined && receipt.requested_city !== expected.city)
   ) {

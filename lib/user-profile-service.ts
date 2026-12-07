@@ -9,7 +9,7 @@ import { normalizeOptionalString } from "./value-normalizers";
 const PROFILE_MUTATION_TIMEOUT_MS = 20_000;
 const PROFILE_MUTATION_TIMEOUT_MESSAGE = "资料更新超时，请稍后重试。";
 const PROFILE_COLUMNS =
-  "user_id,name,phone,email,status,city,referral_code,created_at";
+  "user_id,name,chinese_name,english_name,phone,email,status,city,referral_code,created_at";
 
 export async function updateUserProfileCity(
   supabase: SupabaseClient,

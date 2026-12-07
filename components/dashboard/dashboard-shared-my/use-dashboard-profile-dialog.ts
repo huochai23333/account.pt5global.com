@@ -54,10 +54,17 @@ export function useDashboardProfileDialog({
   const [notice, setNotice] = useState<ProfileNotice>(null);
   const [open, setOpen] = useState(false);
   const [cityDraft, setCityDraft] = useState("");
+  const [chineseName, setChineseName] = useState("");
+  const [englishName, setEnglishName] = useState("");
+  const [attempted, setAttempted] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
 
   const openDialog = () => {
     setNotice(null);
+    // 每次打开都读取已生效的姓名，待审申请与输入草稿不会覆盖正式资料。
+    setAttempted(false);
+    setChineseName(profile?.chinese_name ?? "");
+    setEnglishName(profile?.english_name ?? "");
     setNameDraft(profile?.name ?? authUser?.user_metadata?.name ?? "");
     setCityDraft(profile?.city ?? authUser?.user_metadata?.city ?? "");
     setOpen(true);
@@ -77,6 +84,8 @@ export function useDashboardProfileDialog({
       return;
     }
 
+    setAttempted(true);
+    if (!chineseName.trim() || !englishName.trim()) return;
     if (!nameDraft.trim() || !cityDraft.trim()) {
       setNotice({ tone: "error", message: copy.profileRequired });
       return;
@@ -90,6 +99,8 @@ export function useDashboardProfileDialog({
         const outcome = await runVerifiedActionWithRefresh(
           () =>
             updateCurrentUserProfile(supabase, {
+              chineseName,
+              englishName,
               city: cityDraft,
               name: nameDraft,
               userId: authUser.id,
@@ -107,6 +118,8 @@ export function useDashboardProfileDialog({
       }
 
       await submitProfileChangeRequest(supabase, {
+        chineseName,
+        englishName,
         city: cityDraft,
         name: nameDraft,
       });
@@ -120,6 +133,11 @@ export function useDashboardProfileDialog({
   };
 
   return {
+    attempted,
+    chineseName,
+    englishName,
+    setChineseName,
+    setEnglishName,
     cityDraft,
     close,
     nameDraft,

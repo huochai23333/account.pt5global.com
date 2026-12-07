@@ -54,23 +54,23 @@ test("管理员审核返回其它申请时必须失败", () => {
 });
 
 // 每次只改变一个字段，避免多个错误同时存在时掩盖缺失的身份/字段校验。
-const submittedProfile = { city: "Shanghai", name: "Alice", userId: "user-1" };
-const savedProfile = { city: "Shanghai", name: "Alice", user_id: "user-1" };
+const submittedProfile = { chineseName: "李明", englishName: "Li Ming", city: "Shanghai", name: "Alice", userId: "user-1" };
+const savedProfile = { chinese_name: "李明", english_name: "Li Ming", city: "Shanghai", name: "Alice", user_id: "user-1" };
 test("matching profile identity and submitted fields is a positive control", () => {
   assert.doesNotThrow(() => requireProfileWriteReceipt(savedProfile, submittedProfile));
 });
-for (const [field, wrong] of [["user_id", "user-2"], ["city", "Beijing"], ["name", "Bob"]]) {
+for (const [field, wrong] of [["chinese_name", null], ["english_name", "Lee"], ["user_id", "user-2"], ["city", "Beijing"], ["name", "Bob"]]) {
   test(`profile receipt rejects an independently wrong ${field}`, () => {
     assert.throws(() => requireProfileWriteReceipt({ ...savedProfile, [field]: wrong }, submittedProfile));
   });
 }
 
-const submittedRequest = { city: "Shanghai", name: "Alice", requestId: "request-1", status: "pending" };
-const savedRequest = { id: "request-1", requested_city: "Shanghai", requested_name: "Alice", status: "pending" };
+const submittedRequest = { chineseName: "李明", englishName: "Li Ming", city: "Shanghai", name: "Alice", requestId: "request-1", status: "pending" };
+const savedRequest = { requested_chinese_name: "李明", requested_english_name: "Li Ming", id: "request-1", requested_city: "Shanghai", requested_name: "Alice", status: "pending" };
 test("matching request identity, status and submitted fields is a positive control", () => {
   assert.doesNotThrow(() => requireProfileRequestReceipt(savedRequest, submittedRequest));
 });
-for (const [field, wrong] of [["id", "request-2"], ["status", "approved"], ["requested_city", "Beijing"], ["requested_name", "Bob"]]) {
+for (const [field, wrong] of [["requested_chinese_name", null], ["requested_english_name", "Lee"], ["id", "request-2"], ["status", "approved"], ["requested_city", "Beijing"], ["requested_name", "Bob"]]) {
   test(`profile request rejects an independently wrong ${field}`, () => {
     assert.throws(() => requireProfileRequestReceipt({ ...savedRequest, [field]: wrong }, submittedRequest));
   });
@@ -90,8 +90,8 @@ const restoreFixtureProfile = fixtureModule.exports;
 
 /** 使用已安装SDK，只有REST传输和资料行是明确替身；不把这些用例计为原页面通过。 */
 function profileCleanupFixture(options = {}) {
-  const original = { user_id: "22222222-2222-4222-8222-222222222222", name: null, city: null, email: "fixture@example.test" };
-  const expected = { name: "本次姓名", city: "本次城市" };
+  const original = { chinese_name: null, english_name: null, user_id: "22222222-2222-4222-8222-222222222222", name: null, city: null, email: "fixture@example.test" };
+  const expected = { chinese_name: "回执测试", english_name: "Receipt Test", name: "本次姓名", city: "本次城市" };
   const row = { ...original, ...expected }, requests = [];
   let reads = 0;
   const admin = createClient("http://profile-fixture.test", "synthetic-key", {
@@ -102,7 +102,7 @@ function profileCleanupFixture(options = {}) {
       requests.push(method);
       if (method === "PATCH") {
         options.beforePatch?.(row);
-        const matches = ["user_id", "name", "city"].every(key => url.searchParams.get(key) === `eq.${row[key]}`);
+        const matches = ["user_id", "name", "city", "chinese_name", "english_name"].every(key => url.searchParams.get(key) === `eq.${row[key]}`);
         if (!matches || options.zeroWrite) return new Response(JSON.stringify({ code: "PGRST116", message: "no matching row" }), {
           status: 406, headers: { "content-type": "application/json", "content-range": "*/0" },
         });

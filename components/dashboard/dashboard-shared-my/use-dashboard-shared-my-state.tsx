@@ -198,6 +198,8 @@ export function useDashboardSharedMyState(
     account: {
       certified,
       copyInviteCode,
+      chineseName: profile?.chinese_name ?? copy.pendingValue,
+      englishName: profile?.english_name ?? copy.pendingValue,
       displayCity,
       displayName,
       membershipLabel,

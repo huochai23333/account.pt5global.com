@@ -13,6 +13,10 @@ export type ProfileChangeRequestStatus = "pending" | "approved" | "rejected";
 export type UserProfileChangeRequestRow = {
   id: string;
   user_id: string;
+  previous_chinese_name: string | null;
+  previous_english_name: string | null;
+  requested_chinese_name: string | null;
+  requested_english_name: string | null;
   previous_name: string | null;
   requested_name: string;
   previous_city: string | null;
@@ -30,6 +34,10 @@ export type PendingProfileChangeReviewRow = {
   current_name: string | null;
   email: string | null;
   current_city: string | null;
+  previous_chinese_name: string | null;
+  previous_english_name: string | null;
+  requested_chinese_name: string | null;
+  requested_english_name: string | null;
   previous_name: string | null;
   requested_name: string;
   previous_city: string | null;
@@ -43,20 +51,22 @@ const PROFILE_MUTATION_TIMEOUT_MESSAGE =
   "Profile change timed out. Please try again.";
 
 const USER_PROFILE_SELECT =
-  "user_id,name,phone,email,status,city,referral_code,created_at";
+  "user_id,name,chinese_name,english_name,phone,email,status,city,referral_code,created_at";
 
 export async function updateCurrentUserProfile(
   supabase: SupabaseClient,
   options: {
     city: string;
     name: string;
+    chineseName: string;
+    englishName: string;
     userId: string;
   },
 ) {
   const normalizedName = options.name.trim();
   const normalizedCity = options.city.trim();
 
-  if (!normalizedName || !normalizedCity) {
+  if (!normalizedName || !normalizedCity || !options.chineseName.trim() || !options.englishName.trim()) {
     throw new Error("Profile name and city are required.");
   }
 
@@ -66,6 +76,8 @@ export async function updateCurrentUserProfile(
       .update({
         city: normalizedCity,
         name: normalizedName,
+        chinese_name: options.chineseName.trim(),
+        english_name: options.englishName.trim(),
       })
       .eq("user_id", options.userId)
       .select(USER_PROFILE_SELECT)
@@ -83,6 +95,8 @@ export async function updateCurrentUserProfile(
   requireProfileWriteReceipt(data, {
     city: normalizedCity,
     name: normalizedName,
+    chineseName: options.chineseName.trim(),
+    englishName: options.englishName.trim(),
     userId: options.userId,
   });
 
@@ -94,12 +108,16 @@ export async function submitProfileChangeRequest(
   options: {
     city: string;
     name: string;
+    chineseName: string;
+    englishName: string;
   },
 ) {
   const { data, error } = await withRequestTimeout(
     supabase
       .rpc("submit_profile_change_request", {
         _requested_city: options.city,
+        _requested_chinese_name: options.chineseName.trim(),
+        _requested_english_name: options.englishName.trim(),
         _requested_name: options.name,
       })
       .maybeSingle<UserProfileChangeRequestRow>(),
@@ -116,6 +134,8 @@ export async function submitProfileChangeRequest(
   requireProfileRequestReceipt(data, {
     city: options.city.trim(),
     name: options.name.trim(),
+    chineseName: options.chineseName.trim(),
+    englishName: options.englishName.trim(),
     status: "pending",
   });
 
@@ -129,7 +149,7 @@ export async function getPendingProfileChangeReviews(
     supabase
       .from("pending_user_profile_change_requests")
       .select(
-        "request_id,user_id,current_name,email,current_city,previous_name,requested_name,previous_city,requested_city,status,created_at",
+        "request_id,user_id,current_name,email,current_city,previous_name,requested_name,previous_chinese_name,requested_chinese_name,previous_english_name,requested_english_name,previous_city,requested_city,status,created_at",
       )
       .order("created_at", { ascending: false })
       .order("request_id", { ascending: false })

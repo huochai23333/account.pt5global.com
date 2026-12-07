@@ -91,6 +91,10 @@ export type DashboardMyCopy = {
   videoPendingDescription: string;
   videoApprovedDescription: string;
   editProfileDescription: string;
+  chineseName: string;
+  englishName: string;
+  chineseNameRequired: string;
+  englishNameRequired: string;
   nameLabel: string;
   namePlaceholder: string;
   cityLabel: string;
@@ -193,6 +197,10 @@ export function useDashboardMyCopy(): DashboardMyCopy {
     videoPendingDescription: t("videoPendingDescription"),
     videoApprovedDescription: t("videoApprovedDescription"),
     editProfileDescription: t("editProfileDescription"),
+    chineseName: t("chineseName"),
+    englishName: t("englishName"),
+    chineseNameRequired: t("chineseNameRequired"),
+    englishNameRequired: t("englishNameRequired"),
     nameLabel: t("nameLabel"),
     namePlaceholder: t("namePlaceholder"),
     cityLabel: t("cityLabel"),

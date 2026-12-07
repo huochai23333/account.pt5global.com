@@ -69,7 +69,7 @@ export async function getCurrentUserBundle(
       Promise.all([
         supabase
           .from("user_profiles")
-          .select("user_id,name,phone,email,status,city,referral_code,created_at")
+          .select("user_id,name,chinese_name,english_name,phone,email,status,city,referral_code,created_at")
           .eq("user_id", user.id)
           .maybeSingle<UserProfileRow>(),
         supabase

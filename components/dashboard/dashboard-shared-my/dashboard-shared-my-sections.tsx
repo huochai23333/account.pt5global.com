@@ -51,6 +51,8 @@ export function DashboardSharedMySections({ copy, state }: DashboardSharedMySect
     account.profileStats;
   const profileStats = [
     { label: copy.nameLabel, value: account.displayName },
+    { label: copy.chineseName, value: account.chineseName },
+    { label: copy.englishName, value: account.englishName },
     { label: copy.cityLabel, value: account.displayCity },
     phoneStat,
     emailStat,

@@ -1,6 +1,7 @@
 "use client";
 
 import * as FormControls from "@/components/ui/form-controls";
+import { ProfileBilingualNameFields } from "./profile-bilingual-name-fields";
 import dynamic from "next/dynamic";
 import { LoaderCircle, Upload, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -121,6 +122,8 @@ export function DashboardSharedMyDialogs({
                 />
               </FormControls.Field>
 
+              <ProfileBilingualNameFields copy={copy} profileDialog={profileDialog} />
+
               <FormControls.Field label={copy.cityLabel} required>
                 <FormControls.Input
                   onChange={(event) =>
@@ -135,11 +138,7 @@ export function DashboardSharedMyDialogs({
                 <Button
                   variant="primary"
                   size="default"
-                  disabled={
-                    !profileDialog.nameDraft.trim() ||
-                    !profileDialog.cityDraft.trim() ||
-                    ui.busyKey === "profile-save"
-                  }
+                  disabled={ui.busyKey === "profile-save"}
                   onClick={() => void profileDialog.saveProfile()}
                 >
                   {ui.busyKey === "profile-save" ? (

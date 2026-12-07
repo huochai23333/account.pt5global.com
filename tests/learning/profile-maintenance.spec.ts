@@ -1,4 +1,5 @@
 import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 import { writeFile } from "node:fs/promises";
 import {
   executeLearningSql,
@@ -21,7 +22,14 @@ for (const language of ["zh", "en"] as const) {
     const copy = messages.DashboardMy;
     const stateCopy = messages.DashboardMyState;
     const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
+    // 同时监听两个角色的页面，业务记录正确时也要检查渲染和控制台。
+    const watchPage = (target: Page) => {
+      target.on("pageerror", error => errors.push(error.message));
+      target.on("console", message => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+    };
+    watchPage(page);
     const staffContext = await browser.newContext({
       viewport: { width: 390, height: 1000 },
     });
@@ -61,7 +69,7 @@ for (const language of ["zh", "en"] as const) {
       const readProfile = (id: string) =>
         JSON.parse(
           executeLearningSql(
-            `select row_to_json(t) from (select user_id,name,city from public.user_profiles where user_id='${id}') t;`,
+            `select row_to_json(t) from (select user_id,name,city,chinese_name,english_name from public.user_profiles where user_id='${id}') t;`,
           ),
         );
       await page
@@ -69,6 +77,18 @@ for (const language of ["zh", "en"] as const) {
         .click();
       const edit = page.getByRole("dialog");
       // Field 的可见标签含必填星号；按控件的无障碍名称定位，避免把装饰字符算进精确标签。
+      // 首次补填时验证逐项反馈；输入首尾空白后验证实际存储值。
+      const chineseInput = edit.getByRole("textbox", { name: copy.chineseName, exact: true });
+      const englishInput = edit.getByRole("textbox", { name: copy.englishName, exact: true });
+      await expect(chineseInput).toHaveValue("");
+      await edit.getByRole("button", { name: copy.saveProfile }).click();
+      await expect(edit.getByText(copy.chineseNameRequired)).toBeVisible();
+      await chineseInput.fill("  李明  ");
+      await englishInput.fill("   ");
+      await edit.getByRole("button", { name: copy.saveProfile }).click();
+      await expect(edit.getByText(copy.englishNameRequired)).toBeVisible();
+      await expect(chineseInput).toHaveValue("  李明  ");
+      await englishInput.fill("  Li Ming-James  ");
       await edit
         .getByRole("textbox", { name: copy.nameLabel, exact: true })
         .fill(adminName);
@@ -80,15 +100,16 @@ for (const language of ["zh", "en"] as const) {
         .click();
       await expect
         .poll(() => readProfile(learningUser.id))
-        .toMatchObject({ name: adminName, city: adminCity });
+        .toMatchObject({ name: adminName, city: adminCity, chinese_name: "李明", english_name: "Li Ming-James" });
       await expect(
         edit.getByText(stateCopy.profileSaved, { exact: true }),
       ).toBeVisible();
       await page.reload();
       await expect(page.locator("#personal-center")).toContainText(adminName);
 
+      await expect(page.locator("#profile-info")).toContainText("Li Ming-James");
       const staffPage = await staffContext.newPage();
-      staffPage.on("pageerror", (error) => errors.push(error.message));
+      watchPage(staffPage);
       await staffContext.addCookies([
         { name: "bs-locale", value: "zh", url: "http://localhost:3000" },
       ]);
@@ -104,6 +125,8 @@ for (const language of ["zh", "en"] as const) {
         .getByRole("button", { name: copy.editProfile, exact: true })
         .click();
       const requestDialog = staffPage.getByRole("dialog");
+      await requestDialog.getByRole("textbox", { name: copy.chineseName, exact: true }).fill("陈琳");
+      await requestDialog.getByRole("textbox", { name: copy.englishName, exact: true }).fill("Lynn Chen");
       await requestDialog
         .getByRole("textbox", { name: copy.nameLabel, exact: true })
         .fill(requestedName);
@@ -116,7 +139,7 @@ for (const language of ["zh", "en"] as const) {
       const readRequests = () =>
         JSON.parse(
           executeLearningSql(`select coalesce(json_agg(t),'[]') from (
-        select id,user_id,requested_name,requested_city,status,reviewer_user_id,reviewed_at
+        select id,user_id,requested_chinese_name,requested_english_name,requested_name,requested_city,status,reviewer_user_id,reviewed_at
         from public.user_profile_change_requests where user_id='${staff.id}') t;`),
         );
       await expect.poll(() => readRequests().length).toBe(1);
@@ -128,12 +151,16 @@ for (const language of ["zh", "en"] as const) {
       expect(readRequests()[0]).toMatchObject({
         requested_name: requestedName,
         requested_city: requestedCity,
+        requested_chinese_name: "陈琳",
+        requested_english_name: "Lynn Chen",
         status: "pending",
       });
       expect(readProfile(staff.id)).toEqual(previousStaff);
 
       await page.goto("/admin/reviews");
       const row = page.getByRole("article").filter({ hasText: staff.email });
+      await expect(row).toContainText("Lynn Chen");
+      await expect(row).toContainText("陈琳");
       await row
         .getByRole("button", {
           name: messages.ReviewsUI.actions.approve,
@@ -153,6 +180,8 @@ for (const language of ["zh", "en"] as const) {
       expect(readProfile(staff.id)).toMatchObject({
         name: requestedName,
         city: requestedCity,
+        chinese_name: "陈琳",
+        english_name: "Lynn Chen",
       });
       await expect(row).toHaveCount(0);
       await page.reload();
@@ -163,6 +192,22 @@ for (const language of ["zh", "en"] as const) {
       await expect(staffPage.locator("#personal-center")).toContainText(
         requestedName,
       );
+      // 只改英文名也可申请；管理员驳回后，两项正式姓名都保持批准时的值。
+      await staffPage.getByRole("button", { name: copy.editProfile }).click();
+      await expect(requestDialog.getByRole("textbox", { name: copy.chineseName, exact: true })).toHaveValue("陈琳");
+      await requestDialog.getByRole("textbox", { name: copy.englishName, exact: true }).fill("Lynn C.");
+      await requestDialog.getByRole("button", { name: copy.saveProfile }).click();
+      await expect(requestDialog.getByText(stateCopy.profileChangeSubmitted)).toBeVisible();
+      const pending = readRequests().find((item: { status: string }) => item.status === "pending");
+      expect(pending.requested_english_name).toBe("Lynn C.");
+      await page.reload();
+      await expect(row).toContainText("Lynn C.");
+      await row.getByRole("button", { name: messages.ReviewsUI.actions.reject }).click();
+      await page.getByRole("dialog").getByRole("button", { name: messages.DashboardFramework.confirm.accept }).click();
+      await expect.poll(() => readRequests().find((item: { id: string }) => item.id === pending.id)?.status).toBe("rejected");
+      expect(readProfile(staff.id)).toMatchObject({ chinese_name: "陈琳", english_name: "Lynn Chen" });
+      await staffPage.reload();
+      await expect(staffPage.locator("#profile-info")).toContainText("Lynn Chen");
       for (const width of [1440, 390]) {
         await staffPage.setViewportSize({ width, height: 1000 });
         // 尺寸切换可能重新装载页面；先等已核对的资料和认证区恢复，避免把加载占位截图当作终态。
@@ -178,13 +223,14 @@ for (const language of ["zh", "en"] as const) {
           fullPage: true,
         });
       }
+      await expect(staffPage.locator("nextjs-portal").locator("[data-nextjs-dialog-overlay]")).toHaveCount(0);
       expect(errors).toEqual([]);
       await writeFile(
         testInfo.outputPath("profile-business-receipts.json"),
         JSON.stringify(
           {
             admin: readProfile(learningUser.id),
-            request: readRequests()[0],
+            requests: readRequests(),
             staff: readProfile(staff.id),
             reloadConsistent: true,
           },

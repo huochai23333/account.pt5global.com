@@ -79,6 +79,8 @@ export function ProfileChangeReviewList({
                 value={formatProfileValue(
                   row.previous_name,
                   row.previous_city,
+                  row.previous_chinese_name,
+                  row.previous_english_name,
                   t,
                 )}
               />
@@ -87,6 +89,8 @@ export function ProfileChangeReviewList({
                 value={formatProfileValue(
                   row.requested_name,
                   row.requested_city,
+                  row.requested_chinese_name,
+                  row.requested_english_name,
                   t,
                 )}
               />
@@ -134,7 +138,7 @@ function ReviewValueCell({ label, value }: { label: string; value: string }) {
         {label}
       </p>
       <p
-        className="break-words text-sm font-medium leading-6 text-content-strong lg:text-[15px]"
+        className="whitespace-pre-line break-words text-sm font-medium leading-6 text-content-strong lg:text-[15px]"
         title={value}
       >
         {value}
@@ -189,9 +193,13 @@ function ReviewActionGroup({
 function formatProfileValue(
   name: string | null,
   city: string | null,
+  chineseName: string | null,
+  englishName: string | null,
   t: ReturnType<typeof useTranslations>,
 ) {
   return t("profile.valuePair", {
+    chineseName: chineseName ?? t("fallback.notProvided"),
+    englishName: englishName ?? t("fallback.notProvided"),
     city: normalizeOptionalString(city) ?? t("fallback.notProvided"),
     name: normalizeOptionalString(name) ?? t("fallback.unnamedUser"),
   });

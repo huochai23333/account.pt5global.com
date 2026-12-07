@@ -9,6 +9,8 @@ import { loginAs } from "./helpers/auth";
 import { getLocalSupabaseAdminClient } from "./helpers/local-supabase-admin";
 
 type ProfileReceipt = {
+  chinese_name: string | null;
+  english_name: string | null;
   city: string | null;
   email: string | null;
   name: string | null;
@@ -31,6 +33,7 @@ test.describe("个人资料最终业务凭证", () => {
     const original = await readProfileByEmail(admin, account.email);
     const runKey = randomUUID();
     const savedName = `回执管理员${runKey}`;
+    const submittedNames = { chinese_name: "回执测试", english_name: "Receipt Test" };
     const savedCity = `上海${runKey.slice(-3)}`;
 
     let primaryError: unknown;
@@ -49,6 +52,8 @@ test.describe("个人资料最终业务凭证", () => {
         }
         await route.fulfill({ body: "null", contentType: "application/json", status: 200 });
       });
+      await dialog.getByLabel("中文名").fill(submittedNames.chinese_name);
+      await dialog.getByLabel("英文名").fill(submittedNames.english_name);
       await dialog.getByLabel("显示姓名").fill(`${savedName}-空回执`);
       await dialog.getByLabel("所在城市").fill(`${savedCity}-空回执`);
       await dialog.getByRole("button", { name: "保存资料" }).click();
@@ -91,6 +96,7 @@ test.describe("个人资料最终业务凭证", () => {
 
       // 刷新请求失败不影响已经提交的数据库事务；用另一条连接核对真实字段。
       expect(await readProfileByEmail(admin, account.email)).toMatchObject({
+        ...submittedNames,
         city: savedCity,
         name: savedName,
         user_id: original.user_id,
@@ -113,7 +119,7 @@ test.describe("个人资料最终业务凭证", () => {
         // 先关闭本次页面，避免继续发送交互请求；关闭失败仍尝试独立恢复，两个原因均保留。
         await cleanupFixtureResources(
           () => page.close(),
-          () => restoreProfile(admin, original, { name: savedName, city: savedCity }),
+          () => restoreProfile(admin, original, { name: savedName, city: savedCity, ...submittedNames }),
         );
       } catch (error) {
         cleanupErrors.push(...(error instanceof AggregateError ? error.errors : [error]));
@@ -135,7 +141,7 @@ function requireLocalAdminClient() {
 async function readProfileByEmail(admin: SupabaseClient, email: string) {
   const { data, error } = await admin
     .from("user_profiles")
-    .select("user_id,name,city,email")
+    .select("user_id,name,city,email,chinese_name,english_name")
     .eq("email", email)
     .single<ProfileReceipt>();
   if (error) throw error;
@@ -144,29 +150,31 @@ async function readProfileByEmail(admin: SupabaseClient, email: string) {
 
 async function readProfileById(admin: SupabaseClient, userId: string) {
   const { data, error } = await admin.from("user_profiles")
-    .select("user_id,name,city,email").eq("user_id", userId).single<ProfileReceipt>();
+    .select("user_id,name,city,email,chinese_name,english_name").eq("user_id", userId).single<ProfileReceipt>();
   if (error || !data || data.user_id !== userId) throw error ?? new Error("profile_test_readback_missing");
   return data;
 }
 
-async function restoreProfile(admin: SupabaseClient, profile: ProfileReceipt, expected: { name: string; city: string }) {
+async function restoreProfile(admin: SupabaseClient, profile: ProfileReceipt, expected: { name: string; city: string; chinese_name: string; english_name: string }) {
   const current = await readProfileById(admin, profile.user_id);
   // 测试尚未写入或已经恢复时保持原行不动；别人的新值不属于本次夹具，拒绝覆盖。
-  if (current.name === profile.name && current.city === profile.city) return;
-  if (current.name !== expected.name || current.city !== expected.city) throw new Error("profile_test_ownership_changed");
+  const fields = ["name", "city", "chinese_name", "english_name"] as const;
+  if (fields.every(field => current[field] === profile[field])) return;
+  if (fields.some(field => current[field] !== expected[field])) throw new Error("profile_test_ownership_changed");
   const { data, error, count } = await admin
     .from("user_profiles")
-    .update({ city: profile.city, name: profile.name }, { count: "exact" })
+    .update({ city: profile.city, name: profile.name, chinese_name: profile.chinese_name, english_name: profile.english_name }, { count: "exact" })
     .eq("user_id", profile.user_id)
     // 将归属比较放进同一次UPDATE，防止独立读取后、实际恢复前被另一处修改。
     .eq("name", expected.name).eq("city", expected.city)
+    .eq("chinese_name", expected.chinese_name).eq("english_name", expected.english_name)
     .select("user_id")
     .single<{ user_id: string }>();
   if (error || count !== 1 || !data || data.user_id !== profile.user_id) {
     throw error ?? new Error("profile_test_cleanup_failed");
   }
   const restored = await readProfileById(admin, profile.user_id);
-  if (restored.name !== profile.name || restored.city !== profile.city) throw new Error("profile_test_cleanup_unconfirmed");
+  if (fields.some(field => restored[field] !== profile[field])) throw new Error("profile_test_cleanup_unconfirmed");
 }
 
 async function expectNoDocumentHorizontalOverflow(page: Page) {

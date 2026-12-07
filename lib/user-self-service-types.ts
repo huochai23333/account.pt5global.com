@@ -7,6 +7,8 @@ export type PrivacyRequestStatus = "pending" | "pass" | "denied";
 export type MediaKind = "image" | "video";
 
 export type UserProfileRow = {
+  chinese_name: string | null;
+  english_name: string | null;
   user_id: string;
   name: string | null;
   phone: string | null;
