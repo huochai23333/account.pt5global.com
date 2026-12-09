@@ -69,15 +69,13 @@ test("已修补优化器限制重复父路径的展开数量", { timeout: 6000 }
     resourceLimits: { maxOldGenerationSizeMb: 64, stackSizeMb: 2 } });
   let timer;
   try {
-    const result = await new Promise((resolve, reject) => {
+    await assert.rejects(new Promise((resolve, reject) => {
       let receipt;
       worker.once("message", value => { receipt = value; });
       worker.once("error", reject);
       worker.once("exit", code => code === 0 && receipt ? resolve(receipt) : reject(new Error(`展开探针未正常结束：${code}`)));
       timer = setTimeout(() => { void worker.terminate(); reject(new Error("展开探针超过4秒")); }, 4000);
-    });
-    assert(result.parts > 1 && result.parts <= 64);
-    assert.equal(typeof result.matched, "boolean");
+    }), { name: "RangeError", message: /too many patterns/ });
   } finally {
     clearTimeout(timer);
     await worker.terminate();
