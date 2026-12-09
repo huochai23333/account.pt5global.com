@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { FeedbackNotice } from "@/components/ui/feedback-notice";
 
+import { EmailCodeForm } from "./email-code-form";
 import { AuthField } from "./auth-field";
 import { AuthLoadingShell } from "./auth-loading-shell";
 import { AuthPasswordField } from "./auth-password-field";
@@ -28,10 +29,10 @@ export function ForgotPasswordForm({
 
   return (
     <div className="space-y-6">
-      {reset.notice ? (
+      {reset.notice && reset.mode !== "sent" ? (
         <FeedbackNotice
           density="compact"
-          tone={reset.mode === "sent" ? "info" : "success"}
+          tone="success"
         >
           {reset.notice}
         </FeedbackNotice>
@@ -90,6 +91,8 @@ export function ForgotPasswordForm({
         ) : (
           <AuthLoadingShell variant="recovery" />
         )
+      ) : reset.mode === "sent" ? (
+        <EmailCodeForm email={reset.email.trim()} type="recovery" />
       ) : (
         <form
           aria-busy={reset.submitting}
@@ -110,7 +113,7 @@ export function ForgotPasswordForm({
           />
           <Button
             className="w-full"
-            disabled={reset.submitting || reset.cooldownRemaining > 0}
+            disabled={reset.submitting}
             size="large"
             type="submit"
           >

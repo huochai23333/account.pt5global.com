@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+import { EmailCodeForm } from "./email-code-form";
 import { FeedbackNotice } from "@/components/ui/feedback-notice";
 import { RegisterStepBusiness } from "./register-step-business";
 import { RegisterStepInvite } from "./register-step-invite";
@@ -17,6 +18,8 @@ type RegisterFormProps = {
 export function RegisterForm({ initialInviteCode = null }: RegisterFormProps) {
   const wizard = useRegisterWizard(initialInviteCode);
   const reduceMotion = useReducedMotion();
+
+  if (wizard.verificationEmail) return <EmailCodeForm type="signup" email={wizard.verificationEmail} />;
 
   return (
     <form className="min-w-0" onSubmit={wizard.handleSubmit}>

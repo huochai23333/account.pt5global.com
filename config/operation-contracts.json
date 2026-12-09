@@ -628,6 +628,8 @@
     "ownerRole": "authenticated",
     "sources": [
       "app/auth/confirm/route.ts",
+      "app/auth/email-code/route.ts",
+      "components/auth/email-code-form.tsx",
       "components/auth/forgot-password-form.tsx",
       "components/auth/login-form.tsx",
       "components/auth/use-forgot-password-view-model.ts",

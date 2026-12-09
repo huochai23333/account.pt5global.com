@@ -123,6 +123,8 @@ npm run build
 
 独立[认证迟到响应验证](docs/onboarding/reference/verification-2026-11-11-session-late-browser.md)覆盖中英文桌面／手机的退出和跨标签账号切换。学习登录助手读取页面实际语言的公告按钮并等待关闭；响应取消、旧权限实际送达与刷新后的身份分别核对。
 
+注册需要确认邮箱时和找回密码时，用户输入邮件中的数字验证码。工作台「我的」发信后直接进入填码页。默认 8 位、60 秒后可重发；如果 Auth 设置不同，构建时设置 `NEXT_PUBLIC_EMAIL_CODE_LENGTH` 和 `NEXT_PUBLIC_EMAIL_CODE_RESEND_SECONDS`。发布时先上线支持填码的 Web，再将 Supabase 的 Confirm signup 和 Reset password 模板分别同步为后端仓库 `templates/auth/confirmation.html` 和 `templates/auth/recovery.html`。已发出的旧链接可在有效期内继续使用。
+
 本机改密可运行 `npm run test:learning:browser -- auth-password-maintenance`，只允许本项目 Mailpit 和专属账号。账号页发信、真实恢复表单、数据库行版本及全新窗口的新旧密码登录联合核对；本机模板、故障注入和验收范围见[改密维护记录](docs/onboarding/reference/verification-2026-11-11-password-maintenance.md)。页面提示结果未确认时，先用无痕窗口核对新密码。
 
 逐文件职责审查另见[审查台账说明](docs/onboarding/how-to/source-review.md)。`npm run check:learning:complete` 要求每份源码完成有效审查；默认学习检查会显示真实待审数量。`check:edge` 使用固定 Deno 版本检查后台真实入口，首次运行需要下载工具和依赖，不启动后台服务。

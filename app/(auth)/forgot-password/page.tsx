@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
+import { getServerSupabaseClient } from "@/lib/supabase-server";
+import { EmailCodeForm } from "@/components/auth/email-code-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ScopedIntlProvider } from "@/components/i18n/scoped-intl-provider";
 import { getAuthShellCopy } from "@/lib/auth-shell-content";
@@ -28,11 +30,17 @@ export default async function ForgotPasswordPage({
   const params = await searchParams;
   const recoveryRequested = firstSearchParam(params.type) === "recovery";
   const recoveryInvalid = firstSearchParam(params.error) === "invalid";
-  const recoverySessionState = recoveryRequested && !recoveryInvalid
-    ? await getPasswordRecoverySessionState()
-    : "missing";
+  const recoverySessionState =
+    recoveryRequested && !recoveryInvalid
+      ? await getPasswordRecoverySessionState()
+      : "missing";
 
-  if (!recoveryRequested) {
+  const fromDashboard = firstSearchParam(params.type) === "code";
+  const dashboardEmail = fromDashboard
+    ? (await (await getServerSupabaseClient()).auth.getUser()).data.user?.email
+    : undefined;
+
+  if (!recoveryRequested && !dashboardEmail) {
     // 普通找回密码入口仍不向已登录账号展示；邮件恢复入口由 recovery 会话单独验证。
     await redirectAuthenticatedUserToWorkspace();
   } else if (!recoveryInvalid && recoverySessionState === "signed-in") {
@@ -46,7 +54,9 @@ export default async function ForgotPasswordPage({
   ]);
 
   return (
-    <ScopedIntlProvider namespaces={["LanguageToggle", "ForgotPasswordForm"]}>
+    <ScopedIntlProvider
+      namespaces={["LanguageToggle", "ForgotPasswordForm", "EmailCode"]}
+    >
       <AuthShell
         copy={authShellCopy}
         footer={{
@@ -65,15 +75,19 @@ export default async function ForgotPasswordPage({
         }}
         mode="login"
       >
-        <ForgotPasswordForm
-          initialRecoveryState={
-            recoverySessionState === "verified"
-              ? "verified"
-              : recoveryRequested
-                ? "invalid"
-                : "request"
-          }
-        />
+        {dashboardEmail ? (
+          <EmailCodeForm type="recovery" email={dashboardEmail} />
+        ) : (
+          <ForgotPasswordForm
+            initialRecoveryState={
+              recoverySessionState === "verified"
+                ? "verified"
+                : recoveryRequested
+                  ? "invalid"
+                  : "request"
+            }
+          />
+        )}
       </AuthShell>
     </ScopedIntlProvider>
   );

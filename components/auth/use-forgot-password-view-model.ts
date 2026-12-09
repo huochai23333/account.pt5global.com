@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useState } from "react";
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -30,7 +30,7 @@ export type ForgotPasswordMode = "request" | "reset" | "sent";
 export type ForgotPasswordRecoveryState = "invalid" | "request" | "verified";
 
 /**
- * 找回密码 view-model 负责恢复会话、冷却计时和两种提交动作。
+ * 找回密码 view-model 负责恢复会话、发送邮件和提交新密码。
  * 这样请求邮件与设置新密码的界面可以共享一套状态，而不会把 Supabase 流程塞进展示组件。
  */
 export function useForgotPasswordViewModel({
@@ -54,7 +54,6 @@ export function useForgotPasswordViewModel({
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [cooldownRemaining, setCooldownRemaining] = useState(0);
   const [error, setError] = useState<string | null>(
     initialRecoveryState === "invalid" ? t("authSessionMissing") : null,
   );
@@ -92,34 +91,7 @@ export function useForgotPasswordViewModel({
         if (isMounted()) setCheckingRecovery(false);
       }
     },
-    onAuthStateChange: ({ event, isMounted }) => {
-      if (!isMounted()) return;
-
-      if (event === "PASSWORD_RECOVERY") {
-        setMode("reset");
-        setRecoveryReady(true);
-        setError(null);
-        setNotice(t("recoverySuccess"));
-        return;
-      }
-    },
   });
-
-  useEffect(() => {
-    if (cooldownRemaining <= 0) return;
-
-    const timer = window.setInterval(() => {
-      setCooldownRemaining((current) => {
-        if (current <= 1) {
-          window.clearInterval(timer);
-          return 0;
-        }
-        return current - 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, [cooldownRemaining]);
 
   const handleSendResetEmail = async (
     event: React.FormEvent<HTMLFormElement>,
@@ -137,7 +109,6 @@ export function useForgotPasswordViewModel({
     }
 
     const normalizedEmail = email.trim();
-    const sentNotice = t("resetEmailSent", { email: normalizedEmail });
     const redirectTo =
       typeof window !== "undefined"
         ? `${window.location.origin}/forgot-password`
@@ -152,13 +123,9 @@ export function useForgotPasswordViewModel({
       requireAuthRequestAccepted(data, "password_reset_request_invalid");
 
       setMode("sent");
-      setCooldownRemaining(30);
-      setNotice(sentNotice);
     } catch (resetError) {
       if (isUserNotFoundAuthError(resetError)) {
         setMode("sent");
-        setCooldownRemaining(30);
-        setNotice(sentNotice);
       } else {
         setError(formatForgotPasswordError(resetError, t));
       }
@@ -235,18 +202,11 @@ export function useForgotPasswordViewModel({
       : passwordPolicy.isValid
         ? "success"
         : "warning";
-  const resetButtonLabel = submitting
-    ? t("sending")
-    : cooldownRemaining > 0
-      ? t("resendCountdown", { seconds: cooldownRemaining })
-      : mode === "sent"
-        ? t("resendResetEmail")
-        : t("sendResetEmail");
+  const resetButtonLabel = submitting ? t("sending") : t("sendResetEmail");
 
   return {
     checkingRecovery,
     confirmPassword,
-    cooldownRemaining,
     email,
     error,
     handleSendResetEmail,

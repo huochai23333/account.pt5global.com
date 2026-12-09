@@ -1,10 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 
-import {
-  createPasswordRecoveryProof,
-  PASSWORD_RECOVERY_PROOF_COOKIE,
-} from "@/lib/password-recovery-session";
+import { setRecoveryProofCookie } from "@/lib/recovery-proof-cookie";
 import { requireAuthUserReceipt } from "@/lib/auth-operation-receipts";
 import { getRequestPublicOrigin } from "@/lib/public-site-origin";
 import { getServerSupabaseClient } from "@/lib/supabase-server";
@@ -59,26 +56,9 @@ export async function GET(request: NextRequest) {
   const response = NextResponse.redirect(new URL(nextPath, publicOrigin));
 
   if (type === PASSWORD_RECOVERY_TYPE) {
-    const accessToken = data.session?.access_token;
-    const { data: claimsData, error: claimsError } = accessToken
-      ? await supabase.auth.getClaims(accessToken)
-      : { data: null, error: null };
-    const sessionId = claimsData?.claims.session_id;
-    const recoveryProof = sessionId
-      ? createPasswordRecoveryProof(sessionId)
-      : null;
-
-    if (claimsError || !recoveryProof) {
+    if (!(await setRecoveryProofCookie(response, data.session, publicOrigin))) {
       return NextResponse.redirect(new URL(DEFAULT_REDIRECT_PATH, publicOrigin));
     }
-
-    response.cookies.set(PASSWORD_RECOVERY_PROOF_COOKIE, recoveryProof, {
-      httpOnly: true,
-      maxAge: 15 * 60,
-      path: "/forgot-password",
-      sameSite: "lax",
-      secure: publicOrigin.startsWith("https://"),
-    });
   }
 
   return response;

@@ -35,7 +35,7 @@ export default async function RegisterPage({
   const companyText = getCompanyText(normalizeLocale(locale));
 
   return (
-    <ScopedIntlProvider namespaces={["LanguageToggle", "RegisterForm"]}>
+    <ScopedIntlProvider namespaces={["LanguageToggle", "RegisterForm", "EmailCode"]}>
       <AuthShell
         copy={authShellCopy}
         footer={{

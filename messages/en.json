@@ -274,9 +274,9 @@
   "ForgotPasswordPage": {
     "title": "Forgot Password",
     "asideTitle": "Recover Access",
-    "asideDescription": "Receive a reset link through your registered email and set a new access password.",
+    "asideDescription": "Reset your password using a code sent to your registered email.",
     "noteTitle": "Password Reset",
-    "noteDescription": "A reset link will be sent to your registered email. After opening it, you will return to this page to set a new password.",
+    "noteDescription": "Enter the code from your email here, then choose a new password.",
     "headerTitle": "Reset Access Password",
     "footerPrompt": "Remembered it?",
     "footerLinkLabel": "Back to Sign In"
@@ -409,9 +409,8 @@
     "unconfirmed": "We could not confirm the change. Reload the page and check this customer's business access before trying again."
   },
   "ForgotPasswordForm": {
-    "recoverySuccess": "The reset link has been verified. Please set a new password.",
+    "recoverySuccess": "Email verified. Set your new password.",
     "serviceUnavailable": "The service is temporarily unavailable. Please try again later.",
-    "resetEmailSent": "The password reset email is being sent to {email}. Check your inbox and spam folder; if it still does not arrive, contact an administrator to confirm the email and sending record.",
     "passwordTooShort": "Your new password must be at least 10 characters long.",
     "passwordMismatch": "The two passwords do not match. Please confirm again.",
     "newPassword": "New Password",
@@ -427,14 +426,12 @@
     "savingPassword": "Saving...",
     "email": "Email",
     "emailPlaceholder": "Enter the email used for registration",
-    "sendResetEmail": "Send Reset Email",
-    "resendResetEmail": "Resend Reset Email",
+    "sendResetEmail": "Send verification code",
     "sending": "Sending...",
-    "resendCountdown": "Resend available in {seconds}s",
     "backToLogin": "Back to Sign In",
     "userNotFound": "No account was found for this email address.",
     "tooFrequent": "Too many requests. Please try again later.",
-    "authSessionMissing": "The reset link has expired. Please request a new reset email.",
+    "authSessionMissing": "Verification has expired. Request a new code.",
     "weakPassword": "This new password is too common. Please choose a stronger one.",
     "samePassword": "The new password must be different from the current one.",
     "passwordUpdateUnconfirmed": "We couldn't confirm the password change. Try your new password in a private browser window before continuing.",
@@ -2094,12 +2091,11 @@
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "passwordLabel": "Password",
-    "passwordValue": "Password reset available",
+    "passwordValue": "Change your password using an email code",
     "inviteCodeLabel": "Invite Code",
     "accountStatusLabel": "Account Status",
     "lastLoginLabel": "Last Login",
     "missingEmailForReset": "This account does not have an email address for password reset.",
-    "resetSent": "The password reset email is being sent. Check your inbox and spam folder; if it still does not arrive, contact an administrator to confirm the email and sending record.",
     "missingInviteCode": "There is no invite code available for this account yet.",
     "inviteCopied": "Invite code copied to clipboard.",
     "inviteCopyFailed": "Copy failed. Please try again later.",
@@ -5580,5 +5576,15 @@
       "inlineName": "Name",
       "retryName": "Check name again"
     }
+  },
+  "EmailCode": {
+    "sent": "Check the inbox or spam folder for {email}, then enter your code here.",
+    "label": "{length}-digit email code",
+    "verify": "Verify and continue",
+    "resend": "Resend code",
+    "countdown": "Resend in {seconds}s",
+    "invalid": "This code is incorrect or has expired. Check it or request another.",
+    "limited": "Too many requests. Please try again later.",
+    "unavailable": "Verification is temporarily unavailable. Please try again later."
   }
 }

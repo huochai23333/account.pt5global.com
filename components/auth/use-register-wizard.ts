@@ -43,6 +43,7 @@ import {
 export function useRegisterWizard(
   initialInviteCode: string | null | undefined,
 ) {
+  const [verificationEmail, setVerificationEmail] = useState("");
   const router = useRouter();
   const locale = useLocale() as Locale;
   const t = useTranslations("RegisterForm");
@@ -286,7 +287,7 @@ export function useRegisterWizard(
         return;
       }
 
-      startTransition(() => router.replace("/login?registered=1"));
+      setVerificationEmail(state.email.trim());
     } catch (signUpError) {
       setError(formatAuthError(signUpError, t));
     } finally {
@@ -295,6 +296,7 @@ export function useRegisterWizard(
   };
 
   return {
+    verificationEmail,
     checkingInvite,
     direction,
     error,

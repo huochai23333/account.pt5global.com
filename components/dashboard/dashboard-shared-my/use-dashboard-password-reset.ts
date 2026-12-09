@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { useRouter } from "next/navigation";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 
 import type {
@@ -11,7 +12,7 @@ import type {
 import { requireAuthRequestAccepted } from "@/lib/auth-operation-receipts";
 import { toErrorMessage, type FeedbackTone } from "../dashboard-shared-ui";
 
-const PASSWORD_RESET_COOLDOWN_SECONDS = 60;
+import { emailCodeResendSeconds } from "@/lib/email-code-settings";
 
 type PageNotice = {
   tone: FeedbackTone;
@@ -20,7 +21,7 @@ type PageNotice = {
 
 type UseDashboardPasswordResetArgs = {
   authUser: Pick<User, "email"> | null;
-  copy: Pick<DashboardSharedMyStateCopy, "missingEmailForReset" | "resetSent">;
+  copy: Pick<DashboardSharedMyStateCopy, "missingEmailForReset">;
   setBusyKey: (busyKey: string | null) => void;
   setPageNotice: (notice: PageNotice) => void;
   sharedCopy: DashboardSharedCopy;
@@ -35,6 +36,7 @@ export function useDashboardPasswordReset({
   sharedCopy,
   supabase,
 }: UseDashboardPasswordResetArgs) {
+  const router = useRouter();
   const [cooldownRemaining, setCooldownRemaining] = useState(0);
 
   useEffect(() => {
@@ -79,7 +81,7 @@ export function useDashboardPasswordReset({
         : undefined;
 
     try {
-      // Auth 只确认请求被接受；邮箱投递结果仍需独立核对，因此界面使用提示色。
+      // 发信请求被接受后直接进入填码页，避免在下一页重复发送。
       const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo,
       });
@@ -89,18 +91,18 @@ export function useDashboardPasswordReset({
       }
       requireAuthRequestAccepted(data, "password_reset_request_invalid");
 
-      setCooldownRemaining(PASSWORD_RESET_COOLDOWN_SECONDS);
-      setPageNotice({ tone: "info", message: copy.resetSent });
+      setCooldownRemaining(emailCodeResendSeconds);
+      router.push("/forgot-password?type=code");
     } catch (error) {
       setPageNotice({ tone: "error", message: toErrorMessage(error, sharedCopy) });
     } finally {
       setBusyKey(null);
     }
   }, [
+    router,
     authUser?.email,
     cooldownRemaining,
     copy.missingEmailForReset,
-    copy.resetSent,
     setBusyKey,
     setPageNotice,
     sharedCopy,

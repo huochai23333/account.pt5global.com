@@ -60,15 +60,16 @@ async function fillSecret(page: Page, name: string, secret: string) {
   }
 }
 
-async function openRecovery(page: Page, link: string) {
+async function openRecovery(page: Page, code: string) {
   try {
-    await page.goto(link);
+    await fillSecret(page, "code", code);
+    await page.locator('form button[type="submit"]').click();
     await page.waitForLoadState("networkidle");
     await expect(page.locator('input[name="confirmPassword"]')).toBeVisible();
     await expect(page.locator('input[name="confirmPassword"]')).toBeEnabled();
   } catch {
     throw new Error(
-      "真实本地恢复邮件未打开可操作的改密表单，链接令牌不写入日志。",
+      "本地邮件验证码未能进入改密表单。",
     );
   }
 }
@@ -150,7 +151,7 @@ for (const mode of modes)
             ).length,
           ).toBe(1);
           phase = "recover";
-          await openRecovery(page, mail.link);
+          await openRecovery(page, mail.code);
           const before = await readAuthPasswordRecord(actor);
           expect(before.fingerprint === initial.fingerprint).toBe(true);
           if (mode === "success") {
@@ -317,7 +318,7 @@ for (const mode of modes)
           await check.reload();
           await check.waitForLoadState("networkidle");
           await expect(check.locator("#personal-center")).toBeVisible();
-          // 普通登录和已使用链接都不能再次进入恢复表单，也不得改写当前密码。
+          // 普通登录和已使用的验证码都不能再次进入恢复表单，也不得改写当前密码。
           await check.goto(
             "http://localhost:3000/forgot-password?type=recovery",
           );
@@ -326,18 +327,12 @@ for (const mode of modes)
             check.locator('input[name="confirmPassword"]'),
           ).toHaveCount(0);
           if (mode === "success") {
-            phase = "replay_used_link";
-            try {
-              await page.goto(mail.link);
-            } catch {
-              throw new Error("已使用恢复链接的核对失败，令牌已隐藏。");
-            }
-            await expect(
-              page.locator('input[name="confirmPassword"]'),
-            ).toHaveCount(0);
-            await expect(
-              page.getByText(copy.authSessionMissing, { exact: true }),
-            ).toBeVisible();
+            phase = "replay_used_code";
+            const replay = await page.request.post("http://localhost:3000/auth/email-code", {
+              headers: { origin: "http://localhost:3000" },
+              data: { email: actor.email, type: "recovery", token: mail.code },
+            });
+            expect(replay.status()).toBe(400);
           }
           expect(
             (await readAuthPasswordRecord(actor)).fingerprint ===

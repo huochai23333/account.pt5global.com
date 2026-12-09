@@ -274,9 +274,9 @@
   "ForgotPasswordPage": {
     "title": "忘记密码",
     "asideTitle": "找回访问权限",
-    "asideDescription": "通过注册邮箱接收重置链接，重新设置访问密码。",
+    "asideDescription": "使用注册邮箱接收验证码，重新设置密码。",
     "noteTitle": "密码重置",
-    "noteDescription": "系统会把重置链接发送到你的注册邮箱。点击邮件中的链接后，会回到当前页面继续设置新密码。",
+    "noteDescription": "在此输入邮件中的验证码，然后设置新密码。",
     "headerTitle": "重置访问密码",
     "footerPrompt": "想起密码了？",
     "footerLinkLabel": "返回登录"
@@ -409,9 +409,8 @@
     "unconfirmed": "暂时无法确认是否已开通，请刷新页面，核对客户的业务权限后再试。"
   },
   "ForgotPasswordForm": {
-    "recoverySuccess": "重置链接验证成功，请设置新的登录密码。",
+    "recoverySuccess": "邮箱验证成功，请设置新密码。",
     "serviceUnavailable": "当前服务暂时不可用，请稍后再试。",
-    "resetEmailSent": "重置密码邮件已开始发送到 {email}。请检查收件箱和垃圾邮件；如果邮箱无误但仍未收到，请联系管理员核对邮箱和发件记录。",
     "passwordTooShort": "新密码至少需要 10 位。",
     "passwordMismatch": "两次输入的新密码不一致，请重新确认。",
     "newPassword": "新密码",
@@ -427,14 +426,12 @@
     "savingPassword": "保存中...",
     "email": "电子邮箱",
     "emailPlaceholder": "请输入注册时使用的邮箱",
-    "sendResetEmail": "发送重置邮件",
-    "resendResetEmail": "重新发送重置邮件",
+    "sendResetEmail": "发送验证码",
     "sending": "发送中...",
-    "resendCountdown": "{seconds} 秒后可重新发送",
     "backToLogin": "返回登录",
     "userNotFound": "没有找到这个邮箱对应的账户。",
     "tooFrequent": "请求过于频繁，请稍后再试。",
-    "authSessionMissing": "重置链接已失效，请重新发送一封重置邮件。",
+    "authSessionMissing": "恢复验证已失效，请重新获取验证码。",
     "weakPassword": "这个新密码太常见，请换一个更安全的密码。",
     "samePassword": "新密码不能和当前密码相同。",
     "passwordUpdateUnconfirmed": "密码修改结果尚未确认。请使用浏览器无痕窗口尝试新密码，确认后再继续。",
@@ -2094,12 +2091,11 @@
     "phoneLabel": "手机号码",
     "emailLabel": "电子邮箱",
     "passwordLabel": "账号密码",
-    "passwordValue": "可发送重置邮件",
+    "passwordValue": "通过邮箱验证码修改密码",
     "inviteCodeLabel": "邀请码",
     "accountStatusLabel": "账号状态",
     "lastLoginLabel": "最后登录",
     "missingEmailForReset": "当前账号缺少邮箱，无法发送重置邮件。",
-    "resetSent": "重置密码邮件已开始发送，请检查收件箱和垃圾邮件；如果仍未收到，请联系管理员核对邮箱和发件记录。",
     "missingInviteCode": "当前账号还没有可复制的邀请码。",
     "inviteCopied": "邀请码已复制到剪贴板。",
     "inviteCopyFailed": "复制失败，请稍后重试。",
@@ -5580,5 +5576,15 @@
       "inlineName": "名称",
       "retryName": "重新核对名称"
     }
+  },
+  "EmailCode": {
+    "sent": "请查看 {email} 的收件箱或垃圾邮件，并在此输入验证码。",
+    "label": "{length} 位邮箱验证码",
+    "verify": "验证并继续",
+    "resend": "重新发送验证码",
+    "countdown": "{seconds} 秒后可重新发送",
+    "invalid": "验证码有误或已失效，请核对或重新发送。",
+    "limited": "请求过于频繁，请稍后再试。",
+    "unavailable": "验证服务暂时不可用，请稍后再试。"
   }
 }

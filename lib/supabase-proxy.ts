@@ -19,7 +19,7 @@ export async function updateSession(request: NextRequest) {
   const currentBasePath = getWorkspaceBasePath(pathname);
   const isPasswordRecoveryEntry =
     pathname === "/forgot-password" &&
-    request.nextUrl.searchParams.get("type") === "recovery";
+    ["recovery", "code"].includes(request.nextUrl.searchParams.get("type") ?? "");
   const hasAuthCookie = request.cookies.getAll().some((cookie) =>
     isSupabaseAuthCookieName(cookie.name),
   );

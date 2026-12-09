@@ -30,7 +30,6 @@ export function useDashboardSharedMyStateCopy() {
       accountStatusLabel: t("accountStatusLabel"),
       lastLoginLabel: t("lastLoginLabel"),
       missingEmailForReset: t("missingEmailForReset"),
-      resetSent: t("resetSent"),
       missingInviteCode: t("missingInviteCode"),
       inviteCopied: t("inviteCopied"),
       inviteCopyFailed: t("inviteCopyFailed"),

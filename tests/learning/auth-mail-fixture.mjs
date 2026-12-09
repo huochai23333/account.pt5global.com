@@ -133,28 +133,10 @@ export async function readRecoveryMail(actor) {
   const messages = await ownRecoveryMessages(actor);
   assert.equal(messages.length, 1);
   const message = await mailApi("/api/v1/message/" + messages[0].ID);
-  const links = [...message.HTML.matchAll(/https?:\/\/[^\s"<>]+/g)].map(
-    (match) => new URL(match[0].replaceAll("&amp;", "&")),
-  );
-  const link = links.find(
-    (url) =>
-      url.pathname === "/auth/confirm" &&
-      url.searchParams.get("type") === "recovery",
-  );
-  assert(
-    link &&
-      link.origin === "http://localhost:3000" &&
-      link.searchParams.get("token_hash"),
-  );
-  // 链接里的令牌只在内存用于实际打开页面；附件只保存本地邮件ID与无查询参数的入口。
-  return {
-    link: link.href,
-    receipt: {
-      messageId: message.ID,
-      callbackOrigin: link.origin,
-      callbackPath: link.pathname,
-    },
-  };
+  assert.doesNotMatch(message.HTML, /href=/i);
+  const code = message.HTML.match(/<strong>([0-9]{8})<\/strong>/)?.[1];
+  assert.ok(code, "邮件应包含八位数字验证码");
+  return { code, receipt: { messageId: message.ID } };
 }
 
 export async function cleanupRecoveryMail(actor) {

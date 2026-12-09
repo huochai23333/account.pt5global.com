@@ -22,7 +22,7 @@ test.describe("forgot password page", () => {
     let requestedEmail: string | null = null;
     let requestedRedirect: string | null = null;
 
-    // 拦截本地 Auth 请求，既能验证真实浏览器交互，又不会真的发送重置邮件。
+    // 拦截本地 Auth 请求，既能验证真实浏览器交互，又不会真的发送验证码。
     await page.route("**/auth/v1/recover**", async (route) => {
       const payload = readResetRequestPayload(route.request().postData());
       requestedEmail = payload.email;
@@ -40,7 +40,7 @@ test.describe("forgot password page", () => {
 
     await page.goto("/forgot-password");
     await page.getByLabel("电子邮箱").fill("member@example.com");
-    await page.getByRole("button", { name: "发送重置邮件" }).click();
+    await page.getByRole("button", { name: "发送验证码" }).click();
 
     try {
       await expect(page.getByRole("button", { name: "发送中..." })).toBeDisabled();
@@ -57,7 +57,7 @@ test.describe("forgot password page", () => {
     // Auth 服务只确认发信请求已接受，页面使用提示色，不能伪装成邮件已经投递成功。
     await expect(acceptedNotice).toHaveRole("status");
     await expect(acceptedNotice).toHaveAttribute("aria-live", "polite");
-    await expect(acceptedNotice).toContainText("重置密码邮件已开始发送");
+    await expect(acceptedNotice).toContainText("member@example.com");
     await expect(
       page.getByRole("button", { name: /秒后可重新发送/ }),
     ).toBeDisabled();
@@ -108,7 +108,7 @@ test.describe("forgot password page", () => {
 
     await page.goto("/forgot-password");
     await page.getByLabel("电子邮箱").fill("member@example.com");
-    await page.getByRole("button", { name: "发送重置邮件" }).click();
+    await page.getByRole("button", { name: "发送验证码" }).click();
 
     const errorNotice = page.locator(
       '[data-slot="feedback-notice"][data-tone="error"]',
@@ -180,7 +180,7 @@ test.describe("forgot password page", () => {
       /\/forgot-password\?type=recovery&error=invalid$/,
     );
     await expect(page.locator('[data-slot="feedback-notice"][role="alert"]')).toHaveText(
-      "重置链接已失效，请重新发送一封重置邮件。",
+      "恢复验证已失效，请重新获取验证码。",
     );
     await expect(page.getByLabel("电子邮箱")).toBeVisible();
     await expect(page.locator('input[name="password"]')).toHaveCount(0);
