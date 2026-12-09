@@ -8,7 +8,7 @@ Web 仓库负责页面、交互、服务端接口和部分第三方集成。Supa
 
 ## 一个页面为什么涉及多个文件
 
-以 `/admin/wholesale/leads` 为例：`admin` 是岗位工作台，`wholesale` 是业务，`leads` 是栏目。入口使用 `app/(workspace)/[workspace]/[business]/[section]/page.tsx`，并非每个角色复制一个页面。括号目录用于分组，不进入网址；方括号代表动态参数。
+以 `/admin/wholesale/leads` 为例：`admin` 是岗位工作台，`wholesale` 是业务，`leads` 是栏目。入口使用 `app/(workspace)/[workspace]/wholesale/[section]/page.tsx`，并非每个角色复制一个页面。括号目录用于分组，不进入网址；方括号代表动态参数。
 
 阅读顺序是：
 

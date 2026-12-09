@@ -47,5 +47,5 @@
 | [i18n/request.ts](../../../i18n/request.ts) | 已审保留：每请求国际化配置 |
 | [lib/i18n-messages.ts](../../../lib/i18n-messages.ts) | 已审保留：消息命名空间选择；复制与合并消息树 |
 | [lib/locale.ts](../../../lib/locale.ts) | 已审保留：语言输入规范化；请求语言优先级选择；文档语言标记 |
-| [messages/en.json](../../../messages/en.json) | 已审拆分：提供当前语言的业务命名空间与页面文案 |
-| [messages/zh.json](../../../messages/zh.json) | 已审拆分：提供当前语言的业务命名空间与页面文案 |
+| [messages/en.json](../../../messages/en.json) | 待重新审查：摘要或审查内容已失效。 |
+| [messages/zh.json](../../../messages/zh.json) | 待重新审查：摘要或审查内容已失效。 |

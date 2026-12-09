@@ -71,6 +71,7 @@
 - [web: tests/e2e/mail-workspace-actions.spec.ts](../../../tests/e2e/mail-workspace-actions.spec.ts)
 - [web: tests/e2e/mail.spec.ts](../../../tests/e2e/mail.spec.ts)
 - [web: tests/learning/auth-mail-fixture.mjs](../../../tests/learning/auth-mail-fixture.mjs)
+- [web: tests/learning/email-code.spec.ts](../../../tests/learning/email-code.spec.ts)
 - [web: tests/learning/mail-oauth-failure.spec.ts](../../../tests/learning/mail-oauth-failure.spec.ts)
 - [web: tests/learning/mail-quarantine-flow.spec.ts](../../../tests/learning/mail-quarantine-flow.spec.ts)
 - [web: tests/learning/mail-reply-draft-verification.ts](../../../tests/learning/mail-reply-draft-verification.ts)
@@ -120,6 +121,8 @@
 | [app/api/mail/threads/route.ts](../../../app/api/mail/threads/route.ts) | 已审保留：会话列表筛选入口 |
 | [app/api/mail/webhooks/gmail/route.ts](../../../app/api/mail/webhooks/gmail/route.ts) | 已审拆分：接收并验证 Gmail 通知；按已登记的事件调度处理 |
 | [app/api/mail/workspace/route.ts](../../../app/api/mail/workspace/route.ts) | 已审保留：邮箱概要接口 |
+| [app/auth/email-code/route.ts](../../../app/auth/email-code/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/auth/email-code-form.tsx](../../../components/auth/email-code-form.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/mail/mail-admin-panel.tsx](../../../components/dashboard/mail/mail-admin-panel.tsx) | 已审保留：邮箱与指标展示；分析报告表单；发件人员设置组装 |
 | [components/dashboard/mail/mail-agent-profile-card.tsx](../../../components/dashboard/mail/mail-agent-profile-card.tsx) | 已审保留：呈现发件资料字段和即时预览；将编辑和保存意图交给工作台 |
 | [components/dashboard/mail/mail-client-request.ts](../../../components/dashboard/mail/mail-client-request.ts) | 已审保留：隔离区 JSON 请求适配 |
@@ -150,6 +153,7 @@
 | [components/dashboard/mail/use-mail-workspace-composer.ts](../../../components/dashboard/mail/use-mail-workspace-composer.ts) | 已审拆分：回复编辑与备份；附件上传并绑定当前视图；发送与恢复原任务 |
 | [components/dashboard/mail/use-mail-workspace-services.ts](../../../components/dashboard/mail/use-mail-workspace-services.ts) | 已审拆分：发件人设置；外部账号连接 |
 | [components/dashboard/mail/use-mail-workspace.ts](../../../components/dashboard/mail/use-mail-workspace.ts) | 已审拆分：组装工作台领域状态和 Hooks；协调摘要、列表和当前详情；发起管理员副本删除并刷新 |
+| [lib/email-code-settings.ts](../../../lib/email-code-settings.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-admin-deletion.ts](../../../lib/mail/mail-admin-deletion.ts) | 已审保留：清理系统副本的附件；记录删除审计并核对会话删除 |
 | [lib/mail/mail-admin-reporting.ts](../../../lib/mail/mail-admin-reporting.ts) | 已审保留：管理员运行指标；日期报告上下文 |
 | [lib/mail/mail-agent-directory.ts](../../../lib/mail/mail-agent-directory.ts) | 已审拆分：读取在职管理员与业务员；提供可分配业务员名单 |

@@ -57,7 +57,6 @@ export function createDashboardSharedMyViewModel({
   const privacyRequests: CurrentUserBundle["privacyRequests"] =
     bundle?.privacyRequests ?? [];
   const profile = bundle?.profile ?? null;
-  const vipMembership = bundle?.vipMembership ?? null;
 
   const approvedIdentityValue =
     normalizeOptionalString(privacyData?.id_card) ?? "";
@@ -125,14 +124,6 @@ export function createDashboardSharedMyViewModel({
   const displayReferralCode = referralCode ?? copy.pendingReferralCode;
   const displayLastLogin = formatDateTime(authUser?.last_sign_in_at, locale);
   const displayStatus = mapUserStatus(profile?.status, sharedCopy);
-  const hasActiveVip =
-    vipMembership?.status === "active" &&
-    (!vipMembership.expires_at ||
-      new Date(vipMembership.expires_at).getTime() > Date.now());
-  const membershipLabel = hasActiveVip
-    ? copy.vipMembership
-    : copy.standardMembership;
-
   const assets = [
     {
       key: "identity" as const,
@@ -201,7 +192,6 @@ export function createDashboardSharedMyViewModel({
     displayName,
     identityStatus,
     identityValue,
-    membershipLabel,
     passportStatus,
     passportValue,
     photoAssets,

@@ -23,7 +23,6 @@ type LocalNotice = {
 };
 
 const BOARD_COPY_KEYS = {
-  tourism: "businessReferralTourism",
   wholesale: "businessReferralWholesale",
 } as const satisfies Record<SalesmanBusinessBoard, string>;
 

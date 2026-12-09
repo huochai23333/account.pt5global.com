@@ -100,7 +100,6 @@ export function WholesaleStatGrid({
   }>;
 }) {
   return (
-    // 批发业务的汇总数字与旅游业务共用紧凑摘要条，避免同一级页面出现两套卡片高度和信息层级。
     <MetricGrid className={className} layout="summary-strip">
       {stats.map((stat) => (
         <MetricCard

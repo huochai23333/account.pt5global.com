@@ -3,7 +3,7 @@
 | 术语 | 在本项目中的含义 |
 | --- | --- |
 | 工作台 / workspace | 角色对应的页面空间，例如 admin、salesman；不是另一套数据库 |
-| 业务 / business | 批发或旅游；当前启用状态由公司配置和业务清单决定 |
+| 业务 / business | 当前工作台提供批发业务，账号准入由业务权限决定 |
 | 栏目 / section | 订单、线索、物流等业务入口 |
 | Page / renderer | Page 识别路由和访问前提；renderer 选择业务首屏数据和页面组件 |
 | Server Component | 在服务器执行的 React 组件，适合读取首屏与会话 |

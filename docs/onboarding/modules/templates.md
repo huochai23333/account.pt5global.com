@@ -136,7 +136,7 @@
 | [lib/company-templates/documents/draft-mutations.ts](../../../lib/company-templates/documents/draft-mutations.ts) | 已审拆分：提交原草稿写入意图；独立核对原操作与当前修订、内容 |
 | [lib/company-templates/documents/draft-repository.ts](../../../lib/company-templates/documents/draft-repository.ts) | 已审拆分：查询本人草稿摘要及正文；通过同编号转正凭证定位正式结果 |
 | [lib/company-templates/documents/frame-bridge.ts](../../../lib/company-templates/documents/frame-bridge.ts) | 已审保留：向已授权正文注入运行期适配器；接收父页握手并采集或恢复填写快照 |
-| [lib/company-templates/documents/generic-adapter.ts](../../../lib/company-templates/documents/generic-adapter.ts) | 已审保留：填写快照采集；操作回放与数据恢复；变更订阅 |
+| [lib/company-templates/documents/generic-adapter.ts](../../../lib/company-templates/documents/generic-adapter.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/company-templates/documents/model.ts](../../../lib/company-templates/documents/model.ts) | 已审保留：声明正式文档和写入回执结构；规范化快照以比较 JSONB 内容 |
 | [lib/company-templates/documents/navigation.ts](../../../lib/company-templates/documents/navigation.ts) | 已审保留：构造正式编辑器和所在文件夹的相对链接 |
 | [lib/company-templates/documents/publish-preflight.ts](../../../lib/company-templates/documents/publish-preflight.ts) | 已审保留：隔离预检；窗口清理 |

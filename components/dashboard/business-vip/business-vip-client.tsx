@@ -4,7 +4,6 @@ import { useLocale } from "@/components/i18n/locale-provider";
 import { DashboardPageShell } from "@/components/dashboard/dashboard-page-shell";
 import type { BusinessVipPageData } from "@/lib/business-vip-management";
 
-import { BusinessVipDialogs } from "./business-vip-dialogs";
 import {
   BusinessVipDirectorySection,
   BusinessVipFiltersSection,
@@ -47,28 +46,15 @@ export function BusinessVipClient({
 
       <BusinessVipDirectorySection
         paginationKey={JSON.stringify([viewModel.searchText, viewModel.statusFilter])}
-        business={initialData.business}
         canAdmin={initialData.canAdmin}
         canRequest={initialData.canRequest}
         filteredRows={viewModel.filteredRows}
         locale={locale}
-        onOpenAdjust={viewModel.openAdjust}
-        onOpenRequest={viewModel.openRequest}
-        onOpenReview={viewModel.openReview}
         onOpenWholesaleAction={viewModel.openWholesaleAction}
         onOpenWholesaleRecords={viewModel.openWholesaleRecords}
         pendingActionKey={viewModel.pendingActionKey}
       />
 
-      <BusinessVipDialogs
-        dialog={viewModel.standardDialog}
-        feedback={viewModel.dialogFeedback}
-        onAdjust={viewModel.handleAdjust}
-        onClose={viewModel.closeDialog}
-        onRequest={viewModel.handleRequest}
-        onReview={viewModel.handleReview}
-        pending={viewModel.mutationPending}
-      />
       {viewModel.wholesaleDialog?.kind === "wholesaleAction" ? (
         <BusinessVipWholesaleActionDialog
           confirmationRequired={viewModel.confirmationRequired}

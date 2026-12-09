@@ -326,7 +326,7 @@
 
 [早期迁移职责与隔离重放](reference/verification-2026-11-06-history-bootstrap.md)记录最初 16 份 SQL 的职责、原文重放及检查点，以及在当前隔离库复现的审核权限缺陷。
 
-[旅游协作源码职责收尾](reference/verification-2026-11-06-tourism-source-boundaries.md)记录历史佣金看板的读取、筛选、展示和任务输入校验拆分，以及旅游停用边界。
+[旅游协作源码职责收尾](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/reference/verification-2026-11-06-tourism-source-boundaries.md)记录历史佣金看板的读取、筛选、展示和任务输入校验拆分，以及旅游停用边界。
 
 [历史订单与任务佣金结算验证](reference/verification-2026-11-06-retained-commission-settlement.md)记录重复结算清空说明的复现、两笔结算的独立终态、空回执判断和真实登录下的停用权限。
 
@@ -334,15 +334,15 @@
 
 [同步批次与历史日末凭证](reference/verification-2026-11-06-exchange-rate-sync-receipts.md)记录缺失币种与计数不符的复现、局部结果、重复提交、历史报价独立核对以及财务只读范围。
 
-[普通订单与旅游停用验证](reference/verification-2026-11-06-tourism-orders.md)记录列表与服务详情拆分、双语停用页面、批发入口以及同一身份的独立数据库读取结果。
+[普通订单与旅游停用验证](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/reference/verification-2026-11-06-tourism-orders.md)记录列表与服务详情拆分、双语停用页面、批发入口以及同一身份的独立数据库读取结果。
 
 [共享运行回执与历史入口验证](reference/verification-2026-11-06-operation-runs.md)记录错配编号、非法计数和最后一次读取的终态，附线索页面、实际账本和旅游记录停用边界证据。
 
 [开发配置与种子恢复验证](reference/verification-2026-11-06-local-tooling.md)记录隔离守卫、固定种子恢复和重复恢复、原旅游停用 SQL 及清理。
 
-[旅游团队与人员目录验证](reference/verification-2026-11-06-tourism-collaboration.md)记录切换后回退的合同复现、团队读取拆分、两种人员目录的筛选和旅游停用权限。
+[旅游团队与人员目录验证](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/reference/verification-2026-11-06-tourism-collaboration.md)记录切换后回退的合同复现、团队读取拆分、两种人员目录的筛选和旅游停用权限。
 
-[旅游任务看板验证](reference/verification-2026-11-06-tourism-task-list.md)记录地址和状态合同、读取与动作拆分以及真实登录的停用入口。
+[旅游任务看板验证](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/reference/verification-2026-11-06-tourism-task-list.md)记录地址和状态合同、读取与动作拆分以及真实登录的停用入口。
 
 [提审响应中断验证](reference/verification-2026-11-06-task-review-recovery.md)记录提交读回、取消与附件补偿的修复、故障注入及隔离数据库验证。
 

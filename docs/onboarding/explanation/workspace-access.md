@@ -6,8 +6,8 @@
 
 1. `proxy.ts` 处理请求层的会话同步和初步访问前提。
 2. `app/(workspace)/[workspace]/layout.tsx` 调用 `requireWorkspaceAccess`。`server-auth.ts` 通过已验证会话核对当前岗位、账号状态和业务访问范围；布局本身不能保护独立调用的数据接口。
-3. `lib/workspace-config.ts` 组装岗位的全局栏目、业务菜单与页面能力。`workspace-business-modules.ts` 将公司启用业务与注册模块相交，再读取批发或旅游模块的岗位声明。已注册的旅游源码目前仍保留，当前发布范围没有启用旅游。
-4. 动态 `page.tsx` 区分未知业务、已停用业务、无权业务，再通过 `workspace-section-renderers.ts` 选择领域 renderer。
+3. `lib/workspace-config.ts` 组装岗位的全局栏目和批发菜单。
+4. `/[workspace]/wholesale/[section]` 匹配批发栏目，核对业务访问权限，再读取栏目数据。旧旅游网址返回 HTTP 404。
 5. renderer 协调领域读取服务、页面命名空间及 Client。它不负责实现每个业务的数据库算法。全局的账号、公告、费用、报销和汇率页由 `workspace-global-pages.tsx` 协调，没有业务路径前缀。
 6. 领域服务、Web 接口及数据库函数/RLS 继续验证当前用户和目标记录。仅看到菜单、客户端角色或页面配置，都不能据此发放读写权限。
 

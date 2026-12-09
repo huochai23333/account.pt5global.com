@@ -86,7 +86,6 @@ const NAV_ENTRY_DESCRIPTIONS = {
 } as const satisfies Record<WorkspaceNavLabelKey, string>;
 
 const BUSINESS_LABELS = {
-  tourism: "旅游业务",
   wholesale: "批发业务",
 } as const satisfies Record<WorkspaceBusinessKey, string>;
 

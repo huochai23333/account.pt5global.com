@@ -11,11 +11,8 @@ test("administrator is blocked from tourism and can add a verified wholesale cli
 
   // 停用业务进入说明页，管理员身份也不能绕过业务启用范围。
   await page.goto("/admin/tourism/customers");
-  await expect(page).toHaveURL(
-    /\/business-unavailable\?business=tourism$/,
-  );
   await expect(
-    page.getByRole("heading", { name: "旅游业务暂时停止服务" }),
+    page.getByRole("heading", { name: "你访问的页面不存在" }),
   ).toBeVisible();
 
   await addClientFromBusinessPage({

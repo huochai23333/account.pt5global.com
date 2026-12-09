@@ -40,6 +40,6 @@
 | `use-admin-task-edit-dialog.ts` | 204 | 178 | 编辑草稿及保存反馈 |
 | `use-admin-task-assignment-dialog.ts` | 131 | 134 | 改派表单与保存反馈 |
 
-Web README、操作契约和后端数据库指南更新了改派凭证入口。[旅游任务数据流](../explanation/tourism-task-flow.md)
+Web README、操作契约和后端数据库指南更新了改派凭证入口。[旅游任务数据流](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/explanation/tourism-task-flow.md)
 
 旅游启用后的页面改派、快速连击、响应丢失和刷新仍待隔离验收。任务新建、编辑、删除及附件补偿的实际业务凭证也待专项验证。

@@ -1,7 +1,7 @@
 import { test, expect } from "./fixtures";
 import { executeLearningSql, loginLearningUser } from "../../scripts/learning/local-fixture-session.mjs";
 
-test("旅游订单直接访问显示停用说明，批发订单仍能打开", async ({ page, context, learningUser }, testInfo) => {
+test("旧旅游地址显示找不到页面，批发订单仍能打开", async ({ page, context, learningUser }, testInfo) => {
   const origin = "http://localhost:3000";
   await context.addCookies([{ name: "bs-locale", value: "zh", url: origin }]);
   await loginLearningUser(page, learningUser);
@@ -10,15 +10,13 @@ test("旅游订单直接访问显示停用说明，批发订单仍能打开", as
 
   // 用真实会话访问已知业务地址。停用说明应在载入订单渲染器之前出现。
   for (const [locale, width, title] of [
-    ["zh", 1440, "旅游业务暂时停止服务"],
-    ["en", 390, "Travel services are temporarily unavailable"],
+    ["zh", 1440, "你访问的页面不存在"],
+    ["en", 390, "The page you requested does not exist"],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     await context.addCookies([{ name: "bs-locale", value: locale, url: origin }]);
     await page.goto("/admin/tourism/orders");
-    await expect(page).toHaveURL(/\/business-unavailable\?business=tourism$/);
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
-    await expect(page.locator("aside")).toHaveCount(0);
     await page.reload();
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -27,7 +25,6 @@ test("旅游订单直接访问显示停用说明，批发订单仍能打开", as
     // 这些保留栏目仍受同一个业务入口守卫约束。
     for (const section of ["records", "team", "tasks", "commission"]) {
       await page.goto(`/admin/tourism/${section}`);
-      await expect(page).toHaveURL(/\/business-unavailable\?business=tourism$/);
       await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     }
     // 刷新历史佣金地址跳转后的说明页，确认页面不会暴露结算操作。
@@ -44,8 +41,7 @@ test("旅游订单直接访问显示停用说明，批发订单仍能打开", as
   // 旅游设置同样停用，批发设置只能显示自己的业务参数。
   await context.addCookies([{ name: "bs-locale", value: "zh", url: origin }]);
   await page.goto("/admin/tourism/settings");
-  await expect(page).toHaveURL(/\/business-unavailable\?business=tourism$/);
-  await expect(page.getByRole("heading", { name: "旅游业务暂时停止服务", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "你访问的页面不存在", exact: true })).toBeVisible();
   await page.goto("/admin/wholesale/settings");
   await expect(page).toHaveURL(/\/admin\/wholesale\/settings$/);
   await expect(page.getByTestId("business-parameter-card-wholesale_referral_order_amount_rate")).toBeVisible();
@@ -59,16 +55,12 @@ test("旅游订单直接访问显示停用说明，批发订单仍能打开", as
       'tourismEnabled', public.is_workspace_business_enabled('tourism'::text),
       'wholesaleEnabled', public.is_workspace_business_enabled('wholesale'::text),
       'viewerRole', public.current_app_role(),
-      'visibleOrdinaryOrders', (select count(*) from public.order_overview),
-      'canReadTourismTeamDirectory', has_function_privilege(current_user, 'public.get_visible_team_overview()', 'execute'),
-      'canSettleOrderCommission', has_function_privilege(current_user, 'public.update_commission_settlement(uuid,commission_settlement_status,timestamp with time zone,text)', 'execute'),
-      'canSettleTaskCommission', has_function_privilege(current_user, 'public.update_task_commission_settlement(uuid,commission_settlement_status,timestamp with time zone,text)', 'execute')
+      'legacyOrderTable', to_regclass('public.order_overview')
     );
     rollback;`));
   expect(database).toEqual({
     tourismEnabled: false, wholesaleEnabled: true, viewerRole: "administrator",
-    visibleOrdinaryOrders: 0, canReadTourismTeamDirectory: false,
-    canSettleOrderCommission: false, canSettleTaskCommission: false,
+    legacyOrderTable: null,
   });
   await testInfo.attach("tourism-database-boundary", { body: JSON.stringify(database), contentType: "application/json" });
   expect(errors).toEqual([]);

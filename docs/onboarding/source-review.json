@@ -19,8 +19,8 @@
       "repo": "web",
       "file": "app/(auth)/forgot-password/page.tsx",
       "module": "auth",
-      "sha256": "842c82b3a9a36b0bcf3c547f8e87d4d0fa51abeaafae36064052cf7d3748ae21",
-      "lines": 84,
+      "sha256": "ee257506b438ac0fbd349c0c1aaa4d4617915e52e5bfad8a83c74cf3262be55e",
+      "lines": 98,
       "longestLine": 82,
       "parseErrors": 0,
       "declarations": [
@@ -108,9 +108,9 @@
       "repo": "web",
       "file": "app/(auth)/register/page.tsx",
       "module": "auth",
-      "sha256": "22f386c6e5a81c28c42a148a08f479b7519be556f166298a38a427f08a25f164",
+      "sha256": "8e3b6df04d8133fb644bc54bcbe3993342924e9555b86b51ea948359ca5b6f53",
       "lines": 89,
-      "longestLine": 78,
+      "longestLine": 85,
       "parseErrors": 0,
       "declarations": [
         "generateMetadata",
@@ -295,114 +295,6 @@
     },
     {
       "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/page.tsx",
-      "module": "workspace",
-      "sha256": "39dddb485276e81577be947e39373c20e6bd024fdc52c6cc2616079c7c2df5c2",
-      "lines": 58,
-      "longestLine": 90,
-      "parseErrors": 0,
-      "declarations": [
-        "WorkspaceSectionPage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/section-helpers.ts",
-      "module": "workspace",
-      "sha256": "1d95681d209cf75c9792c94c87951ffe858d1247cb655665aacee0314e21df2f",
-      "lines": 133,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "isWorkspaceSectionEnabled",
-        "getSectionNamespaces"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/section-metadata.ts",
-      "module": "workspace",
-      "sha256": "6b37fb0b794d248e6b48bd1bfa1fc6c63b135ae4bb9983f7a9f304c94b26a306",
-      "lines": 155,
-      "longestLine": 84,
-      "parseErrors": 0,
-      "declarations": [
-        "generateWorkspaceSectionMetadata",
-        "getEnabledWholesaleSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/tourism-section-page.tsx",
-      "module": "workspace",
-      "sha256": "a82db8be8f91080348b799d5e0e418076ca56d9bed3eeaa08af11b44730dc98e",
-      "lines": 279,
-      "longestLine": 95,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/types.ts",
-      "module": "workspace",
-      "sha256": "3473726fbdead681dc2459006d41e485e370f8d4da60c86c28161570aa107b10",
-      "lines": 4,
-      "longestLine": 76,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/wholesale-section-page.tsx",
-      "module": "wholesale-orders",
-      "sha256": "c67442f000f7c0790523cc0a46c4b061808a0dd1c8417ac12a88ecd721789d8b",
-      "lines": 172,
-      "longestLine": 141,
-      "parseErrors": 0,
-      "declarations": [
-        "getEnabledWholesaleSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/workspace-section-renderer.ts",
-      "module": "workspace",
-      "sha256": "08a1f112b5680931f32c2a62e0abdea616af994ccc09794350edca498bbe46b2",
-      "lines": 19,
-      "longestLine": 77,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/(workspace)/[workspace]/[business]/[section]/workspace-section-renderers.ts",
-      "module": "workspace",
-      "sha256": "ece915b38258a35f03058417bb617cd5e175e864c1702293811c3793e99db1df",
-      "lines": 17,
-      "longestLine": 83,
-      "parseErrors": 0,
-      "declarations": [
-        "getWorkspaceSectionRenderer"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "app/(workspace)/[workspace]/accounts/page.tsx",
       "module": "accounts",
       "sha256": "1bbbc388e4fad82007326496d97ae9168cd0880b66fb15cd892c94bc2e23bb4c",
@@ -537,9 +429,9 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/reviews/page.tsx",
       "module": "reviews",
-      "sha256": "bae2e4a4d283dd5df52702a9eb88c6184a6cc93a7912bf73f3dee73c56e8104f",
+      "sha256": "9f70d6a3601e5f7c5c7f57d30d723cc36487eb5397a09e08afae9d5ba4f6fc2f",
       "lines": 56,
-      "longestLine": 78,
+      "longestLine": 76,
       "parseErrors": 0,
       "declarations": [
         "generateMetadata",
@@ -576,10 +468,77 @@
     },
     {
       "repo": "web",
+      "file": "app/(workspace)/[workspace]/wholesale/[section]/page.tsx",
+      "module": "wholesale-orders",
+      "sha256": "c222292fcf4288848bbe6cf5937d97c07c677550d47e34dfe8c29c01e976ce36",
+      "lines": 51,
+      "longestLine": 90,
+      "parseErrors": 0,
+      "declarations": [
+        "WorkspaceSectionPage"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "app/(workspace)/[workspace]/wholesale/[section]/section-metadata.ts",
+      "module": "wholesale-orders",
+      "sha256": "07b340fec015ed0dd5fcbd8abc6d6f41634a5fca2f07ccc9fe6013fa3d0d2b55",
+      "lines": 41,
+      "longestLine": 78,
+      "parseErrors": 0,
+      "declarations": [
+        "generateWorkspaceSectionMetadata",
+        "getEnabledWholesaleSection"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "app/(workspace)/[workspace]/wholesale/[section]/types.ts",
+      "module": "wholesale-orders",
+      "sha256": "83b90db1471780c16cfbab12b7c16e7d3270c1f8a519587b27be1e6faef40a5e",
+      "lines": 4,
+      "longestLine": 71,
+      "parseErrors": 0,
+      "declarations": [],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "app/(workspace)/[workspace]/wholesale/[section]/wholesale-section-page.tsx",
+      "module": "wholesale-orders",
+      "sha256": "19681aceebed96996102318911b9bf6996db91931bd4f72ee776cdc824d86737",
+      "lines": 170,
+      "longestLine": 141,
+      "parseErrors": 0,
+      "declarations": [
+        "getEnabledWholesaleSection"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "app/(workspace)/[workspace]/wholesale/[section]/workspace-section-renderer.ts",
+      "module": "wholesale-orders",
+      "sha256": "08a1f112b5680931f32c2a62e0abdea616af994ccc09794350edca498bbe46b2",
+      "lines": 19,
+      "longestLine": 77,
+      "parseErrors": 0,
+      "declarations": [],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "app/(workspace)/[workspace]/workspace-global-pages.tsx",
       "module": "workspace",
-      "sha256": "b2135b13bc8c0b54cac093e8f1f2659b3df499f0e57d04dfadfdb24eb77de948",
-      "lines": 218,
+      "sha256": "e1100f984b02704c39291a51da1da392b5c39cbcfd6f3ecb4ee53d44681166ff",
+      "lines": 216,
       "longestLine": 95,
       "parseErrors": 0,
       "declarations": [
@@ -753,17 +712,12 @@
       "repo": "web",
       "file": "app/api/business-vip/route.ts",
       "module": "vip",
-      "sha256": "766a9d6ade8f8f6a30ab3837bf5b62dfe11c2867db1f401eaf9629fdc7bc7c18",
-      "lines": 195,
-      "longestLine": 89,
+      "sha256": "42112ebbb18d714b8f97729d3e23554155625d4e3cb275e260bb5e3c7eb24052",
+      "lines": 60,
+      "longestLine": 108,
       "parseErrors": 0,
       "declarations": [
         "POST",
-        "normalizeRequestPayload",
-        "normalizeBusiness",
-        "normalizeOperation",
-        "normalizeReviewAction",
-        "normalizeAdjustmentAction",
         "normalizeMembershipAction",
         "normalizeString",
         "isRecord"
@@ -1439,22 +1393,6 @@
     },
     {
       "repo": "web",
-      "file": "app/api/salesman/people/customer-type/route.ts",
-      "module": "accounts",
-      "sha256": "3210d0fdf4c10afe64d312ef4a4d2c3d10ed8fda348fdf1b376dd3a239acc254",
-      "lines": 56,
-      "longestLine": 75,
-      "parseErrors": 0,
-      "declarations": [
-        "POST",
-        "normalizeRequestPayload",
-        "isRecord"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "app/api/wholesale/order-assessment/route.ts",
       "module": "wholesale-orders",
       "sha256": "3e390a246b38d8072a2713d7862f21ddb076c10ac0931fa97ddbec67c30cbf10",
@@ -1485,14 +1423,28 @@
       "repo": "web",
       "file": "app/auth/confirm/route.ts",
       "module": "auth",
-      "sha256": "21b1d5b98dd952b3e4cd2d60bf1f9736f3cac2a3be9ce721b9377ad0df79b1aa",
-      "lines": 111,
+      "sha256": "03828eebc7774009c6b0075c01d55e8caa6471c3c332c7c0d0ccc8f0f130d08f",
+      "lines": 91,
       "longestLine": 81,
       "parseErrors": 0,
       "declarations": [
         "GET",
         "getSupportedEmailOtpType",
         "getSafeRedirectPath"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "app/auth/email-code/route.ts",
+      "module": "mail",
+      "sha256": "df9b305869ce84ca4201378b36246406a416b619821ac96873dca52458c7e3a8",
+      "lines": 69,
+      "longestLine": 80,
+      "parseErrors": 0,
+      "declarations": [
+        "POST"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -1559,9 +1511,9 @@
       "repo": "web",
       "file": "app/business-unavailable/page.tsx",
       "module": "workspace",
-      "sha256": "43b5d2a3c68dccad401de3efec0fb3f2467ee93106ef3e3569ee9b2ba73696be",
-      "lines": 157,
-      "longestLine": 144,
+      "sha256": "aa3b000d94d1d90b7ccb281874925955f0a7398b31537411f08b9148807c3bd5",
+      "lines": 143,
+      "longestLine": 147,
       "parseErrors": 0,
       "declarations": [
         "BusinessUnavailablePage",
@@ -1862,10 +1814,24 @@
     },
     {
       "repo": "web",
+      "file": "components/auth/email-code-form.tsx",
+      "module": "mail",
+      "sha256": "1a8eb90581dc908f4a0ead8b3980155117a3d6ee145de1f7ef7ed9a289296c00",
+      "lines": 147,
+      "longestLine": 79,
+      "parseErrors": 0,
+      "declarations": [
+        "EmailCodeForm"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/auth/forgot-password-form.tsx",
       "module": "auth",
-      "sha256": "bfd8ba974cda33ccb79a2ff2241f3db37107f1a5fd55dcb90603e783ea6c9f6c",
-      "lines": 133,
+      "sha256": "0c548b1584d84bd0ecf80ab32859f38d43b2c06f5d75bd6e4317aad80ccac3df",
+      "lines": 136,
       "longestLine": 90,
       "parseErrors": 0,
       "declarations": [
@@ -1922,7 +1888,7 @@
       "repo": "web",
       "file": "components/auth/login-form.tsx",
       "module": "auth",
-      "sha256": "4b805c07152eb12ed8133cdbb130123af700c1276e350cac363e029b33d12c58",
+      "sha256": "c25526631f955a9f8a1f297f306f3527c6b23603fd41938439307b892b79238d",
       "lines": 117,
       "longestLine": 128,
       "parseErrors": 0,
@@ -1987,9 +1953,9 @@
       "repo": "web",
       "file": "components/auth/register-form.tsx",
       "module": "auth",
-      "sha256": "85010f4c08c27c22d9b2b2a5c87f1212ef283e73928189ba019e71e639657ef8",
-      "lines": 99,
-      "longestLine": 79,
+      "sha256": "c34d598d675533101f89234144a42f1a830b6deae2a0d3b80ed6181b36c5f6e0",
+      "lines": 102,
+      "longestLine": 104,
       "parseErrors": 0,
       "declarations": [
         "RegisterForm"
@@ -2117,8 +2083,8 @@
       "repo": "web",
       "file": "components/auth/use-forgot-password-view-model.ts",
       "module": "auth",
-      "sha256": "8cbcc632842744589e229c79bbabfab5793118a0749f246f9625e27be4dc0fb7",
-      "lines": 276,
+      "sha256": "88d54c49b76403c5f0c4e5ab51fccc321995c7135e6557de49ed9c7dff58d829",
+      "lines": 236,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -2132,7 +2098,7 @@
       "repo": "web",
       "file": "components/auth/use-login-form-view-model.ts",
       "module": "auth",
-      "sha256": "4b92b8b8e61564e1f3fa31cabcc6113c76ec2006cab31787f17e1ed22372a56e",
+      "sha256": "adc93101812f902b54f79d322423b2762b03d64b10b06256cd2c205491569f38",
       "lines": 53,
       "longestLine": 117,
       "parseErrors": 0,
@@ -2160,8 +2126,8 @@
       "repo": "web",
       "file": "components/auth/use-register-wizard.ts",
       "module": "auth",
-      "sha256": "e877acbb80ebb9be4cf9c41bd95dc956da5199417269285a115e2c75b369432a",
-      "lines": 338,
+      "sha256": "c9db8420a245e6139a5c6593492e908741c13ca472e57b69282be16b6ca4f00a",
+      "lines": 340,
       "longestLine": 88,
       "parseErrors": 0,
       "declarations": [
@@ -2261,716 +2227,6 @@
       "parseErrors": 0,
       "declarations": [
         "useAdminOperationRecordsViewModel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-client-config.ts",
-      "module": "tourism-orders",
-      "sha256": "3e5d1aadc70c15d7d48a6bb0301ccd1b87549043b37e6060bd436d1daa232d19",
-      "lines": 174,
-      "longestLine": 102,
-      "parseErrors": 0,
-      "declarations": [
-        "createDefaultAdminOrderFilters",
-        "getOrdersViewConfig",
-        "getNextOrderFormState",
-        "areOrderFiltersEqual"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-client.tsx",
-      "module": "tourism-orders",
-      "sha256": "cc8e034f8d49e9c724d0a09b313b8366596a2e8a4ccac829de07dff34fca87a7",
-      "lines": 161,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminOrdersClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-copy.ts",
-      "module": "tourism-orders",
-      "sha256": "fc064e31ffcbc31e05ade34c4593afbfef0698c1b0ce1ecd93ffdcc7a86df277",
-      "lines": 177,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "createOrdersUiCopy"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-currency-fields.tsx",
-      "module": "tourism-orders",
-      "sha256": "5b0a675feb7347faca36e247f3a1634d7256e29db9e0d83a5f937c1e74b0da20",
-      "lines": 110,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderCurrencyRateFields"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-currency.ts",
-      "module": "tourism-orders",
-      "sha256": "aedd762c9bd813a23bac0ffde0159c4a1a01fa72913be79157a18a720db16769",
-      "lines": 138,
-      "longestLine": 100,
-      "parseErrors": 0,
-      "declarations": [
-        "buildOrderCurrencyOptions",
-        "getDefaultOrderCurrency",
-        "applyOrderExchangeRateToOrderForm",
-        "deriveTransactionRateValue",
-        "deriveRmbAmountValue",
-        "getOrderedCurrencyCodes"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-detail-pairs-input.tsx",
-      "module": "tourism-orders",
-      "sha256": "3e5d340eaf86bab7cb9b4d79065964241a3b939c8728969902b1b4a8887a701f",
-      "lines": 208,
-      "longestLine": 80,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderDetailPairsInput",
-        "parseDetailRows",
-        "parseJsonDetailRows",
-        "parseLineDetailRow",
-        "serializeDetailRows",
-        "normalizeDetailPart",
-        "formatJsonDetailValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-details-dialog.tsx",
-      "module": "tourism-orders",
-      "sha256": "d952d53f791ccd90da3400cce69890734e707e7b4b918988ed8e02a01d527ba1",
-      "lines": 237,
-      "longestLine": 90,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderDetailsDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-details.ts",
-      "module": "tourism-orders",
-      "sha256": "2e323165ffe16a948c0b8e1aaedebffe8810c9b5dc6f952daf4b8367362a6ca6",
-      "lines": 139,
-      "longestLine": 96,
-      "parseErrors": 0,
-      "declarations": [
-        "flattenOrderDetailItems",
-        "flattenOrderDetailValue",
-        "isOrderDetailPrimitive",
-        "formatOrderDetailPrimitive",
-        "formatOrderDetailKey"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-dialog-ui.tsx",
-      "module": "tourism-orders",
-      "sha256": "03a3b24903e852c6b920bf7ab538b699304a24bd213213f3cbc39f2e8d1d9c52",
-      "lines": 93,
-      "longestLine": 273,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderField",
-        "OrderSupplementaryFormSection",
-        "OrderFormSection",
-        "OrderDetailCard"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-display.ts",
-      "module": "tourism-orders",
-      "sha256": "29f8214278cfc5b1ab6213031a6e3f24f63c2f88cac85c1b615cf63ca88f1422",
-      "lines": 257,
-      "longestLine": 84,
-      "parseErrors": 0,
-      "declarations": [
-        "getPurchaseSubtypeLabel",
-        "getServiceSubtypeLabel",
-        "formatEditableNumericValue",
-        "getOrderUserOptionLabel",
-        "resolveOrderUserLabel",
-        "getOrderTypeMetaFromCategory",
-        "resolveOrderTypeMeta",
-        "formatPurchaseOrderSubtype",
-        "formatServiceOrderSubtype",
-        "formatVipScope",
-        "formatDiscountRatioValue",
-        "getStatusLabel",
-        "formatCurrencyCode",
-        "formatMoneyValue",
-        "formatRateValue",
-        "parseNumericValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-errors.ts",
-      "module": "tourism-orders",
-      "sha256": "08bbdc9e93b4868ea4c431c8ab71ce8061976a7a1a21e829182953cedbdf4027",
-      "lines": 81,
-      "longestLine": 83,
-      "parseErrors": 0,
-      "declarations": [
-        "toOrderErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-filters.tsx",
-      "module": "tourism-orders",
-      "sha256": "88675204f8739e8d78752e372af70f69a62066833297399395a430ef48641dff",
-      "lines": 189,
-      "longestLine": 122,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminOrdersFilterPanel",
-        "getFilterGridClassName"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-form-dialog-types.ts",
-      "module": "tourism-orders",
-      "sha256": "2267a209577b17fbd10db86b344008fc4fe605b8f30b0c3b4a740bea11799367",
-      "lines": 45,
-      "longestLine": 86,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-form-dialog.tsx",
-      "module": "tourism-orders",
-      "sha256": "dee98eaf6cbaa5dc7ca8a2135b8d1ade84569edf9aebe8d741037ff35b914c70",
-      "lines": 350,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderFormDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-form-parsing.ts",
-      "module": "tourism-orders",
-      "sha256": "7045fba452232878d6469108d9957dbc8ea0063b3e8131089aa8c2f4314c04b9",
-      "lines": 113,
-      "longestLine": 94,
-      "parseErrors": 0,
-      "declarations": [
-        "stringifyOrderDetailsForTextarea",
-        "parseFlexibleOrderDetails",
-        "parseRequiredNumber",
-        "parseOptionalNumber"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-form-validation.ts",
-      "module": "tourism-orders",
-      "sha256": "5f17467f296c3a64aed18297d845158f35a6cf62ff32b2175a0f74eb99304266",
-      "lines": 250,
-      "longestLine": 117,
-      "parseErrors": 0,
-      "declarations": [
-        "parseCreateOrderForm",
-        "parseBaseOrderForm",
-        "isPurchaseDetailsCategory"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-form.ts",
-      "module": "tourism-orders",
-      "sha256": "cb4d114cfa9fa6f9fa50c5b07f43a5258abe34a472fe4846d77e7c4126d74963",
-      "lines": 122,
-      "longestLine": 93,
-      "parseErrors": 0,
-      "declarations": [
-        "createOrderFormState",
-        "createOrderFormStateFromOrder",
-        "applyOrderFormDefaults"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-permissions.ts",
-      "module": "tourism-orders",
-      "sha256": "bfa259ffe959376a5dea91c2307c8fa380c454b46d0bc134bd7f453761913b61",
-      "lines": 60,
-      "longestLine": 82,
-      "parseErrors": 0,
-      "declarations": [
-        "canReadOrderByRole",
-        "canReadOrderCostByRole",
-        "canCreateOrderByRole",
-        "canUpdateOrderByRole",
-        "canDeleteOrderByRole"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-sections.tsx",
-      "module": "tourism-orders",
-      "sha256": "9d308441fb4884d20e7f38faa68dc85ba6b3bd4feb81eb9e474f5c523a929b19",
-      "lines": 322,
-      "longestLine": 133,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-fee-display.ts",
-      "module": "tourism-orders",
-      "sha256": "cdcdec287a8d6dff007a4680fa60b7b880ae3848d8b1f8a0dae13105278aebac",
-      "lines": 33,
-      "longestLine": 85,
-      "parseErrors": 0,
-      "declarations": [
-        "sortServiceFeeRows",
-        "getServiceFeeRowsByScope",
-        "formatServiceFeeTypeLabel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-fee-preview.tsx",
-      "module": "tourism-orders",
-      "sha256": "fad718664db234e5cdcfed1c6922e84562b3b769272c333499159f41011f7c15",
-      "lines": 126,
-      "longestLine": 159,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderServiceFeePreview",
-        "OrderServiceFeeSummaryCard",
-        "PreviewMetric"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-fee-settings-utils.ts",
-      "module": "tourism-orders",
-      "sha256": "86033af23a97f2ef0275d9c26018fb0c0cd97aebf78fe6dc695371096f17062f",
-      "lines": 74,
-      "longestLine": 85,
-      "parseErrors": 0,
-      "declarations": [
-        "parseServiceFeeInput",
-        "formatRatioForInput",
-        "toServiceFeeErrorMessage",
-        "parseRatio"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-fee-settings.tsx",
-      "module": "tourism-orders",
-      "sha256": "bcd9c73d4c0978f4239286be7da2d1037a62a079f7442ee60e424dec80d323e5",
-      "lines": 99,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminOrdersServiceFeeSettings",
-        "getServiceFeeRuleLines"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-fee-tier-section.tsx",
-      "module": "tourism-orders",
-      "sha256": "24c450de795d8afa9fdb686ebbf130396fbe3e40080c7fc8c90db145c1bb77df",
-      "lines": 300,
-      "longestLine": 136,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminOrdersServiceFeeTierSection",
-        "ServiceFeeActions",
-        "MobileField",
-        "ServiceFeeHeaderCell"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-order-discounts-table.tsx",
-      "module": "tourism-orders",
-      "sha256": "1c2895398c06816db4de3d3cc12f82a619f8fbfd73a0997c2a442d18566cdfb4",
-      "lines": 177,
-      "longestLine": 110,
-      "parseErrors": 0,
-      "declarations": [
-        "ServiceOrderDiscountsTable"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-order-settings-shared.tsx",
-      "module": "tourism-orders",
-      "sha256": "51dfbe191998e931bded09c569c316402dd09d6386b56088be9abe1df891b6a4",
-      "lines": 99,
-      "longestLine": 144,
-      "parseErrors": 0,
-      "declarations": [
-        "ServiceOrderSettingsSectionTitle",
-        "ServiceOrderActionButtons",
-        "ServiceOrderMobileField",
-        "ServiceOrderHeaderCell"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-order-settings-tables.tsx",
-      "module": "tourism-orders",
-      "sha256": "99f8d783c7c724f19ef2e5ce452d13c4f00e4fd51933fe938e7a8912daed4b88",
-      "lines": 239,
-      "longestLine": 102,
-      "parseErrors": 0,
-      "declarations": [
-        "ServiceOrderPricesTable"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-order-settings.tsx",
-      "module": "tourism-orders",
-      "sha256": "f2494bcf857eb8b1988dbbae40f62018b3811db8968eb6472f1e30e978651d83",
-      "lines": 113,
-      "longestLine": 107,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminOrdersServiceOrderSettings"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-service-pricing.ts",
-      "module": "tourism-orders",
-      "sha256": "818ff0d29cb579e83aea854c72f2a53ea53f2ef614d698e824a0338ad90825bd",
-      "lines": 122,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "applyServicePricingToOrderForm",
-        "calculateServiceOrderAmount",
-        "formatServicePriceOptionLabel",
-        "resolveSelectedServicePriceOption",
-        "resolveSelectedServiceDiscount",
-        "formatServiceAmountForInput"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-status-options.ts",
-      "module": "tourism-orders",
-      "sha256": "3f7f03df21b8040d1bf8ceaf1b3723885851e6c3d48c2ccc1b75a89c7d596513",
-      "lines": 12,
-      "longestLine": 62,
-      "parseErrors": 0,
-      "declarations": [
-        "getOrderStatusOptions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-supplementary-details.tsx",
-      "module": "tourism-orders",
-      "sha256": "71c7b09554fb900cd9199c31083a11c6dadfb484272850e0225c766e67c8e7bd",
-      "lines": 218,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderSupplementaryDetailsSection",
-        "formatServicePriceValue",
-        "getVisibleSupplementaryDetails",
-        "isPlainOrderDetailObject",
-        "isHiddenVipOrderDetailKey",
-        "getSupplementaryFormTitle",
-        "getSupplementarySubtypeLabel",
-        "getSupplementarySubtypeValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-supplementary-form-sections.tsx",
-      "module": "tourism-orders",
-      "sha256": "4b0dcf4148858f25928e19a9dd381a09977995233985e4cff9e92effcc8dce55",
-      "lines": 363,
-      "longestLine": 153,
-      "parseErrors": 0,
-      "declarations": [
-        "OrderSupplementaryFormSections",
-        "PurchaseSupplementaryFormSection",
-        "ServiceSupplementaryFormSection",
-        "VipRechargeSupplementaryFormSection",
-        "SupplementaryLoading"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-ui.tsx",
-      "module": "tourism-orders",
-      "sha256": "9721f4e1c32cabf061db321c99b24326d71ef3df0d167dd5b57e1202961551bd",
-      "lines": 132,
-      "longestLine": 124,
-      "parseErrors": 0,
-      "declarations": [
-        "OrdersLoadingState",
-        "OrderHeaderCell",
-        "OrderValueCell",
-        "OrderStatusChip",
-        "OrderTypeChip",
-        "StatusTag"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-utils.ts",
-      "module": "tourism-orders",
-      "sha256": "1adc3d0e9b86422407a882d74d88ced8251a19cfff2c97fe421924a15d71f0c5",
-      "lines": 43,
-      "longestLine": 70,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/admin-orders-view-model-shared.ts",
-      "module": "tourism-orders",
-      "sha256": "e6672867f84c179e6cfc9a29bd9d60e96df06d663e45c22fc2c4c1ba85229670",
-      "lines": 12,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-create-dialog.ts",
-      "module": "tourism-orders",
-      "sha256": "a3e3f99f05b27042e3301c22a65215a12791af4af1549c7e2ab10e4ac3d49001",
-      "lines": 302,
-      "longestLine": 87,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderCreateDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-delete-actions.ts",
-      "module": "tourism-orders",
-      "sha256": "4bf475ca08ffc8c9b98597f09e9c7fa4b430af2c2804e65a22c4b99af0bc1aa2",
-      "lines": 175,
-      "longestLine": 88,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderDeleteActions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-edit-dialog.ts",
-      "module": "tourism-orders",
-      "sha256": "d39c671d8d4c7f643921752e739d4d07aa315efc38c2deb77d667bff9fca8dfd",
-      "lines": 243,
-      "longestLine": 87,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderEditDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-selection.ts",
-      "module": "tourism-orders",
-      "sha256": "d818b198c30740fceec8dd16973dbc13a7643e8abc0e3076cecd74cbe87a7225",
-      "lines": 37,
-      "longestLine": 96,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderSelection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-service-fee-preview.ts",
-      "module": "tourism-orders",
-      "sha256": "19b08381b6ea4430ea9b30edb973b4be5747bb25b32c597ed696f09676698a32",
-      "lines": 50,
-      "longestLine": 118,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderServiceFeePreview"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-service-fee-settings.ts",
-      "module": "tourism-orders",
-      "sha256": "2505776a3e5e864f455a37b3ff4aab858cf25df7f14488e5bb6cc961b2e7258e",
-      "lines": 100,
-      "longestLine": 128,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderServiceFeeSettings"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-service-settings.ts",
-      "module": "tourism-orders",
-      "sha256": "7e7b19125baa3115540cd47ade9483ab4f2b2cf153a5e3b94aee3e5cee986496",
-      "lines": 232,
-      "longestLine": 126,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderServiceSettings",
-        "sortServicePrices",
-        "sortOrderDiscounts",
-        "parsePositiveAmount",
-        "parseNonNegativeAmount",
-        "formatAmountForInput"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-order-supplementary-detail.ts",
-      "module": "tourism-orders",
-      "sha256": "ae24b198ceecc08f757fad27831a508c4923f1ae5398fbe2769b8a5b8a557126",
-      "lines": 79,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrderSupplementaryDetail"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-orders-route-state.ts",
-      "module": "tourism-orders",
-      "sha256": "eac9c25ebb2023ecf75c5547a49c0e2673491ad59c60473f6970d7176a5238ca",
-      "lines": 267,
-      "longestLine": 91,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrdersRouteState"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-orders/use-admin-orders-view-model.ts",
-      "module": "tourism-orders",
-      "sha256": "2b905f743ef0071f68da576548df22573a21165b3c1666c9a9cd53f839e49a67",
-      "lines": 243,
-      "longestLine": 94,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminOrdersViewModel"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -3231,8 +2487,8 @@
       "repo": "web",
       "file": "components/dashboard/admin-reviews/profile-change-review-list.tsx",
       "module": "profile",
-      "sha256": "dd986e004373fe5b812be10e355160df4e13ee9a2216479acb9dfc79d80ab480",
-      "lines": 223,
+      "sha256": "d1a4abac1bbfa09df870ce7b6e981c3c966902ac204d3e75ffffacf63399d374",
+      "lines": 231,
       "longestLine": 175,
       "parseErrors": 0,
       "declarations": [
@@ -3409,504 +2665,6 @@
         "AdminShell",
         "getInitialWorkspaceAnnouncementsState",
         "getWorkspaceConfig"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-attachment-fields.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "e465424816b30ff261b36469c8c9fc3f075a6dc760f155ec77c98f21ec6c1afe",
-      "lines": 114,
-      "longestLine": 168,
-      "parseErrors": 0,
-      "declarations": [
-        "CreateTaskAttachmentsField",
-        "EditTaskAttachmentsField"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-detail-dialog.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "e4e36bf1ae20b8c87d75c1c95be676f3ceeeda33a0ee864286057f288d8e7c0f",
-      "lines": 296,
-      "longestLine": 177,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskDetailDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-file-preview-dialog.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "ebf8451abd0fb86fd7d01081c71ed338c3487751326de0ef70df8ca1519b7027",
-      "lines": 256,
-      "longestLine": 131,
-      "parseErrors": 0,
-      "declarations": [
-        "canPreviewTaskFile",
-        "AdminTaskFilePreviewDialog",
-        "PreviewSurface",
-        "getKindIcon",
-        "getKindLabel",
-        "openSignedUrl"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-form-dialog.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "c62b54a43acc2d9b4364e16e33d972d73d992f238328891f7bcc511fb5c2c101",
-      "lines": 290,
-      "longestLine": 82,
-      "parseErrors": 0,
-      "declarations": [
-        "CreateTaskDialog",
-        "EditTaskDialog",
-        "TaskFormDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-form-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "7aacb7713f5ade22ec96a83d09aaefb2f60f98f1987f946e889993f8f8e0d177",
-      "lines": 248,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "TaskEditSummaryCard",
-        "TaskFormFields",
-        "TargetRoleCheckboxGrid"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-list-board.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "9f31e452dc4840ff53bf4ac5c6f9c0aeae0121cdd538a1c317e1ee023a75b5ac",
-      "lines": 171,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskListBoard"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-list-filters.ts",
-      "module": "tourism-collaboration",
-      "sha256": "6fc634226a5aff3626c5dc6c53c6c2eee2397340629ed7cdb9fce23c9ffd3379",
-      "lines": 42,
-      "longestLine": 102,
-      "parseErrors": 0,
-      "declarations": [
-        "filterAdminTaskList",
-        "matchesTaskStatus"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-media-board.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "ad9079f7b406094a090fc174fdbf3c48d1c553a9c57c2ef801a2f06a827a652f",
-      "lines": 39,
-      "longestLine": 82,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskMediaBoard"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-media-library-section.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "1bf40fb9c4d1a9628a1614d776bbbdecca6117ea5f47a56e5d2a8d09f897350f",
-      "lines": 347,
-      "longestLine": 144,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskMediaLibrarySection",
-        "TaskMediaLibraryCard",
-        "Badge",
-        "InfoTile",
-        "getKindIcon",
-        "getKindLabel",
-        "getDisplayName"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-review-board.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "aa6d9bd62185fc45bb1ca6ca20f76f2e84f5aaaf86c0b1916c5444a0450a5700",
-      "lines": 35,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskReviewBoard"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-review-list.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "518592873290a07c073866224ee3f31a8cf09c087e7e2c07d1e63be1a447638a",
-      "lines": 292,
-      "longestLine": 226,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskReviewList",
-        "TaskReviewActionGroup",
-        "Badge",
-        "InfoTile",
-        "getDisplayName",
-        "getDisplayEmail"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-review-section.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "0aed060e3924dcf7c97bd305fdee9611a70647a9e41752e8f52ba1d0374d779e",
-      "lines": 77,
-      "longestLine": 86,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskReviewSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-review-types.ts",
-      "module": "tourism-collaboration",
-      "sha256": "b6e2c3cafa942bd50f361d3c60ba956921ac822da172b63e327964ae3e0eaa2a",
-      "lines": 1,
-      "longestLine": 57,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-submission-media.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "d2eccceab59534a5ad0283f039fe5d57c4fa197e577db09faa4b3739c6e32f0b",
-      "lines": 246,
-      "longestLine": 162,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskSubmissionMediaPanel",
-        "AdminTaskSubmissionMediaPreviewDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-task-type-management-dialog.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "5c8b5e59f51d668d1fe2e5497f5e46279b981f1b8d66d7398a83ef0d69813623",
-      "lines": 279,
-      "longestLine": 146,
-      "parseErrors": 0,
-      "declarations": [
-        "TaskTypeManagementDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-tasks-board-tabs.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "f05492f5f98aa09ad8cb37909bc2daca0913b3745db5012ecd99717ec4ef38a2",
-      "lines": 57,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-tasks-client.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "ef64d82a14ecd6b03c4f21b45828056ddeff4414e4336083a3a6c521b09b0d20",
-      "lines": 104,
-      "longestLine": 81,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTasksClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-tasks-dialogs.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "a50a3307718ce96273b2112a798dd0899b0876b6e38d64147d7018701d29c59e",
-      "lines": 159,
-      "longestLine": 100,
-      "parseErrors": 0,
-      "declarations": [
-        "AssignmentDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-tasks-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "3eae58487751ac6547a1988f24a46ba315b0bd1dca7cf9e7390ffef43eb966cc",
-      "lines": 300,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTasksHeroSection",
-        "AdminTasksNoPermissionState",
-        "AdminTasksFiltersSection",
-        "AdminTasksListSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-tasks-ui.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "33fb3fa4e28faeeaae926b98ba192c9f2745e4ee1f9a2fc8189613cd2cdb566a",
-      "lines": 205,
-      "longestLine": 129,
-      "parseErrors": 0,
-      "declarations": [
-        "TaskCard",
-        "FormField"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-tasks-utils.ts",
-      "module": "tourism-collaboration",
-      "sha256": "76c229cd3e591196fa327ad95ad071388f27c9c5aa5f9b338ab67f76dc031f85",
-      "lines": 107,
-      "longestLine": 108,
-      "parseErrors": 0,
-      "declarations": [
-        "createEmptyTaskForm",
-        "createEmptyAssignmentForm",
-        "createTaskFormFromTask",
-        "changeTaskFormType",
-        "toggleTaskTargetRole",
-        "canEditTask",
-        "canDeleteTask",
-        "canReassignTask",
-        "formatTaskCommissionInput",
-        "formatOptionalTaskCommissionInput"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/admin-tasks-view-model-shared.ts",
-      "module": "tourism-collaboration",
-      "sha256": "0dd2776bf0923b27396d5df11096371eaf5bf9a28abb3c5c2655853f86234fea",
-      "lines": 27,
-      "longestLine": 192,
-      "parseErrors": 0,
-      "declarations": [
-        "areAdminTaskFiltersEqual"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-assignment-dialog.ts",
-      "module": "tourism-collaboration",
-      "sha256": "a23b9e11f17758db7e570bb016fa0170b1d0820109c7c5bcc7aac7706b563974",
-      "lines": 134,
-      "longestLine": 110,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskAssignmentDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-create-dialog.ts",
-      "module": "tourism-collaboration",
-      "sha256": "aaa687c1f2e33839e280ace8af685e0ca6d0341b74e841e6e0bcd84fa95410c5",
-      "lines": 217,
-      "longestLine": 116,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskCreateDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-delete-action.ts",
-      "module": "tourism-collaboration",
-      "sha256": "4dd97731ac8e6e26b148eb4051f154316c18521e5636304816505a72cf08c2af",
-      "lines": 81,
-      "longestLine": 86,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskDeleteAction"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-edit-dialog.ts",
-      "module": "tourism-collaboration",
-      "sha256": "d80639087649ac79d20abb1f86e56ab976d0b5ced501a85faccb28fab72cc7bf",
-      "lines": 178,
-      "longestLine": 104,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskEditDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-file-preview.ts",
-      "module": "tourism-collaboration",
-      "sha256": "d735cf22c30258cc81c8850f9a5992b3b957614e0340fc6c8a8fdc99592eff0c",
-      "lines": 82,
-      "longestLine": 90,
-      "parseErrors": 0,
-      "declarations": [
-        "createTaskFilePreviewLoader",
-        "useAdminTaskFilePreview",
-        "downloadTaskFileBlob"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-media-library.ts",
-      "module": "tourism-collaboration",
-      "sha256": "953c47d7371066d3c6cb169ef2038c38901b54f595d3abc5760dfef16ceead46",
-      "lines": 240,
-      "longestLine": 94,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskMediaLibrary"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-review-board.ts",
-      "module": "tourism-collaboration",
-      "sha256": "7e51a016c55a3c8d759d2ff5aace78d366e6ba89e36fc347c15b6c18ee011962",
-      "lines": 323,
-      "longestLine": 101,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskReviewBoard",
-        "toAdminTaskReviewErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-submission-media.ts",
-      "module": "tourism-collaboration",
-      "sha256": "c6957b217209e976469cc448d926ed8a8f2787a1587a383fd6db31f0a12cc149",
-      "lines": 172,
-      "longestLine": 94,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskSubmissionMedia"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-task-type-management-dialog.ts",
-      "module": "tourism-collaboration",
-      "sha256": "28ddd424c6aab03ea2c1dd4d31604fc490b92e9281260c1bb7c83d5ab3e3118e",
-      "lines": 260,
-      "longestLine": 91,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTaskTypeManagementDialog",
-        "sortTaskTypeOptions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-tasks-route-state.ts",
-      "module": "tourism-collaboration",
-      "sha256": "9f7da8c8aed09227f2b2668951fed89bb280e3cfc1d33e49cb9a025c37362fa4",
-      "lines": 191,
-      "longestLine": 102,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTasksRouteState"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/admin-tasks/use-admin-tasks-view-model.ts",
-      "module": "tourism-collaboration",
-      "sha256": "a329e44bb3c34ef1ef98a3ec4d1b8beec1c67facb169a4fba7f5f65cdde6225c",
-      "lines": 91,
-      "longestLine": 91,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminTasksViewModel"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4166,9 +2924,9 @@
       "repo": "web",
       "file": "components/dashboard/business-settings/business-settings-client.tsx",
       "module": "business-settings",
-      "sha256": "8039c12e817ffcbe5a0c81154c4ebd8c729cfb1ba015469f873fae0540b79f56",
-      "lines": 72,
-      "longestLine": 89,
+      "sha256": "4cfae9eb7d30c732ae5a8ed2695569e6d3be36f0141018c99279a7257e67dc5c",
+      "lines": 65,
+      "longestLine": 116,
       "parseErrors": 0,
       "declarations": [
         "BusinessSettingsClient"
@@ -4180,9 +2938,9 @@
       "repo": "web",
       "file": "components/dashboard/business-settings/business-settings-panel.tsx",
       "module": "business-settings",
-      "sha256": "21f5c83733fcbc9c7901f04de166ce93d68ccffe70a0af6321d14fe8a4ae2a98",
-      "lines": 84,
-      "longestLine": 122,
+      "sha256": "08cbebefb0af76e466b2a8dd26da285720c8d99bb40931effb91fe2b0025eebd",
+      "lines": 39,
+      "longestLine": 117,
       "parseErrors": 0,
       "declarations": [
         "BusinessSettingsPanel"
@@ -4192,73 +2950,14 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/business-settings/use-business-settings-view-model.ts",
-      "module": "business-settings",
-      "sha256": "b15c9eb94525ba35172e1e81eefaba803acba8ddcc4e2728c348970fdba4e05f",
-      "lines": 36,
-      "longestLine": 77,
-      "parseErrors": 0,
-      "declarations": [
-        "useBusinessSettingsViewModel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/business-vip/business-vip-adjustment-dialog.tsx",
-      "module": "vip",
-      "sha256": "b0189b1792728e39dc8312b900aecf3b73f6b65dc5d520c275e46b5a81ed5f59",
-      "lines": 128,
-      "longestLine": 111,
-      "parseErrors": 0,
-      "declarations": [
-        "BusinessVipAdjustmentDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "components/dashboard/business-vip/business-vip-client.tsx",
       "module": "vip",
-      "sha256": "545fa785873bcf3566a754f2ce1edf41ff5ec5f90146933ca504efaca095840b",
-      "lines": 91,
+      "sha256": "58b73b741c3dc4d572c503fd3f335fa13bf05a1730aadf89f59e6641b8781771",
+      "lines": 77,
       "longestLine": 86,
       "parseErrors": 0,
       "declarations": [
         "BusinessVipClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/business-vip/business-vip-dialog-fields.tsx",
-      "module": "vip",
-      "sha256": "595a12c4dbbc13ac5b84fabaa208b0e6e1ba33610488b88461e0508b328ccf36",
-      "lines": 77,
-      "longestLine": 76,
-      "parseErrors": 0,
-      "declarations": [
-        "BusinessVipNoteField",
-        "BusinessVipDialogActions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/business-vip/business-vip-dialogs.tsx",
-      "module": "vip",
-      "sha256": "2823566fd217f0aeb02d60a51e0038f60ed13a42ba5ec6ec3e205ec116187b06",
-      "lines": 256,
-      "longestLine": 82,
-      "parseErrors": 0,
-      "declarations": [
-        "BusinessVipDialogs",
-        "BusinessVipRequestDialog",
-        "BusinessVipReviewDialog"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4301,25 +3000,10 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/business-vip/business-vip-row-list.tsx",
-      "module": "vip",
-      "sha256": "ffb3cb6e77b91767738268aa8f76200b5a82b2d0f3fc8ccda363c8fabfa2c713",
-      "lines": 173,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "BusinessVipTable",
-        "BusinessVipMobileCard"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "components/dashboard/business-vip/business-vip-row-shared.tsx",
       "module": "vip",
-      "sha256": "3d82b20d54ba28bbf57d751f9440d0ea65fb29b932c8a724a0a9a817e5af5889",
-      "lines": 81,
+      "sha256": "e659896d28211d8b9cabccab0a1f02122c7e5c406ef8c36c567d1f74dfcf25c6",
+      "lines": 74,
       "longestLine": 103,
       "parseErrors": 0,
       "declarations": [
@@ -4334,31 +3018,14 @@
       "repo": "web",
       "file": "components/dashboard/business-vip/business-vip-sections.tsx",
       "module": "vip",
-      "sha256": "af55d6941771e5eedd5101d63ca6be1a3fe31fdccf1467b5746c4b75ec78951f",
-      "lines": 266,
+      "sha256": "be3e39675983f8c4966ce8d4ea30af0d4a0cf9963ac09c269771ea70830ccadf",
+      "lines": 182,
       "longestLine": 106,
       "parseErrors": 0,
       "declarations": [
         "BusinessVipHeaderSection",
         "BusinessVipFiltersSection",
         "BusinessVipDirectorySection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/business-vip/business-vip-tourism-row-parts.tsx",
-      "module": "vip",
-      "sha256": "c3b4266ea50eb67514d34bc9cffb7b30ca79f4d2c4ecf4ead3db9d7da57730bb",
-      "lines": 277,
-      "longestLine": 112,
-      "parseErrors": 0,
-      "declarations": [
-        "BusinessVipRequestList",
-        "BusinessVipHistoryList",
-        "BusinessVipActionButtons",
-        "ReviewButton"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4416,9 +3083,9 @@
       "repo": "web",
       "file": "components/dashboard/business-vip/use-business-vip-mutation.ts",
       "module": "vip",
-      "sha256": "f80edab06f046dffc5b32b6d3b8a8609d32523bbea83bcca201e25b13f631431",
-      "lines": 144,
-      "longestLine": 107,
+      "sha256": "b8bedcb5e9006a7b78b6c0ba1d441cd3e08b440d8d87cb2c5c1852817126db4b",
+      "lines": 117,
+      "longestLine": 93,
       "parseErrors": 0,
       "declarations": [
         "useBusinessVipMutation",
@@ -4432,13 +3099,12 @@
       "repo": "web",
       "file": "components/dashboard/business-vip/use-business-vip-view-model.ts",
       "module": "vip",
-      "sha256": "9900deb97b3823f85891607aba8c841b0932a184be5f326cab002769f80ec157",
-      "lines": 153,
+      "sha256": "788aa62397b9b8ff719d385912e1e882c0e7f45426c45e6a12578b79d92be027",
+      "lines": 85,
       "longestLine": 108,
       "parseErrors": 0,
       "declarations": [
-        "useBusinessVipViewModel",
-        "isBusinessVipWholesaleDialog"
+        "useBusinessVipViewModel"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4447,99 +3113,13 @@
       "repo": "web",
       "file": "components/dashboard/client-business-add-dialog.tsx",
       "module": "accounts",
-      "sha256": "59b6a41328d7b433082461cd3d096fadb904da22cdb32ff413ff92424185f029",
+      "sha256": "59e6b735b81066347c40dfe18ca65e151090374c9ffc2235913f832dcb1b4be7",
       "lines": 138,
       "longestLine": 173,
       "parseErrors": 0,
       "declarations": [
         "ClientBusinessAddDialog"
       ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-commission-client.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "ae12e8a7abc37feb81fc7d6c6235a92cdb3dd8131cc05f3badeafce6c5986564",
-      "lines": 83,
-      "longestLine": 80,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminCommissionClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-commission-filters-section.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "4f6b50f8593240fe03283c0ecfe9149128ae397df3491ec28128e69bb8ccfd97",
-      "lines": 217,
-      "longestLine": 120,
-      "parseErrors": 0,
-      "declarations": [
-        "CommissionFiltersSection",
-        "SearchField",
-        "SelectField",
-        "ActiveFilterChip"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-commission-header.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "ab1e5f6ee1d10f01fa340b31eb595b21abc3c83cf9b513ae166742ab8d13b118",
-      "lines": 16,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminCommissionHeader"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-commission-record-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "fb4f3ea36735a737558514335f9533578d6e6ca193590e6661875eb4c5d4ecd6",
-      "lines": 264,
-      "longestLine": 123,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminCommissionTableSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-commission-record-utils.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "bfa219c1b65bb1ecfc6d134d7450c989b209672dfb218e9bc6e57db85af621da",
-      "lines": 43,
-      "longestLine": 75,
-      "parseErrors": 0,
-      "declarations": [
-        "CommissionDetailLine",
-        "getCommissionSettlementTone"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-commission-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "dd633e120ec5c68cee54b61d2596b26f7d718e33fc0c4735225afe8824857d4f",
-      "lines": 4,
-      "longestLine": 95,
-      "parseErrors": 0,
-      "declarations": [],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
@@ -4574,37 +3154,6 @@
         "MobileField",
         "HeaderCell",
         "formatShanghaiTime"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-commission-view-model.ts",
-      "module": "tourism-collaboration",
-      "sha256": "94054f52b66b2ed1d8eac8a61a3180322ac9d75c6252228868cdc19fd66e7314",
-      "lines": 164,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "summarizeByBeneficiary",
-        "pickLaterDate",
-        "compareDateDesc",
-        "filterAdminCommissions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/admin-task-commission-section.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "81fcc8fea1053052b5a465e054a4709d83516292435f2b2f31914a5039f51ae3",
-      "lines": 189,
-      "longestLine": 109,
-      "parseErrors": 0,
-      "declarations": [
-        "AdminTaskCommissionSection"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4659,59 +3208,10 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/commission/commission-beneficiary-summary-section.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "77123dd78bb29207699367a223541b2889e508993b3d34bdfad04b45b2869ca5",
-      "lines": 150,
-      "longestLine": 109,
-      "parseErrors": 0,
-      "declarations": [
-        "CommissionBeneficiarySummarySection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/commission-board-switch.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "822d96c53672e92c64fef67261defd5e5255ea920b7599ecc8963ae06c8893cb",
-      "lines": 35,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "CommissionBoardSwitch"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/commission-display.ts",
-      "module": "tourism-collaboration",
-      "sha256": "eed7ab50fbcd3fd93177a721f695ff24c9bd8669bb665a87a0033825ec1baabd",
-      "lines": 195,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "formatCommissionMoney",
-        "formatNullableCommissionMoney",
-        "getCommissionRoleLabel",
-        "getCommissionCategoryLabel",
-        "getCommissionSettlementStatusLabel",
-        "getCommissionOrderStatusLabel",
-        "getCommissionOriginText",
-        "toCommissionErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "components/dashboard/commission/commission-settings-display.ts",
       "module": "business-settings",
-      "sha256": "72e4d1b54ac9a5784ce53a20016791756d50c512a9ec294c1d65f7711ae2b34f",
-      "lines": 252,
+      "sha256": "ec363697cb26cf5322991b099ed3a4174a2610f9318ac072aa0b581288f60fca",
+      "lines": 189,
       "longestLine": 122,
       "parseErrors": 0,
       "declarations": [
@@ -4719,76 +3219,6 @@
         "formatCommissionCalculationFormula",
         "formatCommissionSettingInput",
         "getRuleConfigValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/salesman-commission-client.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "3e2abf029a0cb3af536d4b917a6ea8cf0f9e507b97784b782c226541254097c3",
-      "lines": 61,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanCommissionClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/salesman-commission-records-section.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "f5740a09cdc2678d4561a94ed3491fe38d1d7f65ed9fa0a975a7d02200648676",
-      "lines": 187,
-      "longestLine": 107,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanCommissionRecordsSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/salesman-task-commission-section.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "3f9e0dd49cc171ed48633971c0a9bb2afebc5167b71e1114ef010c1351647473",
-      "lines": 135,
-      "longestLine": 109,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanTaskCommissionSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/use-admin-commission-filters.ts",
-      "module": "tourism-collaboration",
-      "sha256": "aaca80ec13badb9fbc3778ce87515a592fcb40c93d9eeb94affcca8b7316085d",
-      "lines": 119,
-      "longestLine": 97,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminCommissionFilters"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/use-admin-commission-view-model.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "57ab9ab40978cdd9522c1f350ccd09b16bc50341589e4eab4749e0ae854c4803",
-      "lines": 121,
-      "longestLine": 94,
-      "parseErrors": 0,
-      "declarations": [
-        "useAdminCommissionViewModel"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4807,34 +3237,6 @@
         "shanghaiLocalInputToIso",
         "formatDateTime",
         "toSettingsErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/use-managed-commission-settlement.ts",
-      "module": "tourism-collaboration",
-      "sha256": "5098ffc71bf9d53862a0840a993778bcc14456362d8b7d033538ee4e74682f14",
-      "lines": 130,
-      "longestLine": 96,
-      "parseErrors": 0,
-      "declarations": [
-        "useManagedCommissionSettlement"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/commission/use-salesman-commission-view-model.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "da880e354839dda01b23ace794367cfafe1d9b3d278809e7ec708d78f654d223",
-      "lines": 90,
-      "longestLine": 91,
-      "parseErrors": 0,
-      "declarations": [
-        "useSalesmanCommissionViewModel"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -6045,8 +4447,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-home/dashboard-home-client.tsx",
       "module": "home",
-      "sha256": "b1db2edadf2446edbc274e19348babe9325116244f8d1540d8c3239a504ff7c7",
-      "lines": 178,
+      "sha256": "dc7623888714fd00ab41e2d99d9f2cbfc609f1813e435604d4aeaeea07cd595e",
+      "lines": 177,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -6888,8 +5290,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-business-referral-panel.tsx",
       "module": "profile",
-      "sha256": "05c5117de3dcb85f45a1b196d5c4bc631fe7dcf8d69d21c80104a5583dd27b83",
-      "lines": 185,
+      "sha256": "728dd40e8f5c4fe068f8a3849dbb646dd80f92c12025ed5076b722e92cc1716d",
+      "lines": 184,
       "longestLine": 128,
       "parseErrors": 0,
       "declarations": [
@@ -6903,8 +5305,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-my-content-sections.tsx",
       "module": "profile",
-      "sha256": "e45ddb820f7242eae312f3bbe2aa46b420b840ec55f5b4fe6382d6e36ef599b0",
-      "lines": 193,
+      "sha256": "4fda60b4a0d73d77b78d119b1af8f24c8bd3e0ea8bcfc40f30c514c1a2df164e",
+      "lines": 190,
       "longestLine": 248,
       "parseErrors": 0,
       "declarations": [
@@ -6949,8 +5351,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-copy.ts",
       "module": "profile",
-      "sha256": "56d1a85dc694456016ee446e5733513145ce421473f03dbddd3431210174e76b",
-      "lines": 202,
+      "sha256": "580b2ee55aab3a2f7405030386846577848fb4be943a7610f840262f4aeabff3",
+      "lines": 210,
       "longestLine": 82,
       "parseErrors": 0,
       "declarations": [
@@ -6963,8 +5365,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-dialogs.tsx",
       "module": "profile",
-      "sha256": "346ea26585379d172094b1499b792ae3aedd439843ee8d15276e245a35b91a2a",
-      "lines": 159,
+      "sha256": "7189ce9d9e002746c4fdfb957abbc9b272861bc93f47255d5fd8b68abd18692c",
+      "lines": 158,
       "longestLine": 131,
       "parseErrors": 0,
       "declarations": [
@@ -7034,8 +5436,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-sections.tsx",
       "module": "profile",
-      "sha256": "0673cda52261b80dea354cbebd4925d3e75665ca7d3aca745415a3ca716df0ea",
-      "lines": 115,
+      "sha256": "f4faaacd6f7e923c95405c28367d4635ff44746c22b9ddb78914222dc42eee4d",
+      "lines": 117,
       "longestLine": 236,
       "parseErrors": 0,
       "declarations": [
@@ -7049,8 +5451,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-state-copy.ts",
       "module": "profile",
-      "sha256": "745c6721a147d9b38b4c943ccad9ddc9f34da1cf57926d158c09459e86290c95",
-      "lines": 65,
+      "sha256": "8f6378459518bbc8256a279f14b8fa3470bde51dc2734b4f6661684a28e3daee",
+      "lines": 64,
       "longestLine": 79,
       "parseErrors": 0,
       "declarations": [
@@ -7063,13 +5465,27 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-view-model.tsx",
       "module": "profile",
-      "sha256": "5f80927854a52a541019fbd0517ada7524d36abaafd1b7c50f34499334436054",
-      "lines": 217,
+      "sha256": "7cf6f7c4699c4bc50de5e3e98a2b96db20086ae1ed5c1ad590640dc9c5271721",
+      "lines": 207,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
         "getDashboardSharedMyDialogCopy",
         "createDashboardSharedMyViewModel"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/dashboard-shared-my/profile-bilingual-name-fields.tsx",
+      "module": "profile",
+      "sha256": "84fcd82190ef2bc3b8d36eb795caef5b4d025427509cbaa36d6c5f5aee4de67d",
+      "lines": 38,
+      "longestLine": 115,
+      "parseErrors": 0,
+      "declarations": [
+        "ProfileBilingualNameFields"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -7134,8 +5550,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/use-dashboard-password-reset.ts",
       "module": "profile",
-      "sha256": "05a6162488bbb90e4582e6c22b1ad33a33edcc4ce866aadb1fbd2feb849eadfe",
-      "lines": 114,
+      "sha256": "4dd108e35c62188d1a8572e211dd5d8bd35ab6421e7f796521ec9b5920264c3f",
+      "lines": 116,
       "longestLine": 83,
       "parseErrors": 0,
       "declarations": [
@@ -7148,8 +5564,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/use-dashboard-profile-dialog.ts",
       "module": "profile",
-      "sha256": "8131d0626cfba4544964d904b4d5e40a3b3642bfd662515cea6fcf6a5fab9633",
-      "lines": 133,
+      "sha256": "d9a610c1217a2dd222493e77ba803a307bacc36d6c1628f3db1139b0dfbb71bf",
+      "lines": 151,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -7190,7 +5606,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/use-dashboard-shared-my-state.tsx",
       "module": "profile",
-      "sha256": "51fc99829b0f0a7d4a73dbdbf1a87178b4e08cc585c099f108a377abdacfc6a0",
+      "sha256": "8480c6278dac42d8a7871e4e6c371886cc56f8a3d2fa74bab7ccac1ef354111a",
       "lines": 260,
       "longestLine": 95,
       "parseErrors": 0,
@@ -8580,101 +6996,6 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/referrals/referrals-client.tsx",
-      "module": "wholesale-people",
-      "sha256": "12e22e1ab2abf4731497baf2fb43ea37d9ee56399a9fddaa29e83d73a3a0ac6d",
-      "lines": 81,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "ReferralsClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/referrals/referrals-company-root.ts",
-      "module": "wholesale-people",
-      "sha256": "0a67e9677ebb69682dbbbf4b0841c20e55c3b5269b9063daa069ab724eb8d81a",
-      "lines": 77,
-      "longestLine": 69,
-      "parseErrors": 0,
-      "declarations": [
-        "attachCompanyRoot",
-        "getSortablePersonLabel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/referrals/referrals-display.ts",
-      "module": "wholesale-people",
-      "sha256": "64e0e87d8a53e3d70cc3224465f9565e693b6af294c0793bb2379ef5d6dbf288",
-      "lines": 233,
-      "longestLine": 100,
-      "parseErrors": 0,
-      "declarations": [
-        "createReferralsCopy",
-        "buildTreeDisplayData",
-        "getRoleLabel",
-        "toReferralErrorMessage",
-        "collectAncestorNodeIds",
-        "collectDescendantNodeIds",
-        "matchesReferralPerson"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/referrals/referrals-graph.ts",
-      "module": "wholesale-people",
-      "sha256": "a1dde96c7319e49b749bd01603037afa3751c816cdd1d45d90eb3b8d40675fba",
-      "lines": 110,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [
-        "buildReferralGraph",
-        "getPersonDisplayName",
-        "getSortablePersonLabel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/referrals/referrals-tree-view.tsx",
-      "module": "wholesale-people",
-      "sha256": "22441ccdb987d8587c49e363c41c607957891efd53eeac0da41709dabd2da870",
-      "lines": 290,
-      "longestLine": 186,
-      "parseErrors": 0,
-      "declarations": [
-        "ReferralTreePanel",
-        "ReferralTreeNode",
-        "NodeTag"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/referrals/use-referrals-view-model.tsx",
-      "module": "wholesale-people",
-      "sha256": "0aa18ca4867478ea1042eb9d4656d000084b15b7a59e9c8ad1ccb6be22e75695",
-      "lines": 189,
-      "longestLine": 91,
-      "parseErrors": 0,
-      "declarations": [
-        "useReferralsViewModel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-action-dialog.tsx",
       "module": "sales-leads",
       "sha256": "ca0c62705c0e9cf7ca3af7cb8e6eda562f7f14a09c97b3c22cc7612e7323f651",
@@ -8998,578 +7319,6 @@
       "parseErrors": 0,
       "declarations": [
         "useSalesLeadsPage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-people/salesman-customer-type-dialog.tsx",
-      "module": "accounts",
-      "sha256": "89e8252202c0150283b31ebd6976c37b9b82ef1f3735bc6c7bd2b6412b4a3f98",
-      "lines": 131,
-      "longestLine": 104,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanCustomerTypeDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-people/salesman-people-client.tsx",
-      "module": "accounts",
-      "sha256": "6092bf372ac0796ef01bddd9726615f00a69727203afbb114876126bd1d54807",
-      "lines": 75,
-      "longestLine": 105,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanPeopleClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-people/salesman-people-display.ts",
-      "module": "accounts",
-      "sha256": "8d7b6526827c82dba126c844746e0e7b186af9ad02e67fb706b0abf1dec34165",
-      "lines": 70,
-      "longestLine": 96,
-      "parseErrors": 0,
-      "declarations": [
-        "getSalesmanCustomerName",
-        "getSalesmanCustomerContact",
-        "getSalesmanCustomerTypeLabel",
-        "formatSalesmanPeopleDate",
-        "salesmanCustomerMatchesSearch"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-people/salesman-people-sections.tsx",
-      "module": "accounts",
-      "sha256": "af26047ea58e847b43107ecc3d062c1275278c8a330648514163b5a6e2998265",
-      "lines": 232,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanPeopleHeaderSection",
-        "SalesmanPeopleNoPermissionSection",
-        "SalesmanPeopleDirectorySection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-people/use-salesman-customer-type-editor.ts",
-      "module": "accounts",
-      "sha256": "5a31cbcdb844e251d38ee3b999f1332d759949853e397d270341728a25621a78",
-      "lines": 200,
-      "longestLine": 83,
-      "parseErrors": 0,
-      "declarations": [
-        "useSalesmanCustomerTypeEditor",
-        "readUpdateResponse",
-        "normalizeErrorCode",
-        "isSalesmanCustomerRow",
-        "isRecord"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-people/use-salesman-people-view-model.ts",
-      "module": "accounts",
-      "sha256": "4bf32af071dd5241d75ea62e853ca631653d387800ab407096a9d851a8dfebde",
-      "lines": 82,
-      "longestLine": 113,
-      "parseErrors": 0,
-      "declarations": [
-        "useSalesmanPeopleViewModel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-tasks/salesman-task-list-filters.ts",
-      "module": "tourism-collaboration",
-      "sha256": "8103a851da31bd153e2b96fadf0c56da2d0281d5abcd074838d6866ec012b08d",
-      "lines": 47,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "filterSalesmanTaskList",
-        "matchesTaskFocus"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-tasks/salesman-task-submit-dialog.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "685b81bce97716ff95df577252ffd9f2b2e62b1d42d10651035d1c695cc8f0ce",
-      "lines": 197,
-      "longestLine": 172,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanTaskSubmitDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-tasks/salesman-tasks-client.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "b10347d679e8b0628bedf474d586e289e4f317bae255e1c44946e8bc7e977158",
-      "lines": 196,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanTasksClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-tasks/salesman-tasks-ui.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "411cbd240ccb2f87f80c1fb79c844b5f7c1a7369a63b1791039ef127b770a422",
-      "lines": 228,
-      "longestLine": 220,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanTaskCard"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-tasks/use-salesman-task-review-dialog.ts",
-      "module": "tourism-collaboration",
-      "sha256": "8e72b7fc451f09d5b43fcb63c5c96c97fe69793b76be9dc96f6b9e39a9d008ba",
-      "lines": 150,
-      "longestLine": 119,
-      "parseErrors": 0,
-      "declarations": [
-        "useSalesmanTaskReviewDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/salesman-tasks/use-salesman-tasks-page.ts",
-      "module": "tourism-collaboration",
-      "sha256": "5b2b577ddba55634e94525511729332445b5e3b797e7b5ff4195e999286ee7c7",
-      "lines": 285,
-      "longestLine": 93,
-      "parseErrors": 0,
-      "declarations": [
-        "areSalesmanTasksFiltersEqual",
-        "useSalesmanTasksPage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tasks/task-form-validation.ts",
-      "module": "tourism-collaboration",
-      "sha256": "30338911909e5f25b1649d220f58b5ddf55c16b0c0d1dc9a4a4d9818007fa6e6",
-      "lines": 85,
-      "longestLine": 86,
-      "parseErrors": 0,
-      "declarations": [
-        "parseTaskCommissionAmountInput",
-        "parseTaskAcceptanceLimitInput",
-        "validateTaskDraft",
-        "validateTaskAssignmentDraft"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tasks/task-ui.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "c85a7b887243b10f28c8a52c320671feeb3dd7ea89affafa997a2ec5e2fcea83",
-      "lines": 127,
-      "longestLine": 95,
-      "parseErrors": 0,
-      "declarations": [
-        "TaskSearchField",
-        "TaskFilterField",
-        "TaskStatusPill",
-        "TaskScopePill",
-        "TaskDataPill",
-        "mapAccentToTone",
-        "TaskInfoTile"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tasks/tasks-display.ts",
-      "module": "tourism-collaboration",
-      "sha256": "bf6f8b8f4574c7dca86a34e05c9342a8afbd931fb80236e8f1f7144993de03c5",
-      "lines": 191,
-      "longestLine": 93,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskStatusMeta",
-        "getTaskScopeLabel",
-        "getTaskScopeWithTeamLabel",
-        "getTaskTeamName",
-        "getTaskTargetRoleLabel",
-        "getTaskTargetRolesLabel",
-        "getTaskIntroText",
-        "getTaskTypeLabel",
-        "formatTaskCommissionMoney",
-        "getTaskAcceptanceProgressLabel",
-        "getTaskAcceptanceLimitLabel",
-        "getTaskAcceptanceRemainingLabel",
-        "getTaskAttachmentCountLabel",
-        "getTaskReviewRequirementLabel",
-        "getTaskMoreAttachmentsLabel",
-        "resolveTaskActorLabel",
-        "getTaskAssignmentLabel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tasks/tasks-error-messages.ts",
-      "module": "tourism-collaboration",
-      "sha256": "64497f76de78dff5e3c963c73b398aad4902cabfcb585fd9dc969287bf8a4761",
-      "lines": 199,
-      "longestLine": 87,
-      "parseErrors": 0,
-      "declarations": [
-        "toAdminTaskErrorMessage",
-        "toSalesmanTaskErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-client.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "27ba5a504ae8e69969fd7624b5e1f1da2f9e9fd720146add933aa66f90b3720d",
-      "lines": 133,
-      "longestLine": 81,
-      "parseErrors": 0,
-      "declarations": [
-        "TeamManagementClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-display.ts",
-      "module": "tourism-collaboration",
-      "sha256": "f35b7163dce603d0676740c1cd372922276caaf68704ca8ba4844dc07b9c7d94",
-      "lines": 125,
-      "longestLine": 84,
-      "parseErrors": 0,
-      "declarations": [
-        "getTeamDisplayName",
-        "getTeamManagerLabel",
-        "getOptionalEmailLabel",
-        "getOptionalRecordLabel",
-        "getOptionalTeamAssignmentLabel",
-        "getManagerCandidateLabel",
-        "toTeamManagementErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-roster-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "14fbcb86adecefd1038d6d4733793fb7113ba7e3ec205c9f1a9ddc12a53dbd66",
-      "lines": 190,
-      "longestLine": 127,
-      "parseErrors": 0,
-      "declarations": [
-        "TeamMembersSection",
-        "TeamCandidatesSection",
-        "TeamClientsSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-section-styles.ts",
-      "module": "tourism-collaboration",
-      "sha256": "2045ee70ef00fbd6537b80f392c931a5297a5b4d6ff94c2251803e85d9fcd9b2",
-      "lines": 5,
-      "longestLine": 184,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "9f505e0b2b2eb811d9d57b974b235b9b83739b3b2c32e0800852e60bd97ee9c5",
-      "lines": 17,
-      "longestLine": 44,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-state-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "cf44f83b11f1024afd4e563470e0b4e15345e6cc2cf7a46da600e1084942fd66",
-      "lines": 233,
-      "longestLine": 122,
-      "parseErrors": 0,
-      "declarations": [
-        "TeamManagementHeroSection",
-        "AdminCreateTeamSection",
-        "NoPermissionSection",
-        "ManagerSetupSection",
-        "NoTeamDataSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-summary-sections.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "843c927791ec1552f6c883278f9d36a0381082c7919e8aad7a3142959fca4ebc",
-      "lines": 313,
-      "longestLine": 148,
-      "parseErrors": 0,
-      "declarations": [
-        "TeamOverviewSection",
-        "TeamDetailSummarySection",
-        "TeamInsightsSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-ui.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "704dddc2694c71ad312d91d0ff4391e0dc6c79e759672e5f90536642974eb725",
-      "lines": 302,
-      "longestLine": 129,
-      "parseErrors": 0,
-      "declarations": [
-        "SectionHeader",
-        "MiniMetric",
-        "InsightCard",
-        "MemberCard",
-        "CandidateCard",
-        "ClientCard",
-        "SearchField",
-        "DataPill",
-        "MiniInfo"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-utils.ts",
-      "module": "tourism-collaboration",
-      "sha256": "72406d555c29bac678ba09a958e42797533b26fb88ae869bc1be62dc4c254111",
-      "lines": 85,
-      "longestLine": 68,
-      "parseErrors": 0,
-      "declarations": [
-        "filterTeamMembers",
-        "filterTeamClients",
-        "filterTeamCandidates"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/team-management-view-model-shared.ts",
-      "module": "tourism-collaboration",
-      "sha256": "142d81880301665bed808cb50246e5044b405416e9acf11405949ceaf866b5a3",
-      "lines": 70,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [
-        "getTeamManagementDataKey",
-        "createTeamManagementDataState",
-        "applyTeamManagementReadback"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/use-team-management-actions.ts",
-      "module": "tourism-collaboration",
-      "sha256": "01c48134c7ff0b17b080a128f1dcff33fe8a28bb8fe722a25b915feda58e8a11",
-      "lines": 274,
-      "longestLine": 88,
-      "parseErrors": 0,
-      "declarations": [
-        "useTeamManagementActions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/use-team-management-refresh.ts",
-      "module": "tourism-collaboration",
-      "sha256": "7987a9588c8112dc869636d68c53ac8df94a7a751f86fd090b00760a48332ec8",
-      "lines": 110,
-      "longestLine": 95,
-      "parseErrors": 0,
-      "declarations": [
-        "useTeamManagementRefresh"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/team-management/use-team-management-view-model.ts",
-      "module": "tourism-collaboration",
-      "sha256": "4527c698a3d4cfdff6e44bc8e6fcd135b1bc14b16502329c75c71321eedbcacb",
-      "lines": 195,
-      "longestLine": 97,
-      "parseErrors": 0,
-      "declarations": [
-        "useTeamManagementViewModel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tourism-people/tourism-customers-client.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "abb40ff3a0e055bbbfe1ed14f17c49064a86a9175242bc3a2d926756afa010e2",
-      "lines": 177,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "TourismCustomersClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tourism-people/tourism-people-client.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "805395ede164ffd9dcd5dc247c0ce3768b9fd92cd1bb67f69a09e867f4ff5b13",
-      "lines": 149,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "TourismPeopleClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tourism-people/tourism-people-display.ts",
-      "module": "tourism-collaboration",
-      "sha256": "dde56ab48071c4ef32ed0cf1a01bf4da65fc9b9cb76f1f6bb8fbb89299b162e2",
-      "lines": 60,
-      "longestLine": 105,
-      "parseErrors": 0,
-      "declarations": [
-        "isTourismCustomer",
-        "isTourismPromoter",
-        "filterTourismPeople",
-        "getTourismPersonName",
-        "getTourismPersonContact",
-        "formatTourismPeopleDate"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tourism-people/tourism-people-table.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "a0a17456e71521d5f83f29c2a6596862b8706cc071b5fd0116659b91f61154d0",
-      "lines": 188,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "TourismPeopleTable",
-        "RoleChip",
-        "getPersonStatusTone"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tourism-people/tourism-person-details.tsx",
-      "module": "tourism-collaboration",
-      "sha256": "c6b2ba466116035ef6f35bbe4512310e3d735dbb903986949f05651a34db1351",
-      "lines": 86,
-      "longestLine": 110,
-      "parseErrors": 0,
-      "declarations": [
-        "TourismPersonDetails"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tourism-people/use-tourism-customers-state.ts",
-      "module": "tourism-collaboration",
-      "sha256": "2db28b3f488b0f8ee69c55984b936b99d413b06ce5982e0e22be4396eac37c03",
-      "lines": 147,
-      "longestLine": 87,
-      "parseErrors": 0,
-      "declarations": [
-        "useTourismCustomersState",
-        "mapAddError"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/tourism-people/use-tourism-people-view-model.ts",
-      "module": "tourism-collaboration",
-      "sha256": "fdf9b33e935a2639e79c4479bd034a17f729b85ede72d3b2a768452c110da54a",
-      "lines": 49,
-      "longestLine": 87,
-      "parseErrors": 0,
-      "declarations": [
-        "useTourismPeopleViewModel"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -10424,6 +8173,25 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/wholesale/wholesale-order-currency.ts",
+      "module": "wholesale-orders",
+      "sha256": "7d534cc6ba01e61c7edafebdc5b096dad5576a3bf0134c7c77fd2f8190036e3e",
+      "lines": 129,
+      "longestLine": 98,
+      "parseErrors": 0,
+      "declarations": [
+        "buildOrderCurrencyOptions",
+        "deriveTransactionRateValue",
+        "deriveRmbAmountValue",
+        "getOrderedCurrencyCodes",
+        "formatEditableNumericValue",
+        "parseNumericValue"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-detail-rows.ts",
       "module": "wholesale-orders",
       "sha256": "01f51aa14a4d2a964ba6856b7dd819ef3e166379e5ff98ecebe6748f1f8d1b6f",
@@ -10456,7 +8224,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-edit-dialog.tsx",
       "module": "wholesale-orders",
-      "sha256": "d594c5a4b2c0b99d042b9179ea2a9dec222b4af88ebf3e774743adac14e8ead4",
+      "sha256": "556f3a569472de5e446b35186409da14b4f7b1486239422052267ecf23e91f6e",
       "lines": 324,
       "longestLine": 103,
       "parseErrors": 0,
@@ -10517,7 +8285,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-form-dialog.tsx",
       "module": "wholesale-orders",
-      "sha256": "39218f223a5b611e9bb994785fb7e69dc3e1ae3723656849269c5956d524d12c",
+      "sha256": "fd8f42b3f655531ff92b078ff8a780593fbc0fe70c9eaed2110cf011f28b85bb",
       "lines": 225,
       "longestLine": 103,
       "parseErrors": 0,
@@ -10619,7 +8387,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-rate-dialogs.tsx",
       "module": "wholesale-orders",
-      "sha256": "ac40dffd35ee926919ef8e13037b2b4a5206aa4f6989fdb71fd1cfaa04c91d7a",
+      "sha256": "89c73dd7693078fd32d2318ac89b46f3ff8cd3fdd65d949fa2fae0e6dfa78359",
       "lines": 227,
       "longestLine": 180,
       "parseErrors": 0,
@@ -11013,8 +8781,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-ui.tsx",
       "module": "design-system",
-      "sha256": "e11ad06cadd1ba8a70b430c0edc0e75ed1dcf0ca4f6d2d14c1dacbd733b09061",
-      "lines": 241,
+      "sha256": "69e91f5e9835f945676e584f1c8f7266fc8b8dd033b8b00213de0c7aa84efc8e",
+      "lines": 240,
       "longestLine": 197,
       "parseErrors": 0,
       "declarations": [
@@ -11666,41 +9434,6 @@
     },
     {
       "repo": "web",
-      "file": "lib/admin-commission-normalizers.ts",
-      "module": "tourism-collaboration",
-      "sha256": "adac377950eea90e187153e1ca9c3cb041bb0a0e63f1faee5a6c4fbaf521eaed",
-      "lines": 133,
-      "longestLine": 99,
-      "parseErrors": 0,
-      "declarations": [
-        "normalizeCommissionRow",
-        "buildOptionalActor",
-        "buildActor"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-commission.ts",
-      "module": "tourism-collaboration",
-      "sha256": "f9017f71c4ed3f429656fb754d565cdb99abbddd2fe856f4ba098d78dee5880c",
-      "lines": 156,
-      "longestLine": 306,
-      "parseErrors": 0,
-      "declarations": [
-        "getCurrentCommissionViewerContext",
-        "canViewAdminCommissionBoard",
-        "getAdminCommissionPageData",
-        "getAdminCommissions",
-        "getCommissionRecordRows",
-        "getCommissionOrderReferences"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "lib/admin-operation-records-contract.ts",
       "module": "operations",
       "sha256": "73342ecf17df1f2d06bd4adb7a266536e7827dcdb98bb92d5b5ce5ec9e83cde3",
@@ -11742,228 +9475,6 @@
         "getOperationUserProfiles",
         "isProfileChangeReviewHistoryRow"
       ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-business-scope.ts",
-      "module": "tourism-orders",
-      "sha256": "339ecf4af8bbdcf0680ec3166cece0ea8f1ae25343e8cd2fbd9641f632e977d3",
-      "lines": 65,
-      "longestLine": 82,
-      "parseErrors": 0,
-      "declarations": [
-        "getAdminOrderBusinessScope",
-        "filterOrderTypeOptionsForBusinessScope",
-        "getOrderTypeIdsForBusinessScope"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-costs.ts",
-      "module": "tourism-orders",
-      "sha256": "f3fba5755d7265b14950409014189a42bb8e41810a281b044552a6f65317902d",
-      "lines": 53,
-      "longestLine": 71,
-      "parseErrors": 0,
-      "declarations": [
-        "getAdminOrderCosts",
-        "canViewOrderCosts",
-        "mergeAdminOrdersWithCosts"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-list-data.ts",
-      "module": "tourism-orders",
-      "sha256": "c3b04523fd7b5eccf6eb068e7d02c54cd16f04f863a4505861ad49c00da2ffaa",
-      "lines": 144,
-      "longestLine": 128,
-      "parseErrors": 0,
-      "declarations": [
-        "getAdminOrderListData"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-mutations.ts",
-      "module": "tourism-orders",
-      "sha256": "b9080475823258069c43b7c4aa649e9b96fbd4ea200585eab7c82b93f0aa3cff",
-      "lines": 174,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "createAdminOrder",
-        "updateAdminOrder",
-        "deleteAdminOrder",
-        "forceDeleteAdminOrder",
-        "runDeleteAdminOrder",
-        "getAdminOrderById",
-        "getRequiredAdminOrderById",
-        "saveAdminOrder"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-options.ts",
-      "module": "tourism-orders",
-      "sha256": "7b9bff775e16fd09debeaf296f160da6ca58fe524c7dacc5fe71c004035cb4d8",
-      "lines": 185,
-      "longestLine": 113,
-      "parseErrors": 0,
-      "declarations": [
-        "getOrderUserOptions",
-        "getOrderTypeOptions",
-        "getPurchaseOrderTypeOptions",
-        "getServiceOrderTypeOptions",
-        "getServiceOrderPriceOptions",
-        "getOrderDiscountTypeOptions",
-        "getAdminOrderFormOptions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-page-data.ts",
-      "module": "tourism-orders",
-      "sha256": "3cc2356afaad3beb8189d14d8b0ac3b9df4aafbfad8018fe3e3bb0a88aef8cf8",
-      "lines": 134,
-      "longestLine": 96,
-      "parseErrors": 0,
-      "declarations": [
-        "getAdminOrdersPageData",
-        "createEmptyAdminOrdersPageData"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-page-filters.ts",
-      "module": "tourism-orders",
-      "sha256": "10164118afb5d2444a189b340711e8f78136e109b644be38729b93d809a8f384",
-      "lines": 82,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [
-        "normalizeAdminOrdersFilters",
-        "parseAdminOrdersSearchParams",
-        "resolveAdminOrderUserFilter",
-        "getOrderUserSearchLabel",
-        "getSingleSearchParam"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-query.ts",
-      "module": "tourism-orders",
-      "sha256": "8d6395f5dc92a39cf89fde5aa48fb54aeeef17f6e37d10067d050c76a77d3477",
-      "lines": 130,
-      "longestLine": 219,
-      "parseErrors": 0,
-      "declarations": [
-        "queryAdminOrders",
-        "getAdminOrderCount",
-        "applyAdminOrderOverviewFilters"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-service-detail.ts",
-      "module": "tourism-orders",
-      "sha256": "61386d19d229d9cad2d8de77707da9e3420b54669e12f80ef4a5ebc0f095f43e",
-      "lines": 112,
-      "longestLine": 121,
-      "parseErrors": 0,
-      "declarations": [
-        "getServiceOrderDetail"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-service-fees.ts",
-      "module": "tourism-orders",
-      "sha256": "d9e0f2b91f989915945e253e1fc65f0ec5aa64a5867e995f585082aa015e5e1f",
-      "lines": 150,
-      "longestLine": 82,
-      "parseErrors": 0,
-      "declarations": [
-        "getAdminOrderServiceFees",
-        "mergeAdminOrdersWithServiceFees",
-        "calculateOrderServiceFeeAmount",
-        "parseNumericValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-supplementary.ts",
-      "module": "tourism-orders",
-      "sha256": "6adb32302f20da4e37a506b8f41f780a907a7306a23420f686071e24240c9297",
-      "lines": 141,
-      "longestLine": 109,
-      "parseErrors": 0,
-      "declarations": [
-        "getAdminOrderSupplementaryDetail",
-        "getOrderOverviewReference"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-types.ts",
-      "module": "tourism-orders",
-      "sha256": "9551c161a3b4913e70ff9b5ae4ad61111b651191c677739709a248f09147255e",
-      "lines": 202,
-      "longestLine": 71,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders-viewer.ts",
-      "module": "tourism-orders",
-      "sha256": "9e466bfed58762ce887e98c08fb3c3f02cf240e40ec55f11c40aede0694e170b",
-      "lines": 55,
-      "longestLine": 85,
-      "parseErrors": 0,
-      "declarations": [
-        "getCurrentOrderViewerContext",
-        "canReadOrderByRole",
-        "canReadOrderCostByRole"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-orders.ts",
-      "module": "tourism-orders",
-      "sha256": "4065ae5072fe8ffed9e309a929739f3f826aff5c7073e53875f0d318b530299c",
-      "lines": 53,
-      "longestLine": 80,
-      "parseErrors": 0,
-      "declarations": [],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
@@ -12052,8 +9563,8 @@
       "repo": "web",
       "file": "lib/admin-people-mutation-input.ts",
       "module": "accounts",
-      "sha256": "921b7b0dc1399292c5ffbdad7650debac9d0f38ccb34d1f58c5c4af6d33fcf71",
-      "lines": 106,
+      "sha256": "4df31067cd422cd9be587a7932ea62e0e67ca3d4c466daa11417f88908018151",
+      "lines": 105,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -12159,271 +9670,6 @@
     },
     {
       "repo": "web",
-      "file": "lib/admin-task-assignees.ts",
-      "module": "tourism-collaboration",
-      "sha256": "482e73e24df0eb4902749c72c142f5f65b5157d02973dd5174c429efcc24eab7",
-      "lines": 125,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskAcceptanceAssigneesByRootTaskId",
-        "normalizeTaskAcceptanceAssignee",
-        "getTaskAssigneeProfilesByUserIds"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-attachments.ts",
-      "module": "tourism-collaboration",
-      "sha256": "c6a7e29001b0d904ba093d52276013a32e1f41198e767b140eae178c2a12c691",
-      "lines": 193,
-      "longestLine": 135,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskAttachmentsByTaskIds",
-        "uploadAdminTaskAttachments",
-        "validateAdminTaskAttachments",
-        "removeStoredTaskAttachments"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-deletion.ts",
-      "module": "tourism-collaboration",
-      "sha256": "778521762d34c88173837a173217067e8e1a0b5e3653f6bb4bc0fcff26b3dfd6",
-      "lines": 36,
-      "longestLine": 101,
-      "parseErrors": 0,
-      "declarations": [
-        "deleteAdminTask"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-media-library-downloads.ts",
-      "module": "tourism-collaboration",
-      "sha256": "7497a83cfffed5df318335b2318c092f2229542167f30e3035ac9a391bbe05e0",
-      "lines": 27,
-      "longestLine": 82,
-      "parseErrors": 0,
-      "declarations": [
-        "getAdminTaskMediaLibraryItemSignedUrl",
-        "downloadAdminTaskMediaLibraryItemBlob"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-media-library-normalizers.ts",
-      "module": "tourism-collaboration",
-      "sha256": "a97adad3d1419b4962b425f932a93ed2af6189abc79885a563aa68b7ee97d17b",
-      "lines": 143,
-      "longestLine": 83,
-      "parseErrors": 0,
-      "declarations": [
-        "toAdminTaskMediaLibraryItem",
-        "normalizeApprovedTaskReviewSubmissionRecord",
-        "normalizeTaskMediaLibraryTaskRecord",
-        "getAdminTaskMediaLibraryKind",
-        "getAdminTaskMediaLibraryItemTime"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-media-library-types.ts",
-      "module": "tourism-collaboration",
-      "sha256": "b9bce3ea267a162c76a745692f06eeae72564ec3bf6ce39488e25ed358765e3b",
-      "lines": 83,
-      "longestLine": 75,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-media-library.ts",
-      "module": "tourism-collaboration",
-      "sha256": "1434c89c2e688f84caf2d3fcf37ab33d51b0000cc0a26be3f062b59496895cdc",
-      "lines": 210,
-      "longestLine": 138,
-      "parseErrors": 0,
-      "declarations": [
-        "canViewAdminTaskMediaLibrary",
-        "getAdminTaskMediaLibraryData",
-        "getAdminTaskMediaLibraryItems",
-        "getTaskMediaLibraryTasksByIds",
-        "getTaskMediaLibraryProfilesByUserIds"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-mutations.ts",
-      "module": "tourism-collaboration",
-      "sha256": "c5ee0445b1ee2fce400332d8542ffd004ad82988b4d4260e2a386b8c4edef4cb",
-      "lines": 121,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "createAdminTask",
-        "updateAdminTask",
-        "updateAdminTaskAssignment",
-        "readAssignedRoles",
-        "matchesAssignedRoles"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-normalizers.ts",
-      "module": "tourism-collaboration",
-      "sha256": "5fc63d070ecb928048898036ff1b1d606af1c3ea7027c7e710456e231d80cde5",
-      "lines": 226,
-      "longestLine": 99,
-      "parseErrors": 0,
-      "declarations": [
-        "normalizeTaskMainRecord",
-        "normalizeTaskAttachment",
-        "normalizeTaskProfile",
-        "normalizeTaskTeam",
-        "normalizeTaskTypeOption",
-        "normalizeTaskTargetRole",
-        "normalizeTaskScope",
-        "normalizeTaskStatus"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-query-fields.ts",
-      "module": "tourism-collaboration",
-      "sha256": "80488e06065c850c52254c2591a923c08ebbcc9e57597f58accf5d64ca6d38f6",
-      "lines": 2,
-      "longestLine": 181,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-reviews.ts",
-      "module": "tourism-collaboration",
-      "sha256": "33f3e37320810ff3a020e9dca850817d9b6381ca4f62a34bcc4f0b1d5a3fcd66",
-      "lines": 41,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "canViewAdminTaskReviews",
-        "getAdminTaskReviewBoardData"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-route.ts",
-      "module": "tourism-collaboration",
-      "sha256": "424b4281828e42bcf06c1d5e239b65e1a5b5a2f3a37bb004351d073e2c123240",
-      "lines": 58,
-      "longestLine": 93,
-      "parseErrors": 0,
-      "declarations": [
-        "parseAdminTasksSearchParams",
-        "buildAdminTasksRoute",
-        "updateAdminTaskFilterDraft",
-        "firstValue",
-        "setQueryValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-submission-media.ts",
-      "module": "tourism-collaboration",
-      "sha256": "ae6104dd8edcb26592545c79c66f44efc4a7244b186be5d424ea08b36b711d67",
-      "lines": 238,
-      "longestLine": 133,
-      "parseErrors": 0,
-      "declarations": [
-        "getCompletedTaskSubmissionMediaByTaskIds",
-        "getAdminTaskSubmissionMediaSignedUrl",
-        "downloadAdminTaskSubmissionMediaBlob",
-        "normalizeTaskReviewSubmissionRecord",
-        "normalizeSubmissionMediaRecord",
-        "getMediaKind"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-task-type-management.ts",
-      "module": "tourism-collaboration",
-      "sha256": "0e4c0fc3f8e91f083d061c61fde380a73d0246f5b54a6597b03670ed2fe204d9",
-      "lines": 144,
-      "longestLine": 97,
-      "parseErrors": 0,
-      "declarations": [
-        "createTaskType",
-        "updateTaskType",
-        "deactivateTaskType",
-        "confirmTaskTypeWrite",
-        "requireTaskType",
-        "getTaskTypeOptions",
-        "getTaskTypesByCodes"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-tasks-types.ts",
-      "module": "tourism-collaboration",
-      "sha256": "befa84f168f9c8df2f91741e3a841cfb29ed5b3b415ad33699fd659e827a3d68",
-      "lines": 239,
-      "longestLine": 63,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/admin-tasks.ts",
-      "module": "tourism-collaboration",
-      "sha256": "017b4ee6009c062439a51a7d9aee91915074b25a76cecfd0b145de6980687562",
-      "lines": 281,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "getCurrentTaskViewerContext",
-        "canViewAdminTaskBoard",
-        "getAdminTasksPageData",
-        "getAdminTasks",
-        "createEmptyAdminTasksPageData",
-        "getTaskProfilesByUserIds",
-        "getTaskTargetRoleOptions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "lib/ai-assistant/assistant-event-stream.ts",
       "module": "assistant",
       "sha256": "2813076d452a6777bd1267c44afde0aa315c4cb71238990ae6cfde36ff8b8476",
@@ -12468,8 +9714,8 @@
       "repo": "web",
       "file": "lib/ai-assistant/assistant-workspace-context.ts",
       "module": "assistant",
-      "sha256": "022a8b4fd8ef82be41e60b2114a54a3fec36a3e2b339e818789858c112cde1b2",
-      "lines": 328,
+      "sha256": "70a6572dbbc8ea91a1d72fadb62cc9fd1e6617c556a8268b9a0da01cac8ec158",
+      "lines": 327,
       "longestLine": 166,
       "parseErrors": 0,
       "declarations": [
@@ -12843,8 +10089,8 @@
       "repo": "web",
       "file": "lib/business-settings.ts",
       "module": "business-settings",
-      "sha256": "dc1bcb757d3b00ea8f111aa79d6255ae0734800eab7fd1456ebd1d5336b37890",
-      "lines": 82,
+      "sha256": "023ed913b5c6c9dc7d4cd96ec7b3d3b180a55b6a50d628fa0a64ad50226a7d04",
+      "lines": 46,
       "longestLine": 85,
       "parseErrors": 0,
       "declarations": [
@@ -12873,15 +10119,12 @@
       "repo": "web",
       "file": "lib/business-vip-management.mutations.ts",
       "module": "vip",
-      "sha256": "7d6e39369a69844246d7ab628ffcdd2f1d3b16671f6075a8a867d7eff07103ff",
-      "lines": 61,
-      "longestLine": 89,
+      "sha256": "fb5cbd229b5285d967345d6198db72b8bd9f97def38e2780003a06218241410e",
+      "lines": 27,
+      "longestLine": 82,
       "parseErrors": 0,
       "declarations": [
-        "requestBusinessVipRecharge",
-        "reviewBusinessVipRequest",
-        "manageWholesaleVipMembership",
-        "adjustBusinessVipMembership"
+        "manageWholesaleVipMembership"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -12890,12 +10133,11 @@
       "repo": "web",
       "file": "lib/business-vip-management.normalizers.ts",
       "module": "vip",
-      "sha256": "f95b678fcfb067a04c40e4f877a817ba1af19e8f8ee3f852b129aac8b4f45c0b",
-      "lines": 303,
+      "sha256": "f0df12f5d462f21f90323c5908b2c5f890501114fee53fab1f4a112844a0fc06",
+      "lines": 256,
       "longestLine": 88,
       "parseErrors": 0,
       "declarations": [
-        "normalizeTourismVipRow",
         "normalizeWholesaleVipRow",
         "normalizeAdjustmentAction",
         "normalizeDateTimeInput",
@@ -12936,8 +10178,8 @@
       "repo": "web",
       "file": "lib/business-vip-management.ts",
       "module": "vip",
-      "sha256": "3d34798749dabb14e3c1d3760458e316203ff2a14011b52dff6be1bff149deda",
-      "lines": 26,
+      "sha256": "3c331841296885ac7fadb5ba43744036bf44b43f778cadd595674471f71a0891",
+      "lines": 21,
       "longestLine": 86,
       "parseErrors": 0,
       "declarations": [],
@@ -12977,8 +10219,8 @@
       "repo": "web",
       "file": "lib/commission-settings.ts",
       "module": "business-settings",
-      "sha256": "c7e83500e821e258607d8c44f464d508e5002d597790750f74c7e9b2c4731db3",
-      "lines": 389,
+      "sha256": "ef6a16a93d20d92f793870dc3d0ca872bc7b7dcb555a87b5128c38b73de61065",
+      "lines": 385,
       "longestLine": 125,
       "parseErrors": 0,
       "declarations": [
@@ -13000,26 +10242,10 @@
     },
     {
       "repo": "web",
-      "file": "lib/commission-settlement.ts",
-      "module": "tourism-collaboration",
-      "sha256": "370a8e532f92fe7403eadadf0172e5826d7438734b7a1439df9734485e27cce7",
-      "lines": 108,
-      "longestLine": 104,
-      "parseErrors": 0,
-      "declarations": [
-        "confirmPaidSettlement",
-        "markCommissionRecordAsPaid",
-        "markTaskCommissionRecordAsPaid"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "lib/company-config.ts",
       "module": "workspace",
-      "sha256": "41035ef4d41150df872d62cc067dc02610fb2662903d48c41e62bcca173d2238",
-      "lines": 59,
+      "sha256": "a6bf1ee2615d72259ce8881de087c7aac815271086c61ca3610ca436b4ad794d",
+      "lines": 58,
       "longestLine": 128,
       "parseErrors": 0,
       "declarations": [
@@ -13232,9 +10458,9 @@
       "repo": "web",
       "file": "lib/company-templates/documents/generic-adapter.ts",
       "module": "templates",
-      "sha256": "12e0754009b66bdcd84259b088b00a670b651dd4a98e3c587f808f28e4982d9c",
-      "lines": 356,
-      "longestLine": 100,
+      "sha256": "1054ac467f1babc102b9449392139aca312f84a82e5aa6af3961b361eaa42e63",
+      "lines": 368,
+      "longestLine": 106,
       "parseErrors": 0,
       "declarations": [
         "installGenericTemplateAdapter"
@@ -13617,8 +10843,8 @@
       "repo": "web",
       "file": "lib/dashboard-home.ts",
       "module": "home",
-      "sha256": "02614cc88cf5d54cc6d40d09d7c206adda733b09cc2103fb4695bad289433c6a",
-      "lines": 191,
+      "sha256": "7eb7c509de07961698d83dd8fe87be08802f9258f70c6765f718366e726913a6",
+      "lines": 180,
       "longestLine": 110,
       "parseErrors": 0,
       "declarations": [
@@ -13626,8 +10852,7 @@
         "getShanghaiGreetingPeriod",
         "getHomeProfile",
         "getVisibleHomeBusinessBoards",
-        "getFixedSalesStaffBusinessBoard",
-        "getWorkspaceBusinessForReferralBoard"
+        "getFixedSalesStaffBusinessBoard"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -13943,6 +11168,18 @@
       "declarations": [
         "verifyNamedDocument"
       ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/email-code-settings.ts",
+      "module": "mail",
+      "sha256": "413c1abe7b968ca9dd4610bd15075073699ff907f6d3f544b1c9e484fdd97282",
+      "lines": 7,
+      "longestLine": 58,
+      "parseErrors": 0,
+      "declarations": [],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
@@ -15437,9 +12674,9 @@
       "repo": "web",
       "file": "lib/profile-change-requests.ts",
       "module": "profile",
-      "sha256": "a5ffe043ed2b0b5e1ffa87caec53c859685dbeec783327f754d9300aadebba8a",
-      "lines": 200,
-      "longestLine": 137,
+      "sha256": "cab6fb63efff40b5c5901ecaf1213aea5dc55fe40c51a3db6e07057269cc9693",
+      "lines": 220,
+      "longestLine": 227,
       "parseErrors": 0,
       "declarations": [
         "updateCurrentUserProfile",
@@ -15455,9 +12692,9 @@
       "repo": "web",
       "file": "lib/profile-operation-receipts.ts",
       "module": "profile",
-      "sha256": "28c4540f9557b633cd994a246f73c89c3c14fc054aa484245900b7065ba91323",
-      "lines": 52,
-      "longestLine": 80,
+      "sha256": "df5c457393e57703a87979c5fc20ba66f41b1becc0b1127b7b486c8d37fea48a",
+      "lines": 60,
+      "longestLine": 102,
       "parseErrors": 0,
       "declarations": [
         "requireProfileWriteReceipt",
@@ -15514,24 +12751,14 @@
     },
     {
       "repo": "web",
-      "file": "lib/referrals.ts",
-      "module": "wholesale-people",
-      "sha256": "7c970019d7ef465573f5b10b5733b836efaf58c91a2a2755fccfd5ac420b5957",
-      "lines": 341,
-      "longestLine": 85,
+      "file": "lib/recovery-proof-cookie.ts",
+      "module": "shared-utilities",
+      "sha256": "d8a449d51fef41ac2ed6a35e2333e800608b4699b25d70e3a4d107ba4df1645b",
+      "lines": 36,
+      "longestLine": 71,
       "parseErrors": 0,
       "declarations": [
-        "getCurrentReferralTreeViewerContext",
-        "canReadReferralTreeByRole",
-        "getReferralsPageData",
-        "getReferralCompanyRoots",
-        "getCurrentReferralBusinessBoards",
-        "getReferralTreeEdges",
-        "parseReferralBusinessBoardSearchParams",
-        "resolveReferralBusinessBoard",
-        "normalizeReferralTreeEdge",
-        "normalizeReferralCompanyRoot",
-        "normalizeReferralScope"
+        "setRecoveryProofCookie"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -15632,8 +12859,8 @@
       "repo": "web",
       "file": "lib/salesman-business-access.ts",
       "module": "wholesale-people",
-      "sha256": "bb7670b0523e81eca8f98571cd07f1346c971f574f70ecbe90c57d8534589670",
-      "lines": 89,
+      "sha256": "e871ed0dc5bd7b9da9112e02b4a9676a9c5aead171fa798b1ed327f62ba40b09",
+      "lines": 88,
       "longestLine": 83,
       "parseErrors": 0,
       "declarations": [
@@ -15644,148 +12871,6 @@
         "getOrderCategoriesForSalesmanBusinessBoards",
         "salesmanBusinessBoardsInclude",
         "getCurrentSalesmanBusinessBoards"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-commission.ts",
-      "module": "tourism-collaboration",
-      "sha256": "4267cbf132c9a8cafd4f53869ada823bc49d9e85aa55667eda4df120b4508ff8",
-      "lines": 99,
-      "longestLine": 81,
-      "parseErrors": 0,
-      "declarations": [
-        "getCurrentSalesmanCommissionViewerContext",
-        "canViewSalesmanCommissionBoard",
-        "getSalesmanCommissionPageData",
-        "getVisibleSalesmanCommissions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-people-contract.ts",
-      "module": "accounts",
-      "sha256": "e1c79c5d155f057c2bd7fe28b6ac8104286e9450d4c2126a20ed8b282db600e7",
-      "lines": 46,
-      "longestLine": 72,
-      "parseErrors": 0,
-      "declarations": [
-        "isSalesmanCustomerType",
-        "getSalesmanCustomerTypeOptionsForBusinessBoards"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-people-mutations.ts",
-      "module": "accounts",
-      "sha256": "6f6e2cd9b9aae6bcc07df4386e8b06f6cecd507605a808f78c1f0c695c3fed78",
-      "lines": 152,
-      "longestLine": 93,
-      "parseErrors": 0,
-      "declarations": [
-        "SalesmanPeopleMutationError",
-        "updateSalesmanCustomerType",
-        "getSalesmanPeopleUpdateErrorCode",
-        "normalizePayload",
-        "getRawErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-people.ts",
-      "module": "accounts",
-      "sha256": "98ca78d0700d971979e8b1c5ba39ec6a1ce7d6a4972df3f387b62b75f67aa6a6",
-      "lines": 126,
-      "longestLine": 123,
-      "parseErrors": 0,
-      "declarations": [
-        "canViewSalesmanPeople",
-        "getSalesmanPeoplePageData",
-        "getSalesmanCustomerDirectory",
-        "getSalesmanCustomerRowById",
-        "normalizeSalesmanCustomerRows",
-        "normalizeSalesmanCustomerRow",
-        "isRecord"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-task-actions.ts",
-      "module": "tourism-collaboration",
-      "sha256": "addc285e322e75dd2d6500b823bf0cb65917080b4b3c34f4337a1d533e09a0b2",
-      "lines": 51,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "acceptSalesmanTask",
-        "completeSalesmanTask",
-        "getTaskAttachmentSignedUrl"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-task-data.ts",
-      "module": "tourism-collaboration",
-      "sha256": "3121058eb2f88aa41091e2f1d0b9c86b224d73aad948188e637cab9633256902",
-      "lines": 226,
-      "longestLine": 181,
-      "parseErrors": 0,
-      "declarations": [
-        "getSalesmanTaskMainRows",
-        "getSalesmanTaskMainRowsByIds",
-        "getVisibleTaskAttachments",
-        "normalizeTaskMainRecords",
-        "normalizeTaskMainRecord",
-        "normalizeTaskAttachment",
-        "normalizeIdList"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-task-route.ts",
-      "module": "tourism-collaboration",
-      "sha256": "33419f28fc88a857d7e613f666d4c1407f72168eb7d250d19bc24c9095c4a5f8",
-      "lines": 65,
-      "longestLine": 85,
-      "parseErrors": 0,
-      "declarations": [
-        "parseSalesmanTasksSearchParams",
-        "buildSalesmanTasksRoute",
-        "firstValue",
-        "setQueryValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/salesman-tasks.ts",
-      "module": "tourism-collaboration",
-      "sha256": "e1d5a5ac572775abbca5bae30341619d723d779c30029864699887a715be33f5",
-      "lines": 246,
-      "longestLine": 94,
-      "parseErrors": 0,
-      "declarations": [
-        "getCurrentSalesmanTaskViewerContext",
-        "canViewSalesmanTaskBoard",
-        "getSalesmanTasksPageData",
-        "getVisibleSalesmanTasks",
-        "buildSalesmanTaskRow",
-        "createEmptySalesmanTasksPageData"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -15856,37 +12941,6 @@
     },
     {
       "repo": "web",
-      "file": "lib/service-fee-types.ts",
-      "module": "tourism-orders",
-      "sha256": "caad14fd86a320514182fed36bcbb57b8cc1c3a25bd9271a68f34fdd202383c0",
-      "lines": 91,
-      "longestLine": 77,
-      "parseErrors": 0,
-      "declarations": [
-        "getServiceFeeTypes",
-        "updateServiceFeeType",
-        "previewOrderServiceFeeType"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/service-order-settings.ts",
-      "module": "tourism-orders",
-      "sha256": "4775bbf65166c0032e228c3cb6cffec56a752e506b5272934dcf02915143eb7e",
-      "lines": 59,
-      "longestLine": 101,
-      "parseErrors": 0,
-      "declarations": [
-        "updateServiceOrderPriceOption",
-        "updateOrderDiscountType"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "lib/storage-operation-object-presence.ts",
       "module": "operations",
       "sha256": "11c067d150f0fed4f1f62299d1159811bb166df7957690c73613fdef015df0fb",
@@ -15951,7 +13005,7 @@
       "repo": "web",
       "file": "lib/supabase-proxy.ts",
       "module": "auth",
-      "sha256": "dea63ca3c2de6cf741e9b5be3a55e753ef499fb20ee02e3cf6e4aefff5da3fcb",
+      "sha256": "0d62623bdc5a2e8e2f791691cecd52c642db285e88a894479a457cc82bdb6881",
       "lines": 169,
       "longestLine": 86,
       "parseErrors": 0,
@@ -15988,322 +13042,6 @@
         "getSupabaseClient",
         "getBrowserSupabaseClient"
       ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-acceptance-summary.ts",
-      "module": "tourism-collaboration",
-      "sha256": "beb0549542d5a149e71981f540d6f5faf198a12d966db1427b06a035d70943c5",
-      "lines": 67,
-      "longestLine": 86,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskAcceptanceSummaryByTaskId",
-        "normalizeTaskAcceptanceSummary"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-acceptances.ts",
-      "module": "tourism-collaboration",
-      "sha256": "daa9a30a18145f0bcdd69e7adc73699ed7dbedaeae285442e987b9c0b9813fc4",
-      "lines": 138,
-      "longestLine": 177,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskAcceptancesByTaskIds",
-        "getTaskAcceptancesByViewer",
-        "normalizeTaskAcceptanceRecord",
-        "normalizeTaskAcceptanceRecords",
-        "normalizeIdList"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-attachment-policy.ts",
-      "module": "tourism-collaboration",
-      "sha256": "2537d9b46b00695f45bb7234694bd3411fadfe23fe705d86b9f7ddd376a735cf",
-      "lines": 203,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "validateTaskAttachmentFiles",
-        "buildTaskAttachmentStoragePath",
-        "removeTaskStorageObjects",
-        "isAllowedTaskAttachmentFile"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-commission-normalizers.ts",
-      "module": "tourism-collaboration",
-      "sha256": "ca6a5063e6174f1388b2df673b5de7e382572ec57de2903b35f03afe466ded4a",
-      "lines": 163,
-      "longestLine": 85,
-      "parseErrors": 0,
-      "declarations": [
-        "normalizeTaskCommissionRow",
-        "normalizeTaskCommissionRecord",
-        "buildOptionalActor",
-        "buildActor",
-        "parseNumericValue",
-        "isTaskCommissionSettlementStatus"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-commission-related-data.ts",
-      "module": "tourism-collaboration",
-      "sha256": "b5572195851c0a4dfc9d303340bb5373b1b0d2841c9ad63353dce6d3c3576ade",
-      "lines": 56,
-      "longestLine": 83,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskCommissionTypeRecords",
-        "getTaskCommissionTeamRecords"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-commission-types.ts",
-      "module": "tourism-collaboration",
-      "sha256": "2fd58c25c959b59898a1480779ef122031f57e6c90b2738ce32f03369ab3401c",
-      "lines": 56,
-      "longestLine": 63,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-commissions.ts",
-      "module": "tourism-collaboration",
-      "sha256": "159b48ad2ec378c0aaa02f0d85c31227d97953cd57f7847ff96d9f4d854972d5",
-      "lines": 77,
-      "longestLine": 239,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskCommissions",
-        "getTaskCommissionRows"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-review-assets.ts",
-      "module": "tourism-collaboration",
-      "sha256": "df80512e59e54cc87cf95e0a965c09396822e3f129cdc6c8b884304d0b34cfb9",
-      "lines": 337,
-      "longestLine": 133,
-      "parseErrors": 0,
-      "declarations": [
-        "uploadTaskReviewSubmissionAssets",
-        "removeStoredTaskReviewSubmissionAssets",
-        "getTaskReviewSubmissionAssetsForTask",
-        "getTaskReviewSubmissionAssetSignedUrl",
-        "downloadTaskReviewSubmissionAssetBlob",
-        "validateTaskReviewSubmissionFiles",
-        "getTaskReviewSubmissionAssets",
-        "normalizeTaskReviewSubmissionAssetRecords",
-        "normalizeTaskReviewSubmissionAssetRecord"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-review-decisions.ts",
-      "module": "tourism-collaboration",
-      "sha256": "14f2946e9bcdbebdf9ebf6e2b090ec2d62c85e302b2c6124ba62da519202f243",
-      "lines": 84,
-      "longestLine": 107,
-      "parseErrors": 0,
-      "declarations": [
-        "TaskReviewDecisionUnconfirmedError",
-        "decideTaskReview"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-review-draft-mutations.ts",
-      "module": "tourism-collaboration",
-      "sha256": "5984f2845f82b2e388c3fac2e04551f6e1f7fae698fc62f18888b31b343a3481",
-      "lines": 141,
-      "longestLine": 98,
-      "parseErrors": 0,
-      "declarations": [
-        "createTaskReviewSubmissionDraft",
-        "cancelTaskReviewSubmissionDraft",
-        "submitTaskReview",
-        "normalizeTaskReviewSubmissionRecord",
-        "normalizeTaskReviewSubmissionStatus"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-review-submission-flow.ts",
-      "module": "tourism-collaboration",
-      "sha256": "4c2e4d4a2a0b1dc8a851ab69e41f5a4e289248a893755a35390857f47ab7245a",
-      "lines": 92,
-      "longestLine": 98,
-      "parseErrors": 0,
-      "declarations": [
-        "TaskReviewSubmissionUnconfirmedError",
-        "TaskReviewAttachmentCleanupError",
-        "finalizeTaskReviewSubmission",
-        "hasSubmittedReview"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-reviews.ts",
-      "module": "tourism-collaboration",
-      "sha256": "4340685177e6a6151d93040201ec3eccebfe404563a7016eb715964254a35289",
-      "lines": 164,
-      "longestLine": 250,
-      "parseErrors": 0,
-      "declarations": [
-        "getPendingTaskReviews",
-        "normalizePendingTaskReviewRecord"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-storage-cleanup.ts",
-      "module": "tourism-collaboration",
-      "sha256": "2d44b7538822316e6902aaf1b8e2093902aabafd9d080e3327a0b936cccfadd6",
-      "lines": 84,
-      "longestLine": 100,
-      "parseErrors": 0,
-      "declarations": [
-        "prepareDeletedTaskStorageCleanup",
-        "getTaskAttachmentsForDeletion",
-        "dedupeStorageAssets"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/task-target-roles.ts",
-      "module": "tourism-collaboration",
-      "sha256": "edc2b776d21796b31256b5f4188d5528a903983bfe820b7df24fc47488be478f",
-      "lines": 31,
-      "longestLine": 80,
-      "parseErrors": 0,
-      "declarations": [
-        "getTaskTargetRolesByTaskIds"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/team-management-mutations.ts",
-      "module": "tourism-collaboration",
-      "sha256": "dd38cb7f5c87772f6a685e43fd58eb5908afa7a5fb6656cd91d358db78d59a68",
-      "lines": 73,
-      "longestLine": 75,
-      "parseErrors": 0,
-      "declarations": [
-        "saveTeamProfile",
-        "deleteTeamProfile",
-        "addTeamSalesman",
-        "removeTeamSalesman",
-        "runTeamIdMutation"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/team-management-normalizers.ts",
-      "module": "tourism-collaboration",
-      "sha256": "b0044653aa6c24f6d93eed940ca6247fa1263ed65ac9eacb8c3ddda5e73bce48",
-      "lines": 155,
-      "longestLine": 77,
-      "parseErrors": 0,
-      "declarations": [
-        "normalizeTeamDetail",
-        "normalizeTeamOverview",
-        "normalizeTeamSalesmanCandidate",
-        "normalizeTeamManagerCandidate",
-        "normalizeTeamMembers",
-        "normalizeTeamClients",
-        "normalizeTeamMember",
-        "normalizeTeamClient",
-        "normalizeField",
-        "normalizeIntegerField",
-        "normalizeStatusField",
-        "isRecord"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/team-management-queries.ts",
-      "module": "tourism-collaboration",
-      "sha256": "7afaee8b983c27100e3d0afbd122b10d86115fef9c9445746b35c80dde18fd2c",
-      "lines": 179,
-      "longestLine": 75,
-      "parseErrors": 0,
-      "declarations": [
-        "getVisibleTeamOverviews",
-        "canViewTeamPanel",
-        "resolvePreferredTeamId",
-        "getTeamManagementPageData",
-        "getTeamDetail",
-        "getTeamSalesmanCandidates",
-        "getTeamManagerCandidates",
-        "createEmptyPageData"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/team-management-types.ts",
-      "module": "tourism-collaboration",
-      "sha256": "73cff78c9dd98663bb690b04bab14f9d40fe6c5587bfa1fc7413cb726d7d5508",
-      "lines": 78,
-      "longestLine": 63,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/team-management.ts",
-      "module": "tourism-collaboration",
-      "sha256": "4e079ae243711b5397e55b25f777ec777f450f6fcc3e8c9b344fb18f94e32223",
-      "lines": 5,
-      "longestLine": 46,
-      "parseErrors": 0,
-      "declarations": [],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
@@ -16469,9 +13207,9 @@
       "repo": "web",
       "file": "lib/user-profile-service.ts",
       "module": "profile",
-      "sha256": "18cd9c2ed6ae85ca2f0a58dd8b9f6940c252cf5ca1069abc086d6d5932ac655f",
+      "sha256": "ff72177163583128fae8990c1f516e5f0f504b30f945bc858c4130f27baa4451",
       "lines": 67,
-      "longestLine": 78,
+      "longestLine": 92,
       "parseErrors": 0,
       "declarations": [
         "updateUserProfileCity",
@@ -16484,8 +13222,8 @@
       "repo": "web",
       "file": "lib/user-self-service-types.ts",
       "module": "profile",
-      "sha256": "bef6b206e113a78ce335ccccd36671e24b2e2c1381ea116db6260ffc64424423",
-      "lines": 75,
+      "sha256": "b57155d08537d840636525edfbde571c8631d62ec2977e71d4d724b74d20671f",
+      "lines": 67,
       "longestLine": 65,
       "parseErrors": 0,
       "declarations": [],
@@ -16496,8 +13234,8 @@
       "repo": "web",
       "file": "lib/user-self-service.ts",
       "module": "profile",
-      "sha256": "9f2d727c69047d7ccb3d74a8e18e05c42a9f6cdde008b3a6f24b34e3dafda399",
-      "lines": 139,
+      "sha256": "9cb9c978eba2f339974a74ebf692e83a2c5ebfad55673d7a8cd708f425270b92",
+      "lines": 126,
       "longestLine": 154,
       "parseErrors": 0,
       "declarations": [
@@ -17180,8 +13918,8 @@
       "repo": "web",
       "file": "lib/workspace-business-access.ts",
       "module": "workspace",
-      "sha256": "d3b28dd998f531d45dea0b294fef07f82f23d4f8b6204491faf82117238f39d8",
-      "lines": 132,
+      "sha256": "ed17215f8e6482710f9a6eb3c3a88f9bd343a359f841e376eaf519b0a1723f14",
+      "lines": 117,
       "longestLine": 98,
       "parseErrors": 0,
       "declarations": [
@@ -17217,9 +13955,9 @@
       "repo": "web",
       "file": "lib/workspace-business-modules.ts",
       "module": "workspace",
-      "sha256": "de9ce06eb1f01c5c60545a6915e99218cb5103302e3a0e865b2a0ea10f50e054",
-      "lines": 247,
-      "longestLine": 81,
+      "sha256": "d89d266c2e3b9af925b2317ccc83ebcd3ca69b7abc4e0062eb885d8287189008",
+      "lines": 242,
+      "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
         "isRegisteredWorkspaceBusinessKey",
@@ -17280,18 +14018,6 @@
       "declarations": [
         "getWorkspaceSectionKey"
       ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/workspace-tourism-module.ts",
-      "module": "workspace",
-      "sha256": "3efa42031374b570d109287add28d21169e8b57b2a7479816bebbe890f352526",
-      "lines": 119,
-      "longestLine": 72,
-      "parseErrors": 0,
-      "declarations": [],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
@@ -17881,9 +14607,9 @@
       "repo": "supabase",
       "file": "supabase/functions/user-media-mutate/index.ts",
       "module": "profile",
-      "sha256": "75f2825bc75328180de9d0a9c18e5a1f5c449936c93364d68f3b072eaf9a65bb",
-      "lines": 51,
-      "longestLine": 72,
+      "sha256": "1cc8ff3b5521d109cc81defeb0e560f963334b3033a1f314e7fc8e5b1cd0fc96",
+      "lines": 52,
+      "longestLine": 100,
       "parseErrors": 0,
       "declarations": [],
       "reviewKind": "static_structure_scan",
@@ -17893,9 +14619,9 @@
       "repo": "supabase",
       "file": "supabase/functions/user-media-mutate/shared.ts",
       "module": "profile",
-      "sha256": "0800921db6d68e2bcc32f04015f715c8bcc3486c1d6ce024f0c706542f2f595b",
-      "lines": 166,
-      "longestLine": 77,
+      "sha256": "906bca94030dcb78fb7cb6e11105f19547fd167066ad6bc027320d7bfde247d9",
+      "lines": 183,
+      "longestLine": 101,
       "parseErrors": 0,
       "declarations": [
         "jsonResponse",
@@ -18081,11 +14807,23 @@
     },
     {
       "repo": "supabase",
+      "file": "templates/auth/confirmation.html",
+      "module": "auth",
+      "sha256": "ce9881efbbf1705df0f7e3fb35deff16b011b58d82b64d116bf0b594e061bd91",
+      "lines": 9,
+      "longestLine": 95,
+      "parseErrors": 0,
+      "declarations": [],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "supabase",
       "file": "templates/auth/recovery.html",
       "module": "auth",
-      "sha256": "11dcdc10cd20a16ea08f3565b88c84d60b48ee3ef3fd8578a1b155745c1daec3",
-      "lines": 13,
-      "longestLine": 127,
+      "sha256": "d857a5f8969667efa12c374bf68aa5d5a0b4e09894e82adc983dcf22495e4222",
+      "lines": 9,
+      "longestLine": 95,
       "parseErrors": 0,
       "declarations": [],
       "reviewKind": "static_structure_scan",

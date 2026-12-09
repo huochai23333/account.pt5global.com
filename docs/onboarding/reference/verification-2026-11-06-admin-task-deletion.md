@@ -38,7 +38,7 @@ Web 完整日志位于 `output/test-runs/`。
 | `use-admin-task-create-dialog.ts` | 236 | 217 | 创建表单、上传及补偿反馈 |
 | `use-admin-task-delete-action.ts` | 78 | 81 | 删除确认、防重复与反馈 |
 
-Web README、操作契约与后端数据库指南已更新。[旅游任务数据流](../explanation/tourism-task-flow.md)
+Web README、操作契约与后端数据库指南已更新。[旅游任务数据流](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/explanation/tourism-task-flow.md)
 
 ## 待联合验收
 

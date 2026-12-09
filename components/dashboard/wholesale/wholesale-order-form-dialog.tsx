@@ -6,7 +6,7 @@ import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { DashboardFilterField } from "@/components/dashboard/dashboard-section-panel";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
-import { buildOrderCurrencyOptions } from "@/components/dashboard/admin-orders/admin-orders-utils";
+import { buildOrderCurrencyOptions } from "./wholesale-order-currency";
 import type { ExchangeRateRow } from "@/lib/exchange-rates";
 import type { WholesaleCustomer, WholesaleProfile } from "@/lib/wholesale";
 import {

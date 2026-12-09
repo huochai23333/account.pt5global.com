@@ -59,13 +59,13 @@ Auth 验证身份，数据库验证岗位和状态；用户可编辑的 metadata
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/(auth)/forgot-password/page.tsx](../../../app/%28auth%29/forgot-password/page.tsx) | 已审保留：找回与恢复入口调度；恢复页面组装 |
+| [app/(auth)/forgot-password/page.tsx](../../../app/%28auth%29/forgot-password/page.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [app/(auth)/layout.tsx](../../../app/%28auth%29/layout.tsx) | 已审保留：公开认证区样式边界 |
 | [app/(auth)/login/page.tsx](../../../app/%28auth%29/login/page.tsx) | 已审保留：登录页文案与表单组装 |
 | [app/(auth)/page.tsx](../../../app/%28auth%29/page.tsx) | 已审保留：当前首页登录组装 |
-| [app/(auth)/register/page.tsx](../../../app/%28auth%29/register/page.tsx) | 已审保留：注册页组装；邀请码参数规范化 |
+| [app/(auth)/register/page.tsx](../../../app/%28auth%29/register/page.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [app/(auth)/template.tsx](../../../app/%28auth%29/template.tsx) | 已审保留：认证区动效边界 |
-| [app/auth/confirm/route.ts](../../../app/auth/confirm/route.ts) | 已审保留：邮件 OTP 确认调度；恢复会话证明与安全跳转 |
+| [app/auth/confirm/route.ts](../../../app/auth/confirm/route.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [app/auth/sign-out/confirm/page.tsx](../../../app/auth/sign-out/confirm/page.tsx) | 已审保留：退出确认页面 |
 | [app/auth/sign-out/route.ts](../../../app/auth/sign-out/route.ts) | 已审保留：主动退出 Cookie 清理；站内跳转规范化 |
 | [components/auth/auth-error-messages.ts](../../../components/auth/auth-error-messages.ts) | 已审拆分：认证错误规范化；认证失败分类 |
@@ -79,15 +79,15 @@ Auth 验证身份，数据库验证岗位和状态；用户可编辑的 metadata
 | [components/auth/auth-shell-types.ts](../../../components/auth/auth-shell-types.ts) | 已审保留：定义 AuthShellMode、AuthNoteContent 等6项同模块类型合同 |
 | [components/auth/auth-shell.tsx](../../../components/auth/auth-shell.tsx) | 已审保留：认证公共外壳组装 |
 | [components/auth/auth-supplemental-note.tsx](../../../components/auth/auth-supplemental-note.tsx) | 已审保留：手机和平板补充说明展示 |
-| [components/auth/forgot-password-form.tsx](../../../components/auth/forgot-password-form.tsx) | 已审保留：找回/改密步骤展示 |
+| [components/auth/forgot-password-form.tsx](../../../components/auth/forgot-password-form.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/auth/login-announcement-card.tsx](../../../components/auth/login-announcement-card.tsx) | 已审保留：公开登录公告展示 |
 | [components/auth/login-announcement-panel.tsx](../../../components/auth/login-announcement-panel.tsx) | 已审保留：登录公开公告首屏读取与组装 |
 | [components/auth/login-feedback.ts](../../../components/auth/login-feedback.ts) | 已审保留：登录恢复状态到消息键映射 |
-| [components/auth/login-form.tsx](../../../components/auth/login-form.tsx) | 已审保留：登录字段与恢复反馈展示 |
+| [components/auth/login-form.tsx](../../../components/auth/login-form.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/auth/register-flow.ts](../../../components/auth/register-flow.ts) | 已审保留：已启用业务的注册步骤规则 |
 | [components/auth/register-form-types.ts](../../../components/auth/register-form-types.ts) | 已审保留：定义 SignupBusiness、SignupInviteContext 等3项同模块类型合同 |
 | [components/auth/register-form-validation.ts](../../../components/auth/register-form-validation.ts) | 已审保留：邀请码查询及结果规范化；注册错误消息映射；重复邮箱响应识别 |
-| [components/auth/register-form.tsx](../../../components/auth/register-form.tsx) | 已审保留：注册步骤组装与切换动效 |
+| [components/auth/register-form.tsx](../../../components/auth/register-form.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/auth/register-phone-field.tsx](../../../components/auth/register-phone-field.tsx) | 已审保留：国家选项与电话输入展示 |
 | [components/auth/register-phone-utils.ts](../../../components/auth/register-phone-utils.ts) | 已审保留：双语国家选项与默认地区；国际电话号码规范化 |
 | [components/auth/register-step-actions.tsx](../../../components/auth/register-step-actions.tsx) | 已审保留：注册前后步与提交按钮展示 |
@@ -96,10 +96,10 @@ Auth 验证身份，数据库验证岗位和状态；用户可编辑的 metadata
 | [components/auth/register-step-password.tsx](../../../components/auth/register-step-password.tsx) | 已审保留：密码与条款确认步骤展示 |
 | [components/auth/register-step-profile.tsx](../../../components/auth/register-step-profile.tsx) | 已审保留：注册资料输入步骤展示 |
 | [components/auth/register-wizard-progress.tsx](../../../components/auth/register-wizard-progress.tsx) | 已审保留：实际注册步骤的进度展示 |
-| [components/auth/use-forgot-password-view-model.ts](../../../components/auth/use-forgot-password-view-model.ts) | 已审拆分：恢复会话与表单状态；发信与改密协调；页面反馈映射 |
-| [components/auth/use-login-form-view-model.ts](../../../components/auth/use-login-form-view-model.ts) | 已审保留：登录输入与切换提示状态；表单反馈与提交调度 |
+| [components/auth/use-forgot-password-view-model.ts](../../../components/auth/use-forgot-password-view-model.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [components/auth/use-login-form-view-model.ts](../../../components/auth/use-login-form-view-model.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [components/auth/use-login-recovery.ts](../../../components/auth/use-login-recovery.ts) | 已审保留：登录恢复器 React 生命周期；Auth/网络事件与导航接合 |
-| [components/auth/use-register-wizard.ts](../../../components/auth/use-register-wizard.ts) | 已审保留：注册输入与步骤状态；邀请码和资料校验调度；Auth 注册提交协调 |
+| [components/auth/use-register-wizard.ts](../../../components/auth/use-register-wizard.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/auth-access-token.ts](../../../lib/auth-access-token.ts) | 已审保留：浏览器令牌载荷解码 |
 | [lib/auth-claims.ts](../../../lib/auth-claims.ts) | 已审保留：认证声明字段提取 |
 | [lib/auth-failure.ts](../../../lib/auth-failure.ts) | 已审保留：认证故障分类与重试判定 |
@@ -120,7 +120,7 @@ Auth 验证身份，数据库验证岗位和状态；用户可编辑的 metadata
 | [lib/password-recovery-session.ts](../../../lib/password-recovery-session.ts) | 已审保留：恢复会话状态核验；绑定 session_id 的恢复证明 |
 | [lib/server-auth.ts](../../../lib/server-auth.ts) | 已审保留：服务端身份上下文复用；已登录入口调度；工作区角色/业务准入 |
 | [lib/supabase-admin-server.ts](../../../lib/supabase-admin-server.ts) | 已审保留：服务端管理员客户端工厂 |
-| [lib/supabase-proxy.ts](../../../lib/supabase-proxy.ts) | 已审保留：请求 Cookie 会话同步；认证入口的严格跳转调度 |
+| [lib/supabase-proxy.ts](../../../lib/supabase-proxy.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/supabase-server.ts](../../../lib/supabase-server.ts) | 已审保留：请求内服务端 Supabase 客户端工厂 |
 | [lib/supabase.ts](../../../lib/supabase.ts) | 已审保留：公开 Supabase 连接配置；浏览器单例工厂与传输注册 |
 | [lib/use-supabase-auth-sync.ts](../../../lib/use-supabase-auth-sync.ts) | 已审保留：Auth 订阅与回调生命周期；可见性等待与卸载取消 |
@@ -130,4 +130,5 @@ Auth 验证身份，数据库验证岗位和状态；用户可编辑的 metadata
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [templates/auth/recovery.html](../../../../PT5-dropshipping-supabase/templates/auth/recovery.html) | 已审拆分：本机恢复邮件正文和确认链接 |
+| [templates/auth/confirmation.html](../../../../PT5-dropshipping-supabase/templates/auth/confirmation.html) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [templates/auth/recovery.html](../../../../PT5-dropshipping-supabase/templates/auth/recovery.html) | 待重新审查：摘要或审查内容已失效。 |

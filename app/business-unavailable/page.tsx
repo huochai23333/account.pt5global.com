@@ -21,19 +21,12 @@ export const metadata: Metadata = {
   title: "业务暂停服务",
 };
 
-type BusinessUnavailablePageProps = {
-  searchParams: Promise<{ business?: string }>;
-};
-
 /**
  * 停用说明页位于工作台布局之外，因此不会加载侧栏、业务查询或 AI 助手。
  * 账号会话仍然保留，用户可以主动退出或通过帮助邮箱咨询。
  */
-export default async function BusinessUnavailablePage({
-  searchParams,
-}: BusinessUnavailablePageProps) {
-  const [{ business }, { role, status, userId }, localeValue] = await Promise.all([
-    searchParams,
+export default async function BusinessUnavailablePage() {
+  const [{ role, status, userId }, localeValue] = await Promise.all([
     getServerAuthContext(),
     getLocale(),
   ]);
@@ -43,8 +36,7 @@ export default async function BusinessUnavailablePage({
   }
 
   const locale = normalizeLocale(localeValue);
-  const isTourismAddress = business === "tourism";
-  const copy = getUnavailableCopy(locale, isTourismAddress);
+  const copy = getUnavailableCopy(locale);
   const documentText = await getTranslations("Documents");
 
   return (
@@ -126,32 +118,26 @@ export default async function BusinessUnavailablePage({
   );
 }
 
-function getUnavailableCopy(locale: string, isTourismAddress: boolean) {
+function getUnavailableCopy(locale: string) {
   if (locale === "en") {
     return {
       badge: "Service notice",
-      description: isTourismAddress
-        ? `Travel services are currently paused. Your previous records are kept safely. Contact ${companyConfig.supportEmail} if you need help.`
-        : `Your account does not currently have an available business workspace. Contact ${companyConfig.supportEmail} if you need help.`,
+      description: `Your account does not currently have an available business workspace. Contact ${companyConfig.supportEmail} if you need help.`,
       help: "Email support",
       emailReminders: "Mail workspace",
       companyTemplates: "Company templates",
       signOut: "Sign out",
-      title: isTourismAddress
-        ? "Travel services are temporarily unavailable"
-        : "No service is currently available for this account",
+      title: "No service is currently available for this account",
     };
   }
 
   return {
     badge: "服务说明",
-    description: isTourismAddress
-      ? `旅游业务目前暂停服务，你之前的记录会继续妥善保留。如需帮助，请联系 ${companyConfig.supportEmail}。`
-      : `这个账号目前没有可进入的业务工作区。如需帮助，请联系 ${companyConfig.supportEmail}。`,
+    description: `这个账号目前没有可进入的业务工作区。如需帮助，请联系 ${companyConfig.supportEmail}。`,
     help: "联系帮助邮箱",
     emailReminders: "邮件工作台",
     companyTemplates: "公司模板",
     signOut: "退出登录",
-    title: isTourismAddress ? "旅游业务暂时停止服务" : "当前没有可使用的业务",
+    title: "当前没有可使用的业务",
   };
 }

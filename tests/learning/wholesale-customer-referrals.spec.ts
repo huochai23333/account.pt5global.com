@@ -15,11 +15,6 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
     // 公告的阅读记录归属本次账号，不能修改共享公告以通过测试。
-    if (locale === "en") {
-      await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
-        await page.keyboard.press("Escape");
-      });
-    }
     const pair = `referrer_customer_id='${parentId}' and referred_customer_id='${childId}'`;
     const readRelationship = () => JSON.parse(executeLearningSql(
       `select coalesce(json_agg(t),'[]') from (select id,referrer_customer_id,referred_customer_id,created_by_user_id,created_at

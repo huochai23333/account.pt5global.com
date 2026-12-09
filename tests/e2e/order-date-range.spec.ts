@@ -7,8 +7,6 @@ import {
   isOrderDateValue,
   normalizeOrderDateRange,
 } from "../../lib/order-date-range";
-// 这里只验证筛选值规范化，直接使用纯函数，避免加载服务端查询和权限读取模块。
-import { normalizeAdminOrdersFilters } from "../../lib/admin-orders-page-filters";
 
 const originalDate = Date;
 const frozenTimestamp = originalDate.parse("2026-01-01T00:30:00+08:00");
@@ -81,30 +79,5 @@ test.describe("shared order date ranges", () => {
     expect(isOrderDateValue("2026-02-29")).toBe(false);
     expect(isOrderDateValue("2028-02-29")).toBe(true);
     expect(isOrderDateValue("2026-1-01")).toBe(false);
-  });
-});
-
-test.describe("admin order filter normalization", () => {
-  test("restores mandatory dates and rejects an empty exact search", () => {
-    const normalized = normalizeAdminOrdersFilters({
-      createdFromDate: "",
-      createdToDate: "not-a-date",
-      orderNumber: "",
-      searchMode: "exact_all_time",
-    });
-
-    expect(normalized.createdFromDate).toBe("2025-12-03");
-    expect(normalized.createdToDate).toBe("2026-01-01");
-    expect(normalized.searchMode).toBe("date_range");
-  });
-
-  test("keeps an explicit exact order-number search", () => {
-    const normalized = normalizeAdminOrdersFilters({
-      orderNumber: " TOUR-2025-0001 ",
-      searchMode: "exact_all_time",
-    });
-
-    expect(normalized.orderNumber).toBe("TOUR-2025-0001");
-    expect(normalized.searchMode).toBe("exact_all_time");
   });
 });

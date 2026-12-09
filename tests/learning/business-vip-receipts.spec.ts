@@ -16,12 +16,6 @@ for (const [locale, width, role, routeSegment] of [
       page.on("pageerror", (error) => errors.push(error.message));
       await page.setViewportSize({ width, height: 900 });
       await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
-      if (locale === "en") {
-        // 只关闭本次账号的本地公告提示。
-        await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
-          await page.keyboard.press("Escape");
-        });
-      }
       const read = () => JSON.parse(executeLearningSql(`
         select json_build_object(
           'membership',(select row_to_json(m) from (
@@ -175,8 +169,8 @@ test.describe("批发 VIP 的权限边界", () => {
       expect(denied.status()).toBe(403);
       expect(await denied.json()).toEqual({ error: "forbidden" });
       const disabled = await page.request.post("/api/business-vip", { data: { ...payload, business: "tourism" } });
-      expect(disabled.status()).toBe(503);
-      expect(await disabled.json()).toEqual({ error: "businessUnavailable" });
+      expect(disabled.status()).toBe(400);
+      expect(await disabled.json()).toEqual({ error: "invalidInput" });
       expect(executeLearningSql(`select
         (select count(*) from public.wholesale_vip_memberships where customer_id='${id}')
         + (select count(*) from public.wholesale_vip_recharges where customer_id='${id}');`)).toBe("0");

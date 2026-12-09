@@ -161,9 +161,8 @@ async function getVisibleHomeBusinessBoards(
     getCurrentSalesmanBusinessBoards(supabase),
     getCurrentWorkspaceBusinessAccess(supabase),
   ]);
-  const requiredBusiness = getWorkspaceBusinessForReferralBoard(roleBoard);
 
-  if (!workspaceBusinessAccessIncludes(workspaceAccess, requiredBusiness)) {
+  if (!workspaceBusinessAccessIncludes(workspaceAccess, roleBoard)) {
     return [];
   }
 
@@ -177,15 +176,5 @@ function getFixedSalesStaffBusinessBoard(
     return "wholesale";
   }
 
-  if (role === "promoter") {
-    return "tourism";
-  }
-
   return null;
-}
-
-function getWorkspaceBusinessForReferralBoard(
-  board: SalesmanBusinessBoard,
-): WorkspaceBusinessKey {
-  return board === "wholesale" ? "wholesale" : "tourism";
 }

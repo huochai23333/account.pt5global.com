@@ -2,10 +2,9 @@ import { companyConfig } from "./company-config";
 import type { CommissionRuleCode } from "./commission-settings";
 import type { WorkspaceRouteSegment } from "./workspace-route-segments";
 import type { WorkspaceSectionKey } from "./workspace-sections";
-import { tourismWorkspaceBusinessModule } from "./workspace-tourism-module";
 import { wholesaleWorkspaceBusinessModule } from "./workspace-wholesale-module";
 
-export const registeredWorkspaceBusinessKeys = ["tourism", "wholesale"] as const;
+export const registeredWorkspaceBusinessKeys = ["wholesale"] as const;
 
 export type WorkspaceBusinessKey =
   (typeof registeredWorkspaceBusinessKeys)[number];
@@ -113,15 +112,12 @@ export type WorkspaceNavGroup = {
   navItems: readonly WorkspaceNavItem[];
 };
 
-export type WorkspaceBusinessPageEntry = "tourism" | "wholesale";
+export type WorkspaceBusinessPageEntry = WorkspaceBusinessKey;
 
-export type WorkspaceBusinessSettingsSection =
-  | { kind: "tourismServiceFees" }
-  | { kind: "tourismServiceOrders" }
-  | {
-      kind: "commissionRules";
-      ruleCodes: readonly CommissionRuleCode[];
-    };
+export type WorkspaceBusinessSettingsSection = {
+  kind: "commissionRules";
+  ruleCodes: readonly CommissionRuleCode[];
+};
 
 export type WorkspaceBusinessSettingsModule = {
   business: WorkspaceBusinessKey;
@@ -150,7 +146,6 @@ export type WorkspaceBusinessModule = {
 };
 
 const allWorkspaceBusinessModules: readonly WorkspaceBusinessModule[] = [
-  tourismWorkspaceBusinessModule,
   wholesaleWorkspaceBusinessModule,
 ];
 

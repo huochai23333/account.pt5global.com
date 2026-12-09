@@ -66,7 +66,7 @@
 | [components/dashboard/dashboard-section-header.tsx](../../../components/dashboard/dashboard-section-header.tsx) | 已审保留：两种页面标题；概览指标呈现 |
 | [components/dashboard/dashboard-section-panel.tsx](../../../components/dashboard/dashboard-section-panel.tsx) | 已审保留：共享表面；列表与表格框架；筛选控件布局 |
 | [components/dashboard/dashboard-segmented-tabs.tsx](../../../components/dashboard/dashboard-segmented-tabs.tsx) | 已审保留：分段选择；选中及等待反馈 |
-| [components/dashboard/wholesale/wholesale-ui.tsx](../../../components/dashboard/wholesale/wholesale-ui.tsx) | 已审保留：组装批发页头、摘要和空态；提供可滚动表格及固定表头；适配表单字段和提交按钮 |
+| [components/dashboard/wholesale/wholesale-ui.tsx](../../../components/dashboard/wholesale/wholesale-ui.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/motion/motion-primitives.tsx](../../../components/motion/motion-primitives.tsx) | 已审保留：内容切换动效；列表进出动效；展开与等待占位 |
 | [components/motion/motion-system-provider.tsx](../../../components/motion/motion-system-provider.tsx) | 已审保留：Motion 全局配置 |
 | [components/motion/page-reveal.tsx](../../../components/motion/page-reveal.tsx) | 已审保留：页面初次显示；浏览器滚动归位 |

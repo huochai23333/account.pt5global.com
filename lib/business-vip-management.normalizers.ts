@@ -9,22 +9,6 @@ import type {
   BusinessVipStatus,
 } from "./business-vip-management.types";
 
-export type TourismVipRpcRow = {
-  customer_user_id?: unknown;
-  customer_name?: unknown;
-  customer_email?: unknown;
-  customer_phone?: unknown;
-  customer_city?: unknown;
-  membership_status?: unknown;
-  started_at?: unknown;
-  expires_at?: unknown;
-  latest_paid_order_number?: unknown;
-  latest_paid_order_completed_at?: unknown;
-  requests?: unknown;
-  recharge_orders?: unknown;
-  adjustments?: unknown;
-};
-
 export type WholesaleVipRpcRow = {
   customer_id?: unknown;
   unique_name?: unknown;
@@ -41,37 +25,6 @@ export type WholesaleVipRpcRow = {
 };
 
 // RPC payloads are normalized at the boundary so components never receive partial rows.
-export function normalizeTourismVipRow(row: TourismVipRpcRow): BusinessVipRow[] {
-  const targetId = normalizeString(row.customer_user_id);
-
-  if (!targetId) {
-    return [];
-  }
-
-  const name = normalizeString(row.customer_name);
-  const email = normalizeString(row.customer_email);
-  const phone = normalizeString(row.customer_phone);
-  const city = normalizeString(row.customer_city);
-  const orderNumber = normalizeString(row.latest_paid_order_number);
-
-  return [
-    {
-      adjustments: normalizeAdjustments(row.adjustments),
-      business: "tourism",
-      contactLabel: phone ?? email,
-      customerLabel: name ?? email ?? phone ?? "未命名客户",
-      expiresAt: normalizeString(row.expires_at),
-      latestPaidAt: normalizeString(row.latest_paid_order_completed_at),
-      requests: normalizeRequests(row.requests),
-      rechargeRecords: normalizeRechargeRecords(row.recharge_orders, orderNumber),
-      secondaryLabel: city,
-      startedAt: normalizeString(row.started_at),
-      status: normalizeVipStatus(row.membership_status),
-      targetId,
-    },
-  ];
-}
-
 export function normalizeWholesaleVipRow(row: WholesaleVipRpcRow): BusinessVipRow[] {
   const targetId = normalizeString(row.customer_id);
 

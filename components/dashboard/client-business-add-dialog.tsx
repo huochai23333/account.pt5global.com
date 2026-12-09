@@ -17,7 +17,7 @@ import {
 import { FeedbackNotice } from "@/components/ui/feedback-notice";
 
 type ClientBusinessAddDialogProps = {
-  business: "tourism" | "wholesale";
+  business: "wholesale";
   candidates: ClientBusinessCandidate[];
   error: string | null;
   onAdd: (userId: string, onError: (message: string) => void) => Promise<boolean>;

@@ -47,9 +47,6 @@ export function PersonalCenterSection({
       </div>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <span className="inline-flex rounded-full bg-surface-inset px-3 py-1 text-xs font-semibold text-status-success">
-            {account.membershipLabel}
-          </span>
           <h2 className="mt-4 break-words text-4xl font-bold tracking-tight text-content-strong">
             {account.displayName}
           </h2>

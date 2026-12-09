@@ -4,7 +4,7 @@
 
 后台清理与来源导出的实际接线、资料库重试遗漏修复及验证边界见[后台入口验证](docs/onboarding/reference/verification-2026-11-11-cleanup-workers.md)。资料库清理使用固定任务清单续办原目标；数据库迁移和Edge代码需在同一本地项目配套使用，主项目计划任务继续暂停。
 
-PT5 工作台的网页、交互与服务端接口。基于 Next.js 16.4.6、React 19、TypeScript、Tailwind CSS 4、Supabase 与 next-intl。当前业务启用范围由公司配置与数据库权限决定。
+PT5 工作台的网页、交互与服务端接口。基于 Next.js 16.4.6、React 19、TypeScript、Tailwind CSS 4、Supabase 与 next-intl。工作台提供批发业务，账号可见范围由数据库权限决定。旧旅游地址返回找不到页面；没有可用业务的账号仍可登录。
 
 个人中心保存资料时，中文名和英文名均为必填。管理员可直接保存，其他用户提交后由管理员审核，两项姓名一起生效。注册仍使用用户名。
 
@@ -151,12 +151,7 @@ npm run build
 
 认证维护可从[会话读取链路](docs/onboarding/explanation/auth-read-paths.md)查找浏览器缓存、服务端权限和登录恢复。会话迟到结果用例随 `npm run test:learning` 执行。
 
-普通订单与批发订单走不同入口。旅游的停用守卫、普通订单保留源码和独立验证入口见[普通订单与停用边界](docs/onboarding/explanation/tourism-orders-flow.md)。
 
-保留的旅游团队、人员和客户查询见[旅游团队与人员目录](docs/onboarding/explanation/tourism-collaboration-flow.md)。
-旅游任务看板的筛选、类型维护、改派、领取、提审、审核与附件清理见[旅游任务数据流](docs/onboarding/explanation/tourism-task-flow.md)。
-历史订单与任务佣金的回执、原表读回和本地权限见[历史佣金怎么结算](docs/onboarding/explanation/tourism-task-flow.md#历史佣金怎么结算)。
-维护历史看板时，可按[字段、筛选与团队标签](docs/onboarding/explanation/tourism-task-flow.md#修改历史看板的字段筛选或团队标签)定位数据和展示代码。
 
 后台任务的运行编号、终态与 Storage 凭证见[操作凭证与运行账本](docs/onboarding/explanation/operation-run-flow.md)。
 

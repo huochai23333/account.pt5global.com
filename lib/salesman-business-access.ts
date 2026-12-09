@@ -6,13 +6,12 @@ import {
   isEnabledWorkspaceBusinessKey,
 } from "./workspace-config";
 
-export type SalesmanBusinessBoard = "tourism" | "wholesale";
+export type SalesmanBusinessBoard = "wholesale";
 
 export const SALESMAN_BUSINESS_BOARD_OPTIONS =
   enabledWorkspaceBusinessKeys satisfies readonly SalesmanBusinessBoard[];
 
 export const SALESMAN_BUSINESS_ORDER_CATEGORIES = {
-  tourism: ["purchase", "service"],
   wholesale: [],
 } as const satisfies Record<SalesmanBusinessBoard, readonly string[]>;
 

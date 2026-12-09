@@ -274,6 +274,10 @@
 | [supabase/migrations/20261106080447_private_new_function_defaults.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261106080447_private_new_function_defaults.sql) | 已审拆分：修正迁移角色的全局函数默认授权；要求公开业务函数显式声明调用者 |
 | [supabase/migrations/20261109183522_fix_sales_lead_shanghai_daily_quota_dst.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261109183522_fix_sales_lead_shanghai_daily_quota_dst.sql) | 已审拆分：负责人每日额度窗口修复 |
 | [supabase/migrations/20261111120138_document_cleanup_retry_targets.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261111120138_document_cleanup_retry_targets.sql) | 已审保留：定义内部固定清单与服务端访问边界；首次领取与同一运行重试；核对已完成与未完成目标凭证 |
+| [supabase/migrations/20261207080000_profile_bilingual_names.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261207080000_profile_bilingual_names.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261209080000_remove_legacy_tourism.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080000_remove_legacy_tourism.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261209080100_remove_legacy_tourism_permissions.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080100_remove_legacy_tourism_permissions.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261209080200_remove_detached_tourism_triggers.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080200_remove_detached_tourism_triggers.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/rollbacks/logistics-page-date-range.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-page-date-range.sql) | 已审保留：规范化筛选并按当前权限读取；计算完整范围汇总及稳定编号分页；移除日期优化专属索引 |
 | [supabase/rollbacks/logistics-sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync.sql) | 已审保留：维护窗口停工检查及事务锁；回写观测并停止旧接口不能续办的队列；按包含文件恢复函数及显式授权 |
 | [supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql) | 已审保留：检查旧同步模式；原子领取或接管15分钟租约；返回令牌及三路游标 |

@@ -55,13 +55,6 @@ export function BusinessVipStatusBlock({
           value: formatBusinessVipDate(row.expiresAt, locale, fallback),
         })}
       </p>
-      {row.business === "tourism" ? (
-        <p className="text-xs leading-5 text-content-subtle">
-          {t("status.latestPaidAt", {
-            value: formatBusinessVipDate(row.latestPaidAt, locale, fallback),
-          })}
-        </p>
-      ) : null}
     </div>
   );
 }

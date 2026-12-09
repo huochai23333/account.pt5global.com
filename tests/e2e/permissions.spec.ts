@@ -38,7 +38,7 @@ test.describe("workspace permission regression", () => {
     await page.goto("/admin/tourism/reviews");
 
     await expect(
-      page.getByRole("heading", { name: "旅游业务暂时停止服务" }),
+      page.getByRole("heading", { name: "你访问的页面不存在" }),
     ).toBeVisible();
     await expect(page).not.toHaveURL(/\/admin\/reviews(?:[?#].*)?$/);
   });
@@ -48,7 +48,7 @@ test.describe("workspace permission regression", () => {
 
     await page.goto("/admin/tourism/records");
 
-    await expectForbiddenPage(page);
+    await expect(page.getByRole("heading", { name: "你访问的页面不存在" })).toBeVisible();
   });
 
   test("salesman cannot open tourism business by default", async ({ page }) => {
@@ -57,7 +57,7 @@ test.describe("workspace permission regression", () => {
     await page.goto("/salesman/tourism/orders");
 
     await expect(
-      page.getByRole("heading", { name: "旅游业务暂时停止服务" }),
+      page.getByRole("heading", { name: "你访问的页面不存在" }),
     ).toBeVisible();
   });
 
@@ -101,7 +101,7 @@ test.describe("workspace permission regression", () => {
     await page.goto("/finance/tourism/commission");
 
     await expect(
-      page.getByRole("heading", { name: "旅游业务暂时停止服务" }),
+      page.getByRole("heading", { name: "你访问的页面不存在" }),
     ).toBeVisible();
   });
 
@@ -110,7 +110,7 @@ test.describe("workspace permission regression", () => {
 
     await page.goto("/salesman/tourism/tasks");
 
-    await expectForbiddenPage(page);
+    await expect(page.getByRole("heading", { name: "你访问的页面不存在" })).toBeVisible();
   });
 
   test("salesman cannot open company expenses", async ({ page }) => {

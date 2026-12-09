@@ -12,7 +12,7 @@ import type { BusinessSettingsPageData } from "@/lib/business-settings";
 import { getWorkspaceBusinessSettingsModule } from "@/lib/workspace-business-modules";
 
 import { BusinessSettingsPanel } from "./business-settings-panel";
-import { useBusinessSettingsViewModel } from "./use-business-settings-view-model";
+import { useState } from "react";
 
 export function BusinessSettingsClient({
   initialData,
@@ -23,7 +23,7 @@ export function BusinessSettingsClient({
   const settingsModule = getWorkspaceBusinessSettingsModule(
     initialData.business,
   );
-  const viewModel = useBusinessSettingsViewModel(initialData);
+  const [businessParameterSettings, setBusinessParameterSettings] = useState(initialData.businessParameterSettings);
 
   return (
     <DashboardPageShell
@@ -55,16 +55,9 @@ export function BusinessSettingsClient({
       ) : (
         <BusinessSettingsPanel
           canManageCommissionSettings={initialData.canManageCommissionSettings}
-          businessParameterSettings={viewModel.businessParameterSettings}
-          onBusinessParameterRowsChange={viewModel.setBusinessParameterSettings}
-          onOrderDiscountRowsChange={viewModel.setOrderDiscountOptions}
-          onServiceFeeRowsChange={viewModel.setServiceFeeTypeOptions}
-          onServiceOrderPriceRowsChange={viewModel.setServiceOrderPriceOptions}
-          orderDiscountOptions={viewModel.orderDiscountOptions}
+          businessParameterSettings={businessParameterSettings}
+          onBusinessParameterRowsChange={setBusinessParameterSettings}
           settingsModule={settingsModule}
-          serviceFeeTypeOptions={viewModel.serviceFeeTypeOptions}
-          serviceOrderPriceOptions={viewModel.serviceOrderPriceOptions}
-          serviceOrderTypeOptions={initialData.serviceOrderTypeOptions}
         />
       )}
     </DashboardPageShell>

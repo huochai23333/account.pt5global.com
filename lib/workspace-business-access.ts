@@ -66,24 +66,9 @@ export function workspaceBusinessAccessIncludes(
 export function getDefaultWorkspaceBusinessAccessForRole(
   role: string | null | undefined,
 ): EnabledWorkspaceBusinessKey[] {
-  const registeredDefaults: WorkspaceBusinessKey[] = (() => {
-    switch (role) {
-    case "administrator":
-      return ["tourism", "wholesale"];
-    case "finance":
-      // 财务按业务员同类权限进入批发业务，不再展示旅游业务。
-      return ["wholesale"];
-    case "salesman":
-      return ["wholesale"];
-    case "promoter":
-      return ["tourism"];
-    default:
-      return ["tourism"];
-    }
-  })();
-
-  // 本地回退和数据库结果使用同一套交集规则，停用业务不会因角色默认值重新出现。
-  return uniqueWorkspaceBusinessAccess(registeredDefaults);
+  return role === "administrator" || role === "finance" || role === "salesman"
+    ? ["wholesale"]
+    : [];
 }
 
 // 布局和业务页只在同一次渲染内共享查询；客户端 React cache 不会持久缓存权限。

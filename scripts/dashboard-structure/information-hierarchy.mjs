@@ -4,19 +4,8 @@
  */
 const SINGLE_CONTENT_LIST_FILES = new Set([
   "components/dashboard/admin-operation-records/admin-operation-records-sections.tsx",
-  "components/dashboard/admin-tasks/admin-task-media-library-section.tsx",
-  "components/dashboard/admin-tasks/admin-task-review-section.tsx",
-  "components/dashboard/admin-tasks/admin-tasks-sections.tsx",
-  "components/dashboard/commission/admin-task-commission-section.tsx",
-  "components/dashboard/commission/salesman-commission-records-section.tsx",
-  "components/dashboard/commission/salesman-task-commission-section.tsx",
   "components/dashboard/company-expenses/company-expenses-list.tsx",
   "components/dashboard/operator-reimbursements/operator-reimbursements-list.tsx",
-  "components/dashboard/referrals/referrals-tree-view.tsx",
-  "components/dashboard/salesman-people/salesman-people-sections.tsx",
-  "components/dashboard/salesman-tasks/salesman-tasks-client.tsx",
-  "components/dashboard/tourism-people/tourism-customers-client.tsx",
-  "components/dashboard/tourism-people/tourism-people-client.tsx",
   "components/dashboard/wholesale/wholesale-commission-section.tsx",
   "components/dashboard/wholesale/wholesale-people-tabs.tsx",
   "components/dashboard/wholesale/wholesale-referral-commission-section.tsx",
@@ -77,7 +66,6 @@ export function collectInformationHierarchyViolations({
       /\btitle=/.test(element.attributesText) &&
       (SINGLE_CONTENT_LIST_FILES.has(relativePath) ||
         (relativePath ===
-          "components/dashboard/business-vip/business-vip-sections.tsx" &&
           /\btitle\s*=\s*\{\s*t\(["']directory\.title["']\)\s*\}/.test(
             element.attributesText,
           )));

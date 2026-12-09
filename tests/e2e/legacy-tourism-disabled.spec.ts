@@ -49,17 +49,14 @@ test.describe("legacy tourism business shutdown", () => {
     await expect(page).toHaveURL(/\/login(?:[?#].*)?$/);
   });
 
-  test("known tourism routes show the notice while unknown businesses remain 404", async ({
+  test("removed and unknown business routes show the missing page", async ({
     page,
   }) => {
     await loginAs(page, "administrator");
-    await page.goto("/admin/tourism/orders");
+    expect((await page.goto("/admin/tourism/orders"))?.status()).toBe(404);
 
-    await expect(page).toHaveURL(
-      /\/business-unavailable\?business=tourism$/,
-    );
     await expect(
-      page.getByRole("heading", { name: "旅游业务暂时停止服务" }),
+      page.getByRole("heading", { name: "你访问的页面不存在" }),
     ).toBeVisible();
     await expect(page.locator("aside")).toHaveCount(0);
     await expect(page.getByTestId("ai-assistant-launcher")).toHaveCount(0);
@@ -116,7 +113,7 @@ test.describe("legacy tourism business shutdown", () => {
     await expectNoDocumentHorizontalOverflow(page);
   });
 
-  test("forged tourism API request returns the stable unavailable result", async ({
+  test("removed business is an invalid VIP input", async ({
     request,
   }) => {
     const response = await request.post("/api/business-vip", {
@@ -127,9 +124,9 @@ test.describe("legacy tourism business shutdown", () => {
       },
     });
 
-    expect(response.status()).toBe(503);
+    expect(response.status()).toBe(400);
     await expect(response.json()).resolves.toEqual({
-      error: "businessUnavailable",
+      error: "invalidInput",
     });
   });
 

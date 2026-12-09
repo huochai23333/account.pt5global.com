@@ -36,6 +36,6 @@ Web 完整日志位于 `output/test-runs/`。
 | `admin-task-list-filters.ts` | 0 | 42 | 任务状态、角色和文字匹配 |
 | `tourism-section-page.tsx` | 283 | 279 | 根据工作台角色调度旅游栏目 |
 
-Web README 和维护指南更新了筛选入口。[旅游任务数据流](../explanation/tourism-task-flow.md)
+Web README 和维护指南更新了筛选入口。[旅游任务数据流](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/explanation/tourism-task-flow.md)
 
 旅游启用后的真实页面组合筛选、快速翻页、前进后退及刷新仍待隔离验收。当前浏览器验证旅游停用入口。

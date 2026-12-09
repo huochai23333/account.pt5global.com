@@ -58,5 +58,5 @@
 | [lib/ai-assistant/assistant-event-stream.ts](../../../lib/ai-assistant/assistant-event-stream.ts) | 已审保留：客户端流事件与终态校验 |
 | [lib/ai-assistant/assistant-prompt.ts](../../../lib/ai-assistant/assistant-prompt.ts) | 已审保留：组织模型消息与系统提示 |
 | [lib/ai-assistant/assistant-types.ts](../../../lib/ai-assistant/assistant-types.ts) | 已审保留：定义 AiAssistantMessageRole、AiAssistantChatMessage 等13项同模块类型合同 |
-| [lib/ai-assistant/assistant-workspace-context.ts](../../../lib/ai-assistant/assistant-workspace-context.ts) | 已审保留：当前角色入口说明；当前页面匹配；按角色提供业务提示 |
+| [lib/ai-assistant/assistant-workspace-context.ts](../../../lib/ai-assistant/assistant-workspace-context.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/ai-assistant/deepseek-client.ts](../../../lib/ai-assistant/deepseek-client.ts) | 已审拆分：供应商请求边界；SSE 与内部事件转换；回调和流收尾 |

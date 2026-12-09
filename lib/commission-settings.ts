@@ -6,10 +6,6 @@ const BUSINESS_PARAMETER_VERSION_SELECT =
   "id,parameter_code,version_number,config,effective_from,published_at,published_by,change_reason,cancelled_at,cancelled_by";
 
 export const COMMISSION_RULE_CODES = [
-  "service_escort_salesman",
-  "digital_survival_salesman",
-  "service_referral_rate",
-  "vip_first_year_referral_bonus",
   "wholesale_salesman_customer_commission",
   "wholesale_referral_order_amount_rate",
   "wholesale_referral_waybill_bonus",

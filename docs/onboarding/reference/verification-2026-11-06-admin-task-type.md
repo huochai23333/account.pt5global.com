@@ -35,6 +35,6 @@ Web 完整日志位于 `output/test-runs/`。
 | `salesman-task-data.ts` | 327 | 226 | 任务及附件读取 |
 | `use-admin-task-type-management-dialog.ts` | 256 | 260 | 弹窗与目录状态、保存停用及反馈 |
 
-Web README、操作契约与后端数据库指南更新了类型写入的维护入口。[旅游任务数据流](../explanation/tourism-task-flow.md)
+Web README、操作契约与后端数据库指南更新了类型写入的维护入口。[旅游任务数据流](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/explanation/tourism-task-flow.md)
 
 旅游启用后的真实页面写入、连击、断线及刷新仍待隔离验收。创建请求丢失响应后尚无可查找本次请求的唯一标识，人工重试场景仍待验证。

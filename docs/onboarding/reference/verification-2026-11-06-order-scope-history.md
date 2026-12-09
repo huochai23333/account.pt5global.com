@@ -10,6 +10,6 @@
 | 授权写入修复 | 修复前复现 `ambiguous_column`，原授权仍生效。修复后重复传入代发只生效一行，旅游授权停用。代发单可读可改，采购单不可读改 |
 | 标记人与归属 | 旧标记回填原业务员。管理员改为零售，管理目录回读实际标记人是管理员。业务员再改回批发，数据库只有一行且操作人为业务员 |
 
-当前库只读核对旧业务授权函数及订单人员选项均不向普通登录角色开放直接执行。当前客户标记两个入口仍可由登录角色调用，并各自检查身份和业务范围。前端可从管理端和业务员写入模块追踪回读。当前库旅游停用，迁移 229 份，调度关闭，活动任务及待发请求均为零。本批没有从当前页面执行写入，当前完整角色矩阵单独跟踪。[管理端标记写入](../../../lib/admin-people-customer-type-mutations.ts) · [业务员标记写入](../../../lib/salesman-people-mutations.ts)
+当前库只读核对旧业务授权函数及订单人员选项均不向普通登录角色开放直接执行。当前客户标记两个入口仍可由登录角色调用，并各自检查身份和业务范围。前端可从管理端和业务员写入模块追踪回读。当前库旅游停用，迁移 229 份，调度关闭，活动任务及待发请求均为零。本批没有从当前页面执行写入，当前完整角色矩阵单独跟踪。[管理端标记写入](../../../lib/admin-people-customer-type-mutations.ts) · [业务员标记写入](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/lib/salesman-people-mutations.ts)
 
 后端 `output/learning-history-order-scope-20261106/` 保存摘要、检查点及当前权限结果。专属容器和临时结构副本已清理。学习时可从 PostgreSQL 的变量歧义规则和行级策略追到两份历史补丁。[PL/pgSQL 实现细节](https://www.postgresql.org/docs/17/plpgsql-implementation.html) · [行级策略](https://www.postgresql.org/docs/17/ddl-rowsecurity.html)

@@ -1,11 +1,6 @@
 // Keep one public import surface while the implementation is split by responsibility.
 export { getBusinessVipErrorCode } from "./business-vip-management.errors";
-export {
-  adjustBusinessVipMembership,
-  manageWholesaleVipMembership,
-  requestBusinessVipRecharge,
-  reviewBusinessVipRequest,
-} from "./business-vip-management.mutations";
+export { manageWholesaleVipMembership } from "./business-vip-management.mutations";
 export { getBusinessVipPageData } from "./business-vip-management.queries";
 export type {
   BusinessVipAdjustment,

@@ -94,9 +94,6 @@
     "docs/onboarding/explanation/template-document-lifecycle.md",
     "docs/onboarding/explanation/template-draft-tests.md",
     "docs/onboarding/explanation/test-controls-and-local-sql.md",
-    "docs/onboarding/explanation/tourism-collaboration-flow.md",
-    "docs/onboarding/explanation/tourism-orders-flow.md",
-    "docs/onboarding/explanation/tourism-task-flow.md",
     "docs/onboarding/explanation/user-media-receipt-tests.md",
     "docs/onboarding/explanation/wholesale-commission-flow.md",
     "docs/onboarding/explanation/wholesale-logistics-flow.md",
@@ -136,8 +133,6 @@
     "docs/onboarding/modules/shared-utilities.md",
     "docs/onboarding/modules/templates.md",
     "docs/onboarding/modules/tooling.md",
-    "docs/onboarding/modules/tourism-collaboration.md",
-    "docs/onboarding/modules/tourism-orders.md",
     "docs/onboarding/modules/verification.md",
     "docs/onboarding/modules/vip.md",
     "docs/onboarding/modules/wholesale-commission.md",
@@ -238,10 +233,6 @@
     "docs/onboarding/reference/verification-2026-11-06-template-helper-release-review-quota.md",
     "docs/onboarding/reference/verification-2026-11-06-template-save-as.md",
     "docs/onboarding/reference/verification-2026-11-06-test-evidence-maintenance.md",
-    "docs/onboarding/reference/verification-2026-11-06-tourism-collaboration.md",
-    "docs/onboarding/reference/verification-2026-11-06-tourism-orders.md",
-    "docs/onboarding/reference/verification-2026-11-06-tourism-source-boundaries.md",
-    "docs/onboarding/reference/verification-2026-11-06-tourism-task-list.md",
     "docs/onboarding/reference/verification-2026-11-06-vip-management-history.md",
     "docs/onboarding/reference/verification-2026-11-06-vip-scope-and-sync-boundary.md",
     "docs/onboarding/reference/verification-2026-11-06-wholesale-foundation-history.md",
@@ -314,13 +305,6 @@
       "sources": {
         "web": [
           "app/(account-tools)/layout.tsx",
-          "app/(workspace)/[workspace]/[business]/[section]/page.tsx",
-          "app/(workspace)/[workspace]/[business]/[section]/section-helpers.ts",
-          "app/(workspace)/[workspace]/[business]/[section]/section-metadata.ts",
-          "app/(workspace)/[workspace]/[business]/[section]/tourism-section-page.tsx",
-          "app/(workspace)/[workspace]/[business]/[section]/types.ts",
-          "app/(workspace)/[workspace]/[business]/[section]/workspace-section-renderer.ts",
-          "app/(workspace)/[workspace]/[business]/[section]/workspace-section-renderers.ts",
           "app/(workspace)/[workspace]/layout.tsx",
           "app/(workspace)/[workspace]/loading.tsx",
           "app/(workspace)/[workspace]/page.tsx",
@@ -357,7 +341,6 @@
           "lib/workspace-config.ts",
           "lib/workspace-route-segments.ts",
           "lib/workspace-sections.ts",
-          "lib/workspace-tourism-module.ts",
           "lib/workspace-wholesale-module.ts",
           "proxy.ts"
         ],
@@ -377,14 +360,6 @@
         ]
       },
       "entrypoints": [
-        {
-          "repo": "web",
-          "file": "app/(workspace)/[workspace]/[business]/[section]/page.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "app/(workspace)/[workspace]/[business]/[section]/tourism-section-page.tsx"
-        },
         {
           "repo": "web",
           "file": "app/(workspace)/[workspace]/page.tsx"
@@ -490,6 +465,7 @@
           "lib/verified-session-context.ts"
         ],
         "supabase": [
+          "templates/auth/confirmation.html",
           "templates/auth/recovery.html"
         ]
       },
@@ -582,6 +558,7 @@
           "components/dashboard/dashboard-shared-my/dashboard-shared-my-sections.tsx",
           "components/dashboard/dashboard-shared-my/dashboard-shared-my-state-copy.ts",
           "components/dashboard/dashboard-shared-my/dashboard-shared-my-view-model.tsx",
+          "components/dashboard/dashboard-shared-my/profile-bilingual-name-fields.tsx",
           "components/dashboard/dashboard-shared-my/use-dashboard-account-switcher.ts",
           "components/dashboard/dashboard-shared-my/use-dashboard-business-referrals.ts",
           "components/dashboard/dashboard-shared-my/use-dashboard-invite-code.ts",
@@ -683,7 +660,7 @@
           "user_privacy_data",
           "user_privacy_requests",
           "user_profiles",
-          "user_vip_membership"
+          "user_roles_data"
         ]
       }
     },
@@ -975,6 +952,7 @@
           "lib/page-visibility.ts",
           "lib/public-site-origin-policy.ts",
           "lib/public-site-origin.ts",
+          "lib/recovery-proof-cookie.ts",
           "lib/request-timeout.ts",
           "lib/server-performance.ts",
           "lib/server-request-body.ts",
@@ -1030,9 +1008,6 @@
           "scripts/template-document-origin.test.mjs",
           "tests/contracts/helpers/render-home-editor.ts",
           "tests/contracts/home-editor-geometry.spec.ts",
-          "tests/contracts/retained-commission-settlement.spec.ts",
-          "tests/contracts/retained-tourism-display.spec.ts",
-          "tests/contracts/tourism-collaboration-retained.spec.ts",
           "tests/e2e/admin-person-account-bundle.spec.ts",
           "tests/e2e/api-request-limits.spec.ts",
           "tests/e2e/dashboard-framework.spec.ts",
@@ -1098,6 +1073,7 @@
           "tests/e2e/helpers/template-draft-navigation-case.ts",
           "tests/e2e/helpers/template-draft-promotion-cases.ts",
           "tests/e2e/helpers/template-draft-recovery-cases.ts",
+          "tests/e2e/home-role-task-counts.spec.ts",
           "tests/e2e/information-hierarchy.spec.ts",
           "tests/e2e/legacy-tourism-disabled.spec.ts",
           "tests/e2e/loading-feedback.spec.ts",
@@ -1167,6 +1143,7 @@
           "supabase/tests/mail-workspace/threads.sql",
           "supabase/tests/monthly_settlement_allocated_usd.sql",
           "supabase/tests/order_date_pages.sql",
+          "supabase/tests/pending_task_reviews_security.sql",
           "supabase/tests/settlement-release/allocation.sql",
           "supabase/tests/settlement-release/guards.sql",
           "supabase/tests/settlement-release/publication.sql",
@@ -1429,12 +1406,6 @@
       "guide": "docs/onboarding/modules/wholesale-people.md",
       "sources": {
         "web": [
-          "components/dashboard/referrals/referrals-client.tsx",
-          "components/dashboard/referrals/referrals-company-root.ts",
-          "components/dashboard/referrals/referrals-display.ts",
-          "components/dashboard/referrals/referrals-graph.ts",
-          "components/dashboard/referrals/referrals-tree-view.tsx",
-          "components/dashboard/referrals/use-referrals-view-model.tsx",
           "components/dashboard/wholesale/wholesale-account-dialog.tsx",
           "components/dashboard/wholesale/wholesale-customer-account-actions.ts",
           "components/dashboard/wholesale/wholesale-customer-account-link.tsx",
@@ -1456,7 +1427,6 @@
           "components/dashboard/wholesale/wholesale-referrals-section.tsx",
           "lib/business-referrals.ts",
           "lib/client-business-access.ts",
-          "lib/referrals.ts",
           "lib/sales-staff-roles.ts",
           "lib/salesman-business-access.ts",
           "lib/wholesale-people-scope.ts",
@@ -1472,22 +1442,14 @@
         ],
         "supabase": []
       },
-      "entrypoints": [
-        {
-          "repo": "web",
-          "file": "components/dashboard/referrals/referrals-client.tsx"
-        }
-      ],
+      "entrypoints": [],
       "backendObjects": {
         "functions": [
           "admin_add_client_to_business",
           "admin_list_client_business_candidates",
           "append_wholesale_customer_other_names",
           "delete_wholesale_customer",
-          "get_current_referral_business_boards",
           "get_current_salesman_business_boards",
-          "get_referral_company_roots",
-          "get_referral_tree_edges",
           "link_wholesale_customer_registered_user",
           "list_wholesale_customer_link_candidates",
           "update_wholesale_customer"
@@ -1514,7 +1476,11 @@
       "guide": "docs/onboarding/modules/wholesale-orders.md",
       "sources": {
         "web": [
-          "app/(workspace)/[workspace]/[business]/[section]/wholesale-section-page.tsx",
+          "app/(workspace)/[workspace]/wholesale/[section]/page.tsx",
+          "app/(workspace)/[workspace]/wholesale/[section]/section-metadata.ts",
+          "app/(workspace)/[workspace]/wholesale/[section]/types.ts",
+          "app/(workspace)/[workspace]/wholesale/[section]/wholesale-section-page.tsx",
+          "app/(workspace)/[workspace]/wholesale/[section]/workspace-section-renderer.ts",
           "app/api/wholesale/order-assessment/route.ts",
           "components/dashboard/wholesale/client-wholesale-orders-table.tsx",
           "components/dashboard/wholesale/use-wholesale-action-runner.ts",
@@ -1537,6 +1503,7 @@
           "components/dashboard/wholesale/wholesale-order-actions.ts",
           "components/dashboard/wholesale/wholesale-order-assessment-panel.tsx",
           "components/dashboard/wholesale/wholesale-order-change-sections.tsx",
+          "components/dashboard/wholesale/wholesale-order-currency.ts",
           "components/dashboard/wholesale/wholesale-order-detail-rows.ts",
           "components/dashboard/wholesale/wholesale-order-details-dialog.tsx",
           "components/dashboard/wholesale/wholesale-order-edit-dialog.tsx",
@@ -1678,7 +1645,11 @@
       "entrypoints": [
         {
           "repo": "web",
-          "file": "app/(workspace)/[workspace]/[business]/[section]/wholesale-section-page.tsx"
+          "file": "app/(workspace)/[workspace]/wholesale/[section]/page.tsx"
+        },
+        {
+          "repo": "web",
+          "file": "app/(workspace)/[workspace]/wholesale/[section]/wholesale-section-page.tsx"
         },
         {
           "repo": "web",
@@ -2041,7 +2012,6 @@
         "web": [
           "components/dashboard/business-settings/business-settings-client.tsx",
           "components/dashboard/business-settings/business-settings-panel.tsx",
-          "components/dashboard/business-settings/use-business-settings-view-model.ts",
           "components/dashboard/commission/admin-commission-settings-section.tsx",
           "components/dashboard/commission/admin-commission-settings-ui.tsx",
           "components/dashboard/commission/business-parameter-draft.ts",
@@ -2098,16 +2068,11 @@
       "sources": {
         "web": [
           "app/api/business-vip/route.ts",
-          "components/dashboard/business-vip/business-vip-adjustment-dialog.tsx",
           "components/dashboard/business-vip/business-vip-client.tsx",
-          "components/dashboard/business-vip/business-vip-dialog-fields.tsx",
-          "components/dashboard/business-vip/business-vip-dialogs.tsx",
           "components/dashboard/business-vip/business-vip-display.ts",
           "components/dashboard/business-vip/business-vip-record-projection.ts",
-          "components/dashboard/business-vip/business-vip-row-list.tsx",
           "components/dashboard/business-vip/business-vip-row-shared.tsx",
           "components/dashboard/business-vip/business-vip-sections.tsx",
-          "components/dashboard/business-vip/business-vip-tourism-row-parts.tsx",
           "components/dashboard/business-vip/business-vip-wholesale-dialogs.tsx",
           "components/dashboard/business-vip/business-vip-wholesale-list.tsx",
           "components/dashboard/business-vip/business-vip-wholesale-records.tsx",
@@ -2621,6 +2586,8 @@
           "app/api/mail/threads/route.ts",
           "app/api/mail/webhooks/gmail/route.ts",
           "app/api/mail/workspace/route.ts",
+          "app/auth/email-code/route.ts",
+          "components/auth/email-code-form.tsx",
           "components/dashboard/mail/mail-admin-panel.tsx",
           "components/dashboard/mail/mail-agent-profile-card.tsx",
           "components/dashboard/mail/mail-client-request.ts",
@@ -2651,6 +2618,7 @@
           "components/dashboard/mail/use-mail-workspace-composer.ts",
           "components/dashboard/mail/use-mail-workspace-services.ts",
           "components/dashboard/mail/use-mail-workspace.ts",
+          "lib/email-code-settings.ts",
           "lib/mail/mail-admin-deletion.ts",
           "lib/mail/mail-admin-reporting.ts",
           "lib/mail/mail-agent-directory.ts",
@@ -2755,6 +2723,7 @@
           "tests/e2e/mail-workspace-actions.spec.ts",
           "tests/e2e/mail.spec.ts",
           "tests/learning/auth-mail-fixture.mjs",
+          "tests/learning/email-code.spec.ts",
           "tests/learning/mail-oauth-failure.spec.ts",
           "tests/learning/mail-quarantine-flow.spec.ts",
           "tests/learning/mail-reply-draft-verification.ts",
@@ -3015,7 +2984,6 @@
           "app/api/admin/people/account/route.ts",
           "app/api/admin/people/customer-type/route.ts",
           "app/api/people/note/route.ts",
-          "app/api/salesman/people/customer-type/route.ts",
           "components/dashboard/admin-people/admin-people-account-details.tsx",
           "components/dashboard/admin-people/admin-people-account-dialog.tsx",
           "components/dashboard/admin-people/admin-people-client.tsx",
@@ -3030,12 +2998,6 @@
           "components/dashboard/client-business-add-dialog.tsx",
           "components/dashboard/person-notes/person-private-note-dialog.tsx",
           "components/dashboard/person-notes/use-person-private-note-editor.ts",
-          "components/dashboard/salesman-people/salesman-customer-type-dialog.tsx",
-          "components/dashboard/salesman-people/salesman-people-client.tsx",
-          "components/dashboard/salesman-people/salesman-people-display.ts",
-          "components/dashboard/salesman-people/salesman-people-sections.tsx",
-          "components/dashboard/salesman-people/use-salesman-customer-type-editor.ts",
-          "components/dashboard/salesman-people/use-salesman-people-view-model.ts",
           "lib/admin-people-auth-metadata.ts",
           "lib/admin-people-contract.ts",
           "lib/admin-people-customer-type-mutations.ts",
@@ -3047,10 +3009,7 @@
           "lib/admin-people.ts",
           "lib/person-private-note-constants.ts",
           "lib/person-private-note-contract.ts",
-          "lib/person-private-notes.ts",
-          "lib/salesman-people-contract.ts",
-          "lib/salesman-people-mutations.ts",
-          "lib/salesman-people.ts"
+          "lib/person-private-notes.ts"
         ],
         "supabase": []
       },
@@ -3069,10 +3028,6 @@
         {
           "repo": "web",
           "file": "components/dashboard/admin-people/admin-people-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/salesman-people/salesman-people-client.tsx"
         }
       ],
       "backendObjects": {
@@ -3082,352 +3037,13 @@
           "get_admin_people_change_log_directory",
           "get_admin_people_change_logs",
           "get_admin_people_directory",
-          "get_salesman_customer_directory",
           "reconcile_admin_auth_metadata_sync",
-          "save_person_private_note",
-          "set_salesman_customer_type"
+          "save_person_private_note"
         ],
         "tables": [
           "admin_auth_metadata_sync",
           "user_profiles",
           "user_roles_data"
-        ]
-      }
-    },
-    {
-      "id": "tourism-orders",
-      "title": "旅游订单与服务费用",
-      "status": "当前业务停用",
-      "purpose": "维护停用旅游工作区保留的普通订单、服务费及服务单价格资料。",
-      "flow": "已注册旅游地址 → 动态路由检查启用清单 → 服务说明页；保留的订单渲染器及读取链路见原理说明",
-      "permissions": "旅游地址受启用清单限制，普通订单读取还受数据库行策略限制。批发有独立的订单页面和权限。",
-      "evidence": "真实账号访问旅游地址只看到说明页；同一身份直接查询无可见普通订单，批发订单仍可访问。",
-      "maintenance": "沿[普通订单与停用边界](../explanation/tourism-orders-flow.md)定位表单字典、分页读取、服务费和停用守卫。",
-      "verification": "npm run test:learning:browser -- workspace-notice；npm run test:contracts -- admin-orders-retained；固定种子的原 SQL 和浏览器套件按隔离准入执行",
-      "guide": "docs/onboarding/modules/tourism-orders.md",
-      "sources": {
-        "web": [
-          "components/dashboard/admin-orders/admin-orders-client-config.ts",
-          "components/dashboard/admin-orders/admin-orders-client.tsx",
-          "components/dashboard/admin-orders/admin-orders-copy.ts",
-          "components/dashboard/admin-orders/admin-orders-currency-fields.tsx",
-          "components/dashboard/admin-orders/admin-orders-currency.ts",
-          "components/dashboard/admin-orders/admin-orders-detail-pairs-input.tsx",
-          "components/dashboard/admin-orders/admin-orders-details-dialog.tsx",
-          "components/dashboard/admin-orders/admin-orders-details.ts",
-          "components/dashboard/admin-orders/admin-orders-dialog-ui.tsx",
-          "components/dashboard/admin-orders/admin-orders-display.ts",
-          "components/dashboard/admin-orders/admin-orders-errors.ts",
-          "components/dashboard/admin-orders/admin-orders-filters.tsx",
-          "components/dashboard/admin-orders/admin-orders-form-dialog-types.ts",
-          "components/dashboard/admin-orders/admin-orders-form-dialog.tsx",
-          "components/dashboard/admin-orders/admin-orders-form-parsing.ts",
-          "components/dashboard/admin-orders/admin-orders-form-validation.ts",
-          "components/dashboard/admin-orders/admin-orders-form.ts",
-          "components/dashboard/admin-orders/admin-orders-permissions.ts",
-          "components/dashboard/admin-orders/admin-orders-sections.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-fee-display.ts",
-          "components/dashboard/admin-orders/admin-orders-service-fee-preview.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-fee-settings-utils.ts",
-          "components/dashboard/admin-orders/admin-orders-service-fee-settings.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-fee-tier-section.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-order-discounts-table.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-order-settings-shared.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-order-settings-tables.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-order-settings.tsx",
-          "components/dashboard/admin-orders/admin-orders-service-pricing.ts",
-          "components/dashboard/admin-orders/admin-orders-status-options.ts",
-          "components/dashboard/admin-orders/admin-orders-supplementary-details.tsx",
-          "components/dashboard/admin-orders/admin-orders-supplementary-form-sections.tsx",
-          "components/dashboard/admin-orders/admin-orders-ui.tsx",
-          "components/dashboard/admin-orders/admin-orders-utils.ts",
-          "components/dashboard/admin-orders/admin-orders-view-model-shared.ts",
-          "components/dashboard/admin-orders/use-admin-order-create-dialog.ts",
-          "components/dashboard/admin-orders/use-admin-order-delete-actions.ts",
-          "components/dashboard/admin-orders/use-admin-order-edit-dialog.ts",
-          "components/dashboard/admin-orders/use-admin-order-selection.ts",
-          "components/dashboard/admin-orders/use-admin-order-service-fee-preview.ts",
-          "components/dashboard/admin-orders/use-admin-order-service-fee-settings.ts",
-          "components/dashboard/admin-orders/use-admin-order-service-settings.ts",
-          "components/dashboard/admin-orders/use-admin-order-supplementary-detail.ts",
-          "components/dashboard/admin-orders/use-admin-orders-route-state.ts",
-          "components/dashboard/admin-orders/use-admin-orders-view-model.ts",
-          "lib/admin-orders-business-scope.ts",
-          "lib/admin-orders-costs.ts",
-          "lib/admin-orders-list-data.ts",
-          "lib/admin-orders-mutations.ts",
-          "lib/admin-orders-options.ts",
-          "lib/admin-orders-page-data.ts",
-          "lib/admin-orders-page-filters.ts",
-          "lib/admin-orders-query.ts",
-          "lib/admin-orders-service-detail.ts",
-          "lib/admin-orders-service-fees.ts",
-          "lib/admin-orders-supplementary.ts",
-          "lib/admin-orders-types.ts",
-          "lib/admin-orders-viewer.ts",
-          "lib/admin-orders.ts",
-          "lib/service-fee-types.ts",
-          "lib/service-order-settings.ts"
-        ],
-        "supabase": []
-      },
-      "tests": {
-        "web": [
-          "tests/contracts/admin-orders-retained.spec.ts"
-        ],
-        "supabase": []
-      },
-      "entrypoints": [
-        {
-          "repo": "web",
-          "file": "components/dashboard/admin-orders/admin-orders-client.tsx"
-        }
-      ],
-      "backendObjects": {
-        "functions": [
-          "delete_order",
-          "get_order_user_options",
-          "preview_order_service_fee_type",
-          "save_order"
-        ],
-        "tables": [
-          "business_category",
-          "order_discount_type",
-          "order_internal_cost",
-          "order_overview",
-          "purchase_order",
-          "purchase_order_type",
-          "service_fee_type",
-          "service_order",
-          "service_order_price_option",
-          "service_order_type",
-          "vip_recharge_order"
-        ]
-      }
-    },
-    {
-      "id": "tourism-collaboration",
-      "title": "任务、团队与旅游协作资产",
-      "status": "按当前业务清单限制",
-      "purpose": "维护停用旅游栏目保留的团队、推广人员、客户、任务和历史佣金等资产。",
-      "flow": "旅游地址先经过启用清单。保留的团队栏目读取选中团队及成员；任务栏目读取任务主表、本人领取记录、附件和审核资料。",
-      "permissions": "保留当前启用清单，普通登录角色没有旅游团队专属函数的直接执行权限。",
-      "evidence": "任务/成员/审核及佣金关联记录一致，停用业务仍不可直达。",
-      "maintenance": "沿[旅游团队与人员目录](../explanation/tourism-collaboration-flow.md)维护选择、刷新及人员筛选。任务地址、列表、领取与提审见[旅游任务数据流](../explanation/tourism-task-flow.md)。",
-      "verification": "npm run test:contracts -- tourism-collaboration-retained admin-task-route admin-task-type-management admin-task-assignment admin-task-deletion task-review-submission-flow task-file-preview task-review-decisions retained-commission-settlement；npm run test:learning:browser -- workspace-notice；后端运行 node scripts/test-task-review-decision-round.mjs 和 node scripts/test-retained-commission-settlement.mjs",
-      "guide": "docs/onboarding/modules/tourism-collaboration.md",
-      "sources": {
-        "web": [
-          "components/dashboard/admin-tasks/admin-task-attachment-fields.tsx",
-          "components/dashboard/admin-tasks/admin-task-detail-dialog.tsx",
-          "components/dashboard/admin-tasks/admin-task-file-preview-dialog.tsx",
-          "components/dashboard/admin-tasks/admin-task-form-dialog.tsx",
-          "components/dashboard/admin-tasks/admin-task-form-sections.tsx",
-          "components/dashboard/admin-tasks/admin-task-list-board.tsx",
-          "components/dashboard/admin-tasks/admin-task-list-filters.ts",
-          "components/dashboard/admin-tasks/admin-task-media-board.tsx",
-          "components/dashboard/admin-tasks/admin-task-media-library-section.tsx",
-          "components/dashboard/admin-tasks/admin-task-review-board.tsx",
-          "components/dashboard/admin-tasks/admin-task-review-list.tsx",
-          "components/dashboard/admin-tasks/admin-task-review-section.tsx",
-          "components/dashboard/admin-tasks/admin-task-review-types.ts",
-          "components/dashboard/admin-tasks/admin-task-submission-media.tsx",
-          "components/dashboard/admin-tasks/admin-task-type-management-dialog.tsx",
-          "components/dashboard/admin-tasks/admin-tasks-board-tabs.tsx",
-          "components/dashboard/admin-tasks/admin-tasks-client.tsx",
-          "components/dashboard/admin-tasks/admin-tasks-dialogs.tsx",
-          "components/dashboard/admin-tasks/admin-tasks-sections.tsx",
-          "components/dashboard/admin-tasks/admin-tasks-ui.tsx",
-          "components/dashboard/admin-tasks/admin-tasks-utils.ts",
-          "components/dashboard/admin-tasks/admin-tasks-view-model-shared.ts",
-          "components/dashboard/admin-tasks/use-admin-task-assignment-dialog.ts",
-          "components/dashboard/admin-tasks/use-admin-task-create-dialog.ts",
-          "components/dashboard/admin-tasks/use-admin-task-delete-action.ts",
-          "components/dashboard/admin-tasks/use-admin-task-edit-dialog.ts",
-          "components/dashboard/admin-tasks/use-admin-task-file-preview.ts",
-          "components/dashboard/admin-tasks/use-admin-task-media-library.ts",
-          "components/dashboard/admin-tasks/use-admin-task-review-board.ts",
-          "components/dashboard/admin-tasks/use-admin-task-submission-media.ts",
-          "components/dashboard/admin-tasks/use-admin-task-type-management-dialog.ts",
-          "components/dashboard/admin-tasks/use-admin-tasks-route-state.ts",
-          "components/dashboard/admin-tasks/use-admin-tasks-view-model.ts",
-          "components/dashboard/commission/admin-commission-client.tsx",
-          "components/dashboard/commission/admin-commission-filters-section.tsx",
-          "components/dashboard/commission/admin-commission-header.tsx",
-          "components/dashboard/commission/admin-commission-record-sections.tsx",
-          "components/dashboard/commission/admin-commission-record-utils.tsx",
-          "components/dashboard/commission/admin-commission-sections.tsx",
-          "components/dashboard/commission/admin-commission-view-model.ts",
-          "components/dashboard/commission/admin-task-commission-section.tsx",
-          "components/dashboard/commission/commission-beneficiary-summary-section.tsx",
-          "components/dashboard/commission/commission-board-switch.tsx",
-          "components/dashboard/commission/commission-display.ts",
-          "components/dashboard/commission/salesman-commission-client.tsx",
-          "components/dashboard/commission/salesman-commission-records-section.tsx",
-          "components/dashboard/commission/salesman-task-commission-section.tsx",
-          "components/dashboard/commission/use-admin-commission-filters.ts",
-          "components/dashboard/commission/use-admin-commission-view-model.tsx",
-          "components/dashboard/commission/use-managed-commission-settlement.ts",
-          "components/dashboard/commission/use-salesman-commission-view-model.tsx",
-          "components/dashboard/salesman-tasks/salesman-task-list-filters.ts",
-          "components/dashboard/salesman-tasks/salesman-task-submit-dialog.tsx",
-          "components/dashboard/salesman-tasks/salesman-tasks-client.tsx",
-          "components/dashboard/salesman-tasks/salesman-tasks-ui.tsx",
-          "components/dashboard/salesman-tasks/use-salesman-task-review-dialog.ts",
-          "components/dashboard/salesman-tasks/use-salesman-tasks-page.ts",
-          "components/dashboard/tasks/task-form-validation.ts",
-          "components/dashboard/tasks/task-ui.tsx",
-          "components/dashboard/tasks/tasks-display.ts",
-          "components/dashboard/tasks/tasks-error-messages.ts",
-          "components/dashboard/team-management/team-management-client.tsx",
-          "components/dashboard/team-management/team-management-display.ts",
-          "components/dashboard/team-management/team-management-roster-sections.tsx",
-          "components/dashboard/team-management/team-management-section-styles.ts",
-          "components/dashboard/team-management/team-management-sections.tsx",
-          "components/dashboard/team-management/team-management-state-sections.tsx",
-          "components/dashboard/team-management/team-management-summary-sections.tsx",
-          "components/dashboard/team-management/team-management-ui.tsx",
-          "components/dashboard/team-management/team-management-utils.ts",
-          "components/dashboard/team-management/team-management-view-model-shared.ts",
-          "components/dashboard/team-management/use-team-management-actions.ts",
-          "components/dashboard/team-management/use-team-management-refresh.ts",
-          "components/dashboard/team-management/use-team-management-view-model.ts",
-          "components/dashboard/tourism-people/tourism-customers-client.tsx",
-          "components/dashboard/tourism-people/tourism-people-client.tsx",
-          "components/dashboard/tourism-people/tourism-people-display.ts",
-          "components/dashboard/tourism-people/tourism-people-table.tsx",
-          "components/dashboard/tourism-people/tourism-person-details.tsx",
-          "components/dashboard/tourism-people/use-tourism-customers-state.ts",
-          "components/dashboard/tourism-people/use-tourism-people-view-model.ts",
-          "lib/admin-commission-normalizers.ts",
-          "lib/admin-commission.ts",
-          "lib/admin-task-assignees.ts",
-          "lib/admin-task-attachments.ts",
-          "lib/admin-task-deletion.ts",
-          "lib/admin-task-media-library-downloads.ts",
-          "lib/admin-task-media-library-normalizers.ts",
-          "lib/admin-task-media-library-types.ts",
-          "lib/admin-task-media-library.ts",
-          "lib/admin-task-mutations.ts",
-          "lib/admin-task-normalizers.ts",
-          "lib/admin-task-query-fields.ts",
-          "lib/admin-task-reviews.ts",
-          "lib/admin-task-route.ts",
-          "lib/admin-task-submission-media.ts",
-          "lib/admin-task-type-management.ts",
-          "lib/admin-tasks-types.ts",
-          "lib/admin-tasks.ts",
-          "lib/commission-settlement.ts",
-          "lib/salesman-commission.ts",
-          "lib/salesman-task-actions.ts",
-          "lib/salesman-task-data.ts",
-          "lib/salesman-task-route.ts",
-          "lib/salesman-tasks.ts",
-          "lib/task-acceptance-summary.ts",
-          "lib/task-acceptances.ts",
-          "lib/task-attachment-policy.ts",
-          "lib/task-commission-normalizers.ts",
-          "lib/task-commission-related-data.ts",
-          "lib/task-commission-types.ts",
-          "lib/task-commissions.ts",
-          "lib/task-review-assets.ts",
-          "lib/task-review-decisions.ts",
-          "lib/task-review-draft-mutations.ts",
-          "lib/task-review-submission-flow.ts",
-          "lib/task-reviews.ts",
-          "lib/task-storage-cleanup.ts",
-          "lib/task-target-roles.ts",
-          "lib/team-management-mutations.ts",
-          "lib/team-management-normalizers.ts",
-          "lib/team-management-queries.ts",
-          "lib/team-management-types.ts",
-          "lib/team-management.ts"
-        ],
-        "supabase": []
-      },
-      "tests": {
-        "web": [
-          "tests/contracts/admin-task-assignment.spec.ts",
-          "tests/contracts/admin-task-deletion.spec.ts",
-          "tests/contracts/admin-task-route.spec.ts",
-          "tests/contracts/admin-task-type-management.spec.ts",
-          "tests/contracts/task-file-preview.spec.ts",
-          "tests/contracts/task-review-decisions.spec.ts",
-          "tests/contracts/task-review-submission-flow.spec.ts",
-          "tests/e2e/home-role-task-counts.spec.ts"
-        ],
-        "supabase": [
-          "supabase/tests/pending_task_reviews_security.sql"
-        ]
-      },
-      "entrypoints": [
-        {
-          "repo": "web",
-          "file": "components/dashboard/admin-tasks/admin-tasks-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/commission/admin-commission-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/commission/salesman-commission-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/salesman-tasks/salesman-tasks-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/team-management/team-management-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/tourism-people/tourism-customers-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/tourism-people/tourism-people-client.tsx"
-        }
-      ],
-      "backendObjects": {
-        "functions": [
-          "accept_task",
-          "approve_task_review",
-          "cancel_task_review_submission",
-          "complete_task",
-          "create_role_targeted_task",
-          "create_task_review_submission",
-          "create_task_type",
-          "deactivate_task_type",
-          "get_task_acceptance_summaries",
-          "get_team_detail",
-          "get_team_manager_candidates",
-          "get_team_salesman_candidates",
-          "get_visible_team_overview",
-          "reject_task_review",
-          "save_team_profile",
-          "set_task_target_roles",
-          "submit_task_review",
-          "update_commission_settlement",
-          "update_role_targeted_task",
-          "update_task_commission_settlement",
-          "update_task_type"
-        ],
-        "tables": [
-          "commission_record",
-          "order_overview",
-          "pending_task_reviews",
-          "task_acceptances",
-          "task_commission_record",
-          "task_main",
-          "task_review_submission_assets",
-          "task_review_submissions",
-          "task_sub",
-          "task_target_roles",
-          "task_type_catalog",
-          "team_profiles",
-          "user_profiles"
         ]
       }
     },
@@ -3695,22 +3311,11 @@
           "scripts/verify-test-run.mjs",
           "scripts/wholesale-order-fees.test.mjs",
           "scripts/wholesale-settlement-unallocated-summary.test.mjs",
-          "tests/contracts/admin-orders-retained.spec.ts",
-          "tests/contracts/admin-task-assignment.spec.ts",
-          "tests/contracts/admin-task-deletion.spec.ts",
-          "tests/contracts/admin-task-route.spec.ts",
-          "tests/contracts/admin-task-type-management.spec.ts",
           "tests/contracts/document-library.spec.ts",
           "tests/contracts/helpers/render-home-editor.ts",
           "tests/contracts/home-editor-geometry.spec.ts",
           "tests/contracts/logistics-paging-oracle.spec.ts",
           "tests/contracts/playwright.config.ts",
-          "tests/contracts/retained-commission-settlement.spec.ts",
-          "tests/contracts/retained-tourism-display.spec.ts",
-          "tests/contracts/task-file-preview.spec.ts",
-          "tests/contracts/task-review-decisions.spec.ts",
-          "tests/contracts/task-review-submission-flow.spec.ts",
-          "tests/contracts/tourism-collaboration-retained.spec.ts",
           "tests/contracts/workspace-page-contracts.spec.ts",
           "tests/e2e/account-switcher.spec.ts",
           "tests/e2e/admin-auth-sync-recovery.spec.ts",
@@ -3987,6 +3592,7 @@
           "tests/learning/document-library-batch-upload-recovery.spec.ts",
           "tests/learning/document-library-preview.spec.ts",
           "tests/learning/document-library-upload-recovery.spec.ts",
+          "tests/learning/email-code.spec.ts",
           "tests/learning/exchange-rate-manual.spec.ts",
           "tests/learning/exchange-rate-sync-receipt.spec.ts",
           "tests/learning/fixtures.ts",
@@ -4570,6 +4176,10 @@
           "supabase/migrations/20261106080447_private_new_function_defaults.sql",
           "supabase/migrations/20261109183522_fix_sales_lead_shanghai_daily_quota_dst.sql",
           "supabase/migrations/20261111120138_document_cleanup_retry_targets.sql",
+          "supabase/migrations/20261207080000_profile_bilingual_names.sql",
+          "supabase/migrations/20261209080000_remove_legacy_tourism.sql",
+          "supabase/migrations/20261209080100_remove_legacy_tourism_permissions.sql",
+          "supabase/migrations/20261209080200_remove_detached_tourism_triggers.sql",
           "supabase/rollbacks/logistics-page-date-range.sql",
           "supabase/rollbacks/logistics-sync.sql",
           "supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql",

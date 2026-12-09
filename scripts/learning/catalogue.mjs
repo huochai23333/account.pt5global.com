@@ -219,14 +219,6 @@ export function suggestModule(repo, file) {
     )
   )
     return "accounts";
-  if (/admin-orders|service-fee|service-order/.test(file))
-    return "tourism-orders";
-  if (
-    /task|team-management|tourism-people|components\/dashboard\/commission|lib\/(admin-commission|salesman-commission|commission-settlement|referrals)/.test(
-      file,
-    )
-  )
-    return "tourism-collaboration";
   if (/^messages\/|^i18n\/|lib\/(locale|i18n)/.test(file))
     return "localization";
   if (/components\/(ui|motion|brand)|app\/.*\.css$|motion-tokens/.test(file))

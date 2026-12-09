@@ -8,7 +8,7 @@
 | 查看业务员资料 | [账号资料服务](../../../lib/wholesale-profiles.ts) 按用户编号拼接 `user_profiles` 与角色关联。桌面表格和手机卡片从[人员目录](../../../components/dashboard/wholesale/wholesale-people-directory.tsx)进入同一个只读弹窗。 |
 | 关联一个登录账号或开通业务 | `registered_user_id` 指向客户登录账号，`assigned_sales_user_id` 指向负责人。[账号关联表单](../../../components/dashboard/wholesale/wholesale-customer-account-link.tsx)读取尚未关联合适档案的账号。[开通业务确认框](../../../components/dashboard/client-business-add-dialog.tsx)读取未开通批发的客户，包括已有档案的客户。[客户账号操作](../../../components/dashboard/wholesale/wholesale-customer-account-actions.ts)分别提交两类操作。 |
 | 查看或新增客户推荐 | [客户推荐区块](../../../components/dashboard/wholesale/wholesale-referrals-section.tsx) 按客户档案编号建立目录，并按可见客户分页。表单提交给批发写入执行器，在 `wholesale_referrals` 保存一条有方向的关系。 |
-| 维护账号推荐树 | [referrals.ts](../../../lib/referrals.ts) 从数据库取得授权的用户编号与关系，[referrals-graph.ts](../../../components/dashboard/referrals/referrals-graph.ts) 组织人员索引，展示层筛选可见分支。此组件由旅游渲染器调用，目前旅游业务停用。 |
+| 维护账号推荐树 | [referrals.ts](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/lib/referrals.ts) 从数据库取得授权的用户编号与关系，[referrals-graph.ts](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/components/dashboard/referrals/referrals-graph.ts) 组织人员索引，展示层筛选可见分支。此组件由旅游渲染器调用，目前旅游业务停用。 |
 
 批发服务按栏目选择查询，并通过 `scopeWholesaleRows` 组织已授权的数据。搜索在当前可见集合内工作，不能扩大角色权限。界面上的「公司」根节点用于说明路径，不产生数据库推荐边。
 

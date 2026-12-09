@@ -41,7 +41,7 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/(workspace)/[workspace]/reviews/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/reviews/page.tsx) | 已审保留：校验工作台入口；准备标题、语言及审核首屏数据 |
+| [app/(workspace)/[workspace]/reviews/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/reviews/page.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/dashboard/admin-reviews/admin-review-media-preview.tsx](../../../components/dashboard/admin-reviews/admin-review-media-preview.tsx) | 已审拆分：呈现签名媒体缩略预览；维护图片和视频完整预览及不可用提示 |
 | [components/dashboard/admin-reviews/admin-reviews-client.tsx](../../../components/dashboard/admin-reviews/admin-reviews-client.tsx) | 已审拆分：组装访问状态、页头和三类分页列表；挂载媒体预览弹窗 |
 | [components/dashboard/admin-reviews/admin-reviews-shared-ui.tsx](../../../components/dashboard/admin-reviews/admin-reviews-shared-ui.tsx) | 已审保留：提供审核字段展示及姓名回退；呈现同一行的批准和拒绝动作 |

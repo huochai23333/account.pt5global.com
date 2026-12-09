@@ -191,8 +191,6 @@ export async function renderWorkspaceSettingsPage({
         "Commission",
         "DashboardPagination",
         "ExchangeRates",
-        "Orders",
-        "OrdersUI",
         "SystemSettings",
       ]}
     >

@@ -42,26 +42,21 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/api/business-vip/route.ts](../../../app/api/business-vip/route.ts) | 已审保留：请求字段解析；操作调度；安全响应映射 |
-| [components/dashboard/business-vip/business-vip-adjustment-dialog.tsx](../../../components/dashboard/business-vip/business-vip-adjustment-dialog.tsx) | 已审保留：旅游资格调整草稿与表单 |
-| [components/dashboard/business-vip/business-vip-client.tsx](../../../components/dashboard/business-vip/business-vip-client.tsx) | 已审拆分：组装 VIP 页面 |
-| [components/dashboard/business-vip/business-vip-dialog-fields.tsx](../../../components/dashboard/business-vip/business-vip-dialog-fields.tsx) | 已审保留：标准 VIP 备注与表单操作按钮 |
-| [components/dashboard/business-vip/business-vip-dialogs.tsx](../../../components/dashboard/business-vip/business-vip-dialogs.tsx) | 已审拆分：旅游申请表单；旅游审核表单；标准弹窗分派 |
+| [app/api/business-vip/route.ts](../../../app/api/business-vip/route.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/business-vip/business-vip-client.tsx](../../../components/dashboard/business-vip/business-vip-client.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/dashboard/business-vip/business-vip-display.ts](../../../components/dashboard/business-vip/business-vip-display.ts) | 已审拆分：筛选及统计；金额时间格式；状态语气 |
 | [components/dashboard/business-vip/business-vip-record-projection.ts](../../../components/dashboard/business-vip/business-vip-record-projection.ts) | 已审保留：总记录和单客户开通续期投影 |
-| [components/dashboard/business-vip/business-vip-row-list.tsx](../../../components/dashboard/business-vip/business-vip-row-list.tsx) | 已审保留：旅游会员表格与手机卡片 |
-| [components/dashboard/business-vip/business-vip-row-shared.tsx](../../../components/dashboard/business-vip/business-vip-row-shared.tsx) | 已审拆分：客户与联系方式展示；会员状态展示 |
-| [components/dashboard/business-vip/business-vip-sections.tsx](../../../components/dashboard/business-vip/business-vip-sections.tsx) | 已审保留：页头及统计；筛选界面；目录与分页组合 |
-| [components/dashboard/business-vip/business-vip-tourism-row-parts.tsx](../../../components/dashboard/business-vip/business-vip-tourism-row-parts.tsx) | 已审保留：旅游申请列表；旅游历史摘要；旅游操作按钮 |
+| [components/dashboard/business-vip/business-vip-row-shared.tsx](../../../components/dashboard/business-vip/business-vip-row-shared.tsx) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/business-vip/business-vip-sections.tsx](../../../components/dashboard/business-vip/business-vip-sections.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/dashboard/business-vip/business-vip-wholesale-dialogs.tsx](../../../components/dashboard/business-vip/business-vip-wholesale-dialogs.tsx) | 已审拆分：开通续期确认；客户开通续期历史 |
 | [components/dashboard/business-vip/business-vip-wholesale-list.tsx](../../../components/dashboard/business-vip/business-vip-wholesale-list.tsx) | 已审保留：批发客户桌面与手机列表；会员操作入口 |
 | [components/dashboard/business-vip/business-vip-wholesale-records.tsx](../../../components/dashboard/business-vip/business-vip-wholesale-records.tsx) | 已审拆分：操作历史分页；表格卡片显示 |
-| [components/dashboard/business-vip/use-business-vip-mutation.ts](../../../components/dashboard/business-vip/use-business-vip-mutation.ts) | 已审保留：请求互斥和提交；确认及刷新状态 |
-| [components/dashboard/business-vip/use-business-vip-view-model.ts](../../../components/dashboard/business-vip/use-business-vip-view-model.ts) | 已审拆分：筛选和统计；弹窗生命周期；操作入参组装 |
+| [components/dashboard/business-vip/use-business-vip-mutation.ts](../../../components/dashboard/business-vip/use-business-vip-mutation.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/business-vip/use-business-vip-view-model.ts](../../../components/dashboard/business-vip/use-business-vip-view-model.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/business-vip-management.errors.ts](../../../lib/business-vip-management.errors.ts) | 已审保留：将服务端错误映射为固定结果码 |
-| [lib/business-vip-management.mutations.ts](../../../lib/business-vip-management.mutations.ts) | 已审保留：VIP 写入与回执 |
-| [lib/business-vip-management.normalizers.ts](../../../lib/business-vip-management.normalizers.ts) | 已审拆分：VIP 客户投影；历史子记录投影；写入字段归一 |
+| [lib/business-vip-management.mutations.ts](../../../lib/business-vip-management.mutations.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/business-vip-management.normalizers.ts](../../../lib/business-vip-management.normalizers.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/business-vip-management.queries.ts](../../../lib/business-vip-management.queries.ts) | 已审保留：按会话读取批发 VIP 页 |
-| [lib/business-vip-management.ts](../../../lib/business-vip-management.ts) | 已审保留：VIP 公共导入入口 |
+| [lib/business-vip-management.ts](../../../lib/business-vip-management.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/business-vip-management.types.ts](../../../lib/business-vip-management.types.ts) | 已审保留：VIP 页面、动作和凭证数据类型 |
 | [lib/vip-memberships.ts](../../../lib/vip-memberships.ts) | 已审保留：零售服务 VIP 术语与数据形状 |

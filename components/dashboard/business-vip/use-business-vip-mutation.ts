@@ -5,43 +5,16 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import type { FeedbackTone } from "@/components/dashboard/dashboard-shared-ui";
-import type {
-  BusinessVipAdjustmentAction,
-  BusinessVipMembershipAction,
-  BusinessVipPageData,
-  BusinessVipReviewAction,
-} from "@/lib/business-vip-management";
+import type { BusinessVipMembershipAction } from "@/lib/business-vip-management";
 
 type BusinessVipFeedback = { message: string; tone: FeedbackTone } | null;
-type BusinessVipMutationPayload =
-  | {
-      business: BusinessVipPageData["business"];
-      note: string;
-      operation: "request";
-      targetId: string;
-    }
-  | {
-      action: BusinessVipReviewAction;
-      business: BusinessVipPageData["business"];
-      note: string;
-      operation: "review";
-      requestId: string;
-    }
-  | {
-      action: BusinessVipAdjustmentAction;
-      business: BusinessVipPageData["business"];
-      nextExpiresAt: string | null;
-      note: string;
-      operation: "adjust";
-      targetId: string;
-    }
-  | {
-      action: BusinessVipMembershipAction;
-      business: "wholesale";
-      note: string;
-      operation: "manageWholesale";
-      targetId: string;
-    };
+type BusinessVipMutationPayload = {
+  action: BusinessVipMembershipAction;
+  business: "wholesale";
+  note: string;
+  operation: "manageWholesale";
+  targetId: string;
+};
 
 export function useBusinessVipMutation(onConfirmed: () => void) {
   const t = useTranslations("BusinessVip");
@@ -65,7 +38,7 @@ export function useBusinessVipMutation(onConfirmed: () => void) {
     payload: BusinessVipMutationPayload,
     successMessage: string,
   ) {
-    const target = "targetId" in payload ? `customer:${payload.targetId}` : `request:${payload.requestId}`;
+    const target = `customer:${payload.targetId}`;
     // 同一次浏览器事件里，第二个点击发生时按钮还可能没重绘。
     if (inFlight.current || isRefreshing || unconfirmedTargets.has(target)) return;
     inFlight.current = true;

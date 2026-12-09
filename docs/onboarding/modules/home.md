@@ -48,7 +48,7 @@
 | --- | --- |
 | [app/(workspace)/[workspace]/home/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/home/page.tsx) | 已审保留：首页服务端组装 |
 | [components/dashboard/dashboard-home/dashboard-home-announcements-widget.tsx](../../../components/dashboard/dashboard-home/dashboard-home-announcements-widget.tsx) | 已审保留：首页公告卡展示 |
-| [components/dashboard/dashboard-home/dashboard-home-client.tsx](../../../components/dashboard/dashboard-home/dashboard-home-client.tsx) | 已审保留：首页客户端组装；各卡片文案适配 |
+| [components/dashboard/dashboard-home/dashboard-home-client.tsx](../../../components/dashboard/dashboard-home/dashboard-home-client.tsx) | 待重新审查：摘要或审查内容已失效。 |
 | [components/dashboard/dashboard-home/dashboard-home-clock-section.tsx](../../../components/dashboard/dashboard-home/dashboard-home-clock-section.tsx) | 已审保留：共享分钟时钟订阅；上海时区格式化；各密度时钟展示 |
 | [components/dashboard/dashboard-home/dashboard-home-customizer-copy.ts](../../../components/dashboard/dashboard-home/dashboard-home-customizer-copy.ts) | 已审保留：定义 HomeCustomizerCopy 等1项同模块类型合同 |
 | [components/dashboard/dashboard-home/dashboard-home-customizer.tsx](../../../components/dashboard/dashboard-home/dashboard-home-customizer.tsx) | 已审保留：首页布局及待办 Hook 组装；卡片编辑和过渡意图；网格、侧栏和弹窗编排 |
@@ -83,5 +83,5 @@
 | [components/dashboard/dashboard-home/use-dashboard-home-widget-resize-handle.ts](../../../components/dashboard/dashboard-home/use-dashboard-home-widget-resize-handle.ts) | 已审保留：边缘命中与把手可见状态 |
 | [lib/dashboard-home-layouts.ts](../../../lib/dashboard-home-layouts.ts) | 已审保留：当前用户布局读取、受控保存及返回规范化 |
 | [lib/dashboard-home-role-task-counts.ts](../../../lib/dashboard-home-role-task-counts.ts) | 已审保留：岗位待处理计数读取 |
-| [lib/dashboard-home.ts](../../../lib/dashboard-home.ts) | 已审保留：首页首屏资料聚合；上海问候时间段；邀请业务准入交集 |
+| [lib/dashboard-home.ts](../../../lib/dashboard-home.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/user-todos.ts](../../../lib/user-todos.ts) | 已审保留：本人待办查询与分页；待办写入与规范化 |

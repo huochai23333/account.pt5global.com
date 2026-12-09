@@ -15,7 +15,7 @@
 | `use-salesman-task-review-dialog.ts` | 139 | 148 | 弹窗与重复提交控制、草稿及材料调度、结果反馈 |
 | `task-review-submission-flow.ts` | 0 | 92 | 核对提审结果、确认取消后补偿 |
 
-Web README 和后端数据库指南均更新了维护入口。[旅游任务数据流](../explanation/tourism-task-flow.md)
+Web README 和后端数据库指南均更新了维护入口。[旅游任务数据流](https://github.com/huochai23333/account.pt5global.com/blob/be8e8d6ccf451a0a5b42725bcae456b5ffbe775a/docs/onboarding/explanation/tourism-task-flow.md)
 
 完整命令输出位于 `output/test-runs/` 下。
 

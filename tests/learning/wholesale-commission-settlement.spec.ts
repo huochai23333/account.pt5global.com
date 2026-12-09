@@ -43,9 +43,6 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const before = read();
       expect(before).toMatchObject({ id, order_id: orderId, status: "pending", settled_at: null, commission_amount_rmb: 10 });
       await page.setViewportSize({ width, height: 900 });
-      await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
-        await page.keyboard.press("Escape");
-      });
       await loginLearningUser(page, learningUser);
       await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
       await page.goto("/admin/wholesale/commission?board=salesman");
@@ -120,9 +117,6 @@ test.describe("客户提成权限", () => {
   test("业务员提成标签不会向客户挂载，刷新后保持推荐佣金范围", async ({ page, learningUser }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
-      await page.keyboard.press("Escape");
-    });
     await loginLearningUser(page, learningUser);
     for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const messages = locale === "zh" ? zh : en;

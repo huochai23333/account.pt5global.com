@@ -44,8 +44,8 @@
 | 文件 | 阅读重点 |
 | --- | --- |
 | [eslint.config.mjs](../../../eslint.config.mjs) | 已审保留：配置 Next.js 与 TypeScript 检查规则；忽略构建和测试输出 |
-| [next.config.ts](../../../next.config.ts) | 已审保留：接入双语请求与构建配置；声明全站与嵌入响应头；声明图片来源及质量 |
-| [package.json](../../../package.json) | 已审保留：项目版本与运行入口；依赖声明与固定覆盖 |
+| [next.config.ts](../../../next.config.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [package.json](../../../package.json) | 待重新审查：摘要或审查内容已失效。 |
 | [playwright.config.ts](../../../playwright.config.ts) | 已审保留：定义原浏览器套件与证据输出；安排串行和开发服务复用 |
 | [postcss.config.mjs](../../../postcss.config.mjs) | 已审保留：接入 Tailwind 的 PostCSS 插件 |
 | [tsconfig.json](../../../tsconfig.json) | 已审保留：声明 TypeScript 严格检查与解析；纳入 Next.js 生成的路由类型 |
@@ -58,4 +58,4 @@
 | [scripts/repair-local-gateway.mjs](../../../../PT5-dropshipping-supabase/scripts/repair-local-gateway.mjs) | 已审拆分：核对本项目网关配置与暂停条件；预览、热重载及失败回滚 |
 | [scripts/repair-local-job-endpoints.mjs](../../../../PT5-dropshipping-supabase/scripts/repair-local-job-endpoints.mjs) | 已审保留：本地任务端点预览与映射；受保护批量更新和读回 |
 | [scripts/repair-local-vector.mjs](../../../../PT5-dropshipping-supabase/scripts/repair-local-vector.mjs) | 已审拆分：预检项目与日志容器；重建本机日志容器；保存原配置并在失败时尝试回滚 |
-| [supabase/config.toml](../../../../PT5-dropshipping-supabase/supabase/config.toml) | 已审拆分：本机服务端口与初始化；Auth/Storage配置；Edge入口配置 |
+| [supabase/config.toml](../../../../PT5-dropshipping-supabase/supabase/config.toml) | 待重新审查：摘要或审查内容已失效。 |

@@ -70,9 +70,6 @@
 - [web: scripts/template-document-origin.test.mjs](../../../scripts/template-document-origin.test.mjs)
 - [web: tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts)
 - [web: tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts)
-- [web: tests/contracts/retained-commission-settlement.spec.ts](../../../tests/contracts/retained-commission-settlement.spec.ts)
-- [web: tests/contracts/retained-tourism-display.spec.ts](../../../tests/contracts/retained-tourism-display.spec.ts)
-- [web: tests/contracts/tourism-collaboration-retained.spec.ts](../../../tests/contracts/tourism-collaboration-retained.spec.ts)
 - [web: tests/e2e/admin-person-account-bundle.spec.ts](../../../tests/e2e/admin-person-account-bundle.spec.ts)
 - [web: tests/e2e/api-request-limits.spec.ts](../../../tests/e2e/api-request-limits.spec.ts)
 - [web: tests/e2e/dashboard-framework.spec.ts](../../../tests/e2e/dashboard-framework.spec.ts)
@@ -138,6 +135,7 @@
 - [web: tests/e2e/helpers/template-draft-navigation-case.ts](../../../tests/e2e/helpers/template-draft-navigation-case.ts)
 - [web: tests/e2e/helpers/template-draft-promotion-cases.ts](../../../tests/e2e/helpers/template-draft-promotion-cases.ts)
 - [web: tests/e2e/helpers/template-draft-recovery-cases.ts](../../../tests/e2e/helpers/template-draft-recovery-cases.ts)
+- [web: tests/e2e/home-role-task-counts.spec.ts](../../../tests/e2e/home-role-task-counts.spec.ts)
 - [web: tests/e2e/information-hierarchy.spec.ts](../../../tests/e2e/information-hierarchy.spec.ts)
 - [web: tests/e2e/legacy-tourism-disabled.spec.ts](../../../tests/e2e/legacy-tourism-disabled.spec.ts)
 - [web: tests/e2e/loading-feedback.spec.ts](../../../tests/e2e/loading-feedback.spec.ts)
@@ -205,6 +203,7 @@
 - [supabase: supabase/tests/mail-workspace/threads.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/threads.sql)
 - [supabase: supabase/tests/monthly_settlement_allocated_usd.sql](../../../../PT5-dropshipping-supabase/supabase/tests/monthly_settlement_allocated_usd.sql)
 - [supabase: supabase/tests/order_date_pages.sql](../../../../PT5-dropshipping-supabase/supabase/tests/order_date_pages.sql)
+- [supabase: supabase/tests/pending_task_reviews_security.sql](../../../../PT5-dropshipping-supabase/supabase/tests/pending_task_reviews_security.sql)
 - [supabase: supabase/tests/settlement-release/allocation.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/allocation.sql)
 - [supabase: supabase/tests/settlement-release/guards.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/guards.sql)
 - [supabase: supabase/tests/settlement-release/publication.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/publication.sql)
@@ -235,6 +234,7 @@
 | [lib/page-visibility.ts](../../../lib/page-visibility.ts) | 已审保留：等待页面可见；前台累计计时 |
 | [lib/public-site-origin-policy.ts](../../../lib/public-site-origin-policy.ts) | 已审保留：公开源配置校验；开发来源匹配 |
 | [lib/public-site-origin.ts](../../../lib/public-site-origin.ts) | 已审保留：公开来源环境适配 |
+| [lib/recovery-proof-cookie.ts](../../../lib/recovery-proof-cookie.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/request-timeout.ts](../../../lib/request-timeout.ts) | 已审保留：限制前台等待并报告超时 |
 | [lib/server-performance.ts](../../../lib/server-performance.ts) | 已审保留：服务端阶段计时；数据库路径分类 |
 | [lib/server-request-body.ts](../../../lib/server-request-body.ts) | 已审拆分：按 UTF-8 字节限制并解析 JSON |

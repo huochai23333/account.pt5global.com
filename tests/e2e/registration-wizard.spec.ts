@@ -56,7 +56,7 @@ test.describe("registration wizard", () => {
     ).toHaveValue("NOTREAL");
   });
 
-  test("wholesale invite continues while tourism invite reports the paused service", async ({
+  test("wholesale invite continues while retired invite is invalid", async ({
     page,
   }) => {
     await page.goto("/register");
@@ -71,7 +71,7 @@ test.describe("registration wizard", () => {
     await page.getByRole("button", { name: "下一步" }).click();
     await expect(
       page.getByText(
-        "这个邀请码对应的服务暂时停止注册，请联系管理员了解后续安排。",
+        /邀请码已过期|邀请码不存在/,
       ),
     ).toBeVisible();
     await expect(page.getByRole("textbox", { name: "邀请码" })).toHaveValue(

@@ -80,7 +80,6 @@ export function getSalesmanBusinessBoardsForRole(
   nextRole: AdminPersonAccountUpdatePayload["nextRole"],
 ): SalesmanBusinessBoard[] {
   if (nextRole === "salesman") return ["wholesale"];
-  // 地推账号仍可保留角色并登录，但停用期间不再分配旅游业务候选项。
   if (nextRole === "promoter") return [];
   return [];
 }

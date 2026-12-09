@@ -27,62 +27,6 @@ type FormulaTranslator = (
 
 export const COMMISSION_RULE_DEFINITIONS: CommissionRuleDefinition[] = [
   {
-    calculationKey: "settings.calculations.serviceEscortSalesman",
-    code: "service_escort_salesman",
-    descriptionKey: "settings.ruleDescriptions.serviceEscortSalesman",
-    fields: [
-      {
-        configKey: "rate",
-        kind: "rate",
-        labelKey: "settings.fields.rate",
-      },
-    ],
-    group: "service",
-    labelKey: "settings.rules.serviceEscortSalesman",
-  },
-  {
-    calculationKey: "settings.calculations.digitalSurvivalSalesman",
-    code: "digital_survival_salesman",
-    descriptionKey: "settings.ruleDescriptions.digitalSurvivalSalesman",
-    fields: [
-      {
-        configKey: "rate",
-        kind: "rate",
-        labelKey: "settings.fields.rate",
-      },
-    ],
-    group: "service",
-    labelKey: "settings.rules.digitalSurvivalSalesman",
-  },
-  {
-    calculationKey: "settings.calculations.serviceReferral",
-    code: "service_referral_rate",
-    descriptionKey: "settings.ruleDescriptions.serviceReferral",
-    fields: [
-      {
-        configKey: "rate",
-        kind: "rate",
-        labelKey: "settings.fields.rate",
-      },
-    ],
-    group: "referral",
-    labelKey: "settings.rules.serviceReferral",
-  },
-  {
-    calculationKey: "settings.calculations.vipFirstYearReferralBonus",
-    code: "vip_first_year_referral_bonus",
-    descriptionKey: "settings.ruleDescriptions.vipFirstYearReferralBonus",
-    fields: [
-      {
-        configKey: "bonus_usd",
-        kind: "amountUsd",
-        labelKey: "settings.fields.bonusUsd",
-      },
-    ],
-    group: "referral",
-    labelKey: "settings.rules.vipFirstYearReferralBonus",
-  },
-  {
     calculationKey: "settings.calculations.wholesaleOrderSalesmanTier",
     code: "wholesale_salesman_customer_commission",
     descriptionKey: "settings.ruleDescriptions.wholesaleOrderSalesmanTier",
@@ -202,16 +146,9 @@ export function formatCommissionCalculationFormula(
         existingCustomerRate: formattedValue("existing_customer_rate", "rate"),
         newCustomerServiceFeeRate: formattedValue("new_customer_service_fee_rate", "rate"),
       });
-    case "service_escort_salesman":
-    case "digital_survival_salesman":
-    case "service_referral_rate":
     case "wholesale_referral_order_amount_rate":
       return t(definition.calculationKey, {
         rate: formattedValue("rate", "rate"),
-      });
-    case "vip_first_year_referral_bonus":
-      return t(definition.calculationKey, {
-        bonusUsd: formattedValue("bonus_usd", "amountUsd"),
       });
     case "wholesale_referral_waybill_bonus":
       return t(definition.calculationKey, {

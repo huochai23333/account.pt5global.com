@@ -15,7 +15,7 @@ import {
   deriveRmbAmountValue,
   deriveTransactionRateValue,
   formatEditableNumericValue,
-} from "@/components/dashboard/admin-orders/admin-orders-utils";
+} from "./wholesale-order-currency";
 import {
   findCnyExchangeRateByDate,
   type ExchangeRateRow,

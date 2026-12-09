@@ -24,7 +24,7 @@
 
 ## 数据库调用与关联测试
 
-源码中直接调用的数据库函数：`admin_add_client_to_business`、`admin_list_client_business_candidates`、`append_wholesale_customer_other_names`、`delete_wholesale_customer`、`get_current_referral_business_boards`、`get_current_salesman_business_boards`、`get_referral_company_roots`、`get_referral_tree_edges`、`link_wholesale_customer_registered_user`、`list_wholesale_customer_link_candidates`、`update_wholesale_customer`。
+源码中直接调用的数据库函数：`admin_add_client_to_business`、`admin_list_client_business_candidates`、`append_wholesale_customer_other_names`、`delete_wholesale_customer`、`get_current_salesman_business_boards`、`link_wholesale_customer_registered_user`、`list_wholesale_customer_link_candidates`、`update_wholesale_customer`。
 
 源码中直接引用的数据表/存储桶：`user_profiles`、`user_roles`、`user_roles_data`、`user_workspace_business_access`、`wholesale_customers`。
 
@@ -42,12 +42,6 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [components/dashboard/referrals/referrals-client.tsx](../../../components/dashboard/referrals/referrals-client.tsx) | 已审保留：推荐树页面组装 |
-| [components/dashboard/referrals/referrals-company-root.ts](../../../components/dashboard/referrals/referrals-company-root.ts) | 已审拆分：为账号图谱补公司根节点 |
-| [components/dashboard/referrals/referrals-display.ts](../../../components/dashboard/referrals/referrals-display.ts) | 已审拆分：关系树可见分支筛选；翻译适配；错误提示 |
-| [components/dashboard/referrals/referrals-graph.ts](../../../components/dashboard/referrals/referrals-graph.ts) | 已审保留：按账号 ID 组织关系图谱 |
-| [components/dashboard/referrals/referrals-tree-view.tsx](../../../components/dashboard/referrals/referrals-tree-view.tsx) | 已审拆分：账号树区块与搜索入口；递归节点展示 |
-| [components/dashboard/referrals/use-referrals-view-model.tsx](../../../components/dashboard/referrals/use-referrals-view-model.tsx) | 已审拆分：账号树读取与恢复；业务看板地址切换；树状态投影 |
 | [components/dashboard/wholesale/wholesale-account-dialog.tsx](../../../components/dashboard/wholesale/wholesale-account-dialog.tsx) | 已审拆分：查看账号只读详情 |
 | [components/dashboard/wholesale/wholesale-customer-account-actions.ts](../../../components/dashboard/wholesale/wholesale-customer-account-actions.ts) | 已审拆分：将注册账号纳入业务；合并既有客户档案并核对两侧编号 |
 | [components/dashboard/wholesale/wholesale-customer-account-link.tsx](../../../components/dashboard/wholesale/wholesale-customer-account-link.tsx) | 已审拆分：展示关联状态和候选账号；提交所选账号 |
@@ -69,8 +63,7 @@
 | [components/dashboard/wholesale/wholesale-referrals-section.tsx](../../../components/dashboard/wholesale/wholesale-referrals-section.tsx) | 已审拆分：客户推荐区块与分页；搜索状态；录入调度 |
 | [lib/business-referrals.ts](../../../lib/business-referrals.ts) | 已审保留：生成注册推荐链接 |
 | [lib/client-business-access.ts](../../../lib/client-business-access.ts) | 已审拆分：分批读取管理员业务候选；提交开通并核对档案和授权 |
-| [lib/referrals.ts](../../../lib/referrals.ts) | 已审保留：账号推荐读取；会话和看板判定；回执归一 |
 | [lib/sales-staff-roles.ts](../../../lib/sales-staff-roles.ts) | 已审保留：销售类角色谓词 |
-| [lib/salesman-business-access.ts](../../../lib/salesman-business-access.ts) | 已审保留：启用板块与业务类别投影；当前业务员板块读取 |
+| [lib/salesman-business-access.ts](../../../lib/salesman-business-access.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [lib/wholesale-people-scope.ts](../../../lib/wholesale-people-scope.ts) | 已审拆分：按客户与创建人筛选推荐关系；从可见业务对象确定所需人员资料 |
 | [lib/wholesale-profiles.ts](../../../lib/wholesale-profiles.ts) | 已审保留：批发资料与身份查询；可关联账号候选 |

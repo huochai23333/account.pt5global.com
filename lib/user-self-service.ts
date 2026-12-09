@@ -17,7 +17,6 @@ import type {
   UserPrivacyDataRow,
   UserPrivacyRequestRow,
   UserProfileRow,
-  UserVipMembershipRow,
 } from "./user-self-service-types";
 import { withRequestTimeout } from "./request-timeout";
 
@@ -46,7 +45,6 @@ export type {
   UserPrivacyDataRow,
   UserPrivacyRequestRow,
   UserProfileRow,
-  UserVipMembershipRow,
 } from "./user-self-service-types";
 
 export function resetCurrentSessionCache() {
@@ -64,7 +62,7 @@ export async function getCurrentUserBundle(
   const { user, role } = await getCurrentSessionContext(supabase);
   if (!user) return null;
 
-  const [profileResult, privacyDataResult, privacyRequestsResult, vipResult, mediaResult] =
+  const [profileResult, privacyDataResult, privacyRequestsResult, mediaResult] =
     await withRequestTimeout(
       Promise.all([
         supabase
@@ -86,15 +84,6 @@ export async function getCurrentUserBundle(
           .order("created_at", { ascending: false })
           .returns<UserPrivacyRequestRow[]>(),
         supabase
-          .from("user_vip_membership")
-          .select(
-            "user_id,status,started_at,expires_at,first_paid_order_overview_id,latest_paid_order_overview_id",
-          )
-          .eq("user_id", user.id)
-          .order("expires_at", { ascending: false, nullsFirst: false })
-          .limit(1)
-          .maybeSingle<UserVipMembershipRow>(),
-        supabase
           .from("user_media_assets")
           .select(
             "id,user_id,kind,bucket_name,storage_path,original_name,mime_type,file_size_bytes,status,reviewer_user_id,created_at,reviewed_at,purge_after",
@@ -110,7 +99,6 @@ export async function getCurrentUserBundle(
     profileResult,
     privacyDataResult,
     privacyRequestsResult,
-    vipResult,
     mediaResult,
   ]) {
     if (result.error) throw result.error;
@@ -134,6 +122,5 @@ export async function getCurrentUserBundle(
     privacyData: privacyDataResult.data,
     privacyRequests: privacyRequestsResult.data ?? [],
     mediaAssets,
-    vipMembership: vipResult.data,
   };
 }

@@ -14,7 +14,7 @@ import {
 import {
   buildOrderCurrencyOptions,
   formatEditableNumericValue,
-} from "@/components/dashboard/admin-orders/admin-orders-utils";
+} from "./wholesale-order-currency";
 import type { ExchangeRateRow } from "@/lib/exchange-rates";
 import type {
   WholesaleCustomer,

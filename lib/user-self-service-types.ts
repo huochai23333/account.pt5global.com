@@ -37,15 +37,6 @@ export type UserPrivacyRequestRow = {
   type: boolean;
 };
 
-export type UserVipMembershipRow = {
-  user_id: string;
-  status: "active" | "expired" | "cancelled";
-  started_at: string | null;
-  expires_at: string | null;
-  first_paid_order_overview_id: string | null;
-  latest_paid_order_overview_id: string | null;
-};
-
 export type UserMediaAssetRow = {
   id: string;
   user_id: string;
@@ -73,5 +64,4 @@ export type CurrentUserBundle = {
   privacyData: UserPrivacyDataRow | null;
   privacyRequests: UserPrivacyRequestRow[];
   mediaAssets: UserMediaAssetWithPreview[];
-  vipMembership: UserVipMembershipRow | null;
 };

@@ -53,7 +53,6 @@ export function DashboardHomeClient({ initialData }: DashboardHomeClientProps) {
   const inviteCopy = useMemo(
     () => ({
       businessBoards: {
-        tourism: t("invite.businessBoards.tourism"),
         wholesale: t("invite.businessBoards.wholesale"),
       },
       codeLabel: t("invite.codeLabel"),
