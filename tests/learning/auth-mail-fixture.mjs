@@ -134,8 +134,8 @@ export async function readRecoveryMail(actor) {
   assert.equal(messages.length, 1);
   const message = await mailApi("/api/v1/message/" + messages[0].ID);
   assert.doesNotMatch(message.HTML, /href=/i);
-  const code = message.HTML.match(/<strong>([0-9]{8})<\/strong>/)?.[1];
-  assert.ok(code, "邮件应包含八位数字验证码");
+  const code = message.HTML.match(/<strong>([0-9]{6})<\/strong>/)?.[1];
+  assert.ok(code, "邮件应包含六位数字验证码");
   return { code, receipt: { messageId: message.ID } };
 }
 

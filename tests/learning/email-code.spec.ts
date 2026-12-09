@@ -112,7 +112,7 @@ test("公开找回密码：错误、过期、重发、跨用途、跨邮箱及�
     );
     await page
       .locator('[name="code"]')
-      .fill(first.code === "00000000" ? "11111111" : "00000000");
+      .fill(first.code === "000000" ? "111111" : "000000");
     await submit.click();
     await expect(
       page.locator('[data-slot="feedback-notice"][role="alert"]'),
