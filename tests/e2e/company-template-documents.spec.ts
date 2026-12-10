@@ -47,6 +47,9 @@ test("个人报价文档完整保存、恢复、管理和隔离", async ({ page,
     await expect(frame.locator("tr.prow")).toHaveCount(2);
     await fillQuotationRow(frame, 1);
     await clickStableTemplateButton(page, frame, "+ Add destination");
+    await frame.getByRole("button", { name: "New empty table" }).click();
+    await frame.getByLabel("New destination").fill("DE");
+    await frame.getByRole("button", { name: "Create destination" }).click();
     await frame.locator(".f-dest").nth(1).fill("DE");
     await frame.locator(".f-qno").first().fill("MANUAL-NUMBER");
     await frame.locator("#incPay").check();

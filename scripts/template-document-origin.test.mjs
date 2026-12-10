@@ -25,7 +25,9 @@ for (const production of [true, false]) {
     }, environment);
     // 通用采集层也使用真实实现，仅加载函数定义；这里不运行浏览器表单恢复。
     const adapter = load('../lib/company-templates/documents/generic-adapter.ts', {});
-    const bridge = load('../lib/company-templates/documents/frame-bridge.ts', {'./generic-adapter': adapter});
+    const bridge = load('../lib/company-templates/documents/frame-bridge.ts', {
+      './generic-adapter': adapter, './quotation-tools': load('../lib/company-templates/documents/quotation-tools.ts', {}),
+    });
     const route = load('../app/api/company-template-documents/[documentId]/content/route.ts', {
       '@/lib/public-site-origin': publicOrigin,
       '@/lib/company-templates/documents/api': { documentAccess: async () => ({}), documentFailure: () => new Response('failed', { status: 500 }) },

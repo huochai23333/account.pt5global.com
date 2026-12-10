@@ -172,6 +172,9 @@ export function registerCompanyTemplatePreviewCases(
     // 等模板同步插入第二行后再新增目的地，避免两个 DOM 操作紧挨时把行数变化合并成不稳定断言。
     await expect(frame.locator("tr.prow")).toHaveCount(2);
     await clickStableTemplateButton(page, frame, "+ Add destination");
+    await frame.getByRole("button", { name: "New empty table" }).click();
+    await frame.getByLabel("New destination").fill("DE");
+    await frame.getByRole("button", { name: "Create destination" }).click();
     await expect(frame.locator("section.page")).toHaveCount(2);
     await expect(frame.locator("tr.prow")).toHaveCount(3);
     await frame.locator(".f-dest").nth(1).fill("DE");

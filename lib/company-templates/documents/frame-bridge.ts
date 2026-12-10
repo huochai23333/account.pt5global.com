@@ -1,4 +1,5 @@
 import { installGenericTemplateAdapter } from "./generic-adapter";
+import { installQuotationTools } from "./quotation-tools";
 
 /** 共用沙箱桥：原文件不变，普通模板在运行时采集数据，本站保存权限仍留在父页。 */
 export function documentBridge(
@@ -11,8 +12,8 @@ export function documentBridge(
   return (
     content +
     `<script>(function(){
-    (${installGenericTemplateAdapter.toString()})();
     var config=${config}, initialized=false,initializing=false,timer;
+    (${installGenericTemplateAdapter.toString()})(${installQuotationTools.toString()},config.readOnly);
     function send(type,extra){parent.postMessage(Object.assign({type:'pt5.document.'+type,token:config.token},extra||{}),config.parentOrigin);}
     function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canonical(v[k]);}).join(',')+'}';return JSON.stringify(v);}
     async function snapshot(){var value=JSON.parse(JSON.stringify(await window.PT5Template.exportState()));if(!value||typeof value!=='object'||Array.isArray(value))throw Error('state');return value;}

@@ -39,7 +39,7 @@ export async function GET(request: Request, context: { params: Promise<{ templat
       { guide, versionId },
     );
     if (!document) return new Response("Template not found", { status: 404 });
-    return new Response(addCompanyTemplateReadySignal(document.content, url.searchParams.get(COMPANY_TEMPLATE_LOAD_TOKEN)), {
+    return new Response(addCompanyTemplateReadySignal(document.content, url.searchParams.get(COMPANY_TEMPLATE_LOAD_TOKEN), !guide), {
       headers: {
         "Cache-Control": "private, no-store, max-age=0",
         "Content-Security-Policy": CONTENT_SECURITY_POLICY,

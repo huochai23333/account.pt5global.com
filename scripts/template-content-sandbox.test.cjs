@@ -22,7 +22,7 @@ function load(relative, dependencies) {
 }
 const document = `<html><body><script>try { document.body.dataset.probe = JSON.stringify({ storage: localStorage.getItem('pt5-audit-canary'), cookie: document.cookie }); } catch(error) { document.body.dataset.probe = error.name; }</script></body></html>`;
 const protocol = load('lib/company-templates/frame-protocol.ts', {});
-const frameDocument = load('lib/company-templates/frame-document.ts', { './frame-protocol': protocol });
+const frameDocument = load('lib/company-templates/frame-document.ts', { './frame-protocol': protocol, './documents/quotation-tools': load('lib/company-templates/documents/quotation-tools.ts', {}) });
 const route = load('app/api/company-templates/[templateId]/content/route.ts', {
   '@/lib/company-templates/frame-document': frameDocument,
   '@/lib/company-templates/frame-protocol': protocol,

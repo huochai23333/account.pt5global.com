@@ -1,8 +1,10 @@
+import type { installQuotationTools, QuotationShape } from "./quotation-tools";
+
 /**
  * 此函数整体装入隔离窗口，不能引用模块变量或本站接口。
  * 原 HTML 仍原样存储；仅在个人文档运行时为普通表单安装数据采集能力。
  */
-export function installGenericTemplateAdapter() {
+export function installGenericTemplateAdapter(installQuotation?: typeof installQuotationTools, readOnly = false) {
   type Field = {
     path: string;
     value: string;
@@ -17,6 +19,7 @@ export function installGenericTemplateAdapter() {
     path: string;
     kind: string;
     before: Values;
+    shape?: QuotationShape;
     answers: (string | boolean | null)[];
     files?: { name: string; type: string; url: string }[];
   };
@@ -29,12 +32,27 @@ export function installGenericTemplateAdapter() {
   };
   const host = window as typeof window & { PT5Template?: API };
   // 已有接口继续拥有自己的业务状态，通用采集不能覆盖它。
-  if (host.PT5Template) return;
+  if (host.PT5Template) {
+    installQuotation?.(() => {
+      queueMicrotask(() => document.dispatchEvent(new Event("change")));
+    }, readOnly);
+    return;
+  }
   let replaying = false;
   let active: Action | null = null;
   let answers: Action["answers"] = [];
   let journal: Action[] = [];
   let notifyChange = () => {};
+  let restoringQuotation = false;
+  const quotationTools = installQuotation?.((shape) => {
+    const previous = journal.at(-1)?.shape;
+    if (previous && !shape.create && previous.page === shape.page) {
+      previous.rows = Math.max(previous.rows, shape.rows);
+    } else {
+      journal.push({ kind: "quotation", path: "", shape, before: { fields: [], editable: [], images: [] }, answers: [] });
+    }
+    notifyChange();
+  }, readOnly);
   const edited = new WeakSet<Element>();
   const pending = new Set<Promise<unknown>>();
   const initialImages = new Map<Element, string>();
@@ -158,7 +176,7 @@ export function installGenericTemplateAdapter() {
       // 已由重放恢复的值不能重复触发：有些模板的地址输入会主动清空文件图片。
       if (field.edited) {
         edited.add(element);
-        if (valueChanged && !element.matches("select,input[type=checkbox],input[type=radio]"))
+        if (valueChanged && !(restoringQuotation && element.closest(".prow")) && !element.matches("select,input[type=checkbox],input[type=radio]"))
           changed.push(element);
       }
     }
@@ -180,7 +198,10 @@ export function installGenericTemplateAdapter() {
     const quotation = host as typeof host & {
       renderPhoto?: (cell: HTMLTableCellElement, source: string) => void;
     };
-    if (typeof quotation.renderPhoto === "function") {
+    if (restoringQuotation && quotationTools) {
+      for (const cell of document.querySelectorAll(".prow td:has(.f-imgurl)")) quotationTools.refreshPhoto(cell);
+      quotationTools.calculate();
+    } else if (typeof quotation.renderPhoto === "function") {
       for (const input of document.querySelectorAll<HTMLInputElement>('input.f-imgdata[type="hidden"]')) {
         const cell = input.closest("td");
         if (cell && /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/.test(input.value))
@@ -230,6 +251,7 @@ export function installGenericTemplateAdapter() {
     )
       return;
     const target = event.target;
+    if (target.matches("[data-pt5-quotation-controls]")) return;
     if (event.type === "input" || event.type === "change") {
       edited.add(target);
       notifyChange();
@@ -309,6 +331,11 @@ export function installGenericTemplateAdapter() {
       replaying = true;
       try {
         for (const action of state.actions) {
+          if (action.kind === "quotation" && action.shape && quotationTools) {
+            quotationTools.reshape(action.shape);
+            restoringQuotation = true;
+            continue;
+          }
           apply(action.before);
           answers = [...action.answers];
           const element = locate(action.path);
@@ -339,6 +366,7 @@ export function installGenericTemplateAdapter() {
         journal = state.actions;
       } finally {
         replaying = false;
+        restoringQuotation = false;
         answers = [];
       }
     },

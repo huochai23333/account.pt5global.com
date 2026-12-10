@@ -180,6 +180,8 @@ npm run build
 本地过期清理脚本 `scripts/document-cleanup-local.mjs` 会领取整个实例的过期项，仅用于实际可重建的专属项目。它与文档锁、故障SQL共用上述五项显式配置和真实项目/端口/网络/调度预检，服务密钥另由专属进程配置提供；不读取共享 `.env.local` 或借用共享项目端口。它不按当前测试前缀收窄领取范围，不能在共享库试跑。失败或部分失败仍输出结果JSON并非零退出，调用方应同时检查终态和退出码。[执行边界与凭证](docs/onboarding/explanation/document-test-fixtures.md#本地清理入口与原文档用例)
 公司模板的页面、上传载荷、模板版本计数，以及正文/草稿/操作回执的测试清理，见同指南的[公司模板入口](docs/onboarding/explanation/document-test-fixtures.md#公司模板正文和操作回执)。打印设置、数据超限与串行保存分开维护，原套件准入条件继续适用。
 
+多目的地报价表中，**Add destination** 可新建空表或复制任一已有目的地的设置和全部产品。使用 **Select cells** 后，点击列头可选整列，Shift 点击可扩展到相邻列，也可用鼠标拖选矩形区域。复制或剪切后，点目标起始行并粘贴，内容会按对应列写入，行数不足时自动补行。
+
 普通HTML及原报价单测试的证据按文档UUID保存为`output/generic-template-saving-<文档编号>-evidence.json`或`output/raw-quotation-saving-<文档编号>-evidence.json`，同名文件不会覆盖。清理助手的17项错误/影响数/归属检查可独立运行`node --experimental-strip-types --test scripts/learning/company-template-records.test.mjs`；这不代表原认证E2E已运行。
 目录旅程、岗位边界和响应丢失恢复各有独立用例；多个资源顺序清理并保留全部失败。下拉框、折叠筛选、闭包模板和本地 SQL 工具见[原测试辅助维护](docs/onboarding/explanation/test-controls-and-local-sql.md)，全局参数用例仍要求可重建的隔离完整实例。
 
