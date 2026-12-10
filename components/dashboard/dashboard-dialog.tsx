@@ -73,7 +73,7 @@ export function DashboardDialog({
           <motion.button
             aria-label={uiText("closeDialog")}
             animate={{ opacity: 1 }}
-            className="absolute inset-0 bg-foreground/35 backdrop-blur-sm"
+            className="absolute inset-0 bg-foreground/35"
             exit={{ opacity: 0 }}
             initial={{ opacity: 0 }}
             onClick={() => onOpenChange(false)}
@@ -89,7 +89,7 @@ export function DashboardDialog({
             aria-describedby={description ? descriptionId : undefined}
             aria-labelledby={titleId}
             aria-modal="true"
-            className="relative z-10 flex max-h-[calc(100dvh-2rem)] min-w-0 w-full max-w-4xl flex-col overflow-clip rounded-surface-panel border border-surface-panel-border bg-surface-overlay shadow-surface-floating backdrop-blur-2xl backdrop-saturate-150"
+            className="relative z-10 flex max-h-[calc(100dvh-2rem)] min-w-0 w-full max-w-4xl flex-col overflow-clip rounded-surface-panel border border-surface-panel-border bg-surface-overlay shadow-surface-floating"
             data-motion-dialog="true"
             exit={{ opacity: 0, scale: 0.985, y: 16 }}
             initial={{ opacity: 0, scale: 0.985, y: 20 }}

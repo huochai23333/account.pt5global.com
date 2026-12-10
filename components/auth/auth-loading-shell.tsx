@@ -64,7 +64,7 @@ function SkeletonField() {
   return (
     <div className="space-y-2">
       <div className="motion-skeleton h-3 w-20 rounded-full bg-border/80" />
-      <div className="motion-skeleton h-[52px] rounded-[22px] border border-border-subtle bg-surface-inset/80" />
+      <div className="motion-skeleton h-[52px] rounded-[22px] border border-border-subtle bg-surface-inset" />
     </div>
   );
 }

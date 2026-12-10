@@ -54,7 +54,7 @@ export function AdminShellMobileNav({
       <DesignButton
         aria-expanded={mobileMenuOpen}
         aria-label={activeLabel}
-        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-record-card border border-surface-panel-border bg-surface-overlay px-4 py-3 text-left text-primary shadow-surface-interactive backdrop-blur transition-colors hover:bg-surface-inset"
+        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-record-card border border-surface-panel-border bg-surface-overlay px-4 py-3 text-left text-primary shadow-surface-interactive transition-colors hover:bg-surface-inset"
         onClick={() => setMobileMenuOpen((value) => !value)}
         type="button"
       >

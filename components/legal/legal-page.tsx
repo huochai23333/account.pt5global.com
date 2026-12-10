@@ -18,14 +18,6 @@ type LegalPageProps = {
 export function LegalPage({ activePath, copy }: LegalPageProps) {
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-background px-4 py-6 text-content-strong sm:px-6 lg:px-10">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 h-[28rem] w-[28rem] max-w-full rounded-full bg-[var(--workspace-glow-blue)] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed right-0 bottom-0 h-[24rem] w-[24rem] max-w-full rounded-full bg-[var(--workspace-glow-green)] blur-3xl"
-      />
       <div className="relative mx-auto flex w-full max-w-[1180px] flex-col gap-8">
         <header className="flex flex-col gap-5 py-2 sm:flex-row sm:items-center sm:justify-between">
           <Link

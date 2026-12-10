@@ -8,13 +8,13 @@ const surfaceVariants = cva("min-w-0 border", {
   variants: {
     variant: {
       panel:
-        "rounded-surface-panel border-surface-panel-border bg-surface-panel shadow-surface-panel backdrop-blur-xl backdrop-saturate-150",
+        "rounded-surface-panel border-surface-panel-border bg-surface-panel shadow-surface-panel",
       inset:
         "rounded-surface-inset border-border-subtle bg-surface-inset shadow-surface-inset",
       interactive:
         "rounded-surface-inset border-border-subtle bg-surface-interactive shadow-surface-interactive transition hover:border-ring",
       floating:
-        "rounded-surface-panel border-surface-panel-border bg-surface-overlay shadow-surface-floating backdrop-blur-2xl backdrop-saturate-150",
+        "rounded-surface-panel border-surface-panel-border bg-surface-overlay shadow-surface-floating",
     },
     padding: {
       compact: "p-3 sm:p-4",

@@ -75,11 +75,6 @@ export async function AdminShell({
         <WorkspaceSessionProvider>
           <WorkspaceCustomizationSidebarProvider>
             <div className="min-h-screen overflow-x-clip bg-background text-foreground">
-              <div className="pointer-events-none fixed inset-0 overflow-hidden">
-                <div className="absolute right-[-10%] top-[-18%] h-[30rem] w-[30rem] rounded-full bg-[var(--workspace-glow-blue)] blur-3xl" />
-                <div className="absolute bottom-[-14%] left-[-10%] h-[24rem] w-[24rem] rounded-full bg-[var(--workspace-glow-green)] blur-3xl" />
-              </div>
-
               <div className="relative flex min-h-screen">
                 {!wide ? (
                   <WorkspaceDesktopSidebar
@@ -113,7 +108,7 @@ export async function AdminShell({
                   className={`flex min-h-screen min-w-0 flex-1 flex-col ${wide ? "lg:ml-0" : "lg:ml-[284px]"}`}
                 >
                   <header
-                    className="sticky top-0 z-10 border-b border-border-subtle bg-surface-chrome/80 shadow-surface-header backdrop-blur"
+                    className="sticky top-0 z-10 border-b border-border-subtle bg-surface-chrome shadow-surface-header"
                     data-slot="workspace-header"
                   >
                     <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-3 py-3 sm:flex sm:justify-between sm:px-6 sm:py-4 lg:px-8">

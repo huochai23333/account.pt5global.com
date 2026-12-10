@@ -34,7 +34,7 @@ export function WorkspaceLoadingShell({
   return (
     <div aria-busy="true" aria-live="polite" role="status">
       <DashboardPageShell>
-        <div className="rounded-surface-panel border border-surface-panel-border bg-surface-inset/92 p-6 shadow-surface-interactive xl:p-8">
+        <div className="rounded-surface-panel border border-surface-panel-border bg-surface-inset p-6 shadow-surface-interactive xl:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-3">
               <div className="motion-skeleton h-6 w-28 rounded-full bg-surface-inset" />

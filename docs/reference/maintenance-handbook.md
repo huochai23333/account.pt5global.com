@@ -355,7 +355,7 @@ PT5-dropshipping-web/
 - `components/motion` 只承接通用页面渐入、状态切换、折叠、列表重排和骨架动效；业务请求与状态判断仍留在对应模块。
 - 公司品牌、默认域名、Logo、助手名称和默认启用业务只能从 `lib/company-config.ts` 读取；不要在页面、组件、助手 prompt 或法律文案里重新写固定公司名。
 - 业务代码资产由 `lib/workspace-business-modules.ts` 注册，当前发布清单由 `lib/company-config.ts` 决定。导航、页面能力、注册候选项和账号业务候选项只能使用启用清单。
-- `components/auth` 只放认证流程编排、认证页字段适配和认证页跳转组件。认证页允许使用唯一的照片双栏和玻璃外壳，但材质只能来自 `theme.css` 的认证语义变量；输入、按钮、字段关联和状态反馈仍统一复用 `components/ui`，不得建立第二套控件。
+- `components/auth` 只放认证流程编排、认证页字段适配和认证页跳转组件。认证页允许使用照片双栏和暖白实色外壳，但材质只能来自 `theme.css` 的认证语义变量；输入、按钮、字段关联和状态反馈仍统一复用 `components/ui`，不得建立第二套控件。
 - `components/legal` 承接公开法律页和页脚链接，并复用全站表面层级与状态标签，不维护独立色板。
 - `lib` 承接服务端查询、mutation、显示格式化、错误映射和共享业务规则。
 - `messages` 承接用户可见中英文文案。
@@ -365,7 +365,7 @@ PT5-dropshipping-web/
 
 工作台共享能力：
 
-- `app/theme.css` 与 `components/ui/`：全站唯一的浅色视觉入口，基准是暖白工作台。页面画布使用 `#faf9f7`，导航结构使用 `#f4f3f1`，筛选、表格和弹窗使用 `#fbfaf8`；具体色值只存在于主题 CSS，业务 TSX 使用表面、内容、边框、品牌和状态等语义令牌。页头和重要面板保留轻阴影，普通数据区与嵌套筛选只使用边界，菜单和弹窗等浮层使用强阴影。账号菜单、表单选择菜单和日期浮层统一通过 Portal 渲染到页面根层，并使用高于页面吸顶表格和固定列的共享浮层层级，不能把浮层留在顶栏或业务面板的局部层叠环境中。玻璃效果仅用于后方不会形成可读文字叠影的区域；手机导航和语言菜单覆盖正文时使用不透底的暖白表面。普通面板移动端为 24px 圆角、桌面端为 28px 圆角，不使用背景模糊；模糊仅用于顶栏及认证页经过约束的玻璃外壳。项目当前不提供深色模式。
+- `app/theme.css` 与 `components/ui/`：全站唯一的浅色视觉入口，基准是暖白工作台。页面画布使用 `#f4f2ef`，导航结构使用 `#f4f3f1`，内嵌区域使用 `#fbfaf8`，面板和弹窗使用 `#fffdfa`；具体色值只存在于主题 CSS，业务 TSX 使用表面、内容、边框、品牌和状态等语义令牌。页头和重要面板保留轻阴影，普通数据区与嵌套筛选只使用边界，菜单和弹窗等浮层使用强阴影。账号菜单、表单选择菜单和日期浮层统一通过 Portal 渲染到页面根层，并使用高于页面吸顶表格和固定列的共享浮层层级，不能把浮层留在顶栏或业务面板的局部层叠环境中。导航、控件和浮层统一使用不透明背景。普通面板移动端为 24px 圆角、桌面端为 28px 圆角。项目当前不提供深色模式。
 - 控件密度和几何只在 `theme.css` 定义：表单控件 `compact` 为移动 44px / 桌面 40px、`default` 为移动 44px / 桌面 48px、`large` 为 52px；按钮 `compact` 为移动 44px / 桌面 40px、`default` 为 44px、`large` 为 52px。面板、内嵌面板、记录卡和指标卡圆角分别为移动/桌面 24/28px、20/24px、18/20px、20/24px。筛选输入、选择菜单和非选中快捷项使用浅色边界，悬停时适度加深；选择菜单展开后使用圆角暖白浮层，当前项固定为浅品牌蓝底、品牌色文字和勾选，不能退回系统方形菜单或深蓝选中块。每个选项至少 44px 高，长列表在视口内滚动，长文字在浮层中换行、在触发器中截断。普通表单继续使用更清楚的控件边界，所有键盘焦点保持高对比度。语义正文和状态色对比度至少为 4.5:1，普通表单边界及键盘焦点至少为 3:1。
 - `components/ui/button-variants.ts` 与 `button.tsx`：服务端链接和客户端按钮共用同一套变体与尺寸；多行操作使用显式 `wrap`，业务 `className` 只控制宽度、定位和外部间距，不能改高度、内边距、字号、圆角、颜色或阴影。整张记录卡或导航行这类不应继承按钮固定高度的点击区域使用 `InteractiveButton`。
 - `components/ui/form-controls.tsx`：输入、多行输入、勾选、单选、开关和字段说明的统一入口；`Field` 自动建立标签、提示、错误与输入控件之间的可访问性关联，隐藏标签也通过 `labelHidden` 提供。checkbox、radio 和 toggle 行统一使用 `ChoiceField`，业务组件不直接渲染 `<label>`。`DashboardFormField` 完整透传 `required`、`hint`、`error`、`controlId`、隐藏标签和布局属性。`Field density="filter"` 会通过共享上下文让 Input、Select 与 DatePicker 自动使用筛选区浅边界和紧凑尺寸：移动端保持 44px，桌面端使用 40px；普通字段继续使用默认边界与默认尺寸。业务页面不得为三类控件分别复制筛选样式。`components/ui/select.tsx` 是全站唯一的单选菜单，业务层只能传入 `options`、值、表单语义和 `compact/default/large` 尺寸，`className` 只允许控制外层宽度、间距与定位。Select 通过 Base UI 的隐藏输入保留 `FormData`、必填与禁用语义，并继承 `Field` 生成的 id、错误说明、无效状态和视觉密度；账号菜单、语言切换、移动导航和国家区号菜单仍是各自已经圆角化的专用浮层，不属于表单 Select。
@@ -373,7 +373,7 @@ PT5-dropshipping-web/
 - `components/ui/feedback-notice.tsx`：认证页和工作台统一的结果反馈条，只有 `info`、`success`、`error` 三种语义和紧凑/默认两档密度；错误自动即时播报，成功和提示使用礼貌播报。业务组件不再维护 `AuthFeedback` 或 `PageBanner`。
 - `components/ui/status-badge.tsx`：全站唯一状态标签。业务模块只映射 `neutral`、`info`、`success`、`warning`、`danger` 语义，不自行返回颜色类名。
 - `components/ui/surface.tsx`、`data-display.tsx` 与 `responsive-data-view.tsx`：`Surface` 通过 `as="section | article | div"` 和 `panel | inset | interactive | floating` 统一材质与内边距；`RecordCard surface="interactive | inset"` 与 `MetaGrid` / `MetaItem` 统一移动记录卡和字段定义列表；`MetricCard presentation="compact | header | summary | value-panel"` 配合 `MetricGrid layout="summary-strip | header | three-column | four-column"` 承接普通汇总和数值面板。紧凑指标不能用省略号隐藏标签或数值，中文标签不得逐字竖排；空间不足时由摘要网格主动减列，金额和币种保持完整。`DashboardOperationalSummary` 用于物流、人员和 VIP 等运营摘要：主要状态、更新时间元信息、币种或其他补充数据分层放在一个紧凑面板中，不把低优先级信息继续做成同权大卡。`ResponsiveDataView` 默认在 `md` 切换，只有 VIP 等经过说明的宽表显式使用 `breakpoint="lg"`；数量、分页和继续加载底栏只渲染一次。
-- `components/ui/public-state-card.tsx`：访问范围、404、局部错误和全局错误页的统一提示卡；法律页和公共状态页继续复用工作台浅色材质，不跟随认证页的照片与玻璃变体。
+- `components/ui/public-state-card.tsx`：访问范围、404、局部错误和全局错误页的统一提示卡；法律页和公共状态页继续复用工作台浅色材质，不跟随认证页的照片双栏布局。
 - `components/auth/auth-shell.tsx`：登录、注册和找回密码共用的认证编排外壳，接口按 `hero`、`form`、`footer` 分组。桌面端由 `AuthHeroPanel` 展示本地照片、品牌说明和提示，`AuthFormPanel` 展示表单；`lg` 以下隐藏照片栏，并由 `AuthSupplementalNote` 在表单后补齐说明。认证图片只允许在英雄面板静态导入，页面不得复制材质或移动说明卡。
 - 登录与找回密码的 Supabase 状态、账号切换、恢复会话和提交动作分别位于 `use-login-form-view-model.ts` 与 `use-forgot-password-view-model.ts`；表单文件只负责字段、反馈和操作按钮，注册继续由 `use-register-wizard.ts` 调度。
 - `components/motion/` 与 `lib/motion-tokens.ts`：全站统一动效入口；时长、缓动、错峰上限和减少动态效果规则集中维护，业务组件不自行定义另一套动效节奏。

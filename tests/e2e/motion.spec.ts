@@ -17,9 +17,9 @@ test.describe("全系统动效回归", () => {
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await expect(menu).toHaveCSS(
       "background-color",
-      "rgba(255, 255, 255, 0.7)",
+      "rgb(255, 253, 250)",
     );
-    await expect(menu).toHaveCSS("backdrop-filter", /blur\(40px\)/);
+    await expect(menu).toHaveCSS("backdrop-filter", "none");
 
     const portalLayer = menu.locator("xpath=..");
     await expect(portalLayer).toHaveCSS("z-index", "65");

@@ -34,7 +34,7 @@ export function PersonalCenterSection({
 }) {
   return (
     <section
-      className="scroll-mt-28 rounded-surface-panel border border-surface-panel-border bg-surface-inset/92 p-6 shadow-surface-interactive xl:p-8"
+      className="scroll-mt-28 rounded-surface-panel border border-surface-panel-border bg-surface-inset p-6 shadow-surface-interactive xl:p-8"
       id="personal-center"
     >
       <div className="mb-6 flex items-center gap-3">

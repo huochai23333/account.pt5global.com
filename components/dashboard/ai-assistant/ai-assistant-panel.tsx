@@ -80,7 +80,7 @@ export function AiAssistantPanel({
     <motion.section
       animate={{ opacity: 1, scale: 1, y: 0 }}
       aria-label={copy.title}
-      className="fixed inset-x-3 bottom-[5.5rem] z-40 flex h-[min(640px,calc(100dvh-7rem))] max-w-[420px] flex-col overflow-hidden rounded-surface-panel border border-surface-panel-border bg-surface-overlay shadow-surface-floating backdrop-blur-2xl backdrop-saturate-150 sm:bottom-24 sm:left-auto sm:right-6 sm:w-[420px]"
+      className="fixed inset-x-3 bottom-[5.5rem] z-40 flex h-[min(640px,calc(100dvh-7rem))] max-w-[420px] flex-col overflow-hidden rounded-surface-panel border border-surface-panel-border bg-surface-overlay shadow-surface-floating sm:bottom-24 sm:left-auto sm:right-6 sm:w-[420px]"
       exit={{ opacity: 0, scale: 0.98, y: 18 }}
       initial={{ opacity: 0, scale: 0.96, y: 24 }}
       transition={{

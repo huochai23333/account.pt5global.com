@@ -146,7 +146,7 @@ export function Select<Value extends string = string>({
             sideOffset={8}
           >
             <SelectPrimitive.Popup
-              className="min-w-[var(--anchor-width)] max-w-[min(32rem,calc(100vw-1.5rem))] overflow-hidden rounded-[18px] border border-border-subtle bg-surface-overlay text-popover-foreground shadow-[var(--surface-shadow-floating)] outline-none backdrop-blur-2xl backdrop-saturate-150"
+              className="min-w-[var(--anchor-width)] max-w-[min(32rem,calc(100vw-1.5rem))] overflow-hidden rounded-[18px] border border-border-subtle bg-surface-overlay text-popover-foreground shadow-[var(--surface-shadow-floating)] outline-none"
               data-slot="select-popup"
               onKeyDownCapture={(event) => {
                 if (event.key.length !== 1 || event.altKey || event.ctrlKey || event.metaKey) {

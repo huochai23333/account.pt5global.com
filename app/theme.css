@@ -138,18 +138,14 @@
    * 下面这些变量描述的是“用途”而不是某个具体页面的颜色。
    * 业务组件只使用语义名称，后续调整品牌色或表面层级时就不需要逐文件修改。
    */
-  --surface-panel: rgba(255, 255, 255, 0.62);
+  --surface-panel: var(--card);
   --surface-inset: #fbfaf8;
   --surface-interactive: #ffffff;
   --surface-chrome: #f4f3f1;
   --surface-brand-soft: #e4edf3;
-  --surface-panel-border: rgba(255, 255, 255, 0.6);
-  /*
-   * 全局浮层使用七成暖白覆盖，并由组件配合 40px 背景模糊。
-   * 这样可以看见后方区域的柔和色晕，同时不会让文字和细边框清晰穿透。
-   */
-  --surface-overlay: rgba(255, 255, 255, 0.7);
-  --surface-on-media: rgba(255, 255, 255, 0.18);
+  --surface-panel-border: var(--border-subtle);
+  --surface-overlay: var(--popover);
+  --surface-on-media: var(--brand-hover);
   --content-strong: #23313a;
   --content-muted: #66737e;
   --content-subtle: #6b747c;
@@ -181,23 +177,6 @@
   --metric-warning-surface: #fbf5e8;
   --metric-warning-border: #eadfbf;
 
-  /*
-   * 页面底色和工作台固定环境光分开维护。
-   * 光晕需要足够的强度与覆盖范围，磨砂表面模糊后才能透出色彩，否则玻璃感无从谈起。
-   */
-  --page-glow-blue: rgba(163, 196, 220, 0.55);
-  --page-glow-green: rgba(178, 210, 192, 0.45);
-  --workspace-glow-blue: rgba(172, 199, 221, 0.5);
-  --workspace-glow-green: rgba(185, 214, 199, 0.42);
-
-  /*
-   * 认证页可以拥有独立的照片和玻璃材质，但仍只能从这一组语义变量取值。
-   * 这样它是同一设计系统中的页面级变体，而不是散落在组件里的第二套色板。
-   */
-  --auth-glass-surface: rgba(255, 255, 255, 0.62);
-  --auth-glass-fallback: #fffdfa;
-  --auth-glass-border: rgba(255, 255, 255, 0.6);
-  --auth-glass-blur: 20px;
   --auth-shell-shadow: 0 24px 80px rgba(86, 103, 119, 0.12);
   --auth-grid-dot: rgba(72, 103, 130, 0.12);
   --auth-aside-overlay: linear-gradient(
@@ -210,11 +189,6 @@
     circle at bottom,
     rgba(72, 103, 130, 0.07),
     transparent 60%
-  );
-  --auth-form-surface: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55),
-    rgba(250, 249, 247, 0.9)
   );
 
   /*
@@ -235,13 +209,7 @@
   --record-card-radius: 1.125rem;
   --metric-card-radius: 1.25rem;
   --option-radius: 0.75rem;
-  /*
-   * 阴影分三层职责：面板内侧顶部高光是玻璃边缘的反光，
-   * 贴地接触影给出边界，大范围软阴影给出海拔。
-   * 三者透明度都必须足够，否则面板会在浅色底上消失。
-   */
   --surface-shadow-panel:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
     0 1px 2px rgba(35, 49, 58, 0.06),
     0 12px 32px -8px rgba(35, 49, 58, 0.1);
   --surface-shadow-header:

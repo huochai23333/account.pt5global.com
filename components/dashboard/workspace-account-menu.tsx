@@ -123,7 +123,7 @@ export function WorkspaceAccountMenu({
           sideOffset={12}
         >
           <Popover.Popup
-            className="w-[min(240px,calc(100vw-1.5rem))] origin-[var(--transform-origin)] overflow-hidden rounded-control-large border border-border-subtle bg-surface-overlay shadow-surface-floating outline-none backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,transform] duration-200 data-[starting-style]:translate-y-[-0.375rem] data-[starting-style]:scale-[0.985] data-[starting-style]:opacity-0 data-[ending-style]:translate-y-[-0.375rem] data-[ending-style]:scale-[0.985] data-[ending-style]:opacity-0 motion-reduce:transition-none"
+            className="w-[min(240px,calc(100vw-1.5rem))] origin-[var(--transform-origin)] overflow-hidden rounded-control-large border border-border-subtle bg-surface-overlay shadow-surface-floating outline-none transition-[opacity,transform] duration-200 data-[starting-style]:translate-y-[-0.375rem] data-[starting-style]:scale-[0.985] data-[starting-style]:opacity-0 data-[ending-style]:translate-y-[-0.375rem] data-[ending-style]:scale-[0.985] data-[ending-style]:opacity-0 motion-reduce:transition-none"
             data-testid="workspace-account-menu"
             initialFocus={false}
           >

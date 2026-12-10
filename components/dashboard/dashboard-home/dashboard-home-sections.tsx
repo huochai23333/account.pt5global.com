@@ -41,7 +41,7 @@ export function HomeGreetingSection({
   const name = getHomeDisplayName(displayName, copy.unnamedUser);
 
   return (
-    <section className="rounded-surface-panel border border-surface-panel-border bg-surface-inset/92 p-6 shadow-surface-interactive xl:p-8">
+    <section className="rounded-surface-panel border border-surface-panel-border bg-surface-inset p-6 shadow-surface-interactive xl:p-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-surface-inset px-3 py-1 text-xs font-semibold text-status-success">

@@ -146,7 +146,7 @@ export function MailQuarantinePanel(props: {
                 </div>
               ) : null}
             </header>
-            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-surface-inset/40 p-3 sm:p-4">
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-surface-inset p-3 sm:p-4">
               {props.detail.messages.map((message) => (
                 <article
                   className="max-w-[92%] rounded-surface-inset border border-border-subtle bg-surface-panel p-3 sm:max-w-[82%]"

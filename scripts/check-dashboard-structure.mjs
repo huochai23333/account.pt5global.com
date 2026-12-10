@@ -240,7 +240,7 @@ for (const absolutePath of allSourceFiles) {
   }
 
   /*
-   * 认证照片和玻璃材质是经过确认的页面级变体，但只能由认证中层组件持有。
+   * 认证照片和双栏布局是经过确认的页面级变体，但只能由认证中层组件持有。
    * 页面仍然只能组装文案和表单，不能重新复制图片、卡片或基础控件样式。
    */
   const ownsAuthMaterial = authMaterialOwners.has(relativePath);

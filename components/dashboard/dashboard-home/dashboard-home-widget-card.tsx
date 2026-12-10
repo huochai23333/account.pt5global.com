@@ -116,7 +116,7 @@ export function DashboardHomeWidgetCard({
     >
       <article
         className={cn(
-          "relative h-full min-h-0 rounded-surface-panel border border-surface-panel-border bg-surface-panel shadow-surface-interactive backdrop-blur transition-[box-shadow,border-color] duration-200",
+          "relative h-full min-h-0 rounded-surface-panel border border-surface-panel-border bg-surface-panel shadow-surface-interactive transition-[box-shadow,border-color] duration-200",
           editing ? "overflow-visible p-3" : "overflow-hidden p-4 sm:p-5",
           editing &&
             !deleting &&

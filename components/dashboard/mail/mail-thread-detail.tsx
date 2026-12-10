@@ -169,7 +169,7 @@ export function MailThreadDetailPanel(props: {
         </div>
       </header>
       <div
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-surface-inset/40 p-3 sm:p-4"
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-surface-inset p-3 sm:p-4"
         data-testid="mail-messages"
       >
         {props.detail.messages.map((message) => (

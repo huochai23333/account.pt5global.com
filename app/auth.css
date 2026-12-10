@@ -19,11 +19,9 @@
 
 @layer utilities {
   .auth-card-surface {
-    background: var(--auth-glass-surface);
-    border-color: var(--auth-glass-border);
+    background: var(--surface-panel);
+    border-color: var(--surface-panel-border);
     box-shadow: var(--auth-shell-shadow);
-    -webkit-backdrop-filter: blur(var(--auth-glass-blur));
-    backdrop-filter: blur(var(--auth-glass-blur));
   }
 
   .auth-grid-dots {
@@ -43,22 +41,6 @@
   }
 
   .auth-form-surface {
-    background: var(--auth-form-surface);
-  }
-}
-
-/* 浏览器缺少背景模糊能力时，提高表面不透明度，避免文字与照片互相干扰。 */
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .auth-card-surface {
-    background: var(--auth-glass-fallback);
-  }
-}
-
-/* 支持系统“减少透明度”偏好时，同样提供稳定的实色阅读表面。 */
-@media (prefers-reduced-transparency: reduce) {
-  .auth-card-surface {
-    background: var(--auth-glass-fallback);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background: var(--surface-panel);
   }
 }

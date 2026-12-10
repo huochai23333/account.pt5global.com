@@ -20,9 +20,6 @@
 
   body {
     @apply bg-background text-foreground;
-    background-image:
-      radial-gradient(circle at top right, var(--page-glow-blue), transparent 45%),
-      radial-gradient(circle at bottom left, var(--page-glow-green), transparent 40%);
   }
 
   :where(button, a, [role="button"], summary) {
@@ -60,16 +57,6 @@
 }
 
 @layer utilities {
-  /* 系统开启“减少透明度”时全局关闭背景模糊；浮层 0.86 的底色在无模糊时仍保证可读。 */
-  @media (prefers-reduced-transparency: reduce) {
-    *,
-    *::before,
-    *::after {
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
-    }
-  }
-
   @keyframes motion-skeleton-shimmer {
     0% {
       transform: translateX(-110%);

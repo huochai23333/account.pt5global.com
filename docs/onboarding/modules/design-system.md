@@ -39,7 +39,7 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/auth.css](../../../app/auth.css) | 已审保留：认证页 Tailwind 入口；玻璃表面适配 |
+| [app/auth.css](../../../app/auth.css) | 已审保留：认证页 Tailwind 入口；实色表面样式 |
 | [app/base.css](../../../app/base.css) | 已审保留：全站基础样式；交互状态样式；浏览器动效 |
 | [app/business-unavailable/business-unavailable.module.css](../../../app/business-unavailable/business-unavailable.module.css) | 已审保留：说明页操作断点 |
 | [app/globals.css](../../../app/globals.css) | 已审保留：全局样式汇总入口 |

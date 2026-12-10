@@ -14338,10 +14338,10 @@
       "sha256": "6c8060f46116208f860a50189cfee941cd3aab520ab7970d0f9f3cbd32905aaa",
       "responsibilities": [
         "认证页 Tailwind 入口",
-        "玻璃表面适配"
+        "实色表面样式"
       ],
-      "reason": "认证背景及浏览器降级是同一作用域，由一个入口维护。",
-      "dataFlow": "认证布局 → 显式扫描认证、品牌和控件源码 → 玻璃规则及实色降级",
+      "reason": "认证背景及表面样式是同一作用域，由一个入口维护。",
+      "dataFlow": "认证布局 → 显式扫描认证、品牌和控件源码 → 暖白实色面板",
       "permissionBoundary": "共享显示与交互层消费调用方给定的数据及状态。业务访问与写入权限由服务端核验。",
       "verification": [
         "npm run typecheck",
