@@ -102,6 +102,7 @@ export function SalesLeadsClient({ initialData }: { initialData: SalesLeadPageDa
       <SalesLeadActionDialog
         action={view.action}
         errorCode={view.actionError}
+        leadName={view.detail?.lead.name ?? ""}
         leadId={view.detail?.lead.id ?? null}
         onClose={() => view.setAction(null)}
         onSubmit={view.submitAction}

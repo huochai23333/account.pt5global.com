@@ -16,7 +16,7 @@ PT5 工作台的网页、交互与服务端接口。基于 Next.js 16.4.6、Reac
 - [架构与数据流](docs/onboarding/explanation/architecture.md)、[术语表](docs/onboarding/reference/glossary.md)。
 - [共享控件维护入口](docs/onboarding/explanation/shared-ui-flow.md)，包含日期输入、弹窗焦点和响应式列表。
 - [共享读取与请求边界](docs/onboarding/explanation/shared-read-and-request-flow.md)，包含分页、恢复和服务端输入检查。
-- [线索数据流](docs/onboarding/explanation/sales-lead-flow.md)，从页面认领、联系、退回到后台导入。
+- [线索数据流](docs/onboarding/explanation/sales-lead-flow.md)，涵盖认领、联系、退回大厅、无效线索审核和后台导入。
 - [线索每日上限测试](docs/onboarding/explanation/sales-lead-flow.md#怎样维护每日认领上限测试)，要求专属身份当天零认领，使用六个随机编号，按完整记录和行版本核对第5次成功/第6次拒绝，原页面验收另列。
 - [线索数据库阅读路线](../PT5-dropshipping-supabase/docs/onboarding/sales-lead-hall-history.md)，区分来源、领取周期、联系记录及历史状态。
 - [线索练习数据与清理](../PT5-dropshipping-supabase/docs/onboarding/learning-lead-fixture.md)，用专属随机编号准备教程，核对实际影响数、锁后归属及提交后的独立记录。

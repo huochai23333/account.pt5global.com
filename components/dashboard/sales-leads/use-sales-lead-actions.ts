@@ -11,15 +11,17 @@ import {
   assignSalesLead,
   claimSalesLead,
   returnSalesLead,
+  writeLeadReview,
 } from "@/lib/sales-lead-write";
 import type { SalesLead, SalesLeadContactInput, SalesLeadDetail } from "@/lib/sales-leads-types";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
 
-export type LeadAction = "contact" | "return" | "assign";
+export type LeadAction = "contact" | "return" | "assign" | "suggest" | "keep" | "delete";
 export type LeadActionInput = {
   action: LeadAction;
   leadId: string;
   reason: string;
+  category?: string;
   assigneeUserId?: string;
   contact?: Omit<SalesLeadContactInput, "leadId">;
 };
@@ -53,8 +55,14 @@ export function useSalesLeadActions(onClaimed: () => void, refresh: () => Promis
     }
   }, []);
 
-  const openDetail = (lead: SalesLead) => runAction(lead.id, async (supabase) => {
-    setDetail(await fetchSalesLeadDetail(supabase, lead.id));
+  const openDetail = (lead: SalesLead, suggest = false) => runAction(lead.id, async (supabase) => {
+    const next = await fetchSalesLeadDetail(supabase, lead.id);
+    if (suggest && (!next.lead.can_suggest || next.lead.updated_at !== lead.updated_at)) {
+      await refresh();
+      throw new Error("sales_lead_review_changed");
+    }
+    setDetail(next);
+    if (suggest) setAction("suggest");
   });
 
   const claim = (leadId: string) => runAction(leadId, async (supabase) => {
@@ -69,7 +77,20 @@ export function useSalesLeadActions(onClaimed: () => void, refresh: () => Promis
   });
 
   const submitAction = (input: LeadActionInput) => runAction(input.leadId, async (supabase) => {
-    if (input.action === "contact" && input.contact) {
+    if (input.action === "suggest" || input.action === "keep" || input.action === "delete") {
+      if (!detail || detail.lead.id !== input.leadId) throw new Error("sales_lead_review_changed");
+      try {
+        await writeLeadReview(supabase, detail.lead, input.action, input.category, input.reason);
+      } catch (error) {
+        // 他人已处理时退出失效的弹窗，刷新后显示最新列表。其他失败保留表单。
+        if (getSalesLeadErrorCode(error) === "sales_lead_review_changed") {
+          setAction(null);
+          setDetail(null);
+          await refresh();
+        }
+        throw error;
+      }
+    } else if (input.action === "contact" && input.contact) {
       await addSalesLeadContact(supabase, { leadId: input.leadId, ...input.contact });
     } else if (input.action === "return") {
       await returnSalesLead(supabase, input.leadId, input.reason);

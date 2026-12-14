@@ -52,6 +52,27 @@ export function assignSalesLead(
   }, (lead) => isClaimed(lead) && lead.current_assignee_user_id === assigneeUserId);
 }
 
+// 使用页面读到的版本和申请编号，防止旧窗口覆盖他人操作。
+export async function writeLeadReview(
+  supabase: SupabaseClient, lead: SalesLead, action: "suggest" | "keep" | "delete",
+  category?: string, note?: string,
+) {
+  if (action !== "suggest" && !lead.review) throw new Error("sales_lead_review_changed");
+  const { data, error } = action === "suggest"
+    ? await supabase.rpc("submit_sales_lead_review", {
+        p_lead_id: lead.id, p_updated_at: lead.updated_at, p_reason: category, p_note: note?.trim() || null,
+      })
+    : await supabase.rpc("decide_sales_lead_review", {
+        p_lead_id: lead.id, p_review_id: lead.review?.id, p_decision: action,
+      });
+  if (error) throw error;
+  const expected = { suggest: "pending", keep: "hall", delete: "deleted" }[action];
+  if (data?.id !== lead.id || data.status !== expected || !data.review_id ||
+      (action !== "suggest" && data.review_id !== lead.review?.id)) {
+    throw new Error("sales_lead_save_unconfirmed");
+  }
+}
+
 export async function requestSalesLeadSync(supabase: SupabaseClient) {
   const { data, error } = await supabase.rpc("request_sales_lead_sync");
   if (error) throw error;

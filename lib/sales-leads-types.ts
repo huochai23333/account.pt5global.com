@@ -1,8 +1,11 @@
-export type SalesLeadBoard = "hall" | "mine" | "converted" | "all_claimed";
-export type SalesLeadStatus = "hall" | "claimed" | "converted";
+export type SalesLeadBoard = "hall" | "mine" | "converted" | "all_claimed" | "pending";
+export type SalesLeadStatus = "hall" | "claimed" | "converted" | "pending" | "deleted";
 
 export type SalesLead = {
   id: string;
+  updated_at: string;
+  can_suggest?: boolean;
+  review?: { id: string; submitted_at: string; submitted_by: string; reason: string; note: string | null } | null;
   primary_source_lead_id: string;
   latest_source_date: string;
   name: string;
@@ -73,7 +76,7 @@ export type SalesLeadPerson = { user_id: string; name: string };
 
 export type SalesLeadPageData = {
   board: SalesLeadBoard;
-  boardCounts: { hall: number; mine: number; converted: number; allClaimed: number };
+  boardCounts: { hall: number; mine: number; converted: number; allClaimed: number; pending?: number };
   items: SalesLead[];
   limit: number;
   offset: number;

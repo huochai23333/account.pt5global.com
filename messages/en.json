@@ -3200,13 +3200,15 @@
       "hall": "Lead Hall",
       "mine": "My Leads",
       "allClaimed": "All Claimed",
-      "converted": "Converted to customers"
+      "converted": "Converted to customers",
+      "pending": "Pending review"
     },
     "priority": "Priority {priority}",
     "status": {
       "hall": "In hall",
       "claimed": "Claimed",
-      "converted": "Converted to customer"
+      "converted": "Converted to customer",
+      "pending": "Pending review"
     },
     "actions": {
       "claimForMe": "Claim for myself",
@@ -3217,7 +3219,11 @@
       "assign": "Assign salesperson",
       "syncNow": "Sync now",
       "cancel": "Cancel",
-      "addCustomer": "Add as customer"
+      "addCustomer": "Add as customer",
+      "suggest": "Suggest removal",
+      "review": "Review",
+      "keep": "Keep",
+      "delete": "Delete"
     },
     "filters": {
       "searchLabel": "Search leads",
@@ -3258,7 +3264,9 @@
       "lastContact": "Latest contact",
       "expiresAt": "Conversion deadline",
       "convertedAt": "Converted at",
-      "customerId": "Customer ID"
+      "customerId": "Customer ID",
+      "reviewReason": "Reason for removal",
+      "chooseReason": "Choose a reason"
     },
     "countdown": {
       "expired": "Expired",
@@ -3305,7 +3313,8 @@
       "initial_timeout": "First contact overdue",
       "follow_up_timeout": "Follow-up overdue",
       "hard_deadline": "Not converted within 30 days",
-      "converted": "Added as customer"
+      "converted": "Added as customer",
+      "review_requested": "Submitted for review"
     },
     "dialogs": {
       "contact": {
@@ -3329,6 +3338,23 @@
         "notePlaceholder": "Explain this assignment or reassignment",
         "personPlaceholder": "Choose a salesperson",
         "submit": "Confirm assignment"
+      },
+      "suggest": {
+        "title": "Suggest removal",
+        "description": "The lead will move to review. Any current claim ends and still counts toward today’s limit. Kept leads return to the hall.",
+        "reasonLabel": "Additional details",
+        "notePlaceholder": "Describe the issue with this lead",
+        "submit": "Submit for review"
+      },
+      "keep": {
+        "title": "Keep lead",
+        "description": "This lead will return to the hall and be available to claim.",
+        "submit": "Confirm keep"
+      },
+      "delete": {
+        "title": "Delete this lead?",
+        "description": "This removes the lead from business lists, preserves its history and blocks matching imports.",
+        "submit": "Confirm deletion"
       }
     },
     "states": {
@@ -3391,7 +3417,10 @@
       "sales_lead_save_unconfirmed": "The save result is awaiting confirmation. Refresh to check the saved records.",
       "sales_lead_converted_locked": "This lead is already a customer. View it in wholesale customers.",
       "sales_lead_not_found": "This lead was not found. Refresh to check again.",
-      "sales_lead_action_invalid": "The lead action is incomplete. Refresh and try again."
+      "sales_lead_action_invalid": "The lead action is incomplete. Refresh and try again.",
+      "sales_lead_review_changed": "This lead or review has changed. Refresh the list and try again.",
+      "sales_lead_review_reason": "Choose a reason and provide details for Other.",
+      "sales_lead_board_not_allowed": "You do not have permission to review leads."
     },
     "customer": {
       "title": "Add as customer",
@@ -3407,6 +3436,16 @@
       "submit": "Save and confirm",
       "saved": "Customer saved. The lead has been converted.",
       "confirming": "The save result is awaiting confirmation. Refresh to check the saved records."
+    },
+    "reviewBy": "Submitted by {name} · {time}",
+    "reasons": {
+      "invalid_contact": "Invalid contact details",
+      "wrong_target": "Outside target market",
+      "duplicate": "Duplicate lead",
+      "closed": "Business closed",
+      "incorrect": "Incorrect or incomplete information",
+      "spam": "Spam",
+      "other": "Other"
     }
   },
   "UiText": {

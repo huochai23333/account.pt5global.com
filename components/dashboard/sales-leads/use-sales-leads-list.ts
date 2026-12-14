@@ -30,7 +30,7 @@ export function useSalesLeadsList(initialData: SalesLeadPageData) {
         board: nextBoard,
         canManage,
         search,
-        assigneeUserId,
+        assigneeUserId: nextBoard === "all_claimed" ? assigneeUserId : null,
         offset: nextOffset,
       });
       if (version === requestVersion.current) setData(nextData);

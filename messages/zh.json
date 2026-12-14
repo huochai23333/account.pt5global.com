@@ -3200,13 +3200,15 @@
       "hall": "线索大厅",
       "mine": "我的线索",
       "allClaimed": "全部认领",
-      "converted": "已成为客户"
+      "converted": "已成为客户",
+      "pending": "待审核"
     },
     "priority": "{priority} 级",
     "status": {
       "hall": "大厅",
       "claimed": "已认领",
-      "converted": "已成为客户"
+      "converted": "已成为客户",
+      "pending": "待审核"
     },
     "actions": {
       "claimForMe": "认领给自己",
@@ -3217,7 +3219,11 @@
       "assign": "安排业务员",
       "syncNow": "立即同步",
       "cancel": "取消",
-      "addCustomer": "添加为客户"
+      "addCustomer": "添加为客户",
+      "suggest": "建议退回",
+      "review": "审核",
+      "keep": "保留",
+      "delete": "删除"
     },
     "filters": {
       "searchLabel": "搜索线索",
@@ -3258,7 +3264,9 @@
       "lastContact": "最近联系",
       "expiresAt": "成为客户截止时间",
       "convertedAt": "成为客户时间",
-      "customerId": "客户编号"
+      "customerId": "客户编号",
+      "reviewReason": "退回原因",
+      "chooseReason": "请选择原因"
     },
     "countdown": {
       "expired": "已到期",
@@ -3305,7 +3313,8 @@
       "initial_timeout": "首次联系超时",
       "follow_up_timeout": "跟进超时",
       "hard_deadline": "30天内未成为客户",
-      "converted": "已添加为客户"
+      "converted": "已添加为客户",
+      "review_requested": "建议退回，结束认领"
     },
     "dialogs": {
       "contact": {
@@ -3329,6 +3338,23 @@
         "notePlaceholder": "说明本次安排或转派原因",
         "personPlaceholder": "选择业务员",
         "submit": "确认安排"
+      },
+      "suggest": {
+        "title": "建议退回",
+        "description": "提交后将移至待审核。如已认领，本次认领将结束，今日额度不返还。管理员保留后，线索会回到大厅。",
+        "reasonLabel": "补充说明",
+        "notePlaceholder": "请说明这条线索存在的问题",
+        "submit": "提交审核"
+      },
+      "keep": {
+        "title": "保留线索",
+        "description": "线索将回到大厅，所有业务员均可重新认领。",
+        "submit": "确认保留"
+      },
+      "delete": {
+        "title": "确认删除这条线索？",
+        "description": "线索将从业务列表移除，保留历史记录，并阻止匹配的线索再次导入。",
+        "submit": "确认删除"
       }
     },
     "states": {
@@ -3391,7 +3417,10 @@
       "sales_lead_save_unconfirmed": "保存结果待确认，请刷新页面查看真实记录。",
       "sales_lead_converted_locked": "这条线索已成为客户，请到批发客户中查看。",
       "sales_lead_not_found": "没有找到这条线索，请刷新后查看。",
-      "sales_lead_action_invalid": "当前线索操作信息不完整，请刷新后再试。"
+      "sales_lead_action_invalid": "当前线索操作信息不完整，请刷新后再试。",
+      "sales_lead_review_changed": "线索或审核状态已变化，请刷新列表后重试。",
+      "sales_lead_review_reason": "请选择原因，选择其他原因时请填写说明。",
+      "sales_lead_board_not_allowed": "你没有权限审核线索。"
     },
     "customer": {
       "title": "添加为客户",
@@ -3407,6 +3436,16 @@
       "submit": "保存并确认",
       "saved": "客户已保存，线索已成为客户。",
       "confirming": "保存结果待确认，请刷新页面查看真实记录。"
+    },
+    "reviewBy": "{name} · 提交于 {time}",
+    "reasons": {
+      "invalid_contact": "联系方式无效",
+      "wrong_target": "非目标客户",
+      "duplicate": "重复线索",
+      "closed": "公司已停止经营",
+      "incorrect": "信息错误或不完整",
+      "spam": "垃圾信息",
+      "other": "其他原因"
     }
   },
   "UiText": {

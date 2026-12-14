@@ -15,6 +15,7 @@ import type { SalesLeadPerson } from "@/lib/sales-leads-types";
 
 import type { LeadAction, LeadActionInput } from "./use-sales-lead-actions";
 
+const REASONS = ["invalid_contact", "wrong_target", "duplicate", "closed", "incorrect", "spam", "other"] as const;
 const CHANNELS = ["phone", "email", "whatsapp", "social", "video", "other"] as const;
 const OUTCOMES = [
   "reached",
@@ -30,6 +31,7 @@ export function SalesLeadActionDialog({
   action,
   errorCode,
   leadId,
+  leadName,
   onClose,
   onSubmit,
   pending,
@@ -38,23 +40,27 @@ export function SalesLeadActionDialog({
   action: LeadAction | null;
   errorCode: string | null;
   leadId: string | null;
+  leadName: string;
   onClose: () => void;
   onSubmit: (input: LeadActionInput) => Promise<boolean>;
   pending: boolean;
   salespeople: SalesLeadPerson[];
 }) {
   const t = useTranslations("SalesLeads");
+  const [category, setCategory] = useState("");
   const [reason, setReason] = useState("");
   const [channel, setChannel] = useState<(typeof CHANNELS)[number]>("phone");
   const [outcome, setOutcome] = useState<(typeof OUTCOMES)[number]>("reached");
   const [nextFollowUpAt, setNextFollowUpAt] = useState("");
   const [assigneeUserId, setAssigneeUserId] = useState("");
 
+  const firstAssignee = salespeople[0]?.user_id ?? "";
   useEffect(() => {
+    setCategory("");
     setReason("");
     setNextFollowUpAt("");
-    setAssigneeUserId(salespeople[0]?.user_id ?? "");
-  }, [action, salespeople]);
+    setAssigneeUserId(firstAssignee);
+  }, [action, firstAssignee, leadId]);
 
   const peopleOptions = useMemo(
     () => salespeople.map((person) => ({ label: person.name, value: person.user_id })),
@@ -64,8 +70,13 @@ export function SalesLeadActionDialog({
 
   const isContact = action === "contact";
   const title = t(`dialogs.${action}.title`);
-  const noteLabel = isContact ? t("fields.contactNote") : t(`dialogs.${action}.reasonLabel`);
-  const canSubmit = reason.trim().length >= 2 && (action !== "assign" || Boolean(assigneeUserId));
+  const suggest = action === "suggest";
+  const decision = action === "keep" || action === "delete";
+  const required = !suggest || category === "other";
+  const noteLabel = decision ? "" : isContact ? t("fields.contactNote") : t(`dialogs.${action}.reasonLabel`);
+  const canSubmit = decision || (suggest
+    ? Boolean(category) && (!required || Boolean(reason.trim()))
+    : reason.trim().length >= 2 && (action !== "assign" || Boolean(assigneeUserId)));
 
   return (
     <FormDialog
@@ -80,6 +91,7 @@ export function SalesLeadActionDialog({
           action,
           leadId,
           reason,
+          category,
           assigneeUserId,
           contact: isContact
             ? {
@@ -98,6 +110,17 @@ export function SalesLeadActionDialog({
       submitTestId={`submit-lead-${action}`}
       title={title}
     >
+      {suggest || decision ? <p className="font-semibold [overflow-wrap:anywhere]">{leadName}</p> : null}
+      {suggest ? (
+        <DashboardFormField label={t("fields.reviewReason")} required>
+          <Select
+            onValueChange={setCategory}
+            options={REASONS.map((value) => ({ value, label: t(`reasons.${value}`) }))}
+            placeholder={t("fields.chooseReason")}
+            value={category || null}
+          />
+        </DashboardFormField>
+      ) : null}
       {isContact ? (
         <div className="grid gap-4 sm:grid-cols-2">
           <DashboardFormField label={t("fields.channel")} required>
@@ -134,17 +157,19 @@ export function SalesLeadActionDialog({
           />
         </DashboardFormField>
       ) : null}
-      <DashboardFormField label={noteLabel} required>
-        <DashboardFormTextarea
-          data-testid="sales-lead-action-note"
-          maxLength={4000}
-          minLength={2}
-          onChange={(event) => setReason(event.target.value)}
-          placeholder={t(`dialogs.${action}.notePlaceholder`)}
-          required
-          value={reason}
-        />
-      </DashboardFormField>
+      {!decision ? (
+        <DashboardFormField label={noteLabel} required={required}>
+          <DashboardFormTextarea
+            data-testid="sales-lead-action-note"
+            maxLength={4000}
+            minLength={suggest ? undefined : 2}
+            onChange={(event) => setReason(event.target.value)}
+            placeholder={t(`dialogs.${action}.notePlaceholder`)}
+            required={required}
+            value={reason}
+          />
+        </DashboardFormField>
+      ) : null}
     </FormDialog>
   );
 }

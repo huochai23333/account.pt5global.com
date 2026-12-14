@@ -27,7 +27,7 @@ export function SalesLeadCards({
   items: SalesLead[];
   now: number;
   onClaim: (leadId: string) => void;
-  onOpen: (lead: SalesLead) => void;
+  onOpen: (lead: SalesLead, suggest?: boolean) => void;
   onConvert: (lead: SalesLead) => void;
   pending: string | null;
 }) {
@@ -95,6 +95,16 @@ export function SalesLeadCards({
                   {t(canManage ? "actions.claimForMe" : "actions.claim")}
                 </Button>
               ) : null}
+              {lead.can_suggest ? (
+                <Button
+                  data-testid={`suggest-lead-${lead.id}`}
+                  disabled={pending !== null}
+                  onClick={() => onOpen(lead, true)}
+                  size="compact" variant="outline" wrap
+                >
+                  {t("actions.suggest")}
+                </Button>
+              ) : null}
               <Button
                 disabled={pending === lead.id}
                 onClick={() => onOpen(lead)}
@@ -102,7 +112,7 @@ export function SalesLeadCards({
                 variant="outline"
                 wrap
               >
-                {t("actions.details")}
+                {t(lead.status === "pending" ? "actions.review" : "actions.details")}
               </Button>
             </div>
           </div>

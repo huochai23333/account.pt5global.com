@@ -16,7 +16,7 @@ export function SalesLeadProgressSection({ detail }: { detail: SalesLeadDetail }
     <h4 className="mb-3 text-lg font-bold text-content-strong" id="lead-progress-heading">{t("detail.progress")}</h4>
     <MetaGrid className="grid-cols-1 md:grid-cols-2 xl:grid-cols-2">
       <MetaItem label={t("fields.status")}>{t(`status.${lead.status}`)}</MetaItem>
-      {lead.status !== "hall" ? <MetaItem label={t("fields.assignee")}><SalesLeadValue value={owner?.assignee_name} /></MetaItem> : null}
+      {lead.current_assignee_user_id ? <MetaItem label={t("fields.assignee")}><SalesLeadValue value={owner?.assignee_name} /></MetaItem> : null}
       {lead.claimed_at ? <MetaItem label={t("fields.claimedAt")}>{formatLeadDate(lead.claimed_at, locale)}</MetaItem> : null}
       {lead.first_contact_at ? <MetaItem label={t("fields.firstContact")}>{formatLeadDate(lead.first_contact_at, locale)}</MetaItem> : null}
       {lead.last_contact_at ? <MetaItem label={t("fields.lastContact")}>{formatLeadDate(lead.last_contact_at, locale)}</MetaItem> : null}

@@ -63,7 +63,7 @@ export function SalesLeadsResultsSection({
             now={display.now}
             onClaim={(id) => void view.claim(id)}
             onConvert={onConvert}
-            onOpen={(lead) => void view.openDetail(lead)}
+            onOpen={(lead, suggest) => void view.openDetail(lead, suggest)}
             pending={view.actionPending}
           />
         ) : !view.error ? (

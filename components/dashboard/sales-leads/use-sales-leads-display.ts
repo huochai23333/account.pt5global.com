@@ -44,6 +44,7 @@ export function useSalesLeadsDisplay(data: SalesLeadPageData) {
       { key: "converted", label: t("boards.converted"), badge: data.boardCounts.converted },
     ];
     if (data.canManage) options.push({ key: "all_claimed", label: t("boards.allClaimed"), badge: data.boardCounts.allClaimed });
+    if (data.canManage) options.push({ key: "pending", label: t("boards.pending"), badge: data.boardCounts.pending ?? 0 });
     return options;
   }, [t, data.boardCounts, data.canManage]);
   return { mode: unsavedMode ?? savedMode, setMode, now, boardOptions };

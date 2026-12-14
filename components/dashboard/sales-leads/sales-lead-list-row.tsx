@@ -15,7 +15,7 @@ export type SalesLeadPresentationProps = {
   now: number;
   pending: string | null;
   onClaim: (id: string) => void;
-  onOpen: (lead: SalesLead) => void;
+  onOpen: (lead: SalesLead, suggest?: boolean) => void;
   onConvert: (lead: SalesLead) => void;
 };
 
@@ -175,6 +175,16 @@ export function SalesLeadListRow({
                 {t(canManage ? "actions.claimForMe" : "actions.claim")}
               </Button>
             ) : null}
+            {lead.can_suggest ? (
+              <Button
+                data-testid={`suggest-lead-${lead.id}`}
+                disabled={pending !== null}
+                onClick={() => onOpen(lead, true)}
+                size="compact" variant="outline" wrap
+              >
+                {t("actions.suggest")}
+              </Button>
+            ) : null}
             <Button
               disabled={pending === lead.id}
               onClick={() => onOpen(lead)}
@@ -182,7 +192,7 @@ export function SalesLeadListRow({
               variant="outline"
               wrap
             >
-              {t("actions.details")}
+              {t(lead.status === "pending" ? "actions.review" : "actions.details")}
             </Button>
             <Button
               aria-controls={`${id}-public`}
