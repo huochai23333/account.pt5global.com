@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { WalletCards } from "lucide-react";
 
 import { MetricCard, MetricGrid } from "@/components/ui/data-display";
@@ -20,6 +21,7 @@ export function CompanyExpensesSummarySection({
   expenses: CompanyExpenseRow[];
   locale: string;
 }) {
+  const t = useTranslations("CompanyExpenses.claims");
   const summaries = getCompanyExpenseSummaries(expenses);
 
   return (
@@ -34,20 +36,24 @@ export function CompanyExpensesSummarySection({
           {copy.empty}
         </Surface>
       ) : (
-        summaries.map((summary) => (
-          <MetricCard
-            description={copy.count(summary.count)}
-            icon={<WalletCards className="size-4" />}
-            key={summary.currencyCode}
-            label={summary.currencyCode}
-            presentation="compact"
-            value={formatCompanyExpenseAmount(
-              summary.amount,
-              summary.currencyCode,
-              locale,
-            )}
-          />
-        ))
+        summaries.flatMap((summary) =>
+          (["total", "regular", "reimbursed", "unreimbursed"] as const).map(
+            (key) => (
+              <MetricCard
+                description={summary.currencyCode}
+                icon={<WalletCards className="size-4" />}
+                key={summary.currencyCode + key}
+                label={t(key)}
+                presentation="compact"
+                value={formatCompanyExpenseAmount(
+                  key === "total" ? summary.amount : summary[key],
+                  summary.currencyCode,
+                  locale,
+                )}
+              />
+            ),
+          ),
+        )
       )}
     </MetricGrid>
   );

@@ -39,7 +39,6 @@ export type WorkspaceGlobalNavSegment =
   | "home"
   | "mail"
   | "my"
-  | "reimbursements"
   | "reviews"
   | "settings";
 
@@ -61,7 +60,6 @@ export type WorkspaceNavLabelKey =
   | "customers"
   | "people"
   | "records"
-  | "reimbursements"
   | "referrals"
   | "businessSettings"
   | "team"

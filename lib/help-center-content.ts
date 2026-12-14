@@ -43,7 +43,7 @@ const HELP_CENTER_CONTENT: Record<Locale, HelpCenterContent> = {
       {
         title: "报销、结汇和库存信贷",
         items: [
-          "运营可在“报销记录”新增费用，填写发生日期、金额和内容；保存后可在记录中查看。",
+          "管理员和财务在“公司费用”中为本人或其他员工新增报销，选择报销人和周期核对明细后确认。",
           "财务可在“结汇发布”登记收款的客户、金额、币种和日期；核对记录后再分配到相同客户、相同币种的订单。",
           "客户可在“库存订单”查看应付金额和商品明细；申请信贷时，先核对页面显示的额度估算、审批条件和还款说明。",
         ],
@@ -94,7 +94,7 @@ const HELP_CENTER_CONTENT: Record<Locale, HelpCenterContent> = {
       {
         title: "Reimbursements, Settlements, and Credit",
         items: [
-          "Operators can add an item in Reimbursements with its date, amount, and description, then check the saved record.",
+          "Administrators and finance staff can add claims for themselves or other employees in Company Expenses. Review the employee and period before confirming payment.",
           "Finance staff can record the customer, amount, currency, and date in Settlement Releases, then allocate the payment to orders for the same customer and currency.",
           "Customers can review amounts and items in Inventory Orders. Check the estimated credit, approval conditions, and repayment details before applying.",
         ],

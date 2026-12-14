@@ -1,6 +1,9 @@
 import type { CompanyExpenseRow } from "@/lib/company-expenses";
 
 export type CompanyExpenseSummary = {
+  regular: number;
+  reimbursed: number;
+  unreimbursed: number;
   amount: number;
   count: number;
   currencyCode: string;
@@ -14,19 +17,28 @@ export function getCompanyExpenseSummaries(
   rows.forEach((row) => {
     const currencyCode = row.currency_code;
     const current = summaryByCurrency.get(currencyCode) ?? {
+      regular: 0,
+      reimbursed: 0,
+      unreimbursed: 0,
       amount: 0,
       count: 0,
       currencyCode,
     };
 
-    summaryByCurrency.set(currencyCode, {
-      amount: current.amount + row.amount,
-      count: current.count + 1,
-      currencyCode,
-    });
+    const key = row.claim?.status ?? "regular";
+    current[key] += Math.round(row.amount * 100);
+    current.amount = current.regular + current.reimbursed;
+    current.count++;
+    summaryByCurrency.set(currencyCode, current);
   });
 
-  return Array.from(summaryByCurrency.values()).sort((left, right) =>
+  return Array.from(summaryByCurrency.values(), (s) => ({
+    ...s,
+    amount: s.amount / 100,
+    regular: s.regular / 100,
+    reimbursed: s.reimbursed / 100,
+    unreimbursed: s.unreimbursed / 100,
+  })).sort((left, right) =>
     left.currencyCode.localeCompare(right.currencyCode),
   );
 }

@@ -9,7 +9,6 @@ import { getAdminPeoplePageData } from "@/lib/admin-people";
 import { getAdminAnnouncementsPageData } from "@/lib/announcements";
 import { getCompanyExpensesPageData } from "@/lib/company-expenses";
 import { getExchangeRatesWorkspacePageData } from "@/lib/exchange-rates-page";
-import { getOperatorReimbursementsPageData } from "@/lib/operator-reimbursements";
 import { getServerSupabaseClient } from "@/lib/supabase-server";
 import { redirectToWorkspaceAccessLimited } from "@/lib/server-auth";
 import {
@@ -41,12 +40,6 @@ const CompanyExpensesClient = dynamic(() =>
   ),
 );
 
-const OperatorReimbursementsClient = dynamic(() =>
-  import("@/components/dashboard/operator-reimbursements/operator-reimbursements-client").then(
-    (mod) => mod.OperatorReimbursementsClient,
-  ),
-);
-
 const ExchangeRatesPageClient = dynamic(() =>
   import("@/components/dashboard/exchange-rates/exchange-rates-page-client").then(
     (mod) => mod.ExchangeRatesPageClient,
@@ -71,14 +64,6 @@ export async function generateWorkspaceAnnouncementsMetadata(): Promise<Metadata
 
 export async function generateWorkspaceCompanyExpensesMetadata(): Promise<Metadata> {
   const t = await getTranslations("CompanyExpenses.metadata");
-
-  return {
-    title: t("title"),
-  };
-}
-
-export async function generateWorkspaceOperatorReimbursementsMetadata(): Promise<Metadata> {
-  const t = await getTranslations("OperatorReimbursements.metadata");
 
   return {
     title: t("title"),
@@ -146,29 +131,8 @@ export async function renderWorkspaceCompanyExpensesPage({
   const initialData = await getCompanyExpensesPageData(supabase);
 
   return (
-    <ScopedIntlProvider namespaces={["CompanyExpenses", "DashboardShared"]}>
+    <ScopedIntlProvider namespaces={["CompanyExpenses", "DashboardShared", "DashboardPagination"]}>
       <CompanyExpensesClient initialData={initialData} />
-    </ScopedIntlProvider>
-  );
-}
-
-export async function renderWorkspaceOperatorReimbursementsPage({
-  params,
-}: WorkspaceGlobalPageProps) {
-  const config = await getGlobalPageConfig(params);
-
-  if (!config.pageVariants.operatorReimbursements) {
-    redirectToWorkspaceAccessLimited();
-  }
-
-  const supabase = await getServerSupabaseClient();
-  const initialData = await getOperatorReimbursementsPageData(supabase);
-
-  return (
-    <ScopedIntlProvider
-      namespaces={["OperatorReimbursements", "DashboardShared", "DashboardPagination"]}
-    >
-      <OperatorReimbursementsClient initialData={initialData} />
     </ScopedIntlProvider>
   );
 }

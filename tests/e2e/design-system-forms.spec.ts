@@ -156,12 +156,10 @@ test.describe("设计系统治理守卫", () => {
     }
   });
 
-  test("运营报销表单共享字段契约并在失败后保留输入", async ({ page }) => {
-    await loginAs(page, "operator");
-    await page.goto("/operator/reimbursements");
-    await expect(
-      page.locator('[data-slot="metric-card"][data-presentation="compact"]'),
-    ).toHaveCount(3);
+  test("公司报销表单共享字段契约并在失败后保留输入", async ({ page }) => {
+    await loginAs(page, "finance");
+    await page.goto("/finance/company-expenses");
+
     await expect(
       page.locator('[data-slot="metric-card"][data-presentation="summary"]'),
     ).toHaveCount(0);

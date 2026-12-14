@@ -1,13 +1,12 @@
 "use client";
 
+import { ClaimActions, ClaimFilters } from "./company-claims";
 import { useMemo } from "react";
 
 import { useTranslations } from "next-intl";
 
 import { useLocale } from "@/components/i18n/locale-provider";
-import type {
-  CompanyExpensesPageData,
-} from "@/lib/company-expenses";
+import type { CompanyExpensesPageData } from "@/lib/company-expenses";
 
 import {
   DashboardAccessState,
@@ -58,7 +57,9 @@ export function CompanyExpensesClient({
           <CompanyExpensesHeaderSection
             copy={copy.header}
             onCreate={viewModel.openCreateDialog}
-          />
+          >
+            <ClaimActions model={viewModel} />
+          </CompanyExpensesHeaderSection>
         }
       >
         <CompanyExpensesFilterSection
@@ -74,14 +75,26 @@ export function CompanyExpensesClient({
           onReset={viewModel.resetFilters}
           onSearchQueryChange={viewModel.setSearchQuery}
           searchQuery={viewModel.searchQuery}
-        />
+          extraCount={
+            Object.values(viewModel.claimFilters).filter((v) => v !== "all")
+              .length
+          }
+        >
+          <ClaimFilters model={viewModel} />
+        </CompanyExpensesFilterSection>
         <CompanyExpensesSummarySection
           copy={copy.summary}
           expenses={viewModel.filteredExpenses}
           locale={locale}
         />
         <CompanyExpensesListSection
-          paginationKey={JSON.stringify([viewModel.monthFilter, viewModel.categoryFilter, viewModel.currencyFilter, viewModel.searchQuery])}
+          paginationKey={JSON.stringify([
+            viewModel.claimFilters,
+            viewModel.monthFilter,
+            viewModel.categoryFilter,
+            viewModel.currencyFilter,
+            viewModel.searchQuery,
+          ])}
           copy={copy.list}
           expenses={viewModel.filteredExpenses}
           locale={locale}

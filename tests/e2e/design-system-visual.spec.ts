@@ -185,11 +185,6 @@ for (const viewport of viewports) {
       await page.keyboard.press("Escape");
 
       await signOut(page);
-      await loginAs(page, "operator");
-      await page.goto("/operator/reimbursements");
-      await capture(page, `${viewport.name}-operator-reimbursements.png`);
-
-      await signOut(page);
       await loginAs(page, "client");
       await page.goto("/client/home");
       await capture(page, `${viewport.name}-client-home.png`);

@@ -506,7 +506,6 @@
       "announcements": "公告管理",
       "companyTemplates": "公司模板",
       "companyExpenses": "公司费用",
-      "reimbursements": "报销记录",
       "orders": "订单",
       "customers": "客户管理",
       "referrals": "推荐树",
@@ -704,94 +703,40 @@
       "unknownError": "费用暂时没有保存成功，请稍后再试。"
     },
     "noPermissionTitle": "当前账号不能查看公司费用",
-    "noPermissionDescription": "公司费用只开放给管理员和财务账号。"
-  },
-  "OperatorReimbursements": {
-    "metadata": {
-      "title": "报销记录"
-    },
-    "header": {
-      "title": "报销记录",
-      "create": "新增报销",
-      "currentPeriodLabel": "本期范围：",
-      "reimburse": "确认报销"
-    },
-    "filters": {
-      "searchPlaceholder": "搜索报销内容、金额或日期",
-      "periodLabel": "报销周期",
-      "statusLabel": "报销状态",
-      "allPeriods": "全部周期",
-      "allStatuses": "全部状态",
-      "ownerLabel": "运营",
-      "mine": "我的记录",
-      "allOperators": "全部运营"
-    },
-    "summary": {
-      "currentPeriod": "本月范围",
-      "currentUnreimbursed": "本期未报销",
-      "currentReimbursed": "本期已报销",
-      "totalUnreimbursed": "累计未报销",
-      "count": "{count} 条记录",
-      "scope": "{name}的费用汇总"
-    },
-    "status": {
-      "unreimbursed": "未报销",
-      "reimbursed": "已报销"
-    },
-    "list": {
-      "recordsTitle": "报销明细",
-      "amount": "金额",
-      "spentAt": "发生日期",
-      "period": "报销周期",
-      "status": "状态",
-      "reimbursedAt": "报销时间",
-      "updatedAt": "更新时间",
-      "delete": "删除",
-      "emptyTitle": "暂无报销记录",
-      "emptyDescription": "新增报销后，会在这里按周期展示。",
-      "operator": "所属运营"
-    },
-    "dialog": {
-      "createTitle": "新增报销",
-      "createDescription": "填写发生日期、报销内容和金额。保存后默认显示为未报销。",
-      "spentAtLabel": "发生日期",
-      "contentLabel": "报销内容",
-      "contentPlaceholder": "例如：外出交通费、客户沟通餐费",
-      "amountLabel": "报销金额",
+    "noPermissionDescription": "公司费用只开放给管理员和财务账号。",
+    "claims": {
+      "add": "新增报销",
+      "confirm": "确认报销",
+      "save": "保存记录",
       "cancel": "取消",
-      "createSubmit": "保存记录"
-    },
-    "feedback": {
-      "createSuccess": "记录已保存。",
-      "createDifferent": "上一笔报销记录还没确认，请恢复原内容再试。",
-      "createUnconfirmed": "暂时无法确认报销记录是否已保存，请用原内容重试。",
-      "deleteSuccess": "记录已删除。",
-      "deleteConfirm": "确定删除“{content}”吗？",
-      "reimburseSuccess": "已将 {count} 条记录标记为已报销。",
-      "reimburseEmpty": "所选周期没有待报销记录。",
-      "reimburseUnconfirmed": "暂时无法确认本次报销，请刷新页面核对所选周期。",
-      "missingContent": "请填写报销内容。",
-      "missingAmount": "请填写报销金额。",
-      "invalidAmount": "请输入大于 0 的报销金额，最多保留两位小数。",
-      "invalidDate": "请选择发生日期。",
-      "notFoundError": "这条报销记录已经不存在。",
-      "deleteLockedError": "已报销的记录不能删除。",
-      "permissionError": "当前账号不能维护报销记录。",
-      "unknownError": "报销记录暂时没有保存成功，请稍后再试。",
-      "savedRefreshError": "操作已完成，列表暂时未能刷新，请点击重新加载。"
-    },
-    "noPermissionTitle": "当前账号不能查看报销记录",
-    "noPermissionDescription": "报销记录只开放给运营账号。",
-    "confirm": {
-      "title": "确认报销",
-      "description": "选择自己的待报销周期。确认后，该周期全部未报销记录将标记为已报销。",
-      "period": "待报销周期",
-      "submit": "确认报销",
-      "count": "共 {count} 条待报销记录"
-    },
-    "loading": "正在读取报销记录…",
-    "loadError": "报销记录暂时无法读取，请重新加载。",
-    "retry": "重新加载"
+      "employee": "报销人",
+      "search": "搜索员工",
+      "creator": "录入人",
+      "confirmer": "确认人",
+      "paidAt": "报销时间",
+      "period": "报销周期",
+      "date": "费用日期",
+      "content": "报销内容",
+      "amount": "报销金额（CNY）",
+      "type": "费用类型",
+      "regular": "普通费用",
+      "claim": "员工报销",
+      "status": "报销状态",
+      "unreimbursed": "待报销",
+      "reimbursed": "已报销",
+      "all": "全部",
+      "total": "公司费用总额",
+      "empty": "该员工没有待报销记录。",
+      "review": "请核对所选员工整个周期的待报销明细，列表筛选不影响确认范围。",
+      "missing": "请填写报销内容。",
+      "invalid": "请选择有效员工、非未来日期及正数金额，金额最多两位小数。",
+      "failed": "未能核实操作结果，请刷新核对后再试。",
+      "saved": "报销记录已保存。",
+      "paid": "已确认报销。",
+      "refresh": "操作已完成，列表刷新失败，请重新加载。",
+      "me": "本人",
+      "none": "没有匹配的员工"
+    }
   },
   "CustomerInventory": {
     "header": {
@@ -1682,7 +1627,6 @@
       "my": "查看个人资料",
       "orders": "查看批发订单",
       "referrals": "查看推荐关系",
-      "reimbursements": "登记报销",
       "settlements": "处理结汇发布"
     },
     "title": "欢迎回来，{name}",

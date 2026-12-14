@@ -30,8 +30,8 @@ for (const item of [
   {
     role: "operator",
     home: "/operator/home",
-    name: "登记报销",
-    target: /\/operator\/reimbursements$/,
+    name: "查看汇率",
+    target: /\/operator\/settings$/,
   },
 ] as const) {
   test(`${item.role} 首页显示岗位入口并可进入工作页面`, async ({ page }) => {

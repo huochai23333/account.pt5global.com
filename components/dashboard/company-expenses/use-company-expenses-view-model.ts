@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useRef } from "react";
 import { useTranslations } from "next-intl";
 
 import { useDashboardConfirm } from "@/components/dashboard/dashboard-confirm-provider";
 
 import { markBrowserCloudSyncActivity } from "@/lib/browser-sync-recovery";
 import {
+  deleteClaim,
   deleteCompanyExpense,
   getCompanyExpensesPageData,
   sortCompanyExpenses,
@@ -54,18 +55,30 @@ export function useCompanyExpensesViewModel({
   const confirm = useDashboardConfirm();
   const confirmT = useTranslations("DashboardFramework.confirm");
   const supabase = getBrowserSupabaseClient();
+  const request = useRef(0);
+  const [staff, setStaff] = useState(initialData.staff);
+  const [actor, setActor] = useState(initialData.actor);
+  const [claimFilters, setClaimFilters] = useState({
+    type: "all",
+    employee: "all",
+    period: "all",
+    status: "all",
+  });
   const [expenses, setExpenses] = useState(initialData.expenses);
   const [hasPermission, setHasPermission] = useState(initialData.hasPermission);
   const [pageFeedback, setPageFeedback] = useState<Feedback>(null);
   const [monthFilter, setMonthFilter] = useState("all");
-  const [categoryFilter, setCategoryFilter] =
-    useState<CompanyExpenseCategory | "all">("all");
+  const [categoryFilter, setCategoryFilter] = useState<
+    CompanyExpenseCategory | "all"
+  >("all");
   const [currencyFilter, setCurrencyFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
 
   const applyPageData = useCallback((pageData: CompanyExpensesPageData) => {
     setHasPermission(pageData.hasPermission);
+    setActor(pageData.actor);
+    setStaff(pageData.staff);
     setExpenses(sortCompanyExpenses(pageData.expenses));
   }, []);
 
@@ -75,16 +88,17 @@ export function useCompanyExpensesViewModel({
         return;
       }
 
+      const index = ++request.current;
       try {
         const pageData = await getCompanyExpensesPageData(supabase);
 
-        if (!isMounted()) {
+        if (!isMounted() || index !== request.current) {
           return;
         }
 
         applyPageData(pageData);
       } catch (error) {
-        if (!isMounted()) {
+        if (!isMounted() || index !== request.current) {
           return;
         }
 
@@ -113,6 +127,24 @@ export function useCompanyExpensesViewModel({
     const normalizedQuery = normalizeSearchText(searchQuery);
 
     return expenses.filter((expense) => {
+      const c = expense.claim;
+      if (
+        claimFilters.type !== "all" &&
+        claimFilters.type !== (c ? "claim" : "regular")
+      )
+        return false;
+      if (
+        claimFilters.employee !== "all" &&
+        claimFilters.employee !== c?.operator_user_id
+      )
+        return false;
+      if (
+        claimFilters.period !== "all" &&
+        claimFilters.period !== c?.reimbursement_period_start
+      )
+        return false;
+      if (claimFilters.status !== "all" && claimFilters.status !== c?.status)
+        return false;
       const monthMatches =
         monthFilter === "all" ||
         getCompanyExpenseMonthValue(expense) === monthFilter;
@@ -123,6 +155,10 @@ export function useCompanyExpensesViewModel({
       const searchText = normalizeSearchText(
         [
           expense.title,
+          expense.creator,
+          c?.confirmer,
+          expense.expense_date,
+          expense.amount,
           expense.payee,
           expense.note,
           expense.currency_code,
@@ -135,15 +171,25 @@ export function useCompanyExpensesViewModel({
         !normalizedQuery || searchText.includes(normalizedQuery);
 
       return (
-        monthMatches &&
-        categoryMatches &&
-        currencyMatches &&
-        searchMatches
+        monthMatches && categoryMatches && currencyMatches && searchMatches
       );
     });
-  }, [categoryFilter, currencyFilter, expenses, monthFilter, searchQuery]);
+  }, [
+    claimFilters,
+    categoryFilter,
+    currencyFilter,
+    expenses,
+    monthFilter,
+    searchQuery,
+  ]);
 
   const resetFilters = useCallback(() => {
+    setClaimFilters({
+      type: "all",
+      employee: "all",
+      period: "all",
+      status: "all",
+    });
     setCategoryFilter("all");
     setCurrencyFilter("all");
     setMonthFilter("all");
@@ -151,12 +197,20 @@ export function useCompanyExpensesViewModel({
   }, []);
 
   const editor = useCompanyExpenseEditor(supabase, copy, (saved, editing) => {
+    request.current++;
     markBrowserCloudSyncActivity();
-    setExpenses((current) => sortCompanyExpenses(editing
-      ? current.map((item) => item.id === saved.id ? saved : item)
-      : [saved, ...current.filter((item) => item.id !== saved.id)],
-    ));
-    setPageFeedback({ tone: "success", message: editing ? copy.updateSuccess : copy.createSuccess });
+    saved.creator = staff.find((s) => s.id === saved.created_by_user_id)?.name;
+    setExpenses((current) =>
+      sortCompanyExpenses(
+        editing
+          ? current.map((item) => (item.id === saved.id ? saved : item))
+          : [saved, ...current.filter((item) => item.id !== saved.id)],
+      ),
+    );
+    setPageFeedback({
+      tone: "success",
+      message: editing ? copy.updateSuccess : copy.createSuccess,
+    });
   });
 
   const handleDelete = useCallback(
@@ -179,7 +233,9 @@ export function useCompanyExpensesViewModel({
       setPageFeedback(null);
 
       try {
-        await deleteCompanyExpense(supabase, expense.id);
+        if (expense.claim) await deleteClaim(supabase, expense.claim.id);
+        else await deleteCompanyExpense(supabase, expense.id);
+        request.current++;
 
         markBrowserCloudSyncActivity();
         setExpenses((current) =>
@@ -200,6 +256,23 @@ export function useCompanyExpensesViewModel({
 
   return {
     ...editor,
+    actor,
+    staff,
+    expenses,
+    claimFilters,
+    setClaimFilters,
+    async onClaimSaved(message: string, failed: string) {
+      markBrowserCloudSyncActivity();
+      const index = ++request.current;
+      try {
+        if (!supabase) throw new Error();
+        const data = await getCompanyExpensesPageData(supabase);
+        if (index === request.current) applyPageData(data);
+        setPageFeedback({ tone: "success", message });
+      } catch {
+        setPageFeedback({ tone: "error", message: failed });
+      }
+    },
     categoryFilter,
     currencyFilter,
     currencyOptions,

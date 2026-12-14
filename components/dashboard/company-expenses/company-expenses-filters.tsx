@@ -13,6 +13,8 @@ import {
 } from "../dashboard-section-panel";
 
 type CompanyExpensesFilterSectionProps = {
+  children: React.ReactNode;
+  extraCount: number;
   categoryFilter: CompanyExpenseCategory | "all";
   copy: {
     allCategories: string;
@@ -38,6 +40,8 @@ type CompanyExpensesFilterSectionProps = {
 
 /** 筛选区只把用户输入交给 view-model，恢复逻辑也由 view-model 统一提供。 */
 export function CompanyExpensesFilterSection({
+  children,
+  extraCount,
   categoryFilter,
   copy,
   currencyFilter,
@@ -51,17 +55,19 @@ export function CompanyExpensesFilterSection({
   onSearchQueryChange,
   searchQuery,
 }: CompanyExpensesFilterSectionProps) {
-  const activeFilterCount = [
-    Boolean(searchQuery),
-    monthFilter !== "all",
-    categoryFilter !== "all",
-    currencyFilter !== "all",
-  ].filter(Boolean).length;
+  const activeFilterCount =
+    extraCount +
+    [
+      Boolean(searchQuery),
+      monthFilter !== "all",
+      categoryFilter !== "all",
+      currencyFilter !== "all",
+    ].filter(Boolean).length;
 
   return (
     <DashboardResourceFilterSection
       activeFilterCount={activeFilterCount}
-      gridClassName="sm:grid-cols-3"
+      gridClassName="sm:grid-cols-2 xl:grid-cols-4"
       onReset={onReset}
       primary={
         <DashboardSearchInput
@@ -72,6 +78,7 @@ export function CompanyExpensesFilterSection({
         />
       }
       resetDisabled={
+        !extraCount &&
         !searchQuery &&
         monthFilter === "all" &&
         categoryFilter === "all" &&
@@ -114,6 +121,7 @@ export function CompanyExpensesFilterSection({
           value={currencyFilter}
         />
       </DashboardFilterField>
+      {children}
     </DashboardResourceFilterSection>
   );
 }

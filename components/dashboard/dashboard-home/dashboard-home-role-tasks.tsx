@@ -16,7 +16,6 @@ type TaskKey =
   | "my"
   | "orders"
   | "referrals"
-  | "reimbursements"
   | "settlements";
 type TaskLink = { key: TaskKey; path: string };
 
@@ -63,7 +62,6 @@ function getRoleTasks(
         : [];
     case "operator":
       return [
-        { key: "reimbursements", path: "/operator/reimbursements" },
         ...(wholesale ? [{ key: "orders" as const, path: "/operator/wholesale/orders" }] : []),
         { key: "exchangeRates", path: "/operator/settings" },
       ];

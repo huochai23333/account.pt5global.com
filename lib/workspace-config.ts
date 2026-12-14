@@ -55,7 +55,6 @@ export type WorkspacePageVariants = WorkspaceBusinessPageVariants & {
   accounts?: true;
   announcements?: true;
   companyExpenses?: true;
-  operatorReimbursements?: true;
   reviews?: true;
   settings?: true;
 };
@@ -102,7 +101,6 @@ const financeGlobalNavItems = [
 const operatorGlobalNavItems = [
   { segment: "home", labelKey: "home" },
   { segment: "company-templates", labelKey: "companyTemplates" },
-  { segment: "reimbursements", labelKey: "reimbursements" },
   { segment: "settings", labelKey: "exchangeRates" },
 ] as const satisfies readonly WorkspaceNavItem[];
 
@@ -122,7 +120,6 @@ function createWorkspaceRouteConfig({
     | "accounts"
     | "announcements"
     | "companyExpenses"
-    | "operatorReimbursements"
     | "reviews"
     | "settings"
   >;
@@ -193,7 +190,6 @@ const WORKSPACE_ROUTE_CONFIG_BY_SEGMENT = {
     basePath: "/operator",
     globalNavItems: operatorGlobalNavItems,
     globalPageVariants: {
-      operatorReimbursements: true,
       settings: true,
     },
     initials: "OP",
@@ -258,7 +254,6 @@ const workspaceGlobalNavSegmentSet = new Set<string>([
   "home",
   "mail",
   "my",
-  "reimbursements",
   "reviews",
   "settings",
 ]);

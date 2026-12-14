@@ -1,4 +1,9 @@
-import type { OperatorReimbursementBatchResult } from "./operator-reimbursements-types";
+type OperatorReimbursementBatchResult = {
+  periodEnd: string;
+  periodStart: string;
+  reimbursedTotal: number;
+  updatedCount: number;
+};
 
 /**
  * 周期报销必须返回同一周期、正数影响行数和可核对金额。

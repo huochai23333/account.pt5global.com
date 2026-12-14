@@ -9,17 +9,22 @@ import { DashboardSectionHeader } from "../dashboard-section-header";
 export function CompanyExpensesHeaderSection({
   copy,
   onCreate,
+  children,
 }: {
   copy: { create: string; title: string };
+  children: React.ReactNode;
   onCreate: () => void;
 }) {
   return (
     <DashboardSectionHeader
       actions={
-        <Button variant="primary" size="default" onClick={onCreate}>
-          <Plus className="size-4" />
-          {copy.create}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="primary" size="default" onClick={onCreate}>
+            <Plus className="size-4" />
+            {copy.create}
+          </Button>
+          {children}
+        </div>
       }
       presentation="work"
       title={copy.title}

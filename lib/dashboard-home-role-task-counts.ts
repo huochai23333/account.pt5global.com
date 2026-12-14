@@ -1,10 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { AppRole } from "./auth-routing";
-import { getOperatorReimbursementsPageData } from "./operator-reimbursements-queries";
 import { getSupabaseServiceRoleClient } from "./supabase-admin-server";
 
-export type HomeRoleTaskCountKey = "creditOrders" | "mail" | "reimbursements" | "settlements";
+export type HomeRoleTaskCountKey = "creditOrders" | "mail" | "settlements";
 export type HomeRoleTaskCounts = Partial<Record<HomeRoleTaskCountKey, number>>;
 
 /**
@@ -34,14 +33,6 @@ export async function getDashboardHomeRoleTaskCounts(
         .select("id", { count: "exact", head: true }).eq("status", "pending");
       if (error || count === null) throw error ?? new Error("settlement_count_missing");
       return ["settlements", count];
-    })());
-  }
-  if (input.role === "operator") {
-    tasks.push((async () => {
-      const page = await getOperatorReimbursementsPageData(supabase, {
-        owner: "mine", period: "all", status: "unreimbursed", search: "", page: 1,
-      });
-      return ["reimbursements", page.summaries.totalUnreimbursed.count];
     })());
   }
   if (input.role === "client") {

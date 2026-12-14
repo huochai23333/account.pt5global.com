@@ -5,7 +5,6 @@
 const SINGLE_CONTENT_LIST_FILES = new Set([
   "components/dashboard/admin-operation-records/admin-operation-records-sections.tsx",
   "components/dashboard/company-expenses/company-expenses-list.tsx",
-  "components/dashboard/operator-reimbursements/operator-reimbursements-list.tsx",
   "components/dashboard/wholesale/wholesale-commission-section.tsx",
   "components/dashboard/wholesale/wholesale-people-tabs.tsx",
   "components/dashboard/wholesale/wholesale-referral-commission-section.tsx",

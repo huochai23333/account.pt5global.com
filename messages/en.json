@@ -506,7 +506,6 @@
       "announcements": "Announcements",
       "companyTemplates": "Company Templates",
       "companyExpenses": "Company Expenses",
-      "reimbursements": "Reimbursements",
       "orders": "Orders",
       "customers": "Customer Management",
       "referrals": "Referral Tree",
@@ -704,94 +703,40 @@
       "unknownError": "Expense could not be saved. Please try again later."
     },
     "noPermissionTitle": "This account cannot view company expenses",
-    "noPermissionDescription": "Company expenses are available only to administrators and finance."
-  },
-  "OperatorReimbursements": {
-    "metadata": {
-      "title": "Reimbursements"
-    },
-    "header": {
-      "title": "Reimbursements",
-      "create": "Add Record",
-      "currentPeriodLabel": "Current period: ",
-      "reimburse": "Confirm reimbursement"
-    },
-    "filters": {
-      "searchPlaceholder": "Search content, amount, or date",
-      "periodLabel": "Period",
-      "statusLabel": "Status",
-      "allPeriods": "All Periods",
-      "allStatuses": "All Statuses",
-      "ownerLabel": "Operator",
-      "mine": "My records",
-      "allOperators": "All operators"
-    },
-    "summary": {
-      "currentPeriod": "This Month",
-      "currentUnreimbursed": "Unreimbursed this period",
-      "currentReimbursed": "Reimbursed this period",
-      "totalUnreimbursed": "Total unreimbursed",
-      "count": "{count} records",
-      "scope": "Expense summary: {name}"
-    },
-    "status": {
-      "unreimbursed": "Unreimbursed",
-      "reimbursed": "Reimbursed"
-    },
-    "list": {
-      "recordsTitle": "Reimbursement Details",
-      "amount": "Amount",
-      "spentAt": "Date",
-      "period": "Period",
-      "status": "Status",
-      "reimbursedAt": "Reimbursed At",
-      "updatedAt": "Updated",
-      "delete": "Delete",
-      "emptyTitle": "No reimbursement records yet",
-      "emptyDescription": "After adding reimbursements, they will appear here by period.",
-      "operator": "Operator"
-    },
-    "dialog": {
-      "createTitle": "Add Record",
-      "createDescription": "Enter the date, content, and amount. New records start as unreimbursed.",
-      "spentAtLabel": "Date",
-      "contentLabel": "Content",
-      "contentPlaceholder": "Example: Travel fare or client meal",
-      "amountLabel": "Amount",
+    "noPermissionDescription": "Company expenses are available only to administrators and finance.",
+    "claims": {
+      "add": "Add claim",
+      "confirm": "Confirm reimbursement",
+      "save": "Save claim",
       "cancel": "Cancel",
-      "createSubmit": "Save Record"
-    },
-    "feedback": {
-      "createSuccess": "Record saved.",
-      "createDifferent": "The previous record is still unconfirmed. Restore the original details and try again.",
-      "createUnconfirmed": "We couldn't confirm the record was saved. Try again with the original details.",
-      "deleteSuccess": "Record deleted.",
-      "deleteConfirm": "Delete “{content}”?",
-      "reimburseSuccess": "{count} records marked as reimbursed.",
-      "reimburseEmpty": "No outstanding records in this period.",
-      "reimburseUnconfirmed": "We couldn't confirm this reimbursement. Reload the page to check the period.",
-      "missingContent": "Enter the reimbursement content.",
-      "missingAmount": "Enter the reimbursement amount.",
-      "invalidAmount": "Enter an amount greater than 0 with up to two decimal places.",
-      "invalidDate": "Choose a date.",
-      "notFoundError": "This reimbursement record no longer exists.",
-      "deleteLockedError": "Reimbursed records cannot be deleted.",
-      "permissionError": "This account cannot manage reimbursement records.",
-      "unknownError": "Reimbursement record could not be saved. Please try again later.",
-      "savedRefreshError": "Saved. The list could not be refreshed. Please reload."
-    },
-    "noPermissionTitle": "This account cannot view reimbursements",
-    "noPermissionDescription": "Reimbursements are available only to operators.",
-    "confirm": {
-      "title": "Confirm reimbursement",
-      "description": "Choose one of your outstanding periods. All your unreimbursed records in that period will be marked as reimbursed.",
-      "period": "Outstanding period",
-      "submit": "Confirm reimbursement",
-      "count": "{count} unreimbursed records"
-    },
-    "loading": "Loading reimbursements…",
-    "loadError": "Reimbursements could not be loaded. Please reload.",
-    "retry": "Reload"
+      "employee": "Employee",
+      "search": "Search employees",
+      "creator": "Entered by",
+      "confirmer": "Confirmed by",
+      "paidAt": "Reimbursed at",
+      "period": "Claim period",
+      "date": "Expense date",
+      "content": "Description",
+      "amount": "Amount (CNY)",
+      "type": "Expense type",
+      "regular": "Regular expenses",
+      "claim": "Employee claims",
+      "status": "Claim status",
+      "unreimbursed": "Pending",
+      "reimbursed": "Reimbursed",
+      "all": "All",
+      "total": "Total expenses",
+      "empty": "No pending claims for this employee.",
+      "review": "Review all pending claims for this employee and period. List filters do not apply.",
+      "missing": "Enter a description.",
+      "invalid": "Select an employee, a date up to today and a positive amount with up to two decimals.",
+      "failed": "Could not verify the result. Refresh and check before retrying.",
+      "saved": "Claim saved.",
+      "paid": "Reimbursement confirmed.",
+      "refresh": "Saved. Reload to refresh the list.",
+      "me": "Me",
+      "none": "No matching employees"
+    }
   },
   "CustomerInventory": {
     "header": {
@@ -1682,7 +1627,6 @@
       "my": "View my profile",
       "orders": "View wholesale orders",
       "referrals": "View referrals",
-      "reimbursements": "Record reimbursement",
       "settlements": "Manage settlement releases"
     },
     "title": "Welcome back, {name}",

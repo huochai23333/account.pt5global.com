@@ -42,7 +42,6 @@ const NAV_LABELS = {
   orders: "订单",
   people: "人员管理",
   records: "操作记录",
-  reimbursements: "报销记录",
   referrals: "推荐树",
   reviews: "审核",
   settlementReleases: "结汇发布",
@@ -59,7 +58,7 @@ const NAV_ENTRY_DESCRIPTIONS = {
   announcements: "发布和管理系统公告",
   businessSettings: "维护当前业务内的价格、佣金和相关规则",
   companyTemplates: "打开公司发布的互动模板和配套使用指南",
-  companyExpenses: "按月份记录公司对外支出费用",
+  companyExpenses: "管理公司费用及员工报销",
   commission: "查看或处理订单佣金与任务奖励",
   customerInventoryOrders:
     "查看客户库存采购订单、Order List、专属信贷、延期和还款",
@@ -74,7 +73,6 @@ const NAV_ENTRY_DESCRIPTIONS = {
   orders: "查看或处理当前账号可见的订单",
   people: "按当前业务查看业务人员或承接账号资料",
   records: "查看重要处理动作的留痕",
-  reimbursements: "记录运营自己的报销内容和金额，并按当前周期标记为已报销",
   referrals: "按当前可见业务板块查看推荐关系和邀请码线索",
   reviews: "处理资料和媒体审核",
   settlementReleases: "发布和认领批发客户结汇收款，并匹配到对应订单",
@@ -260,8 +258,8 @@ function buildPageVariantGuide(pageVariants: WorkspacePageVariants) {
     pageVariants.settings
       ? "业务设置在对应业务侧栏内维护；外侧汇率页供内部账号查看，只有管理员可以维护和获取汇率。"
       : null,
-    pageVariants.operatorReimbursements
-      ? "报销记录只用于运营记录自己的报销内容和金额，并把当前周期未报销记录标记为已报销。"
+    pageVariants.companyExpenses
+      ? "管理员和财务在公司费用中为自己或其他员工登记报销，按员工和周期核对后确认。"
       : null,
     pageVariants.records ? "操作记录只用于管理员核对重要处理动作。" : null,
     pageVariants.reviews ? "审核中心由管理员处理资料和媒体审核。" : null,
