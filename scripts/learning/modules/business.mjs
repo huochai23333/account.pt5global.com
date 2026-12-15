@@ -19,10 +19,10 @@ export const businessModules = [
     purpose: "让管理员与业务员查看、领取、跟进和转化线索。",
     flow: "批发工作台 → SalesLeadsClient 组装列表与弹窗 → 分离的列表、线索操作、客户草稿和同步流程 → 数据库与导入函数",
     permissions: "有效管理员和业务员按数据库规则访问。认领额度、分配、跟进历史和转化归属由当前登录身份及数据库函数裁定；同步入口另核验管理员或计划任务。",
-    evidence: "按线索编号读回领取周期、负责人、联系记录及退回后的结束原因；导入按操作编号核对终态和文件计数。",
+    evidence: "按线索编号读回认领周期、负责人、联系记录及结束原因。跟进工作台按上海日期计算到期提醒，按认领月份统计首次联系效率和转化率。导入按操作编号核对终态和文件计数。",
     maintenance: "从[线索数据流](../explanation/sales-lead-flow.md)定位列表、弹窗、写入凭证、转化客户与后台导入。展示筛选与数据库归属规则分开维护。",
     verification:
-      "npm run test:learning:browser -- sales-lead-receipts；后端 sales_lead_sync_source 测试；原受限角色套件和隔离数据库测试单独登记",
+      "node --test scripts/sales-lead-followup.test.mjs；后端 sales_lead_followup.sql；npm run test:learning:browser -- sales-lead-receipts；后端 sales_lead_sync_source 测试；原受限角色套件和隔离数据库测试单独登记",
   },
   {
     id: "wholesale-people",

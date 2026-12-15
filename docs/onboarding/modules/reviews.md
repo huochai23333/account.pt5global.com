@@ -41,14 +41,14 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/(workspace)/[workspace]/reviews/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/reviews/page.tsx) | 待重新审查：摘要或审查内容已失效。 |
-| [components/dashboard/admin-reviews/admin-review-media-preview.tsx](../../../components/dashboard/admin-reviews/admin-review-media-preview.tsx) | 已审拆分：呈现签名媒体缩略预览；维护图片和视频完整预览及不可用提示 |
+| [app/(workspace)/[workspace]/reviews/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/reviews/page.tsx) | 待审候选：页面组装或客户端交互入口 |
+| [components/dashboard/admin-reviews/admin-review-media-preview.tsx](../../../components/dashboard/admin-reviews/admin-review-media-preview.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/admin-reviews/admin-reviews-client.tsx](../../../components/dashboard/admin-reviews/admin-reviews-client.tsx) | 已审拆分：组装访问状态、页头和三类分页列表；挂载媒体预览弹窗 |
 | [components/dashboard/admin-reviews/admin-reviews-shared-ui.tsx](../../../components/dashboard/admin-reviews/admin-reviews-shared-ui.tsx) | 已审保留：提供审核字段展示及姓名回退；呈现同一行的批准和拒绝动作 |
 | [components/dashboard/admin-reviews/admin-reviews-ui.tsx](../../../components/dashboard/admin-reviews/admin-reviews-ui.tsx) | 已审拆分：展示隐私待审卡片、列头及空状态；把选中的行和操作交给调用方 |
-| [components/dashboard/admin-reviews/media-review-list.tsx](../../../components/dashboard/admin-reviews/media-review-list.tsx) | 已审拆分：展示媒体待审记录及空态；映射后台识别状态并转发审核与预览 |
+| [components/dashboard/admin-reviews/media-review-list.tsx](../../../components/dashboard/admin-reviews/media-review-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/admin-reviews/types.ts](../../../components/dashboard/admin-reviews/types.ts) | 已审保留：定义 ReviewTab、BusyAction 等2项同模块类型合同 |
 | [components/dashboard/admin-reviews/use-admin-review-actions.ts](../../../components/dashboard/admin-reviews/use-admin-review-actions.ts) | 已审拆分：管理每条记录的确认与同步锁；分派三类审核及最终反馈 |
 | [components/dashboard/admin-reviews/use-admin-reviews-page.ts](../../../components/dashboard/admin-reviews/use-admin-reviews-page.ts) | 已审拆分：管理当前标签和媒体预览选择；应用读取结果并忽略过期刷新；从列表移除已确认终态的原记录 |
 | [lib/admin-review-mutations.ts](../../../lib/admin-review-mutations.ts) | 已审拆分：提交媒体或隐私审核决定；按原编号独立核对申请人、审核人、决定和时间 |
-| [lib/admin-reviews.ts](../../../lib/admin-reviews.ts) | 已审拆分：验证审核读取会话；分批读取三类待审列表；按限制并发签发媒体预览链接 |
+| [lib/admin-reviews.ts](../../../lib/admin-reviews.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

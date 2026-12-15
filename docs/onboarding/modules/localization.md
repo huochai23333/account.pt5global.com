@@ -39,7 +39,7 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [components/i18n/language-toggle.tsx](../../../components/i18n/language-toggle.tsx) | 已审保留：语言切换调度；移动菜单状态与展示；浏览器语言偏好持久化 |
+| [components/i18n/language-toggle.tsx](../../../components/i18n/language-toggle.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/i18n/locale-provider.tsx](../../../components/i18n/locale-provider.tsx) | 已审保留：包装当前 next-intl 语言读取 |
 | [components/i18n/scoped-intl-provider.tsx](../../../components/i18n/scoped-intl-provider.tsx) | 已审保留：按服务端语言和所需命名空间下发文案 |
 | [components/i18n/ui-message.tsx](../../../components/i18n/ui-message.tsx) | 已审保留：渲染统一 UiText 短文案 |
@@ -47,5 +47,5 @@
 | [i18n/request.ts](../../../i18n/request.ts) | 已审保留：每请求国际化配置 |
 | [lib/i18n-messages.ts](../../../lib/i18n-messages.ts) | 已审保留：消息命名空间选择；复制与合并消息树 |
 | [lib/locale.ts](../../../lib/locale.ts) | 已审保留：语言输入规范化；请求语言优先级选择；文档语言标记 |
-| [messages/en.json](../../../messages/en.json) | 待重新审查：摘要或审查内容已失效。 |
-| [messages/zh.json](../../../messages/zh.json) | 待重新审查：摘要或审查内容已失效。 |
+| [messages/en.json](../../../messages/en.json) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [messages/zh.json](../../../messages/zh.json) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

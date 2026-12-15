@@ -79,7 +79,7 @@
     "completionEvidence": "数据库返回与本次编号、状态和版本一致的线索行；验收按线索独立读回负责人、领取周期及联系或结束记录，并刷新核对",
     "timeoutSeconds": null,
     "retryDelaysSeconds": [],
-    "idempotency": "当前页面提交互斥，数据库按线索行锁裁定认领竞争；联系记录尚无跨页面请求去重键，连接中断先核对历史",
+    "idempotency": "当前页面提交互斥，数据库按线索行锁裁定认领竞争；联系记录校验认领编号和线索版本，连接中断先核对历史",
     "failureMessage": "保存结果待确认，请刷新页面查看真实记录。",
     "ownerRole": "administrator / salesman",
     "sources": [
@@ -199,12 +199,12 @@
   },
   {
     "operationId": "wholesale-business-write",
-    "trigger": "业务员创建推荐关系或结算提成",
-    "completionEvidence": "创建后返回推荐关系编号；结算后返回同一提成编号和已结算状态",
+    "trigger": "业务员创建推荐关系",
+    "completionEvidence": "创建后返回推荐关系编号",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
-    "idempotency": "推荐客户编号与推荐人编号、提成编号",
-    "failureMessage": "推荐或提成操作没有确认保存，请刷新后核对。",
+    "idempotency": "推荐客户编号与推荐人编号",
+    "failureMessage": "推荐关系没有确认保存。",
     "ownerRole": "salesman",
     "sources": [
       "components/dashboard/wholesale/wholesale-business-actions.ts"
@@ -257,7 +257,12 @@
       "lib/mail/mail-storage.ts",
       "lib/mail/mail-admin-deletion.ts",
       "lib/mail/mail-inbound-message.ts",
-      "lib/mail/mail-outbound-persistence.ts"
+      "lib/mail/mail-outbound-persistence.ts",
+      "app/api/mail/health/route.ts",
+      "app/api/mail/tasks/process/route.ts",
+      "lib/mail/mail-recovery.ts",
+      "lib/mail/mail-worker.ts",
+      "components/dashboard/mail/mail-health-panel.tsx"
     ]
   },
   {
@@ -346,8 +351,7 @@
     "sources": [
       "components/dashboard/wholesale/wholesale-customer-actions.ts",
       "components/dashboard/wholesale/wholesale-customer-account-actions.ts",
-      "components/dashboard/wholesale/wholesale-customer-mutations.ts",
-      "lib/salesman-people-mutations.ts"
+      "components/dashboard/wholesale/wholesale-customer-mutations.ts"
     ]
   },
   {
@@ -364,19 +368,6 @@
     ]
   },
   {
-    "operationId": "admin-order-write",
-    "trigger": "管理员创建、修改或删除订单",
-    "completionEvidence": "保存返回订单编号并可重新读取；删除返回被删除订单编号",
-    "timeoutSeconds": 60,
-    "retryDelaysSeconds": [],
-    "idempotency": "订单编号",
-    "failureMessage": "订单修改没有确认完成。",
-    "ownerRole": "administrator",
-    "sources": [
-      "lib/admin-orders-mutations.ts"
-    ]
-  },
-  {
     "operationId": "admin-review-write",
     "trigger": "管理员批准或拒绝隐私、媒体或资料修改申请",
     "completionEvidence": "隐私和媒体按原编号独立核对申请人、目标状态、审核人及时间；资料修改核对原申请编号和返回状态；空回执不得移除待审行",
@@ -388,28 +379,6 @@
     "sources": [
       "lib/admin-review-mutations.ts",
       "components/dashboard/admin-reviews/use-admin-review-actions.ts"
-    ]
-  },
-  {
-    "operationId": "task-lifecycle-write",
-    "trigger": "管理员维护任务，业务员接单、交付、撤稿和审核",
-    "completionEvidence": "任务类型按编码读回表单字段或停用状态；改派读回完整角色集合，已有相同集合时跳过写入；审核核对同一轮的状态、审核人、时间和退回说明；删除须核对任务编号并读回零行，两类附件分别确认清理",
-    "timeoutSeconds": 120,
-    "retryDelaysSeconds": [],
-    "idempotency": "任务编号、接单编号、提交编号、附件编号",
-    "failureMessage": "任务处理结果没有确认保存。",
-    "ownerRole": "administrator",
-    "sources": [
-      "lib/admin-task-attachments.ts",
-      "lib/admin-task-deletion.ts",
-      "lib/admin-task-mutations.ts",
-      "lib/admin-task-type-management.ts",
-      "lib/salesman-task-actions.ts",
-      "lib/storage-operation-receipts.ts",
-      "lib/task-attachment-policy.ts",
-      "lib/task-review-assets.ts",
-      "lib/task-review-decisions.ts",
-      "lib/task-review-draft-mutations.ts"
     ]
   },
   {
@@ -470,11 +439,11 @@
   },
   {
     "operationId": "wholesale-commission-settlement",
-    "trigger": "管理员从批发业务员提成列表标记已结算",
-    "completionEvidence": "独立读回同一提成编号、已结算状态与本次结算时间；零行或未知结果不得报成功",
+    "trigger": "管理员补录订单业务员或确认提成已发放",
+    "completionEvidence": "补录核对订单与受益人。结算须全额结汇，独立读回提成编号、受益人、金额、请求编号、发放状态、操作人和时间。",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
-    "idempotency": "同一编号仅从待结算更新，重复提交不改写原结算时间",
+    "idempotency": "同一请求编号可重试。业务员、金额或版本变更时拒绝过期请求。",
     "failureMessage": "暂时无法确认结算结果，请刷新页面核对后再试。",
     "ownerRole": "administrator",
     "sources": [
@@ -484,16 +453,15 @@
   },
   {
     "operationId": "commission-write",
-    "trigger": "管理员修改佣金规则或结算状态",
-    "completionEvidence": "规则写入核对对应记录。历史佣金结算必须返回目标编号，并从原表读回已结算状态、有效结算时间和匹配说明",
+    "trigger": "管理员维护提成和佣金规则",
+    "completionEvidence": "保存后核对规则编号与参数值",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
-    "idempotency": "规则编号；默认结算持行锁检查同一编号仍待结算，已变化的记录拒绝重复写入",
-    "failureMessage": "佣金设置或结算状态没有确认保存。",
+    "idempotency": "按规则编号和版本核对",
+    "failureMessage": "佣金设置没有确认保存。",
     "ownerRole": "administrator",
     "sources": [
-      "lib/commission-settings.ts",
-      "lib/commission-settlement.ts"
+      "lib/commission-settings.ts"
     ]
   },
   {
@@ -525,16 +493,15 @@
   },
   {
     "operationId": "reimbursement-write",
-    "trigger": "运营新增或删除本人记录，或确认自己的待报销周期",
-    "completionEvidence": "新增按原主键及运营账号独立读回并核对日期、内容与金额；删除返回同一未报销记录编号；周期确认须返回相同周期、正数影响行数和金额",
+    "trigger": "管理员或财务在公司支出中录入并确认员工报销",
+    "completionEvidence": "新增核对草稿编号，确认时检查员工、周期、记录数和金额。",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
-    "idempotency": "新增同页重试沿用原主键；周期确认仅处理本人仍待报销的记录",
+    "idempotency": "同一草稿复用编号，按员工、周期、记录集合与金额核对批次。",
     "failureMessage": "暂时无法确认本次报销，请刷新页面核对所选周期。",
-    "ownerRole": "operator",
+    "ownerRole": "finance",
     "sources": [
-      "lib/operator-reimbursements-mutations.ts",
-      "components/dashboard/operator-reimbursements/use-operator-reimbursement-form.ts"
+      "components/dashboard/company-expenses/company-claims.tsx"
     ]
   },
   {
@@ -550,7 +517,6 @@
       "app/api/people/note/route.ts",
       "components/dashboard/admin-people/use-admin-customer-type-mark.ts",
       "components/dashboard/person-notes/use-person-private-note-editor.ts",
-      "components/dashboard/salesman-people/use-salesman-customer-type-editor.ts",
       "lib/admin-people-customer-type-mutations.ts",
       "lib/client-business-access.ts",
       "lib/person-private-note-contract.ts",
@@ -558,19 +524,6 @@
       "lib/profile-change-requests.ts",
       "lib/user-privacy-requests.ts",
       "lib/user-profile-service.ts"
-    ]
-  },
-  {
-    "operationId": "team-write",
-    "trigger": "管理员或经理保存团队和成员关系",
-    "completionEvidence": "RPC 返回团队或成员关系权威记录，并核对目标编号",
-    "timeoutSeconds": 60,
-    "retryDelaysSeconds": [],
-    "idempotency": "团队编号和成员编号",
-    "failureMessage": "团队资料没有确认保存。",
-    "ownerRole": "manager",
-    "sources": [
-      "lib/team-management-mutations.ts"
     ]
   },
   {
@@ -584,20 +537,6 @@
     "ownerRole": "authenticated",
     "sources": [
       "lib/user-todos.ts"
-    ]
-  },
-  {
-    "operationId": "service-settings-write",
-    "trigger": "管理员保存服务费类型和订单服务设置",
-    "completionEvidence": "数据库返回实际新增、修改或删除的设置记录",
-    "timeoutSeconds": 30,
-    "retryDelaysSeconds": [],
-    "idempotency": "设置类型和记录编号",
-    "failureMessage": "服务设置没有确认保存。",
-    "ownerRole": "administrator",
-    "sources": [
-      "lib/service-fee-types.ts",
-      "lib/service-order-settings.ts"
     ]
   },
   {

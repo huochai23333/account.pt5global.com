@@ -276,8 +276,17 @@
 | [supabase/migrations/20261111120138_document_cleanup_retry_targets.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261111120138_document_cleanup_retry_targets.sql) | 已审保留：定义内部固定清单与服务端访问边界；首次领取与同一运行重试；核对已完成与未完成目标凭证 |
 | [supabase/migrations/20261207080000_profile_bilingual_names.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261207080000_profile_bilingual_names.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/migrations/20261209080000_remove_legacy_tourism.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080000_remove_legacy_tourism.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261209080050_align_tourism_cleanup_policy_names.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080050_align_tourism_cleanup_policy_names.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/migrations/20261209080100_remove_legacy_tourism_permissions.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080100_remove_legacy_tourism_permissions.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/migrations/20261209080200_remove_detached_tourism_triggers.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080200_remove_detached_tourism_triggers.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261209080300_remove_legacy_tourism_task_review_status.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261209080300_remove_legacy_tourism_task_review_status.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261214033506_sales_lead_review.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261214033506_sales_lead_review.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261214041353_company_reimbursements.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261214041353_company_reimbursements.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261214051806_restrict_sales_lead_review_to_owner.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261214051806_restrict_sales_lead_review_to_owner.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261215065113_manual_media_only.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261215065113_manual_media_only.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261215065116_wholesale_commission_guard.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261215065116_wholesale_commission_guard.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261215065119_mail_inbound_recovery.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261215065119_mail_inbound_recovery.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261215074610_sales_lead_followup_dashboard.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261215074610_sales_lead_followup_dashboard.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/rollbacks/logistics-page-date-range.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-page-date-range.sql) | 已审保留：规范化筛选并按当前权限读取；计算完整范围汇总及稳定编号分页；移除日期优化专属索引 |
 | [supabase/rollbacks/logistics-sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync.sql) | 已审保留：维护窗口停工检查及事务锁；回写观测并停止旧接口不能续办的队列；按包含文件恢复函数及显式授权 |
 | [supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql) | 已审保留：检查旧同步模式；原子领取或接管15分钟租约；返回令牌及三路游标 |

@@ -4,7 +4,7 @@
 
 | 我想维护什么 | 从哪里开始 |
 | --- | --- |
-| 找到页面和数据 | 工作台的「库存订单」进入 `/[workspace]/wholesale/inventory-orders`。[批发工作台渲染](../../../app/%28workspace%29/%5Bworkspace%5D/%5Bbusiness%5D/%5Bsection%5D/wholesale-section-page.tsx)用当前会话调用[数据装载器](../../../lib/customer-inventory.ts)，再交给[页面组装](../../../components/dashboard/customer-inventory/customer-inventory-client.tsx)。 |
+| 找到页面和数据 | 工作台的「库存订单」进入 `/[workspace]/wholesale/inventory-orders`。[批发工作台渲染](../../../app/%28workspace%29/%5Bworkspace%5D/wholesale/%5Bsection%5D/wholesale-section-page.tsx)用当前会话调用[数据装载器](../../../lib/customer-inventory.ts)，再交给[页面组装](../../../components/dashboard/customer-inventory/customer-inventory-client.tsx)。 |
 | 改订单、信贷筛选 | [订单筛选 Hook](../../../components/dashboard/customer-inventory/use-customer-inventory-order-filters.ts)和[信贷筛选 Hook](../../../components/dashboard/customer-inventory/use-customer-inventory-credit-filters.ts)负责筛选已获授权的记录。日期比较采用上海业务日。 |
 | 调整商品表单 | [商品编辑器](../../../components/dashboard/customer-inventory/customer-inventory-order-item-editor.tsx)将整组商品整理为同一个请求。[商品弹窗](../../../components/dashboard/customer-inventory/customer-inventory-items-dialog.tsx)提交当前订单和修订号，数据库确认后刷新。 |
 | 排查附件上传 | [上传 Hook](../../../components/dashboard/customer-inventory/use-inventory-attachment-upload.ts)按订单持有选中文件和待核对路径。[附件服务](../../../lib/customer-inventory-attachments.ts)先写私有桶 `customer-inventory-order-lists`，[登记核对](../../../lib/customer-inventory-attachment-registration.ts)再按订单和本次路径查登记及对象。 |

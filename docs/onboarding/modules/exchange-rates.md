@@ -61,8 +61,8 @@
 | [components/dashboard/exchange-rates/exchange-rate-recalculation-items.tsx](../../../components/dashboard/exchange-rates/exchange-rate-recalculation-items.tsx) | 已审保留：展示订单金额变动；展示引用报价与佣金快照；展示已知失败原因 |
 | [components/dashboard/exchange-rates/exchange-rate-recalculation-section.tsx](../../../components/dashboard/exchange-rates/exchange-rate-recalculation-section.tsx) | 已审保留：组织核算按钮和状态；渲染批次与明细凭证 |
 | [components/dashboard/exchange-rates/exchange-rate-sync-section.tsx](../../../components/dashboard/exchange-rates/exchange-rate-sync-section.tsx) | 已审拆分：展示自动获取开关；展示自动获取币种；展示当天报价表单与回执 |
-| [components/dashboard/exchange-rates/exchange-rates-client.tsx](../../../components/dashboard/exchange-rates/exchange-rates-client.tsx) | 已审保留：组装汇率页面与对话框 |
-| [components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx](../../../components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx) | 已审保留：展示人工汇率表单；组合报价日期与具体时间 |
+| [components/dashboard/exchange-rates/exchange-rates-client.tsx](../../../components/dashboard/exchange-rates/exchange-rates-client.tsx) | 待审候选：页面组装或客户端交互入口 |
+| [components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx](../../../components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/exchange-rates/exchange-rates-history-section.tsx](../../../components/dashboard/exchange-rates/exchange-rates-history-section.tsx) | 已审保留：组装筛选与分页；展示桌面历史表；展示手机历史卡片 |
 | [components/dashboard/exchange-rates/exchange-rates-latest-card.tsx](../../../components/dashboard/exchange-rates/exchange-rates-latest-card.tsx) | 已审保留：呈现最新原始价和成交价 |
 | [components/dashboard/exchange-rates/exchange-rates-page-client.tsx](../../../components/dashboard/exchange-rates/exchange-rates-page-client.tsx) | 已审保留：呈现全局页头和权限状态；按服务器模式组合汇率区块 |

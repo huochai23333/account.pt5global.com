@@ -46,7 +46,7 @@ export async function reconcile() {
     .limit(1);
   if (pending.error) throw pending.error;
   if (pending.data.length) return;
-  const saved = await db
+  const { data: saved, error: saveError } = await db
     .from("mail_inbound_events")
     .insert({
       mailbox_id: box.id,
@@ -58,7 +58,7 @@ export async function reconcile() {
     })
     .select("id")
     .single();
-  if (saved.error || !saved.data) throw Error("poll");
+  if (saveError || !saved?.id) throw Error("poll");
 }
 
 type Progress = {
@@ -130,14 +130,14 @@ export async function backfill() {
   if (box?.id !== data.mailbox_id) return;
   await replayPage(data, await getSharedAccessToken(data.mailbox_id), async (state) => {
     const { mailbox_id, revision, ...patch } = state;
-    const saved = await db
+    const { data: saved, error: saveError } = await db
       .from("mail_recovery")
       .update({ ...patch, revision: revision + 1 })
       .eq("mailbox_id", mailbox_id)
       .eq("revision", revision)
       .select("revision")
       .single();
-    if (saved.error || saved.data?.revision !== revision + 1) throw Error("checkpoint");
+    if (saveError || saved?.revision !== revision + 1) throw Error("checkpoint");
     state.revision++;
   });
 }

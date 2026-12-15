@@ -52,7 +52,7 @@
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx) | 已审保留：呈现分配表单及回执状态；调度保存或确认清空 |
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx) | 已审保留：展示订单分配金额和错误；转发检索、金额修改和清除 |
 | [components/dashboard/wholesale/wholesale-settlement-release-client.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-client.tsx) | 已审保留：组装收款页面并传递岗位能力 |
-| [components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx) | 已审保留：呈现发布表单和正式/临时客户切换；提交输入并保留失败草稿 |
+| [components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-settlement-release-display.ts](../../../components/dashboard/wholesale/wholesale-settlement-release-display.ts) | 已审保留：派生分配余额、展示状态和最近处理；构造搜索文本及简要描述 |
 | [components/dashboard/wholesale/wholesale-settlement-release-section.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-section.tsx) | 已审保留：组装收款筛选、分页和汇总；调度发布与分配弹窗 |
 | [components/dashboard/wholesale/wholesale-settlement-release-summary.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-summary.tsx) | 已审保留：展示收款统计及按币种余额 |

@@ -7,7 +7,7 @@ import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { Button } from "@/components/ui/button";
 import type { SalesLead, SalesLeadDetail } from "@/lib/sales-leads-types";
 
-import { formatLeadDate } from "./sales-leads-display";
+import { canSuggestLeadReturn, formatLeadDate } from "./sales-leads-display";
 import { SalesLeadPublicInfo } from "./sales-lead-public-info";
 import { SalesLeadProgressSection } from "./sales-lead-progress-section";
 import { SalesLeadHistorySection } from "./sales-lead-history-section";
@@ -63,7 +63,7 @@ export function SalesLeadDetailDialog({
                 {t("actions.addCustomer")}
               </Button>
             ) : null}
-            {lead.can_suggest ? (
+            {canSuggestLeadReturn(lead, now) ? (
               <Button onClick={() => onAction("suggest")} variant="outline" wrap>{t("actions.suggest")}</Button>
             ) : null}
             {canManage ? (

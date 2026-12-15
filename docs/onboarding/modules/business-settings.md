@@ -45,14 +45,14 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [components/dashboard/business-settings/business-settings-client.tsx](../../../components/dashboard/business-settings/business-settings-client.tsx) | 待重新审查：摘要或审查内容已失效。 |
-| [components/dashboard/business-settings/business-settings-panel.tsx](../../../components/dashboard/business-settings/business-settings-panel.tsx) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/business-settings/business-settings-client.tsx](../../../components/dashboard/business-settings/business-settings-client.tsx) | 待审候选：页面组装或客户端交互入口 |
+| [components/dashboard/business-settings/business-settings-panel.tsx](../../../components/dashboard/business-settings/business-settings-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/commission/admin-commission-settings-section.tsx](../../../components/dashboard/commission/admin-commission-settings-section.tsx) | 已审拆分：组装版本列表及两个弹窗；把反馈显示在当前可操作区域 |
 | [components/dashboard/commission/admin-commission-settings-ui.tsx](../../../components/dashboard/commission/admin-commission-settings-ui.tsx) | 已审保留：呈现桌面表格和移动卡片；显示版本、规则及字段值；发出编辑、历史和取消意图 |
 | [components/dashboard/commission/business-parameter-draft.ts](../../../components/dashboard/commission/business-parameter-draft.ts) | 已审拆分：从已存配置构造表单草稿；统一预览、转换和发布前字段验证 |
 | [components/dashboard/commission/business-parameter-edit-dialog.tsx](../../../components/dashboard/commission/business-parameter-edit-dialog.tsx) | 已审拆分：呈现参数和生效时间表单；展示修改前后与计算说明；在弹窗底栏呈现错误及发布意图 |
 | [components/dashboard/commission/business-parameter-history-dialog.tsx](../../../components/dashboard/commission/business-parameter-history-dialog.tsx) | 已审保留：展示版本历史和发布人信息；发出恢复旧值的编辑意图 |
-| [components/dashboard/commission/commission-settings-display.ts](../../../components/dashboard/commission/commission-settings-display.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/commission/commission-settings-display.ts](../../../components/dashboard/commission/commission-settings-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/commission/use-business-parameter-settings-view-model.ts](../../../components/dashboard/commission/use-business-parameter-settings-view-model.ts) | 已审拆分：管理编辑、历史与反馈状态；调度发布、取消及两步读回；按上海时间组装预约参数 |
-| [lib/business-settings.ts](../../../lib/business-settings.ts) | 待重新审查：摘要或审查内容已失效。 |
-| [lib/commission-settings.ts](../../../lib/commission-settings.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/business-settings.ts](../../../lib/business-settings.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/commission-settings.ts](../../../lib/commission-settings.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

@@ -141,7 +141,7 @@ export function suggestModule(repo, file) {
       )
     )
       return "design-system";
-    // 旅游订单、批发订单和物流共用该分页外壳。
+    // 批发订单和物流共用该分页外壳。
     if (
       file === "components/dashboard/dashboard-order-list-section.tsx" ||
       file === "components/dashboard/wholesale/wholesale-ui.tsx"
@@ -199,7 +199,7 @@ export function suggestModule(repo, file) {
     return "wholesale-orders";
   if (/business-settings|business-parameter|commission-settings/.test(file))
     return "business-settings";
-  if (/company-expenses|operator-reimbursement/.test(file)) return "expenses";
+  if (/company-expenses|company-claims|operator-reimbursement/.test(file)) return "expenses";
   if (
     /document-library|document-cleanup|document_library|document-explorer/.test(
       file,

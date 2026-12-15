@@ -9,7 +9,7 @@ import { MetaGrid, MetaItem, RecordCard } from "@/components/ui/data-display";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { SalesLead } from "@/lib/sales-leads-types";
 
-import { formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
+import { canSuggestLeadReturn, formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
 
 import { SalesLeadContactInfo } from "./sales-lead-contact-info";
 import { SalesLeadValue } from "./sales-lead-value";
@@ -95,7 +95,7 @@ export function SalesLeadCards({
                   {t(canManage ? "actions.claimForMe" : "actions.claim")}
                 </Button>
               ) : null}
-              {lead.can_suggest ? (
+              {canSuggestLeadReturn(lead, now) ? (
                 <Button
                   data-testid={`suggest-lead-${lead.id}`}
                   disabled={pending !== null}

@@ -7,7 +7,7 @@ export async function settlePendingWholesaleCommission(
   action: CommissionAction,
 ) {
   const orderId = action.kind === "assign" ? action.order.id : action.commission.order_id;
-  const rpc =
+  const { data: receipt, error: writeError } = await withRequestTimeout(
     action.kind === "assign"
       ? supabase.rpc("assign_missing_order_salesperson", {
           p_order: orderId,
@@ -20,8 +20,8 @@ export async function settlePendingWholesaleCommission(
           p_beneficiary: action.commission.beneficiary_user_id,
           p_amount: action.commission.commission_amount_rmb,
           p_version: action.commission.calculated_at,
-        });
-  const result = await withRequestTimeout(rpc).catch(() => null);
+        }),
+  ).catch(() => ({ data: null, error: null }));
   const read = await withRequestTimeout(
     supabase
       .from("wholesale_commissions")
@@ -35,7 +35,7 @@ export async function settlePendingWholesaleCommission(
   if (!row || read?.error) return "unconfirmed";
   if (action.kind === "assign") {
     if (
-      result?.data === orderId &&
+      receipt === orderId &&
       row.status === "pending" &&
       row.beneficiary_user_id === action.salesperson
     )
@@ -50,5 +50,5 @@ export async function settlePendingWholesaleCommission(
     row.beneficiary_user_id === action.commission.beneficiary_user_id
   )
     return "confirmed";
-  return result?.error || row.status !== "pending" ? "changed" : "unconfirmed";
+  return writeError || row.status !== "pending" ? "changed" : "unconfirmed";
 }

@@ -74,7 +74,7 @@ for (const [locale, width] of [["zh", 1440], ["zh", 390], ["en", 1440], ["en", 3
       await expect(submit).toBeDisabled();
       await dialog.getByTestId("sales-lead-action-note").fill(note);
       // 只截取这一次联系写入。返回空凭证，数据库应保持原版本，表单应保留。
-      await page.route("**/rpc/add_sales_lead_contact", (route) => route.fulfill({ json: null }), { times: 1 });
+      await page.route("**/rpc/record_sales_lead_contact", (route) => route.fulfill({ json: null }), { times: 1 });
       await submit.click();
       await expect(dialog).toContainText(locale === "zh" ? "保存结果待确认" : "The save result is awaiting confirmation");
       expect(inspect()).toEqual(claim);
@@ -83,7 +83,7 @@ for (const [locale, width] of [["zh", 1440], ["zh", 390], ["en", 1440], ["en", 3
       let releaseContact!: () => void;
       const contactGate = new Promise<void>((resolveGate) => { releaseContact = resolveGate; });
       let contactRequests = 0;
-      await page.route("**/rpc/add_sales_lead_contact", async (route) => {
+      await page.route("**/rpc/record_sales_lead_contact", async (route) => {
         contactRequests += 1;
         await contactGate;
         await route.continue();

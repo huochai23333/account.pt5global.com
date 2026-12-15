@@ -85,7 +85,7 @@
 | [app/api/company-template-documents/destinations/route.ts](../../../app/api/company-template-documents/destinations/route.ts) | 已审保留：列出当前账号可管理的目标目录 |
 | [app/api/company-template-documents/route.ts](../../../app/api/company-template-documents/route.ts) | 已审保留：读取可见的正式文档摘要；调度受限正式文档命令 |
 | [app/api/company-template-documents/save-as/route.ts](../../../app/api/company-template-documents/save-as/route.ts) | 已审保留：推导目录所属档案；查询可写目录中的显示条目 |
-| [app/api/company-templates/[templateId]/content/route.ts](../../../app/api/company-templates/%5BtemplateId%5D/content/route.ts) | 已审保留：沙箱正文传输；安全响应头 |
+| [app/api/company-templates/[templateId]/content/route.ts](../../../app/api/company-templates/%5BtemplateId%5D/content/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/company-templates/manage/route.ts](../../../app/api/company-templates/manage/route.ts) | 已审拆分：管理员请求分流 |
 | [app/api/company-templates/publish/route.ts](../../../app/api/company-templates/publish/route.ts) | 已审拆分：发布请求校验；回执返回 |
 | [components/dashboard/company-templates/company-template-card.tsx](../../../components/dashboard/company-templates/company-template-card.tsx) | 已审保留：模板摘要展示；使用和管理按钮；版本历史 |
@@ -135,14 +135,15 @@
 | [lib/company-templates/documents/draft-model.ts](../../../lib/company-templates/documents/draft-model.ts) | 已审保留：定义 TemplateDraft、DraftSummary 等4项同模块类型合同 |
 | [lib/company-templates/documents/draft-mutations.ts](../../../lib/company-templates/documents/draft-mutations.ts) | 已审拆分：提交原草稿写入意图；独立核对原操作与当前修订、内容 |
 | [lib/company-templates/documents/draft-repository.ts](../../../lib/company-templates/documents/draft-repository.ts) | 已审拆分：查询本人草稿摘要及正文；通过同编号转正凭证定位正式结果 |
-| [lib/company-templates/documents/frame-bridge.ts](../../../lib/company-templates/documents/frame-bridge.ts) | 已审保留：向已授权正文注入运行期适配器；接收父页握手并采集或恢复填写快照 |
-| [lib/company-templates/documents/generic-adapter.ts](../../../lib/company-templates/documents/generic-adapter.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/company-templates/documents/frame-bridge.ts](../../../lib/company-templates/documents/frame-bridge.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/company-templates/documents/generic-adapter.ts](../../../lib/company-templates/documents/generic-adapter.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/company-templates/documents/model.ts](../../../lib/company-templates/documents/model.ts) | 已审保留：声明正式文档和写入回执结构；规范化快照以比较 JSONB 内容 |
 | [lib/company-templates/documents/navigation.ts](../../../lib/company-templates/documents/navigation.ts) | 已审保留：构造正式编辑器和所在文件夹的相对链接 |
 | [lib/company-templates/documents/publish-preflight.ts](../../../lib/company-templates/documents/publish-preflight.ts) | 已审保留：隔离预检；窗口清理 |
+| [lib/company-templates/documents/quotation-tools.ts](../../../lib/company-templates/documents/quotation-tools.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/company-templates/documents/repository.ts](../../../lib/company-templates/documents/repository.ts) | 已审保留：文档摘要与位置读取；正式写入与确认；固定版本正文读取 |
 | [lib/company-templates/documents/restore-budget.ts](../../../lib/company-templates/documents/restore-budget.ts) | 已审保留：按动态行操作数量计算恢复等待预算 |
-| [lib/company-templates/frame-document.ts](../../../lib/company-templates/frame-document.ts) | 已审保留：给校验后 HTML 加载就绪标记 |
+| [lib/company-templates/frame-document.ts](../../../lib/company-templates/frame-document.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/company-templates/frame-protocol.ts](../../../lib/company-templates/frame-protocol.ts) | 已审保留：预览窗口协议 |
 | [lib/company-templates/model.ts](../../../lib/company-templates/model.ts) | 已审保留：定义 CompanyTemplateVersion、CompanyTemplateSummary 等4项同模块类型合同 |
 | [lib/company-templates/mutations.ts](../../../lib/company-templates/mutations.ts) | 已审拆分：发布写入；启停及版本切换；独立终态核对 |

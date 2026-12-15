@@ -57,7 +57,7 @@
 | [components/dashboard/admin-people/use-admin-account-editor.ts](../../../components/dashboard/admin-people/use-admin-account-editor.ts) | 已审拆分：管理账号草稿与原始快照；提交并校验目标与字段；管理 Auth 待同步与重试 |
 | [components/dashboard/admin-people/use-admin-customer-type-mark.ts](../../../components/dashboard/admin-people/use-admin-customer-type-mark.ts) | 已审保留：维护历史客户标记草稿；提交标记并回填人员行 |
 | [components/dashboard/admin-people/use-admin-people-view-model.ts](../../../components/dashboard/admin-people/use-admin-people-view-model.ts) | 已审拆分：维护目录及最近变更；计算搜索筛选和汇总；协调两个编辑器回填 |
-| [components/dashboard/client-business-add-dialog.tsx](../../../components/dashboard/client-business-add-dialog.tsx) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/client-business-add-dialog.tsx](../../../components/dashboard/client-business-add-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/person-notes/person-private-note-dialog.tsx](../../../components/dashboard/person-notes/person-private-note-dialog.tsx) | 已审保留：显示备注归属说明；渲染草稿、字符数与操作 |
 | [components/dashboard/person-notes/use-person-private-note-editor.ts](../../../components/dashboard/person-notes/use-person-private-note-editor.ts) | 已审拆分：维护选中人员与草稿；锁住保存并核对回执；成功后按原目标回填 |
 | [lib/admin-people-auth-metadata.ts](../../../lib/admin-people-auth-metadata.ts) | 已审保留：读取和重新核对 Auth 补偿待办；串行处理同一账号的同步；核对数据库版本与实际 Auth 后结算 |
@@ -65,7 +65,7 @@
 | [lib/admin-people-customer-type-mutations.ts](../../../lib/admin-people-customer-type-mutations.ts) | 已审保留：校验管理员与目标输入；写客户标记并读回目标和类型 |
 | [lib/admin-people-mutation-database.ts](../../../lib/admin-people-mutation-database.ts) | 已审保留：适配账号修改事务参数和回执 |
 | [lib/admin-people-mutation-errors.ts](../../../lib/admin-people-mutation-errors.ts) | 已审保留：归一账号变更业务错误 |
-| [lib/admin-people-mutation-input.ts](../../../lib/admin-people-mutation-input.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/admin-people-mutation-input.ts](../../../lib/admin-people-mutation-input.ts) | 待审候选：写入或请求处理；核验权限与最终凭证 |
 | [lib/admin-people-mutations.ts](../../../lib/admin-people-mutations.ts) | 已审保留：校验管理员和账号快照；提交事务并读回核对；协同 Auth 补偿结果 |
 | [lib/admin-people-rows.ts](../../../lib/admin-people-rows.ts) | 已审拆分：归一账号目录行；归一账号变更日志 |
 | [lib/admin-people.ts](../../../lib/admin-people.ts) | 已审拆分：核对账号页管理员身份；读取人员目录；读取近期和完整账号审计 |

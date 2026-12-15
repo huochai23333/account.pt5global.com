@@ -47,9 +47,9 @@
 | [components/dashboard/wholesale/wholesale-customer-account-link.tsx](../../../components/dashboard/wholesale/wholesale-customer-account-link.tsx) | 已审拆分：展示关联状态和候选账号；提交所选账号 |
 | [components/dashboard/wholesale/wholesale-customer-actions.ts](../../../components/dashboard/wholesale/wholesale-customer-actions.ts) | 已审拆分：建立客户档案；调度档案编辑、删除及别名写入；选择写入结果反馈 |
 | [components/dashboard/wholesale/wholesale-customer-delete-dialog.tsx](../../../components/dashboard/wholesale/wholesale-customer-delete-dialog.tsx) | 已审拆分：展示删除确认；在确认框说明失败原因或关闭已完成的操作 |
-| [components/dashboard/wholesale/wholesale-customer-details.tsx](../../../components/dashboard/wholesale/wholesale-customer-details.tsx) | 已审拆分：投影和本地化客户详情；组装档案操作、别名和账号区域 |
+| [components/dashboard/wholesale/wholesale-customer-details.tsx](../../../components/dashboard/wholesale/wholesale-customer-details.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-customer-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-customer-dialogs.tsx) | 已审保留：编排客户档案弹窗；协调弹窗选择与关闭顺序 |
-| [components/dashboard/wholesale/wholesale-customer-form.tsx](../../../components/dashboard/wholesale/wholesale-customer-form.tsx) | 已审保留：渲染新建和编辑表单；保留原负责人选项并交付提交 |
+| [components/dashboard/wholesale/wholesale-customer-form.tsx](../../../components/dashboard/wholesale/wholesale-customer-form.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-customer-mutations.ts](../../../components/dashboard/wholesale/wholesale-customer-mutations.ts) | 已审拆分：提交别名追加并验证回执；提交档案编辑和确认客户编号；删除后按客户编号独立读回 |
 | [components/dashboard/wholesale/wholesale-customer-other-names.tsx](../../../components/dashboard/wholesale/wholesale-customer-other-names.tsx) | 已审保留：展示已存名称；维护展开和失败后保留输入 |
 | [components/dashboard/wholesale/wholesale-customers-directory.tsx](../../../components/dashboard/wholesale/wholesale-customers-directory.tsx) | 已审保留：客户目录响应式显示 |
@@ -64,6 +64,6 @@
 | [lib/business-referrals.ts](../../../lib/business-referrals.ts) | 已审保留：生成注册推荐链接 |
 | [lib/client-business-access.ts](../../../lib/client-business-access.ts) | 已审拆分：分批读取管理员业务候选；提交开通并核对档案和授权 |
 | [lib/sales-staff-roles.ts](../../../lib/sales-staff-roles.ts) | 已审保留：销售类角色谓词 |
-| [lib/salesman-business-access.ts](../../../lib/salesman-business-access.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/salesman-business-access.ts](../../../lib/salesman-business-access.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-people-scope.ts](../../../lib/wholesale-people-scope.ts) | 已审拆分：按客户与创建人筛选推荐关系；从可见业务对象确定所需人员资料 |
 | [lib/wholesale-profiles.ts](../../../lib/wholesale-profiles.ts) | 已审保留：批发资料与身份查询；可关联账号候选 |

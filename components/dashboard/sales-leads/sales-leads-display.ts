@@ -1,10 +1,17 @@
 import type { SalesLead } from "@/lib/sales-leads-types";
 
+// 本人归属由数据库判断，页面另检查状态和到期时间，避免旧列表继续显示入口。
+export function canSuggestLeadReturn(lead: SalesLead, now: number) {
+  return lead.status === "claimed" && lead.can_suggest === true &&
+    Boolean(lead.current_assignment_id) && Date.parse(lead.expires_at ?? "") > now;
+}
+
 export function formatLeadDate(value: string | null, locale: string) {
   if (!value) return "—";
   return new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
+    timeZone: "Asia/Shanghai",
   }).format(new Date(value));
 }
 

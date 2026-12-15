@@ -24,13 +24,14 @@
 
 ## 数据库调用与关联测试
 
-源码中直接调用的数据库函数：`get_wholesale_referral_commission_rows`。
+源码中直接调用的数据库函数：`assign_missing_order_salesperson`、`get_wholesale_referral_commission_rows`、`settle_wholesale_commission`。
 
 源码中直接引用的数据表/存储桶：`wholesale_commissions`。
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
 - [web: scripts/learning/wholesale-fee-commission-fault.test.mjs](../../../scripts/learning/wholesale-fee-commission-fault.test.mjs)
+- [web: scripts/wholesale-commission-state.test.mjs](../../../scripts/wholesale-commission-state.test.mjs)
 - [web: tests/e2e/helpers/wholesale-fee-commission-fault.ts](../../../tests/e2e/helpers/wholesale-fee-commission-fault.ts)
 - [web: tests/e2e/wholesale-commission-merge.spec.ts](../../../tests/e2e/wholesale-commission-merge.spec.ts)
 - [web: tests/e2e/wholesale-customer-commission-fees.spec.ts](../../../tests/e2e/wholesale-customer-commission-fees.spec.ts)
@@ -45,15 +46,17 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
+| [components/dashboard/wholesale/commission-action-dialog.tsx](../../../components/dashboard/wholesale/commission-action-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/use-wholesale-commission-board.ts](../../../components/dashboard/wholesale/use-wholesale-commission-board.ts) | 已审保留：同步当前标签和浏览器地址 |
-| [components/dashboard/wholesale/use-wholesale-incentive-view-model.ts](../../../components/dashboard/wholesale/use-wholesale-incentive-view-model.ts) | 已审保留：维护提成筛选；计算提成列表的展示选项和汇总；按语言生成规则说明 |
+| [components/dashboard/wholesale/use-wholesale-incentive-view-model.ts](../../../components/dashboard/wholesale/use-wholesale-incentive-view-model.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-wholesale-referral-commission-view-model.ts](../../../components/dashboard/wholesale/use-wholesale-referral-commission-view-model.ts) | 已审保留：维护推荐佣金筛选；汇总已读列表的佣金和运单数 |
-| [components/dashboard/wholesale/wholesale-commission-page.tsx](../../../components/dashboard/wholesale/wholesale-commission-page.tsx) | 已审保留：组装服务端许可的两个标签；隔离展示每个标签的读取失败 |
-| [components/dashboard/wholesale/wholesale-commission-records.tsx](../../../components/dashboard/wholesale/wholesale-commission-records.tsx) | 已审拆分：展示桌面表格和手机卡片；根据行状态渲染结算按钮 |
-| [components/dashboard/wholesale/wholesale-commission-section.tsx](../../../components/dashboard/wholesale/wholesale-commission-section.tsx) | 已审保留：组装规则说明及提成摘要；连接筛选控件和独立视图模型；协调分页、空态与记录展示 |
+| [components/dashboard/wholesale/wholesale-commission-page.tsx](../../../components/dashboard/wholesale/wholesale-commission-page.tsx) | 待审候选：页面组装或客户端交互入口 |
+| [components/dashboard/wholesale/wholesale-commission-records.tsx](../../../components/dashboard/wholesale/wholesale-commission-records.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/wholesale/wholesale-commission-section.tsx](../../../components/dashboard/wholesale/wholesale-commission-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-commission-settings.ts](../../../components/dashboard/wholesale/wholesale-commission-settings.ts) | 已审保留：把当前生效规则格式化为业务说明 |
 | [components/dashboard/wholesale/wholesale-referral-commission-section.tsx](../../../components/dashboard/wholesale/wholesale-referral-commission-section.tsx) | 已审保留：展示推荐佣金汇总；连接搜索与客户筛选；呈现分页结果及金额明细 |
 | [lib/wholesale-commission-boards.ts](../../../lib/wholesale-commission-boards.ts) | 已审保留：按岗位声明可用标签 |
 | [lib/wholesale-commission-page.ts](../../../lib/wholesale-commission-page.ts) | 已审保留：编排两类账目的服务端查询；保留分标签的读取失败 |
-| [lib/wholesale-commission-settlement.ts](../../../lib/wholesale-commission-settlement.ts) | 已审拆分：条件更新待结算提成；独立核对最终记录及本次时间 |
+| [lib/wholesale-commission-settlement.ts](../../../lib/wholesale-commission-settlement.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/wholesale-commission-state.ts](../../../lib/wholesale-commission-state.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-referral-commissions.ts](../../../lib/wholesale-referral-commissions.ts) | 已审保留：读取完整的可见推荐佣金集合；归一化 SQL 字段与可空金额 |

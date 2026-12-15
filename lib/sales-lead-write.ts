@@ -5,7 +5,7 @@ import type { SalesLead, SalesLeadContactInput } from "./sales-leads-types";
 
 type LeadWriteName =
   | "claim_sales_lead"
-  | "add_sales_lead_contact"
+  | "record_sales_lead_contact"
   | "return_sales_lead"
   | "assign_sales_lead";
 
@@ -22,14 +22,21 @@ export function claimSalesLead(supabase: SupabaseClient, leadId: string) {
   return runLeadRpc(supabase, "claim_sales_lead", { p_lead_id: leadId }, isClaimed);
 }
 
-export function addSalesLeadContact(supabase: SupabaseClient, input: SalesLeadContactInput) {
-  return runLeadRpc(supabase, "add_sales_lead_contact", {
+export function addSalesLeadContact(
+  supabase: SupabaseClient,
+  input: SalesLeadContactInput,
+  source: Pick<SalesLead, "updated_at" | "current_assignment_id">,
+) {
+  return runLeadRpc(supabase, "record_sales_lead_contact", {
     p_lead_id: input.leadId,
+    p_assignment_id: source.current_assignment_id,
+    p_version: source.updated_at,
     p_contact_channel: input.channel,
     p_contact_outcome: input.outcome,
     p_note: input.note,
     p_next_follow_up_at: input.nextFollowUpAt,
-  }, (lead) => isClaimed(lead) && Boolean(lead.last_contact_at));
+  }, (lead) => isClaimed(lead) && lead.current_assignment_id === source.current_assignment_id &&
+    lead.updated_at !== source.updated_at && Boolean(lead.last_contact_at));
 }
 
 export function returnSalesLead(supabase: SupabaseClient, leadId: string, reason: string) {

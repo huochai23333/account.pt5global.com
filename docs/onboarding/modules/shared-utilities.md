@@ -201,6 +201,7 @@
 - [supabase: supabase/tests/legacy_tourism_business_disabled.sql](../../../../PT5-dropshipping-supabase/supabase/tests/legacy_tourism_business_disabled.sql)
 - [supabase: supabase/tests/mail-workspace/rules.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/rules.sql)
 - [supabase: supabase/tests/mail-workspace/threads.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/threads.sql)
+- [supabase: supabase/tests/manual_media_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/manual_media_review.sql)
 - [supabase: supabase/tests/monthly_settlement_allocated_usd.sql](../../../../PT5-dropshipping-supabase/supabase/tests/monthly_settlement_allocated_usd.sql)
 - [supabase: supabase/tests/order_date_pages.sql](../../../../PT5-dropshipping-supabase/supabase/tests/order_date_pages.sql)
 - [supabase: supabase/tests/pending_task_reviews_security.sql](../../../../PT5-dropshipping-supabase/supabase/tests/pending_task_reviews_security.sql)
@@ -220,7 +221,7 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [components/dashboard/admin-section-placeholder.tsx](../../../components/dashboard/admin-section-placeholder.tsx) | 已审保留：旅游栏目占位展示 |
+| [components/dashboard/admin-section-placeholder.tsx](../../../components/dashboard/admin-section-placeholder.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/dashboard-shared-copy.ts](../../../components/dashboard/dashboard-shared-copy.ts) | 已审保留：资料状态与错误文案适配 |
 | [components/dashboard/dashboard-shared-display.ts](../../../components/dashboard/dashboard-shared-display.ts) | 已审拆分：媒体审核状态显示；账号状态显示 |
 | [components/dashboard/dashboard-shared-errors.ts](../../../components/dashboard/dashboard-shared-errors.ts) | 已审保留：原始错误映射为页面提示 |

@@ -9,6 +9,7 @@ import {
   DashboardFormTextarea,
   FormDialog,
 } from "@/components/dashboard/dashboard-form-dialog";
+import { getShanghaiDatePickerValue } from "@/components/ui/date-picker-values";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
 import type { SalesLeadPerson } from "@/lib/sales-leads-types";
@@ -20,6 +21,7 @@ const CHANNELS = ["phone", "email", "whatsapp", "social", "video", "other"] as c
 const OUTCOMES = [
   "reached",
   "no_reply",
+  "reply_pending",
   "interested",
   "follow_up",
   "not_interested",
@@ -58,6 +60,8 @@ export function SalesLeadActionDialog({
   useEffect(() => {
     setCategory("");
     setReason("");
+    setChannel("phone");
+    setOutcome("reached");
     setNextFollowUpAt("");
     setAssigneeUserId(firstAssignee);
   }, [action, firstAssignee, leadId]);
@@ -98,7 +102,7 @@ export function SalesLeadActionDialog({
                 channel,
                 outcome,
                 note: reason,
-                nextFollowUpAt: nextFollowUpAt ? new Date(nextFollowUpAt).toISOString() : null,
+                nextFollowUpAt: nextFollowUpAt ? new Date(nextFollowUpAt + "+08:00").toISOString() : null,
               }
             : undefined,
         })
@@ -139,7 +143,7 @@ export function SalesLeadActionDialog({
           </DashboardFormField>
           <DashboardFormField className="sm:col-span-2" label={t("fields.nextFollowUp")}>
             <DatePicker
-              min={new Date().toISOString().slice(0, 16)}
+              min={getShanghaiDatePickerValue("datetime-local")}
               mode="datetime-local"
               onValueChange={setNextFollowUpAt}
               value={nextFollowUpAt}

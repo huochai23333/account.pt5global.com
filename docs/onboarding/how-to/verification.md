@@ -1,5 +1,15 @@
 # 怎样选择并记录验证
 
+## 分步执行回归
+
+运行 `npm run test:checks` 会同时执行最多两项独立检查，汇总所有失败项并返回非零退出码。它包括浏览器契约测试和 Edge 类型检查。完整的 `npm run test:regression` 在这一步通过后才运行生产构建和端到端套件。请先满足下文中的隔离条件。
+
+### 提成合并页的隔离测试
+
+1. 在独立目录创建本地 Supabase 项目，使用唯一的 `pt5-e2e-` 前缀项目名、独立端口及独立 Docker 网络。在导入迁移前停用计划任务调度。仅使用本地迁移及合成管理员、业务员、客户账号和测试客户，禁止导入真实邮箱或远端数据。
+2. 核对 [Docker 夹具校验](../../../tests/test-support/disposable-fixture.ts)。数据库与 Kong 必须属于同一专用项目，API 绑定端口必须匹配，调度器关闭、活动任务数和外发队列长度均为零。将 `PT5_E2E_FIXTURE_MODE` 设为 `disposable`，`PT5_E2E_DATABASE_PROJECT` 和 `PT5_E2E_DATABASE_CONTAINER` 分别指向该项目及其数据库容器。应用和测试进程都要使用该实例的本地 Supabase 地址、密钥及合成账号。
+3. 使用独立端口启动本地应用，设置 `PLAYWRIGHT_BASE_URL` 和 `PLAYWRIGHT_SKIP_WEB_SERVER=1`。运行 `npx playwright test tests/e2e/wholesale-commission-merge.spec.ts --grep 管理员从合并页结算提成`，核对结算人、请求编号和金额。测试后只清理本次创建的专用实例。
+
 ## 按改动选择
 
 | 改动 | 最低验证 |

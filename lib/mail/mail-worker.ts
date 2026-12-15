@@ -59,7 +59,7 @@ async function run(task: keyof typeof jobs, force: boolean) {
   } catch (e) {
     fault = e instanceof GoogleAuthorizationError ? "authorization" : task;
     if (fault === "authorization") {
-      const saved = await db
+      const { data: saved, error: saveError } = await db
         .from("mail_shared_mailboxes")
         .update({
           status: "reauthorization_required",
@@ -67,15 +67,15 @@ async function run(task: keyof typeof jobs, force: boolean) {
         })
         .eq("status", "active")
         .select("id");
-      if (saved.error) fault = "check";
+      if (saveError || saved?.length !== 1 || !saved[0].id) fault = "check";
     }
   }
-  const finish = await db.rpc("finish_mail_task", {
+  const { data: finished, error: finishError } = await db.rpc("finish_mail_task", {
     p_task: task,
     p_lease: lease,
     p_fault: fault,
   });
-  if (finish.error || !finish.data) throw Error("lease");
+  if (finishError || finished !== true) throw Error("lease");
   return fault ? "failed" : "ok";
 }
 
@@ -86,13 +86,14 @@ export async function processMailQueues(
   if (action === "check") return { check: await run("check", true) };
   if (action === "resume") return { backfill: await run("backfill", true) };
   if (force) {
-    const { error } = await database()
+    const { data: reset, error } = await database()
       .from("mail_inbound_events")
       .update({ attempt_count: 0, available_at: new Date().toISOString() })
       .eq("status", "failed")
       .gte("attempt_count", 6)
-      .select("id");
-    if (error) throw error;
+      .select("id,attempt_count");
+    if (error || !reset || reset.some((row) => !row.id || row.attempt_count !== 0))
+      throw Error("reset");
   }
   const [renew, reconciliation, check] = await Promise.all([
     run("renew", force),

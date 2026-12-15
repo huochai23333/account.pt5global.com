@@ -16,6 +16,8 @@ import {
 import type { SalesLead, SalesLeadContactInput, SalesLeadDetail } from "@/lib/sales-leads-types";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
 
+import { canSuggestLeadReturn } from "./sales-leads-display";
+
 export type LeadAction = "contact" | "return" | "assign" | "suggest" | "keep" | "delete";
 export type LeadActionInput = {
   action: LeadAction;
@@ -55,11 +57,15 @@ export function useSalesLeadActions(onClaimed: () => void, refresh: () => Promis
     }
   }, []);
 
-  const openDetail = (lead: SalesLead, suggest = false) => runAction(lead.id, async (supabase) => {
+  const openDetail = (lead: Pick<SalesLead, "id" | "current_assignment_id"> & Partial<Pick<SalesLead, "updated_at">>, suggest = false) => runAction(lead.id, async (supabase) => {
     const next = await fetchSalesLeadDetail(supabase, lead.id);
-    if (suggest && (!next.lead.can_suggest || next.lead.updated_at !== lead.updated_at)) {
+    if (suggest && (!canSuggestLeadReturn(next.lead, Date.now()) || next.lead.updated_at !== lead.updated_at)) {
       await refresh();
       throw new Error("sales_lead_review_changed");
+    }
+    if (lead.current_assignment_id && next.lead.current_assignment_id !== lead.current_assignment_id) {
+      await refresh();
+      throw new Error("sales_lead_not_active");
     }
     setDetail(next);
     if (suggest) setAction("suggest");
@@ -91,7 +97,10 @@ export function useSalesLeadActions(onClaimed: () => void, refresh: () => Promis
         throw error;
       }
     } else if (input.action === "contact" && input.contact) {
-      await addSalesLeadContact(supabase, { leadId: input.leadId, ...input.contact });
+      if (!detail?.lead.current_assignment_id || detail.lead.id !== input.leadId) {
+        throw new Error("sales_lead_not_active");
+      }
+      await addSalesLeadContact(supabase, { leadId: input.leadId, ...input.contact }, detail.lead);
     } else if (input.action === "return") {
       await returnSalesLead(supabase, input.leadId, input.reason);
     } else if (input.action === "assign" && input.assigneeUserId) {

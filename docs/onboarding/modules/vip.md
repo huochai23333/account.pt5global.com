@@ -42,21 +42,21 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/api/business-vip/route.ts](../../../app/api/business-vip/route.ts) | 待重新审查：摘要或审查内容已失效。 |
-| [components/dashboard/business-vip/business-vip-client.tsx](../../../components/dashboard/business-vip/business-vip-client.tsx) | 待重新审查：摘要或审查内容已失效。 |
+| [app/api/business-vip/route.ts](../../../app/api/business-vip/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/business-vip/business-vip-client.tsx](../../../components/dashboard/business-vip/business-vip-client.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/business-vip/business-vip-display.ts](../../../components/dashboard/business-vip/business-vip-display.ts) | 已审拆分：筛选及统计；金额时间格式；状态语气 |
 | [components/dashboard/business-vip/business-vip-record-projection.ts](../../../components/dashboard/business-vip/business-vip-record-projection.ts) | 已审保留：总记录和单客户开通续期投影 |
-| [components/dashboard/business-vip/business-vip-row-shared.tsx](../../../components/dashboard/business-vip/business-vip-row-shared.tsx) | 待重新审查：摘要或审查内容已失效。 |
-| [components/dashboard/business-vip/business-vip-sections.tsx](../../../components/dashboard/business-vip/business-vip-sections.tsx) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/business-vip/business-vip-row-shared.tsx](../../../components/dashboard/business-vip/business-vip-row-shared.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/business-vip/business-vip-sections.tsx](../../../components/dashboard/business-vip/business-vip-sections.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/business-vip/business-vip-wholesale-dialogs.tsx](../../../components/dashboard/business-vip/business-vip-wholesale-dialogs.tsx) | 已审拆分：开通续期确认；客户开通续期历史 |
 | [components/dashboard/business-vip/business-vip-wholesale-list.tsx](../../../components/dashboard/business-vip/business-vip-wholesale-list.tsx) | 已审保留：批发客户桌面与手机列表；会员操作入口 |
 | [components/dashboard/business-vip/business-vip-wholesale-records.tsx](../../../components/dashboard/business-vip/business-vip-wholesale-records.tsx) | 已审拆分：操作历史分页；表格卡片显示 |
-| [components/dashboard/business-vip/use-business-vip-mutation.ts](../../../components/dashboard/business-vip/use-business-vip-mutation.ts) | 待重新审查：摘要或审查内容已失效。 |
-| [components/dashboard/business-vip/use-business-vip-view-model.ts](../../../components/dashboard/business-vip/use-business-vip-view-model.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/business-vip/use-business-vip-mutation.ts](../../../components/dashboard/business-vip/use-business-vip-mutation.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
+| [components/dashboard/business-vip/use-business-vip-view-model.ts](../../../components/dashboard/business-vip/use-business-vip-view-model.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [lib/business-vip-management.errors.ts](../../../lib/business-vip-management.errors.ts) | 已审保留：将服务端错误映射为固定结果码 |
-| [lib/business-vip-management.mutations.ts](../../../lib/business-vip-management.mutations.ts) | 待重新审查：摘要或审查内容已失效。 |
-| [lib/business-vip-management.normalizers.ts](../../../lib/business-vip-management.normalizers.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/business-vip-management.mutations.ts](../../../lib/business-vip-management.mutations.ts) | 待审候选：写入或请求处理；核验权限与最终凭证 |
+| [lib/business-vip-management.normalizers.ts](../../../lib/business-vip-management.normalizers.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/business-vip-management.queries.ts](../../../lib/business-vip-management.queries.ts) | 已审保留：按会话读取批发 VIP 页 |
-| [lib/business-vip-management.ts](../../../lib/business-vip-management.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/business-vip-management.ts](../../../lib/business-vip-management.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/business-vip-management.types.ts](../../../lib/business-vip-management.types.ts) | 已审保留：VIP 页面、动作和凭证数据类型 |
 | [lib/vip-memberships.ts](../../../lib/vip-memberships.ts) | 已审保留：零售服务 VIP 术语与数据形状 |

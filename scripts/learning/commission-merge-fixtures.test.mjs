@@ -47,6 +47,8 @@ function pending(f) {
         commission_amount_rmb: 100,
         status: "pending",
         settled_at: null,
+        settled_by_user_id: null,
+        settlement_request_id: null,
         _xmin: "100",
       },
     ],
@@ -74,6 +76,8 @@ function settled(f) {
   Object.assign(p.commissions[0], {
     status: "settled",
     settled_at: "2026-11-11T01:00:00Z",
+    settled_by_user_id: "11111111-1111-4111-8111-111111111111",
+    settlement_request_id: "9e909495-1edc-413f-bd5c-bbaca6cf9ae6",
     _xmin: "101",
   });
   return p;
@@ -147,6 +151,14 @@ test("假终态与结算时顺便改金额均拒绝，不能推进清理快照",
   const h = prepared();
   h.responses.push(pending);
   assert.throws(() => h.fixture.confirmSettlement(), /terminal_invalid/);
+  for (const field of ["settled_by_user_id", "settlement_request_id"]) {
+    h.responses.push((f) => {
+      const receipt = settled(f);
+      receipt.commissions[0][field] = null;
+      return receipt;
+    });
+    assert.throws(() => h.fixture.confirmSettlement(), /terminal_invalid/);
+  }
   for (const change of [
     (p) => (p.commissions[0].commission_amount_rmb = 101),
     (p) => (p.commissions[0].unknown_field = "foreign"),

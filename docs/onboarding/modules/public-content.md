@@ -44,8 +44,8 @@
 | [app/(auth)/privacy/page.tsx](../../../app/%28auth%29/privacy/page.tsx) | 已审拆分：隐私路由及元数据 |
 | [app/(auth)/terms/page.tsx](../../../app/%28auth%29/terms/page.tsx) | 已审拆分：条款路由及元数据 |
 | [components/legal/legal-footer-links.tsx](../../../components/legal/legal-footer-links.tsx) | 已审保留：统一公开页链接 |
-| [components/legal/legal-page.tsx](../../../components/legal/legal-page.tsx) | 已审拆分：公开版式；公开导航 |
-| [lib/help-center-content.ts](../../../lib/help-center-content.ts) | 已审保留：双语帮助数据；页面和元数据适配 |
+| [components/legal/legal-page.tsx](../../../components/legal/legal-page.tsx) | 待审候选：页面组装或客户端交互入口 |
+| [lib/help-center-content.ts](../../../lib/help-center-content.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/legal-content.ts](../../../lib/legal-content.ts) | 已审保留：法律正文适配；页面和元数据组装 |
 | [lib/legal-formal-content.ts](../../../lib/legal-formal-content.ts) | 已审保留：双语隐私与条款原文 |
 | [lib/legal-routes.ts](../../../lib/legal-routes.ts) | 已审保留：公开路由及链接键 |

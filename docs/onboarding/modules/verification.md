@@ -40,11 +40,11 @@
 | 文件 | 阅读重点 |
 | --- | --- |
 | [config/e2e-historical-cohort.json](../../../config/e2e-historical-cohort.json) | 已审保留：冻结历史审计的提交、入口和改名映射 |
-| [config/operation-contracts.json](../../../config/operation-contracts.json) | 待重新审查：摘要或审查内容已失效。 |
+| [config/operation-contracts.json](../../../config/operation-contracts.json) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/assistant-event-stream.test.mjs](../../../scripts/assistant-event-stream.test.mjs) | 已审拆分：验证浏览器流完成条件；验证供应商取消与超时竞态 |
 | [scripts/audit-real-e2e-prerequisites.mjs](../../../scripts/audit-real-e2e-prerequisites.mjs) | 已审拆分：遍历测试静态依赖；核对历史台账及当期入口；输出审计证据 |
 | [scripts/auth-operation-receipts.test.mjs](../../../scripts/auth-operation-receipts.test.mjs) | 已审拆分：认证回执边界；改密待确认分类回归 |
-| [scripts/check-dashboard-structure.mjs](../../../scripts/check-dashboard-structure.mjs) | 已审拆分：编排源码和样式扫描；校验共享界面结构与认证样式；输出规则失败 |
+| [scripts/check-dashboard-structure.mjs](../../../scripts/check-dashboard-structure.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/check-edge-functions.mjs](../../../scripts/check-edge-functions.mjs) | 已审保留：实际 Edge 入口发现；固定检查器运行与证据保存 |
 | [scripts/check-i18n.mjs](../../../scripts/check-i18n.mjs) | 已审保留：比较中英文消息键和类型；定位 TSX 直接界面文字；报告双语静态检查结果 |
 | [scripts/check-learning.mjs](../../../scripts/check-learning.mjs) | 已审拆分：学习检查调度与结果汇总 |
@@ -52,7 +52,7 @@
 | [scripts/clean-local-artifacts.mjs](../../../scripts/clean-local-artifacts.mjs) | 已审拆分：解析清理范围；保护解析后的路径；整理或删除指定本地产物 |
 | [scripts/company-exchange-rate.test.mjs](../../../scripts/company-exchange-rate.test.mjs) | 已审保留：汇率折算和十进制舍入边界 |
 | [scripts/dashboard-structure/dashboard-source-rules.mjs](../../../scripts/dashboard-structure/dashboard-source-rules.mjs) | 已审拆分：检查共享组件规则；检查工作台文件行数；检查响应式数据视图 |
-| [scripts/dashboard-structure/information-hierarchy.mjs](../../../scripts/dashboard-structure/information-hierarchy.mjs) | 待重新审查：摘要或审查内容已失效。 |
+| [scripts/dashboard-structure/information-hierarchy.mjs](../../../scripts/dashboard-structure/information-hierarchy.mjs) | 待审候选：弹窗或表单展示与字段关联 |
 | [scripts/dashboard-structure/source-facts.mjs](../../../scripts/dashboard-structure/source-facts.mjs) | 已审保留：发现 TS 和 TSX 源码；提取 JSX、导入、链接和状态样式事实 |
 | [scripts/doctor.mjs](../../../scripts/doctor.mjs) | 已审拆分：工具配置与本机环境核验；服务与邮件接线诊断；迁移和后台安全状态诊断 |
 | [scripts/document-archive-paths.test.mjs](../../../scripts/document-archive-paths.test.mjs) | 已审保留：验证 ZIP 路径碰撞和特殊名称；验证空目录和文件条目可解开 |
@@ -68,17 +68,17 @@
 | [scripts/learning/boc-manual-rate-case.test.mjs](../../../scripts/learning/boc-manual-rate-case.test.mjs) | 已审保留：明确内存数据端口与完整报价样本；8项归属/单位/版本/未知结果风险；2项当前收尾函数白名单执行/多错误 |
 | [scripts/learning/boc-quote-job-case.test.mjs](../../../scripts/learning/boc-quote-job-case.test.mjs) | 已审保留：合成六表快照；凭证归属与拒绝回归 |
 | [scripts/learning/boc-recalculation-cohort.test.mjs](../../../scripts/learning/boc-recalculation-cohort.test.mjs) | 已审保留：显式完整图端口；9项范围/预览/终态/未知风险；2项原收尾白名单执行及多错误 |
-| [scripts/learning/catalogue.mjs](../../../scripts/learning/catalogue.mjs) | 待重新审查：摘要或审查内容已失效。 |
+| [scripts/learning/catalogue.mjs](../../../scripts/learning/catalogue.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/check-learning.test.mjs](../../../scripts/learning/check-learning.test.mjs) | 已审拆分：清单和文档链接反例；源码摘要变更检查；跨目录业务归属 |
 | [scripts/learning/clean-local-artifacts.test.mjs](../../../scripts/learning/clean-local-artifacts.test.mjs) | 已审拆分：创建并清理专属目录夹具；运行真实清理命令；核对文件及目录终态 |
-| [scripts/learning/commission-merge-fixtures.test.mjs](../../../scripts/learning/commission-merge-fixtures.test.mjs) | 已审保留：订单凭证/写入/清理风险回归；函数目录/恢复未知结果回归；显式SQL响应模型 |
+| [scripts/learning/commission-merge-fixtures.test.mjs](../../../scripts/learning/commission-merge-fixtures.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/company-template-hash-fault.test.mjs](../../../scripts/learning/company-template-hash-fault.test.mjs) | 已审保留：显式内存端口/完整图样本；七项哈希/未知结果边界；两项原收尾白名单加载与多错误检查 |
 | [scripts/learning/company-template-records.test.mjs](../../../scripts/learning/company-template-records.test.mjs) | 已审拆分：模板/文档计数和删除边界；专属标记恢复与集合残留反例；真实SDK错误响应语义 |
 | [scripts/learning/current-session-cache.test.mjs](../../../scripts/learning/current-session-cache.test.mjs) | 已审拆分：装载真实会话读取模块；构造可控 Auth 和数据库响应；核对退出、切换、重置及首轮读取 |
 | [scripts/learning/customer-alias-fixture.test.mjs](../../../scripts/learning/customer-alias-fixture.test.mjs) | 已审拆分：真实SDK与明确内存记录/HTTP模型；当前夹具VM接线与合成目标检查；归属/修订/零回执/关闭失败及三错误回归 |
 | [scripts/learning/dashboard-source-rules.test.mjs](../../../scripts/learning/dashboard-source-rules.test.mjs) | 已审拆分：验证精确例外路径；验证双形态规则仍生效 |
 | [scripts/learning/doctor-checks.mjs](../../../scripts/learning/doctor-checks.mjs) | 已审拆分：配置存在性规范化；本项目URL白名单；工具及已确认版本风险 |
-| [scripts/learning/doctor-checks.test.mjs](../../../scripts/learning/doctor-checks.test.mjs) | 已审拆分：验证只读诊断的配置与地址分类；验证维护命令的预览、重载和回滚 |
+| [scripts/learning/doctor-checks.test.mjs](../../../scripts/learning/doctor-checks.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/document-cleanup-local-port.test.mjs](../../../scripts/learning/document-cleanup-local-port.test.mjs) | 已审拆分：真实SDK与引擎内存传输回归；实际CLI隔离拒绝；真实CLI限定依赖接线与终态退出 |
 | [scripts/learning/document-fixture-cleanup.test.mjs](../../../scripts/learning/document-fixture-cleanup.test.mjs) | 已审保留：明确内存夹具；清理归属及失败反例 |
 | [scripts/learning/document-fixture-store.test.mjs](../../../scripts/learning/document-fixture-store.test.mjs) | 已审保留：SDK 响应夹具；分页与回收凭证反例 |
@@ -98,13 +98,13 @@
 | [scripts/learning/mail-boundary.test.mjs](../../../scripts/learning/mail-boundary.test.mjs) | 已审拆分：HTTP 失败与资源回收验证；Gmail/AI/飞书协议验证；OAuth 模式验证 |
 | [scripts/learning/mail-fixture-data.test.mjs](../../../scripts/learning/mail-fixture-data.test.mjs) | 已审拆分：邮箱与加密材料关联；人员及消息关系；清理顺序和失败停止 |
 | [scripts/learning/mail-fixture-records.test.mjs](../../../scripts/learning/mail-fixture-records.test.mjs) | 已审拆分：插入丢失或错误凭证检查；清理缺失影响数或残留检查；失败停止与cause检查 |
-| [scripts/learning/manual-review.mjs](../../../scripts/learning/manual-review.mjs) | 已审保留：逐文件审查校验；待审清单注册 |
+| [scripts/learning/manual-review.mjs](../../../scripts/learning/manual-review.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/manual-review.test.mjs](../../../scripts/learning/manual-review.test.mjs) | 已审保留：人工审查摘要和完整性反例 |
 | [scripts/learning/module-definitions.mjs](../../../scripts/learning/module-definitions.mjs) | 已审保留：汇总模块事实和指南路径 |
 | [scripts/learning/module-validation.mjs](../../../scripts/learning/module-validation.mjs) | 已审保留：模块路径与唯一归属验证；Markdown 本地链接验证 |
-| [scripts/learning/modules/business.mjs](../../../scripts/learning/modules/business.mjs) | 已审拆分：登记主要业务模块的学习入口；声明已核对的权限来源、完成凭证和验收命令 |
-| [scripts/learning/modules/collaboration.mjs](../../../scripts/learning/modules/collaboration.mjs) | 待重新审查：摘要或审查内容已失效。 |
-| [scripts/learning/modules/maintenance.mjs](../../../scripts/learning/modules/maintenance.mjs) | 已审保留：登记维护模块的职责与验证入口 |
+| [scripts/learning/modules/business.mjs](../../../scripts/learning/modules/business.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [scripts/learning/modules/collaboration.mjs](../../../scripts/learning/modules/collaboration.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [scripts/learning/modules/maintenance.mjs](../../../scripts/learning/modules/maintenance.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/modules/platform.mjs](../../../scripts/learning/modules/platform.mjs) | 已审拆分：基础设施模块学习说明 |
 | [scripts/learning/monthly-settlement-lifecycle.test.mjs](../../../scripts/learning/monthly-settlement-lifecycle.test.mjs) | 已审拆分：实际SDK内存HTTP夹具；准备与清理风险反例；抽取原声明失败生命周期 |
 | [scripts/learning/operation-contract-manifest.test.mjs](../../../scripts/learning/operation-contract-manifest.test.mjs) | 已审拆分：创建并清理清单夹具；运行真实校验 CLI；核对失败分类和合法入口 |
@@ -144,19 +144,21 @@
 | [scripts/learning/write-learning-indexes.mjs](../../../scripts/learning/write-learning-indexes.mjs) | 已审保留：学习文档路径汇集；机器索引落盘 |
 | [scripts/login-recovery.test.cjs](../../../scripts/login-recovery.test.cjs) | 已审保留：装载受控真实登录模块；验证登录恢复和认证传输；验证服务端身份与代理失败处理 |
 | [scripts/mail-google-push.test.cjs](../../../scripts/mail-google-push.test.cjs) | 已审保留：本机证书与签名夹具；真实官方验签及声明反例；测试服务与环境回收 |
-| [scripts/mail-inbound-recovery.test.cjs](../../../scripts/mail-inbound-recovery.test.cjs) | 已审拆分：构造隔离 Gmail、归档和数据库边界；验证真实分页、回补调度及 Watch 续订结果 |
+| [scripts/mail-inbound-recovery.test.cjs](../../../scripts/mail-inbound-recovery.test.cjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/mail-intake.test.mjs](../../../scripts/mail-intake.test.mjs) | 已审保留：稳定邮件别名规则；收件规则与收件人集合；已有负责人路由 |
 | [scripts/mail-outbound-reconciliation.test.cjs](../../../scripts/mail-outbound-reconciliation.test.cjs) | 已审拆分：提供供应商和数据库隔离边界；执行真实发件对账代码并确认只发送一次 |
 | [scripts/mail-routing-members.test.cjs](../../../scripts/mail-routing-members.test.cjs) | 已审保留：有限查询数据夹具；原名单与路由模块执行；岗位与故障回归断言 |
 | [scripts/mail-security.test.mjs](../../../scripts/mail-security.test.mjs) | 已审保留：邮件密文读取与格式；独立向量和篡改拒绝 |
-| [scripts/minimatch-security.test.cjs](../../../scripts/minimatch-security.test.cjs) | 已审保留：CVE范围及锁/实际安装一致性；真实新旧调用方API；受限线程模式展开 |
+| [scripts/minimatch-security.test.cjs](../../../scripts/minimatch-security.test.cjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/operation-contract-manifest.mjs](../../../scripts/operation-contract-manifest.mjs) | 已审拆分：校验操作字段及编号唯一性；识别实际 Web 来源或纯后台声明 |
 | [scripts/operation-runs.test.mjs](../../../scripts/operation-runs.test.mjs) | 已审拆分：验证成功终态条件；覆盖错配运行与非法计数；验证最后读回的实际状态 |
 | [scripts/operator-reimbursement-receipts.test.mjs](../../../scripts/operator-reimbursement-receipts.test.mjs) | 已审保留：周期报销回执与数值边界 |
-| [scripts/profile-operation-receipts.test.mjs](../../../scripts/profile-operation-receipts.test.mjs) | 待重新审查：摘要或审查内容已失效。 |
+| [scripts/profile-operation-receipts.test.mjs](../../../scripts/profile-operation-receipts.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/public-site-origin.test.mjs](../../../scripts/public-site-origin.test.mjs) | 已审保留：公开地址与来源策略；授权返回及固定角色入口；告警去重和脱敏 |
 | [scripts/record-test-run.mjs](../../../scripts/record-test-run.mjs) | 已审保留：启动原命令并记录退出；保存双路日志；写出运行摘要凭证 |
 | [scripts/record-test-run.test.mjs](../../../scripts/record-test-run.test.mjs) | 已审拆分：验证记录和并发隔离；验证失败与篡改；清理专属测试目录 |
+| [scripts/regression-checks.mjs](../../../scripts/regression-checks.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [scripts/sales-lead-followup.test.mjs](../../../scripts/sales-lead-followup.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/security-dependencies.test.cjs](../../../scripts/security-dependencies.test.cjs) | 已审保留：HTML 安全清洗；邮件构建和密送边界；原生图片转换 |
 | [scripts/server-request-body.test.mjs](../../../scripts/server-request-body.test.mjs) | 已审保留：请求体边界回归 |
 | [scripts/storage-operation-receipts.test.mjs](../../../scripts/storage-operation-receipts.test.mjs) | 已审拆分：Storage 回执合同回归；精确目录分页回归 |
@@ -164,12 +166,13 @@
 | [scripts/supabase-admin/connection.mjs](../../../scripts/supabase-admin/connection.mjs) | 已审拆分：读取管理命令配置；建立特权客户端 |
 | [scripts/supabase-admin/order-status.mjs](../../../scripts/supabase-admin/order-status.mjs) | 已审拆分：验证状态写入回执；独立读回同一订单 |
 | [scripts/supabase-admin/read-commands.mjs](../../../scripts/supabase-admin/read-commands.mjs) | 已审拆分：表概览查询；指定表读取；普通订单及子表查询 |
-| [scripts/template-content-sandbox.test.cjs](../../../scripts/template-content-sandbox.test.cjs) | 已审保留：真实内容路由的隔离加载；浏览器来源存储探针；临时服务和上下文清理 |
-| [scripts/template-document-origin.test.mjs](../../../scripts/template-document-origin.test.mjs) | 已审保留：生产与开发文档握手来源 |
+| [scripts/template-content-sandbox.test.cjs](../../../scripts/template-content-sandbox.test.cjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/template-document-origin.test.mjs](../../../scripts/template-document-origin.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/test-run-evidence.mjs](../../../scripts/test-run-evidence.mjs) | 已审保留：按字节生成日志摘要；核验凭证与双路日志 |
 | [scripts/user-media-preview-cache.test.mjs](../../../scripts/user-media-preview-cache.test.mjs) | 已审保留：预览签名缓存故障回归 |
 | [scripts/verified-action-outcome.test.mjs](../../../scripts/verified-action-outcome.test.mjs) | 已审保留：写入、刷新顺序和终态检查 |
 | [scripts/verify-test-run.mjs](../../../scripts/verify-test-run.mjs) | 已审保留：解析目录参数并传递核验退出码 |
+| [scripts/wholesale-commission-state.test.mjs](../../../scripts/wholesale-commission-state.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/wholesale-order-fees.test.mjs](../../../scripts/wholesale-order-fees.test.mjs) | 已审保留：费用计算和舍入顺序检查 |
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
@@ -188,14 +191,15 @@
 | [tests/e2e/auth.spec.ts](../../../tests/e2e/auth.spec.ts) | 已审保留：岗位与服务范围登录矩阵；旧身份与未启用账号；匿名和注册受理提示 |
 | [tests/e2e/business-parameter-order-lock.spec.ts](../../../tests/e2e/business-parameter-order-lock.spec.ts) | 已审拆分：编排旧新订单的参数锁定场景；下月预约页面断言；测试资源生命周期 |
 | [tests/e2e/business-parameter-settings.spec.ts](../../../tests/e2e/business-parameter-settings.spec.ts) | 已审拆分：参数发布预约取消恢复场景；虚假成功与提交断线重试场景；岗位与响应式断言 |
-| [tests/e2e/client-business-access.spec.ts](../../../tests/e2e/client-business-access.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/e2e/client-business-access.spec.ts](../../../tests/e2e/client-business-access.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/company-claims.spec.ts](../../../tests/e2e/company-claims.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/company-expenses.spec.ts](../../../tests/e2e/company-expenses.spec.ts) | 已审拆分：岗位访问场景；费用页面操作与最终凭证断言；手机宽度检查 |
 | [tests/e2e/company-template-document-evidence.spec.ts](../../../tests/e2e/company-template-document-evidence.spec.ts) | 已审拆分：专属错误正文反例；页面恢复与独立读回；限定回收 |
 | [tests/e2e/company-template-document-failures.spec.ts](../../../tests/e2e/company-template-document-failures.spec.ts) | 已审拆分：文档离线、冲突与失败场景调度；版本固定与正文独立核对；专属资源生命周期与清理 |
 | [tests/e2e/company-template-document-printing.spec.ts](../../../tests/e2e/company-template-document-printing.spec.ts) | 已审拆分：打印必填与状态恢复；独立正文核对；专属夹具生命周期 |
 | [tests/e2e/company-template-document-restoration.spec.ts](../../../tests/e2e/company-template-document-restoration.spec.ts) | 已审拆分：串行保存观察；最新修改及刷新断言；专属夹具生命周期 |
 | [tests/e2e/company-template-document-size-limit.spec.ts](../../../tests/e2e/company-template-document-size-limit.spec.ts) | 已审拆分：超限拒绝与页面保留；恢复后保存和读回；专属夹具生命周期 |
-| [tests/e2e/company-template-documents.spec.ts](../../../tests/e2e/company-template-documents.spec.ts) | 已审拆分：文档内容恢复；管理与访问旅程；凭证布局及清理 |
+| [tests/e2e/company-template-documents.spec.ts](../../../tests/e2e/company-template-documents.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/company-template-folder-permissions.spec.ts](../../../tests/e2e/company-template-folder-permissions.spec.ts) | 已审拆分：管理员与业务员协作；客户权限反例；上下文及夹具回收 |
 | [tests/e2e/company-template-folder-recovery.spec.ts](../../../tests/e2e/company-template-folder-recovery.spec.ts) | 已审拆分：另存断线与原编号重试；独立位置反例及恢复；专属数据回收 |
 | [tests/e2e/company-template-folders.spec.ts](../../../tests/e2e/company-template-folders.spec.ts) | 已审拆分：目录内完整文档旅程；独立记录和布局断言；专属资源回收 |
@@ -204,14 +208,14 @@
 | [tests/e2e/company-template-navigation.spec.ts](../../../tests/e2e/company-template-navigation.spec.ts) | 已审保留：预览导航等待；刷新恢复；移动入口断言 |
 | [tests/e2e/company-template-original-html.spec.ts](../../../tests/e2e/company-template-original-html.spec.ts) | 已审拆分：原HTML发布与保存场景；版本能力固定与刷新断言；本次夹具及结果文件收尾 |
 | [tests/e2e/company-template-production-protocol.spec.ts](../../../tests/e2e/company-template-production-protocol.spec.ts) | 已审拆分：报价单和发票原模板场景；未握手正文的恢复断言；专属草稿、文档及证据收尾 |
-| [tests/e2e/company-template-raw-quotation.spec.ts](../../../tests/e2e/company-template-raw-quotation.spec.ts) | 已审拆分：固定指纹的原报价单交互场景；数据库/刷新及失败差异诊断；专属记录回收及证据输出 |
+| [tests/e2e/company-template-raw-quotation.spec.ts](../../../tests/e2e/company-template-raw-quotation.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/company-templates.spec.ts](../../../tests/e2e/company-templates.spec.ts) | 已审拆分：原固定模板/版本、七岗位及合成HTML共同输入；按原顺序注册18个页面场景 |
 | [tests/e2e/customer-inventory-orders.spec.ts](../../../tests/e2e/customer-inventory-orders.spec.ts) | 已审拆分：八个原场景注册；专属夹具启停；精确清理凭证 |
 | [tests/e2e/dashboard-framework.spec.ts](../../../tests/e2e/dashboard-framework.spec.ts) | 已审保留：四岗位页面外壳；表单错误保留输入；当前启用页面手机宽度 |
 | [tests/e2e/dashboard-home-customization.spec.ts](../../../tests/e2e/dashboard-home-customization.spec.ts) | 已审拆分：紧凑响应式页面；组件增删及排序；保存失败与重试 |
 | [tests/e2e/dashboard-home-invite-controls.spec.ts](../../../tests/e2e/dashboard-home-invite-controls.spec.ts) | 已审拆分：三岗位邀请卡片尺寸与触控 |
 | [tests/e2e/dashboard-home-resize.spec.ts](../../../tests/e2e/dashboard-home-resize.spec.ts) | 已审拆分：桌面编辑流程组装 |
-| [tests/e2e/dashboard-home-role-tasks.spec.ts](../../../tests/e2e/dashboard-home-role-tasks.spec.ts) | 已审拆分：五岗位快捷入口旅程 |
+| [tests/e2e/dashboard-home-role-tasks.spec.ts](../../../tests/e2e/dashboard-home-role-tasks.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/dashboard-home-widget-minimums.spec.ts](../../../tests/e2e/dashboard-home-widget-minimums.spec.ts) | 已审拆分：默认尺寸合同；最小尺寸按钮限制；最小尺寸功能可见性 |
 | [tests/e2e/dashboard-my-password-reset.spec.ts](../../../tests/e2e/dashboard-my-password-reset.spec.ts) | 已审保留：账号页重置请求模拟与冷却；桌面/手机宽度断言；请求载荷与溢出读取 |
 | [tests/e2e/dashboard-numbered-pages.spec.ts](../../../tests/e2e/dashboard-numbered-pages.spec.ts) | 已审拆分：专属费用数据与清理凭证；页码筛选及启用列表矩阵；响应式分页底栏 |
@@ -220,10 +224,10 @@
 | [tests/e2e/dashboard-table-divider.spec.ts](../../../tests/e2e/dashboard-table-divider.spec.ts) | 已审保留：单元格分隔色与令牌；桌面表格及手机卡片 |
 | [tests/e2e/date-picker.spec.ts](../../../tests/e2e/date-picker.spec.ts) | 已审保留：中文日期交互与恢复；英文显示及ISO值；日期范围与焦点 |
 | [tests/e2e/design-system-controls.spec.ts](../../../tests/e2e/design-system-controls.spec.ts) | 已审拆分：认证与工作台共享控件一致性 |
-| [tests/e2e/design-system-forms.spec.ts](../../../tests/e2e/design-system-forms.spec.ts) | 已审拆分：指标呈现与助手避让；标准字段关联与焦点；缺项提交后的输入保留 |
+| [tests/e2e/design-system-forms.spec.ts](../../../tests/e2e/design-system-forms.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/design-system-governance.spec.ts](../../../tests/e2e/design-system-governance.spec.ts) | 已审拆分：控件高度与筛选空间；分页几何；VIP 响应式断点 |
 | [tests/e2e/design-system-todo-form.spec.ts](../../../tests/e2e/design-system-todo-form.spec.ts) | 已审拆分：专属待办页面流程；字段错误及真实记录核对 |
-| [tests/e2e/design-system-visual.spec.ts](../../../tests/e2e/design-system-visual.spec.ts) | 已审拆分：公开与授权状态截图；代表工作台与表单截图；断点与浮层几何 |
+| [tests/e2e/design-system-visual.spec.ts](../../../tests/e2e/design-system-visual.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/document-explorer-loading.spec.ts](../../../tests/e2e/document-explorer-loading.spec.ts) | 已审拆分：局部读取与浏览器历史场景；批量通知与尺寸断言；本次截图、结果及清理 |
 | [tests/e2e/document-explorer-preview.spec.ts](../../../tests/e2e/document-explorer-preview.spec.ts) | 已审拆分：PDF/图片预览；普通及 ZIP 下载字节；英文刷新 |
 | [tests/e2e/document-explorer-recovery.spec.ts](../../../tests/e2e/document-explorer-recovery.spec.ts) | 已审拆分：拖放及响应丢失恢复场景；目录边界与撤权场景；专属故障准入及顺序回收 |
@@ -246,8 +250,8 @@
 | [tests/e2e/exchange-rate-boc.spec.ts](../../../tests/e2e/exchange-rate-boc.spec.ts) | 已审拆分：三场景串行调度；原页面动作与独立结果断言；每次运行的四张截图 |
 | [tests/e2e/exchange-rate-history.spec.ts](../../../tests/e2e/exchange-rate-history.spec.ts) | 已审拆分：专属报价前提与生命周期；历史补取及响应式场景；报价和运行尝试独立核对 |
 | [tests/e2e/exchange-rate-visibility.spec.ts](../../../tests/e2e/exchange-rate-visibility.spec.ts) | 已审保留：四个有业务岗位、三个无业务岗位及客户的页面入口场景；管理员/只读控件展示边界；桌面和手机横向溢出检查 |
-| [tests/e2e/finance-business-access.spec.ts](../../../tests/e2e/finance-business-access.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
-| [tests/e2e/forgot-password.spec.ts](../../../tests/e2e/forgot-password.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/e2e/finance-business-access.spec.ts](../../../tests/e2e/finance-business-access.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/forgot-password.spec.ts](../../../tests/e2e/forgot-password.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/helpers/account-switcher-storage.ts](../../../tests/e2e/helpers/account-switcher-storage.ts) | 已审拆分：存储过期和无效令牌注入；脱敏存储摘要 |
 | [tests/e2e/helpers/account-switcher-ui.ts](../../../tests/e2e/helpers/account-switcher-ui.ts) | 已审拆分：原账号切换页面步骤；布局和触控尺寸核对 |
 | [tests/e2e/helpers/accounts.ts](../../../tests/e2e/helpers/accounts.ts) | 受限：只登记路径，不读取内容。 |
@@ -269,7 +273,7 @@
 | [tests/e2e/helpers/company-template-documents.ts](../../../tests/e2e/helpers/company-template-documents.ts) | 已审保留：位置弹窗操作；草稿及正式编号生命周期；独立文档凭证 |
 | [tests/e2e/helpers/company-template-page-actions.ts](../../../tests/e2e/helpers/company-template-page-actions.ts) | 已审拆分：模板表单；稳定点击；布局检查 |
 | [tests/e2e/helpers/company-template-payloads.ts](../../../tests/e2e/helpers/company-template-payloads.ts) | 已审拆分：合成文件与上传载荷；测试模板协议；内容摘要 |
-| [tests/e2e/helpers/company-template-preview-cases.ts](../../../tests/e2e/helpers/company-template-preview-cases.ts) | 已审保留：正文GET加载/重试/通知边界；报价单图片/行列/计算/打印交互；脚本片段发布、就绪与刷新 |
+| [tests/e2e/helpers/company-template-preview-cases.ts](../../../tests/e2e/helpers/company-template-preview-cases.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/helpers/company-template-publication-cases.ts](../../../tests/e2e/helpers/company-template-publication-cases.ts) | 已审保留：发布/更新/指南/回退/停用页面流程；同ID重送及业务失败/断线页面断言 |
 | [tests/e2e/helpers/company-template-records.ts](../../../tests/e2e/helpers/company-template-records.ts) | 已审拆分：模板与版本权威读取/计数；归属与影响数验证清理；UUID标记恢复及层级收尾 |
 | [tests/e2e/helpers/company-template-security-cases.ts](../../../tests/e2e/helpers/company-template-security-cases.ts) | 已审保留：输入类型/大小/HTML及修订拒绝；原内容接口哈希故障的页面调度 |
@@ -362,9 +366,9 @@
 | [tests/e2e/helpers/wholesale-release-page.ts](../../../tests/e2e/helpers/wholesale-release-page.ts) | 已审保留：专属项目与页面生命周期；本次发布取消及故障路由；分配字段与触控布局 |
 | [tests/e2e/helpers/wholesale-settlement-fixtures.ts](../../../tests/e2e/helpers/wholesale-settlement-fixtures.ts) | 已审拆分：收款清理转交；自有USD报价生命周期；有效分配合计核对 |
 | [tests/e2e/helpers/workspace-page-contracts.ts](../../../tests/e2e/helpers/workspace-page-contracts.ts) | 已审保留：固定业务标题与控件约定；正文与错误状态检查；手机共享筛选区展开 |
-| [tests/e2e/home-role-task-counts.spec.ts](../../../tests/e2e/home-role-task-counts.spec.ts) | 已审保留：各岗位数据库计数范围；首页数字与导航核对；角色间会话退出 |
+| [tests/e2e/home-role-task-counts.spec.ts](../../../tests/e2e/home-role-task-counts.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/information-hierarchy.spec.ts](../../../tests/e2e/information-hierarchy.spec.ts) | 已审保留：页头/无障碍命名及必要标题层级；多宽度摘要/卡片/首屏几何；专属执行与明确来源边界 |
-| [tests/e2e/legacy-tourism-disabled.spec.ts](../../../tests/e2e/legacy-tourism-disabled.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/e2e/legacy-tourism-disabled.spec.ts](../../../tests/e2e/legacy-tourism-disabled.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/loading-feedback.spec.ts](../../../tests/e2e/loading-feedback.spec.ts) | 已审拆分：邮件查询等待；模拟剪贴板等待 |
 | [tests/e2e/mail-feishu-oauth.spec.ts](../../../tests/e2e/mail-feishu-oauth.spec.ts) | 已审拆分：组织授权、失败和重复/中断原场景；从真实页面按钮进入并核对显示和刷新；独立核对授权状态及凭据/绑定记录 |
 | [tests/e2e/mail-inbound.spec.ts](../../../tests/e2e/mail-inbound.spec.ts) | 已审拆分：已联系来信路由；陌生来信忽略与幂等 |
@@ -379,16 +383,14 @@
 | [tests/e2e/mail-sender-settings.spec.ts](../../../tests/e2e/mail-sender-settings.spec.ts) | 已审拆分：本人设置与越权拒绝；管理员管理发件资料 |
 | [tests/e2e/mail-workspace-actions.spec.ts](../../../tests/e2e/mail-workspace-actions.spec.ts) | 已审拆分：核心输入区域布局；负责人转交；管理员分析与副本删除 |
 | [tests/e2e/mail.spec.ts](../../../tests/e2e/mail.spec.ts) | 已审拆分：草稿保留；地址与正文拒绝后重试 |
-| [tests/e2e/motion.spec.ts](../../../tests/e2e/motion.spec.ts) | 已审拆分：工作台菜单层叠与退出；待办列表重排；手机密集内容宽度 |
-| [tests/e2e/operator-reimbursements-sharing.spec.ts](../../../tests/e2e/operator-reimbursements-sharing.spec.ts) | 已审拆分：原八个共享/历史页面场景的调度与断言；搜索/删除并发及权限/布局的页面边界；写入后的完整凭证与刷新调度 |
-| [tests/e2e/operator-reimbursements.spec.ts](../../../tests/e2e/operator-reimbursements.spec.ts) | 已审拆分：新增与确认历史周期的页面操作/刷新；零影响回执的错误与原记录保持；财务访问边界及手机布局 |
-| [tests/e2e/order-date-range.spec.ts](../../../tests/e2e/order-date-range.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/e2e/motion.spec.ts](../../../tests/e2e/motion.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/order-date-range.spec.ts](../../../tests/e2e/order-date-range.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/order-list-framework.spec.ts](../../../tests/e2e/order-list-framework.spec.ts) | 已审拆分：订单与物流统一工具条、布局和日期页面场景；有界翻页及末页就绪判定；共用范围定位与几何断言 |
-| [tests/e2e/permissions.spec.ts](../../../tests/e2e/permissions.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
-| [tests/e2e/profile-operation-receipts.spec.ts](../../../tests/e2e/profile-operation-receipts.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/e2e/permissions.spec.ts](../../../tests/e2e/permissions.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/profile-operation-receipts.spec.ts](../../../tests/e2e/profile-operation-receipts.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/public-redirects.spec.ts](../../../tests/e2e/public-redirects.spec.ts) | 已审保留：未登录入口；权限提示路由；转发来源边界 |
 | [tests/e2e/referral-tree-company-branch.spec.ts](../../../tests/e2e/referral-tree-company-branch.spec.ts) | 已审拆分：客户推荐目录及公司路径断言；桌面与390px宽度核对 |
-| [tests/e2e/registration-wizard.spec.ts](../../../tests/e2e/registration-wizard.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/e2e/registration-wizard.spec.ts](../../../tests/e2e/registration-wizard.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/removed-admin-panels.spec.ts](../../../tests/e2e/removed-admin-panels.spec.ts) | 已审拆分：保留导航与助手入口检查；移除入口/读取及原地址合同；双语多宽度证据记录 |
 | [tests/e2e/review-center-entrypoint.spec.ts](../../../tests/e2e/review-center-entrypoint.spec.ts) | 已审保留：管理员全局导航和页面入口；桌面/手机布局断言 |
 | [tests/e2e/sales-lead-admin-claim.spec.ts](../../../tests/e2e/sales-lead-admin-claim.spec.ts) | 已审拆分：原规则和页面业务场景；专属自有数据与完整凭证；上下文及数据错误收尾 |
@@ -402,7 +404,7 @@
 | [tests/e2e/stale-navigation-recovery.spec.ts](../../../tests/e2e/stale-navigation-recovery.spec.ts) | 已审保留：正常与闲置导航方式；桌面/手机文档请求及溢出 |
 | [tests/e2e/template-drafts.spec.ts](../../../tests/e2e/template-drafts.spec.ts) | 已审拆分：保持原七个场景顺序注册；使用自动专属环境准入与视频配置 |
 | [tests/e2e/user-media-operation-receipts.spec.ts](../../../tests/e2e/user-media-operation-receipts.spec.ts) | 已审拆分：原两个页面场景编排；原凭据提供器与独立能力调度；请求/正文/收尾错误与附件编排 |
-| [tests/e2e/wholesale-commission-merge.spec.ts](../../../tests/e2e/wholesale-commission-merge.spec.ts) | 已审拆分：十个页面场景与岗位范围；独立金额及结算终态断言；生命周期与输出编排 |
+| [tests/e2e/wholesale-commission-merge.spec.ts](../../../tests/e2e/wholesale-commission-merge.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/wholesale-customer-commission-fees.spec.ts](../../../tests/e2e/wholesale-customer-commission-fees.spec.ts) | 已审拆分：六项业务场景及权限断言；专属夹具生命周期编排；页面刷新与只读凭证核对 |
 | [tests/e2e/wholesale-customer-management.spec.ts](../../../tests/e2e/wholesale-customer-management.spec.ts) | 已审保留：固定客户键盘/手机/拒绝删除与两角色CRUD页面场景；真实ID/字段/修订与刷新/零残留独立凭证；专属执行前置及本文件的定位/只读查询辅助 |
 | [tests/e2e/wholesale-customer-other-names.spec.ts](../../../tests/e2e/wholesale-customer-other-names.spec.ts) | 已审拆分：原两场景页面调度；从页面创建本次客户；刷新与手机可用性 |
@@ -432,11 +434,11 @@
 | [tests/learning/announcement-admin.spec.ts](../../../tests/learning/announcement-admin.spec.ts) | 已审保留：通过管理员页面执行公告生命周期；核对独立记录、版本和清理 |
 | [tests/learning/announcement-read.spec.ts](../../../tests/learning/announcement-read.spec.ts) | 已审保留：通过真实顶栏执行确认与重试；记录数据库终态和同一版本不重写 |
 | [tests/learning/assistant-chat-stream.spec.ts](../../../tests/learning/assistant-chat-stream.spec.ts) | 已审拆分：准备专属模拟供应商；页面发起和独立凭证核对；清理专属账本与额度 |
-| [tests/learning/auth-mail-fixture.mjs](../../../tests/learning/auth-mail-fixture.mjs) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/learning/auth-mail-fixture.mjs](../../../tests/learning/auth-mail-fixture.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/auth-password-diagnostics.ts](../../../tests/learning/auth-password-diagnostics.ts) | 已审拆分：浏览器观测；具体故障归因断言 |
-| [tests/learning/auth-password-maintenance.spec.ts](../../../tests/learning/auth-password-maintenance.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/learning/auth-password-maintenance.spec.ts](../../../tests/learning/auth-password-maintenance.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/business-parameter-percent.spec.ts](../../../tests/learning/business-parameter-percent.spec.ts) | 已审保留：从真实双语页面校验输入与预览；拦截共享库写请求并核对载荷和原始摘要 |
-| [tests/learning/business-vip-receipts.spec.ts](../../../tests/learning/business-vip-receipts.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/learning/business-vip-receipts.spec.ts](../../../tests/learning/business-vip-receipts.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/company-expense-recovery.spec.ts](../../../tests/learning/company-expense-recovery.spec.ts) | 已审保留：从双语页面执行真实费用写入并注入断线；独立核对费用编号、版本和清理；验证业务员权限 |
 | [tests/learning/company-template-draft-promotion.spec.ts](../../../tests/learning/company-template-draft-promotion.spec.ts) | 已审拆分：准备并清理本次合成模板和专属账号数据；从页面验证转正、正式保存和另存为；独立核对版本、指纹、权限和刷新 |
 | [tests/learning/company-template-publication.spec.ts](../../../tests/learning/company-template-publication.spec.ts) | 已审拆分：页面发布及管理回归；独立数据库和夹具清理 |
@@ -466,19 +468,18 @@
 | [tests/learning/media-browser-diagnostics.ts](../../../tests/learning/media-browser-diagnostics.ts) | 已审拆分：媒体控制台分类与安全证据 |
 | [tests/learning/media-object-collision.ts](../../../tests/learning/media-object-collision.ts) | 已审拆分：本次碰撞对象归属；真实 Storage 准备与独立核对；精确子对象回收 |
 | [tests/learning/operation-run-receipts.spec.ts](../../../tests/learning/operation-run-receipts.spec.ts) | 已审拆分：从线索页面触发与重复点击；核对本地账本并模拟错配回执；刷新与专属清理 |
-| [tests/learning/operator-reimbursement-recovery.spec.ts](../../../tests/learning/operator-reimbursement-recovery.spec.ts) | 已审保留：从双语真实页面发起新增与周期确认；注入网络中断并独立核对行版本；清理专属运营报销夹具 |
 | [tests/learning/package.json](../../../tests/learning/package.json) | 已审保留：学习测试 ESM 模块边界 |
 | [tests/learning/person-private-note.spec.ts](../../../tests/learning/person-private-note.spec.ts) | 已审拆分：用两位专属管理员执行页面操作；独立读回行和版本；验证失败并清理专属记录 |
 | [tests/learning/playwright.config.ts](../../../tests/learning/playwright.config.ts) | 已审保留：独立学习浏览器测试配置 |
 | [tests/learning/profile-invite-read.spec.ts](../../../tests/learning/profile-invite-read.spec.ts) | 已审保留：专属账号个人中心浏览器验收与限定清理 |
-| [tests/learning/profile-maintenance.spec.ts](../../../tests/learning/profile-maintenance.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
-| [tests/learning/profile-media.spec.ts](../../../tests/learning/profile-media.spec.ts) | 已审拆分：媒体页面完整流程调度；独立业务终态与诊断；专属夹具回收 |
+| [tests/learning/profile-maintenance.spec.ts](../../../tests/learning/profile-maintenance.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/learning/profile-media.spec.ts](../../../tests/learning/profile-media.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/register-progress.spec.ts](../../../tests/learning/register-progress.spec.ts) | 已审保留：注册实际步骤顺序回归；双语双宽度与刷新回归 |
-| [tests/learning/sales-lead-receipts.spec.ts](../../../tests/learning/sales-lead-receipts.spec.ts) | 已审拆分：页面关键写入及独立凭证；账号与线索夹具生命周期 |
+| [tests/learning/sales-lead-receipts.spec.ts](../../../tests/learning/sales-lead-receipts.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-attachment-access-fixture.ts](../../../tests/learning/wholesale-attachment-access-fixture.ts) | 已审保留：准备、独立核对和限定回收本次夹具，上传通过真实业务员页面完成；以真实页面身份核对Storage签名和下载内容；核对文件名各行的可见边界 |
 | [tests/learning/wholesale-attachment-interruption-page.ts](../../../tests/learning/wholesale-attachment-interruption-page.ts) | 已审拆分：定位详情与附件表单；收集脱敏请求、错误和对应缺失响应；安装实际接口转发的故障 |
 | [tests/learning/wholesale-client-business-add.spec.ts](../../../tests/learning/wholesale-client-business-add.spec.ts) | 已审保留：准备有档案及无档案的专属客户；从页面验证开通、异常回执和断线重试；独立确认授权与档案并清理 |
-| [tests/learning/wholesale-commission-settlement.spec.ts](../../../tests/learning/wholesale-commission-settlement.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/learning/wholesale-commission-settlement.spec.ts](../../../tests/learning/wholesale-commission-settlement.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-customer-alias-concurrency.spec.ts](../../../tests/learning/wholesale-customer-alias-concurrency.spec.ts) | 已审保留：准备独立客户和账号；从两个浏览器会话操作真实写入；独立读回终态并清理 |
 | [tests/learning/wholesale-customer-delete-fixtures.ts](../../../tests/learning/wholesale-customer-delete-fixtures.ts) | 已审保留：管理专属转换线索夹具；管理专属客户模板文档夹具 |
 | [tests/learning/wholesale-customer-delete-protection.spec.ts](../../../tests/learning/wholesale-customer-delete-protection.spec.ts) | 已审保留：验证转换线索的档案删除入口；验证文件阻止删除和移除文件后的成功终态；保存浏览器和独立数据库凭证 |
@@ -488,7 +489,7 @@
 | [tests/learning/wholesale-customer-edit-conflict.spec.ts](../../../tests/learning/wholesale-customer-edit-conflict.spec.ts) | 已审保留：准备本次专属客户和两个页面会话；制造旧表单冲突和真实提交回执丢失；通过数据库和刷新独立核对并清理 |
 | [tests/learning/wholesale-customer-link-recovery.spec.ts](../../../tests/learning/wholesale-customer-link-recovery.spec.ts) | 已审保留：准备专属档案与注册账号；从页面模拟提交前和提交后断线；核对授权、版本、刷新和清理 |
 | [tests/learning/wholesale-customer-record.spec.ts](../../../tests/learning/wholesale-customer-record.spec.ts) | 已审保留：为每个语言和视口准备专属管理员与客户；从页面走档案生命周期；读回和清理专属记录 |
-| [tests/learning/wholesale-customer-referrals.spec.ts](../../../tests/learning/wholesale-customer-referrals.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/learning/wholesale-customer-referrals.spec.ts](../../../tests/learning/wholesale-customer-referrals.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-customer-role-matrix.spec.ts](../../../tests/learning/wholesale-customer-role-matrix.spec.ts) | 已审保留：按岗位准备专属账号和客户档案；验证页面能力及数据库权限；清理并保存凭证 |
 | [tests/learning/wholesale-logistics-assignment-split.spec.ts](../../../tests/learning/wholesale-logistics-assignment-split.spec.ts) | 已审保留：从页面验证店铺归属和提交去重；独立核对区间、包裹和夹具清理 |
 | [tests/learning/wholesale-order-assessment.spec.ts](../../../tests/learning/wholesale-order-assessment.spec.ts) | 已审保留：建立专属订单与账号上下文；模拟供应商并执行页面交互；独立核对与清理本次数据库记录 |
@@ -503,7 +504,7 @@
 | [tests/learning/wholesale-settlement-release-publication-recovery.spec.ts](../../../tests/learning/wholesale-settlement-release-publication-recovery.spec.ts) | 已审保留：模拟响应中断并执行页面发布恢复；独立核对写入凭证与按标记清理 |
 | [tests/learning/wholesale-vip-access-fixture.ts](../../../tests/learning/wholesale-vip-access-fixture.ts) | 已审拆分：准备两个专属客户并保留本人关联档案；读取会员、收费、权限和实际日历年凭证；锁住准确范围、比较整行版本并限定回收 |
 | [tests/learning/wholesale-vip-access.spec.ts](../../../tests/learning/wholesale-vip-access.spec.ts) | 已审拆分：编排八岗位及中英文桌面手机页面；核对真实令牌读取、页面写入与数据库终态；保留现场、截图及限定清理凭证 |
-| [tests/learning/workspace-notice.spec.ts](../../../tests/learning/workspace-notice.spec.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [tests/learning/workspace-notice.spec.ts](../../../tests/learning/workspace-notice.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/public/legal-navigation.spec.ts](../../../tests/public/legal-navigation.spec.ts) | 已审保留：公开页导航回归 |
 | [tests/public/login-recovery.spec.ts](../../../tests/public/login-recovery.spec.ts) | 已审保留：公开认证页面浏览器验收；独立截图证据 |
 | [tests/public/playwright.config.ts](../../../tests/public/playwright.config.ts) | 已审保留：公共页独立发现；单浏览器本地配置 |
@@ -511,7 +512,7 @@
 | [tests/test-support/boc-manual-rate-case.ts](../../../tests/test-support/boc-manual-rate-case.ts) | 已审保留：XTS日期范围空检查和完整报价凭证；同编号/新xmin与只读不变核对；行锁CAS/全部引用/真实DELETE与未知结果 |
 | [tests/test-support/boc-quote-job-case.ts](../../../tests/test-support/boc-quote-job-case.ts) | 已审保留：空范围和合成类型行；任务及报价的完整版本；按编号原子回收 |
 | [tests/test-support/boc-recalculation-cohort.ts](../../../tests/test-support/boc-recalculation-cohort.ts) | 已审保留：九表空范围和唯一订单归属；预览/执行/不变的完整图及终态；锁内逐层真实删除与未知结果 |
-| [tests/test-support/commission-merge-order.ts](../../../tests/test-support/commission-merge-order.ts) | 已审保留：自有订单及结汇事务准备；完整数据图及真实提成终态凭证；行版本/引用边界保护清理 |
+| [tests/test-support/commission-merge-order.ts](../../../tests/test-support/commission-merge-order.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/test-support/commission-merge-read-fault.ts](../../../tests/test-support/commission-merge-read-fault.ts) | 已审保留：专属真实读取故障安装；完整函数目录与版本归属核对；精确恢复及独立终态证据 |
 | [tests/test-support/company-template-hash-fault.ts](../../../tests/test-support/company-template-hash-fault.ts) | 已审保留：原来源/编号/真实摘要与完整图核对；锁内注入/恢复及真实UPDATE1行；独立读回/未知结果/证据副本 |
 | [tests/test-support/customer-alias-records.ts](../../../tests/test-support/customer-alias-records.ts) | 已审拆分：UUID清单；真实归属/名称/修订核对；精确删除与独立零残留 |
@@ -722,7 +723,7 @@
 | [supabase/tests/exchange_rate_visibility.sql](../../../../PT5-dropshipping-supabase/supabase/tests/exchange_rate_visibility.sql) | 已审拆分：活跃岗位、停用客户及匿名读取；普通岗位写入拒绝与配置隔离；管理员增改删和最终记录核对 |
 | [supabase/tests/finance_wholesale_permissions.sql](../../../../PT5-dropshipping-supabase/supabase/tests/finance_wholesale_permissions.sql) | 已审保留：验证财务协作和管理员边界；核对财务订单写入及审计记录 |
 | [supabase/tests/learning_page_limit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/learning_page_limit.sql) | 已审拆分：分页变化与行数断言；普通客户拒绝；事务结果与回滚 |
-| [supabase/tests/legacy_tourism_business_disabled.sql](../../../../PT5-dropshipping-supabase/supabase/tests/legacy_tourism_business_disabled.sql) | 待重新审查：摘要或审查内容已失效。 |
+| [supabase/tests/legacy_tourism_business_disabled.sql](../../../../PT5-dropshipping-supabase/supabase/tests/legacy_tourism_business_disabled.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/logistics_continuation.sql](../../../../PT5-dropshipping-supabase/supabase/tests/logistics_continuation.sql) | 已审拆分：正常续跑预算；永久错误与耗尽；未启动及运行超时 |
 | [supabase/tests/logistics_page_performance_fixture.sql](../../../../PT5-dropshipping-supabase/supabase/tests/logistics_page_performance_fixture.sql) | 已审保留：建立确定性身份和人员客户目录；建立真实物流结构索引及行策略模型；准备固定日期边界和27541条容量样本 |
 | [supabase/tests/logistics_page_performance_observations.sql](../../../../PT5-dropshipping-supabase/supabase/tests/logistics_page_performance_observations.sql) | 已审拆分：设置固定来源观测与缺观测回退锚点；确认两个锚点实际命中并更新模型统计信息 |
@@ -737,6 +738,7 @@
 | [supabase/tests/mail_inbound_event_settlement.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_event_settlement.sql) | 已审拆分：准备和限定清理合成事件；验证领取竞争、事务回滚和执行权限 |
 | [supabase/tests/mail_thread_pagination_and_report_metrics.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_thread_pagination_and_report_metrics.sql) | 已审拆分：未读筛选与分页 SQL 回归；完整报表统计校验 |
 | [supabase/tests/mail_workspace.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_workspace.sql) | 已审拆分：准备空基线/无密码身份和邮件上下文；逐项验证后台与浏览器数据库权限；调度三段相对包含及统一回滚/TAP终态 |
+| [supabase/tests/manual_media_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/manual_media_review.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/monthly_settlement_allocated_usd.sql](../../../../PT5-dropshipping-supabase/supabase/tests/monthly_settlement_allocated_usd.sql) | 已审拆分：合成报价、真实建单及分配夹具；上海月界/缺报价/冲销重配的完整汇总合同；管理员财务业务员一致及客户拒绝 |
 | [supabase/tests/operator_reimbursement_sharing.sql](../../../../PT5-dropshipping-supabase/supabase/tests/operator_reimbursement_sharing.sql) | 已审拆分：核对九身份并准备专属报销夹具；验证完整分页与本人周期状态及重复确认凭证；验证跨岗位、停用、匿名和私有执行权拒绝 |
 | [supabase/tests/order_date_pages.sql](../../../../PT5-dropshipping-supabase/supabase/tests/order_date_pages.sql) | 已审拆分：独立日期边界订单夹具；默认最近30日与精确跨日期检索；非法或缺失筛选拒绝 |
@@ -748,7 +750,9 @@
 | [supabase/tests/sales_lead_customer_profile.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_customer_profile.sql) | 已审拆分：导入画像及跨日保留业务状态；转换回执/线索/客户一致凭证；身份冲突隔离与末行失败完整回滚 |
 | [supabase/tests/sales_lead_daily_limit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_daily_limit.sql) | 已审拆分：多入口共用额度；上海自然日及夏令时边界 |
 | [supabase/tests/sales_lead_directory_identity.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_directory_identity.sql) | 已审拆分：旧来源误并的合成夹具；两次原迁移及来源/身份键完整关系；六网址精确规范化与幂等终态 |
+| [supabase/tests/sales_lead_followup.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_followup.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_hall.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_hall.sql) | 已审拆分：来源导入与租约；认领周期及期限；岗位访问断言 |
+| [supabase/tests/sales_lead_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_review.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_sync_source.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_sync_source.test.mjs) | 已审保留：来源及批次凭证测试 |
 | [supabase/tests/settlement-release/allocation.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/allocation.sql) | 已审拆分：验证多订单精确分配与订单收款状态；验证调整/冲销的金额/修订/操作人和历史；验证改选正式客户及旧修订拒绝 |
 | [supabase/tests/settlement-release/guards.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/guards.sql) | 已审拆分：验证金额/币种/客户失败及完整不变状态；验证财务真实分配正例；验证正金额已发提成原行不重写与禁止改金额 |
@@ -756,13 +760,13 @@
 | [supabase/tests/signup_business_wizard.sql](../../../../PT5-dropshipping-supabase/supabase/tests/signup_business_wizard.sql) | 已审保留：核对匿名邀请码的业务约束；验证注册触发器产生或回滚客户和推荐；验证管理员开通和重复提交 |
 | [supabase/tests/template_document_drafts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/template_document_drafts.sql) | 已审保留：独立草稿的版本和转正；所有者及当前目录授权；原编号重送和事务回滚 |
 | [supabase/tests/template_document_folder_boundaries.sql](../../../../PT5-dropshipping-supabase/supabase/tests/template_document_folder_boundaries.sql) | 已审保留：目录生命周期与非空保护断言；业务撤回和旧凭证实时授权断言 |
-| [supabase/tests/manual_media_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/manual_media_review.sql) | 待审 | 图片与视频进入人工审核队列，由管理员决定是否通过。 |
 | [supabase/tests/user_media_storage_receipts.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_storage_receipts.test.mjs) | 已审拆分：目录身份与分页；删除前后错误传播；真实清理引擎回归 |
-| [supabase/tests/user_media_upload_boundaries.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_upload_boundaries.test.mjs) | 已审保留：存储与审核边界故障回归 |
+| [supabase/tests/user_media_upload_boundaries.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_upload_boundaries.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/user_media_upload_policy.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_upload_policy.test.mjs) | 已审保留：上传输入与对象路径规则断言 |
 | [supabase/tests/verified_attachment_cleanup.sql](../../../../PT5-dropshipping-supabase/supabase/tests/verified_attachment_cleanup.sql) | 已审拆分：非空岗位/订单/私有bucket及孤立路径准入；本次精确对象登记准备与两身份RLS读取；维护身份读回原对象及事务回滚 |
 | [supabase/tests/verified_operation_runs.test.sql](../../../../PT5-dropshipping-supabase/supabase/tests/verified_operation_runs.test.sql) | 已审拆分：幂等创建和尝试恢复；重试预算与提醒恢复；管理员健康读取和普通岗位拒绝 |
 | [supabase/tests/verified_settlement_exchange_rate_repair.sql](../../../../PT5-dropshipping-supabase/supabase/tests/verified_settlement_exchange_rate_repair.sql) | 已审拆分：待分配收款的精确日期任务参数；合成日末报价及缺口恢复；独立事务与错误停止 |
+| [supabase/tests/wholesale_and_mail_guards.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_and_mail_guards.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/wholesale_client_access_and_order_lists.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_client_access_and_order_lists.sql) | 已审保留：验证客户订单摘要和底表隔离；验证附件登记、类型及归属权限 |
 | [supabase/tests/wholesale_customer_commission_and_fees.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_customer_commission_and_fees.sql) | 已审保留：固定客户与可回滚断言夹具；费用/分类及冻结金额断言；发布修订和新旧订单绑定断言 |
 | [supabase/tests/wholesale_financial_revision_readback.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_financial_revision_readback.sql) | 已审拆分：最新审计终态与完整覆盖；金额规则及修改前后凭证只读核对；明确诊断状态及保留差异输出 |

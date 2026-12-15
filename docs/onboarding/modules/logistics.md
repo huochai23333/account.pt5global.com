@@ -65,8 +65,8 @@
 | 文件 | 阅读重点 |
 | --- | --- |
 | [components/dashboard/wholesale/use-wholesale-logistics-page.ts](../../../components/dashboard/wholesale/use-wholesale-logistics-page.ts) | 已审保留：管理筛选和分页请求；协调打开页面后的来源更新；调度归属写入与反馈 |
-| [components/dashboard/wholesale/wholesale-logistics-assignment-dialog.tsx](../../../components/dashboard/wholesale/wholesale-logistics-assignment-dialog.tsx) | 已审保留：维护归属表单和当前编辑区间；呈现店铺选择、日期和归属历史入口 |
-| [components/dashboard/wholesale/wholesale-logistics-assignment-history.tsx](../../../components/dashboard/wholesale/wholesale-logistics-assignment-history.tsx) | 已审保留：呈现历史区间及客户和业务员；调度调整与确认结束 |
+| [components/dashboard/wholesale/wholesale-logistics-assignment-dialog.tsx](../../../components/dashboard/wholesale/wholesale-logistics-assignment-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
+| [components/dashboard/wholesale/wholesale-logistics-assignment-history.tsx](../../../components/dashboard/wholesale/wholesale-logistics-assignment-history.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-logistics-display.ts](../../../components/dashboard/wholesale/wholesale-logistics-display.ts) | 已审保留：格式化运费、日期及关联名称；从已授权人员选择活跃业务员 |
 | [components/dashboard/wholesale/wholesale-logistics-filters.tsx](../../../components/dashboard/wholesale/wholesale-logistics-filters.tsx) | 已审保留：渲染日期、关键词、店铺和运费条件；调度快速日期与全历史精确查询 |
 | [components/dashboard/wholesale/wholesale-logistics-mutations.ts](../../../components/dashboard/wholesale/wholesale-logistics-mutations.ts) | 已审保留：提交首次分配、调整与结束归属；核对回执及拆分前后区间 |

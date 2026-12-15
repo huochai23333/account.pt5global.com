@@ -609,8 +609,7 @@
         "supabase": [
           "supabase/tests/user_media_storage_receipts.test.mjs",
           "supabase/tests/user_media_upload_boundaries.test.mjs",
-          "supabase/tests/user_media_upload_policy.test.mjs",
-          "supabase/tests/manual_media_review.sql"
+          "supabase/tests/user_media_upload_policy.test.mjs"
         ]
       },
       "entrypoints": [
@@ -639,6 +638,7 @@
           "submit_profile_change_request"
         ],
         "tables": [
+          "internal_job_request_secrets",
           "pending_user_profile_change_requests",
           "user_media_assets",
           "user_privacy_data",
@@ -1125,6 +1125,7 @@
           "supabase/tests/legacy_tourism_business_disabled.sql",
           "supabase/tests/mail-workspace/rules.sql",
           "supabase/tests/mail-workspace/threads.sql",
+          "supabase/tests/manual_media_review.sql",
           "supabase/tests/monthly_settlement_allocated_usd.sql",
           "supabase/tests/order_date_pages.sql",
           "supabase/tests/pending_task_reviews_security.sql",
@@ -1278,18 +1279,20 @@
       "purpose": "让管理员与业务员查看、领取、跟进和转化线索。",
       "flow": "批发工作台 → SalesLeadsClient 组装列表与弹窗 → 分离的列表、线索操作、客户草稿和同步流程 → 数据库与导入函数",
       "permissions": "有效管理员和业务员按数据库规则访问。认领额度、分配、跟进历史和转化归属由当前登录身份及数据库函数裁定；同步入口另核验管理员或计划任务。",
-      "evidence": "按线索编号读回领取周期、负责人、联系记录及退回后的结束原因；导入按操作编号核对终态和文件计数。",
+      "evidence": "按线索编号读回认领周期、负责人、联系记录及结束原因。跟进工作台按上海日期计算到期提醒，按认领月份统计首次联系效率和转化率。导入按操作编号核对终态和文件计数。",
       "maintenance": "从[线索数据流](../explanation/sales-lead-flow.md)定位列表、弹窗、写入凭证、转化客户与后台导入。展示筛选与数据库归属规则分开维护。",
-      "verification": "npm run test:learning:browser -- sales-lead-receipts；后端 sales_lead_sync_source 测试；原受限角色套件和隔离数据库测试单独登记",
+      "verification": "node --test scripts/sales-lead-followup.test.mjs；后端 sales_lead_followup.sql；npm run test:learning:browser -- sales-lead-receipts；后端 sales_lead_sync_source 测试；原受限角色套件和隔离数据库测试单独登记",
       "guide": "docs/onboarding/modules/sales-leads.md",
       "sources": {
         "web": [
+          "app/api/sales-leads/followup/route.ts",
           "components/dashboard/sales-leads/sales-lead-action-dialog.tsx",
           "components/dashboard/sales-leads/sales-lead-cards.tsx",
           "components/dashboard/sales-leads/sales-lead-contact-info.tsx",
           "components/dashboard/sales-leads/sales-lead-customer-dialog.tsx",
           "components/dashboard/sales-leads/sales-lead-customer-draft.ts",
           "components/dashboard/sales-leads/sales-lead-detail-dialog.tsx",
+          "components/dashboard/sales-leads/sales-lead-followup-panel.tsx",
           "components/dashboard/sales-leads/sales-lead-history-section.tsx",
           "components/dashboard/sales-leads/sales-lead-list-row.tsx",
           "components/dashboard/sales-leads/sales-lead-list.tsx",
@@ -1308,6 +1311,7 @@
           "components/dashboard/sales-leads/use-sales-leads-list.ts",
           "components/dashboard/sales-leads/use-sales-leads-page.ts",
           "lib/sales-lead-customer.ts",
+          "lib/sales-lead-followup.ts",
           "lib/sales-lead-write.ts",
           "lib/sales-leads-types.ts",
           "lib/sales-leads.ts"
@@ -1323,6 +1327,7 @@
       "tests": {
         "web": [
           "scripts/learning/sales-lead-conversion-fixture.test.mjs",
+          "scripts/sales-lead-followup.test.mjs",
           "tests/e2e/helpers/sales-lead-conversion-fixture.ts",
           "tests/e2e/helpers/sales-lead-conversion.ts",
           "tests/e2e/sales-lead-admin-claim.spec.ts",
@@ -1344,7 +1349,9 @@
           "supabase/tests/sales_lead_customer_profile.sql",
           "supabase/tests/sales_lead_daily_limit.sql",
           "supabase/tests/sales_lead_directory_identity.sql",
+          "supabase/tests/sales_lead_followup.sql",
           "supabase/tests/sales_lead_hall.sql",
+          "supabase/tests/sales_lead_review.sql",
           "supabase/tests/sales_lead_sync_source.test.mjs"
         ]
       },
@@ -1363,16 +1370,21 @@
           "claim_sales_lead_sync",
           "convert_sales_lead_to_customer",
           "current_user_can_manage_sales_lead_sync",
+          "decide_sales_lead_review",
           "finish_sales_lead_sync",
           "get_sales_lead_detail",
+          "get_sales_lead_followup",
           "get_sales_lead_page",
           "import_sales_lead_batch",
           "record_sales_lead_import_failure",
           "renew_sales_lead_sync",
-          "request_sales_lead_sync"
+          "request_sales_lead_sync",
+          "submit_sales_lead_review"
         ],
         "tables": [
           "internal_job_request_secrets",
+          "mail_shared_mailboxes",
+          "mail_threads",
           "wholesale_customers"
         ]
       }
@@ -1614,6 +1626,7 @@
         ],
         "supabase": [
           "supabase/tests/finance_wholesale_permissions.sql",
+          "supabase/tests/wholesale_and_mail_guards.sql",
           "supabase/tests/wholesale_client_access_and_order_lists.sql",
           "supabase/tests/wholesale_financial_revision_readback.sql",
           "supabase/tests/wholesale_order_client_contacts.sql",
@@ -1959,15 +1972,14 @@
       "tests": {
         "web": [
           "scripts/learning/wholesale-fee-commission-fault.test.mjs",
+          "scripts/wholesale-commission-state.test.mjs",
           "tests/e2e/helpers/wholesale-fee-commission-fault.ts",
           "tests/e2e/wholesale-commission-merge.spec.ts",
           "tests/e2e/wholesale-customer-commission-fees.spec.ts",
-          "tests/learning/wholesale-commission-settlement.spec.ts",
-          "scripts/wholesale-commission-state.test.mjs"
+          "tests/learning/wholesale-commission-settlement.spec.ts"
         ],
         "supabase": [
-          "supabase/tests/wholesale_customer_commission_and_fees.sql",
-          "supabase/tests/wholesale_and_mail_guards.sql"
+          "supabase/tests/wholesale_customer_commission_and_fees.sql"
         ]
       },
       "entrypoints": [
@@ -2102,19 +2114,19 @@
     },
     {
       "id": "expenses",
-      "title": "公司费用与运营报销",
+      "title": "公司费用与员工报销",
       "status": "共享",
-      "purpose": "记录公司费用及运营自己的报销申请和处理结果。",
-      "flow": "费用/报销页面 → 独立表单状态 → queries/mutations → 费用或报销凭证",
-      "permissions": "公司费用与运营个人报销沿用不同岗位范围，不能因共享控件扩大授权。",
+      "purpose": "记录公司费用及员工报销和处理结果。",
+      "flow": "公司费用页面 → 费用与报销表单 → 费用服务及报销 RPC → 费用或报销凭证",
+      "permissions": "仅启用的管理员和财务可为本人或他人录入和确认报销。",
       "evidence": "费用/报销编号、版本、金额和实际影响行数与刷新后列表一致。",
-      "maintenance": "见[公司费用与运营报销链路](../explanation/expenses-flow.md)。公司费用按实际币种登记，运营报销按本人周期核对。",
-      "verification": "npm run test:learning:browser -- company-expense-recovery operator-reimbursement-recovery；npm run test:operation-receipts；原费用与报销用例按准入执行",
+      "maintenance": "见[公司费用与员工报销链路](../explanation/expenses-flow.md)。公司费用按实际币种登记，员工报销按报销人和周期核对。",
+      "verification": "npm run test:learning:browser -- company-expense-recovery；npx playwright test company-claims.spec.ts；npm run test:operation-receipts；原费用与报销用例按准入执行",
       "guide": "docs/onboarding/modules/expenses.md",
       "sources": {
         "web": [
           "app/(workspace)/[workspace]/company-expenses/page.tsx",
-          "app/(workspace)/[workspace]/reimbursements/page.tsx",
+          "components/dashboard/company-expenses/company-claims.tsx",
           "components/dashboard/company-expenses/company-expense-form-dialog.tsx",
           "components/dashboard/company-expenses/company-expenses-client.tsx",
           "components/dashboard/company-expenses/company-expenses-copy.ts",
@@ -2127,28 +2139,8 @@
           "components/dashboard/company-expenses/company-expenses-summary.tsx",
           "components/dashboard/company-expenses/use-company-expense-editor.ts",
           "components/dashboard/company-expenses/use-company-expenses-view-model.ts",
-          "components/dashboard/operator-reimbursements/operator-reimbursement-confirm-dialog.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursement-form-dialog.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-client.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-copy.ts",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-display.ts",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-filters.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-form.ts",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-header.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-list.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-results.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-sections.tsx",
-          "components/dashboard/operator-reimbursements/operator-reimbursements-summary.tsx",
-          "components/dashboard/operator-reimbursements/use-operator-reimbursement-actions.ts",
-          "components/dashboard/operator-reimbursements/use-operator-reimbursement-form.ts",
-          "components/dashboard/operator-reimbursements/use-operator-reimbursements-query.ts",
-          "components/dashboard/operator-reimbursements/use-operator-reimbursements-view-model.ts",
           "lib/company-expenses.ts",
-          "lib/operator-reimbursement-receipts.ts",
-          "lib/operator-reimbursements-mutations.ts",
-          "lib/operator-reimbursements-queries.ts",
-          "lib/operator-reimbursements-types.ts",
-          "lib/operator-reimbursements.ts"
+          "lib/operator-reimbursement-receipts.ts"
         ],
         "supabase": []
       },
@@ -2156,11 +2148,9 @@
         "web": [
           "scripts/learning/operator-reimbursement-fixture.test.mjs",
           "scripts/operator-reimbursement-receipts.test.mjs",
+          "tests/e2e/company-claims.spec.ts",
           "tests/e2e/company-expenses.spec.ts",
           "tests/e2e/helpers/operator-reimbursement-fixture.ts",
-          "tests/e2e/operator-reimbursements-sharing.spec.ts",
-          "tests/e2e/operator-reimbursements.spec.ts",
-          "tests/learning/operator-reimbursement-recovery.spec.ts",
           "tests/test-support/operator-reimbursement-fixture.ts"
         ],
         "supabase": [
@@ -2174,25 +2164,18 @@
         },
         {
           "repo": "web",
-          "file": "app/(workspace)/[workspace]/reimbursements/page.tsx"
-        },
-        {
-          "repo": "web",
           "file": "components/dashboard/company-expenses/company-expenses-client.tsx"
-        },
-        {
-          "repo": "web",
-          "file": "components/dashboard/operator-reimbursements/operator-reimbursements-client.tsx"
         }
       ],
       "backendObjects": {
         "functions": [
-          "get_operator_reimbursements_page",
-          "mark_operator_reimbursements_reimbursed"
+          "company_expense_ledger",
+          "confirm_company_claims",
+          "create_company_claim",
+          "delete_company_claim"
         ],
         "tables": [
-          "company_expenses",
-          "operator_reimbursements"
+          "company_expenses"
         ]
       }
     },
@@ -2441,6 +2424,7 @@
           "lib/company-templates/documents/model.ts",
           "lib/company-templates/documents/navigation.ts",
           "lib/company-templates/documents/publish-preflight.ts",
+          "lib/company-templates/documents/quotation-tools.ts",
           "lib/company-templates/documents/repository.ts",
           "lib/company-templates/documents/restore-budget.ts",
           "lib/company-templates/frame-document.ts",
@@ -2730,8 +2714,7 @@
           "supabase/tests/mail_inbound_atomic_recovery.sql",
           "supabase/tests/mail_inbound_event_settlement.sql",
           "supabase/tests/mail_thread_pagination_and_report_metrics.sql",
-          "supabase/tests/mail_workspace.sql",
-          "supabase/tests/wholesale_and_mail_guards.sql"
+          "supabase/tests/mail_workspace.sql"
         ]
       },
       "entrypoints": [
@@ -3052,9 +3035,9 @@
       "id": "operations",
       "title": "业务操作凭证与共享后台运行",
       "status": "共享",
-      "purpose": "维护共享后台运行、幂等写入和 Storage 凭证。管理员历史页保留在停用的旅游栏目。",
+      "purpose": "维护共享后台运行、幂等写入和 Storage 凭证。",
       "flow": "操作入口 → 运行编号和尝试号 → 后台落终态 → 当前会话按原运行编号读回 → 页面反馈",
-      "permissions": "运行查询仅允许启用的请求人或管理员，写入尝试由有权服务执行。历史页还受旅游业务启用守卫限制。",
+      "permissions": "运行查询仅允许启用的请求人或管理员，写入尝试由有权服务执行。",
       "evidence": "运行编号、终态、完成时间和预期计数相符；具体写入还需行版本、对象或外部凭证。",
       "maintenance": "沿[操作凭证与运行账本](../explanation/operation-run-flow.md)定位读写入口；新增写入口同步登记 operation-contracts。",
       "verification": "npm run check:operation-contracts；npm run test:operation-receipts；npm run test:learning:browser -- operation-run-receipts workspace-notice；后端 verified_operation_runs.test.sql 按隔离准入执行",
@@ -3297,6 +3280,8 @@
           "scripts/public-site-origin.test.mjs",
           "scripts/record-test-run.mjs",
           "scripts/record-test-run.test.mjs",
+          "scripts/regression-checks.mjs",
+          "scripts/sales-lead-followup.test.mjs",
           "scripts/security-dependencies.test.cjs",
           "scripts/server-request-body.test.mjs",
           "scripts/storage-operation-receipts.test.mjs",
@@ -3330,6 +3315,7 @@
           "tests/e2e/business-parameter-order-lock.spec.ts",
           "tests/e2e/business-parameter-settings.spec.ts",
           "tests/e2e/client-business-access.spec.ts",
+          "tests/e2e/company-claims.spec.ts",
           "tests/e2e/company-expenses.spec.ts",
           "tests/e2e/company-template-document-evidence.spec.ts",
           "tests/e2e/company-template-document-failures.spec.ts",
@@ -3521,8 +3507,6 @@
           "tests/e2e/mail-workspace-actions.spec.ts",
           "tests/e2e/mail.spec.ts",
           "tests/e2e/motion.spec.ts",
-          "tests/e2e/operator-reimbursements-sharing.spec.ts",
-          "tests/e2e/operator-reimbursements.spec.ts",
           "tests/e2e/order-date-range.spec.ts",
           "tests/e2e/order-list-framework.spec.ts",
           "tests/e2e/permissions.spec.ts",
@@ -3607,7 +3591,6 @@
           "tests/learning/media-browser-diagnostics.ts",
           "tests/learning/media-object-collision.ts",
           "tests/learning/operation-run-receipts.spec.ts",
-          "tests/learning/operator-reimbursement-recovery.spec.ts",
           "tests/learning/package.json",
           "tests/learning/person-private-note.spec.ts",
           "tests/learning/playwright.config.ts",
@@ -3887,7 +3870,9 @@
           "supabase/tests/sales_lead_customer_profile.sql",
           "supabase/tests/sales_lead_daily_limit.sql",
           "supabase/tests/sales_lead_directory_identity.sql",
+          "supabase/tests/sales_lead_followup.sql",
           "supabase/tests/sales_lead_hall.sql",
+          "supabase/tests/sales_lead_review.sql",
           "supabase/tests/sales_lead_sync_source.test.mjs",
           "supabase/tests/settlement-release/allocation.sql",
           "supabase/tests/settlement-release/guards.sql",
@@ -4179,11 +4164,17 @@
           "supabase/migrations/20261111120138_document_cleanup_retry_targets.sql",
           "supabase/migrations/20261207080000_profile_bilingual_names.sql",
           "supabase/migrations/20261209080000_remove_legacy_tourism.sql",
+          "supabase/migrations/20261209080050_align_tourism_cleanup_policy_names.sql",
           "supabase/migrations/20261209080100_remove_legacy_tourism_permissions.sql",
           "supabase/migrations/20261209080200_remove_detached_tourism_triggers.sql",
+          "supabase/migrations/20261209080300_remove_legacy_tourism_task_review_status.sql",
+          "supabase/migrations/20261214033506_sales_lead_review.sql",
+          "supabase/migrations/20261214041353_company_reimbursements.sql",
+          "supabase/migrations/20261214051806_restrict_sales_lead_review_to_owner.sql",
           "supabase/migrations/20261215065113_manual_media_only.sql",
           "supabase/migrations/20261215065116_wholesale_commission_guard.sql",
           "supabase/migrations/20261215065119_mail_inbound_recovery.sql",
+          "supabase/migrations/20261215074610_sales_lead_followup_dashboard.sql",
           "supabase/rollbacks/logistics-page-date-range.sql",
           "supabase/rollbacks/logistics-sync.sql",
           "supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql",

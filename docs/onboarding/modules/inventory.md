@@ -42,24 +42,24 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [components/dashboard/customer-inventory/customer-inventory-attachments-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-attachments-dialog.tsx) | 已审拆分：渲染附件、文件选择与待核对提示；转发下载和删除操作 |
+| [components/dashboard/customer-inventory/customer-inventory-attachments-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-attachments-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/customer-inventory/customer-inventory-client.tsx](../../../components/dashboard/customer-inventory/customer-inventory-client.tsx) | 已审保留：组装库存与信贷标签页；按当前订单或信贷条目调度弹窗 |
 | [components/dashboard/customer-inventory/customer-inventory-credit-application-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-application-dialog.tsx) | 已审保留：推导可申请档位及展示预估；组装申请表单并提交档位 |
 | [components/dashboard/customer-inventory/customer-inventory-credit-card.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-card.tsx) | 已审保留：呈现单笔信贷和关联到期、还款信息；提供延期或登记还款入口 |
 | [components/dashboard/customer-inventory/customer-inventory-credit-dialog-types.ts](../../../components/dashboard/customer-inventory/customer-inventory-credit-dialog-types.ts) | 已审保留：定义 InventoryCreditDialogState、CreditDecision 等3项同模块类型合同 |
-| [components/dashboard/customer-inventory/customer-inventory-credit-dialogs.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-dialogs.tsx) | 已审保留：按信贷动作调度独立弹窗 |
+| [components/dashboard/customer-inventory/customer-inventory-credit-dialogs.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/customer-inventory/customer-inventory-credit-filters.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-filters.tsx) | 已审保留：展示并转发信贷筛选条件 |
-| [components/dashboard/customer-inventory/customer-inventory-credit-lifecycle-dialogs.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-lifecycle-dialogs.tsx) | 已审保留：按动作展示延期、审核或还款表单；将表单提交到对应写入函数 |
-| [components/dashboard/customer-inventory/customer-inventory-credit-manage-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-manage-dialog.tsx) | 已审保留：维护每档信贷的启用或审核决定；展示抵消及建议实付；按原订单修订号提交整批决定 |
+| [components/dashboard/customer-inventory/customer-inventory-credit-lifecycle-dialogs.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-lifecycle-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
+| [components/dashboard/customer-inventory/customer-inventory-credit-manage-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-manage-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/customer-inventory/customer-inventory-credit-review-card.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-review-card.tsx) | 已审保留：初始化审核档位输入；展示和更新单档决定 |
-| [components/dashboard/customer-inventory/customer-inventory-credit-review-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-review-dialog.tsx) | 已审保留：组装待审档位决定和建议实付；提交整笔订单的审核结果 |
+| [components/dashboard/customer-inventory/customer-inventory-credit-review-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-review-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/customer-inventory/customer-inventory-credit-section.tsx](../../../components/dashboard/customer-inventory/customer-inventory-credit-section.tsx) | 已审保留：组装信贷统计和待审任务区；呈现经过筛选和分页的信贷卡片 |
 | [components/dashboard/customer-inventory/customer-inventory-dialog-utils.ts](../../../components/dashboard/customer-inventory/customer-inventory-dialog-utils.ts) | 已审保留：转换共享表单值；拒绝空数据库操作回执 |
 | [components/dashboard/customer-inventory/customer-inventory-display.ts](../../../components/dashboard/customer-inventory/customer-inventory-display.ts) | 已审保留：格式化金额、日期、名称和付款色调；推导可用动作的展示条件 |
 | [components/dashboard/customer-inventory/customer-inventory-filter-empty-state.tsx](../../../components/dashboard/customer-inventory/customer-inventory-filter-empty-state.tsx) | 已审保留：渲染筛选无结果提示 |
 | [components/dashboard/customer-inventory/customer-inventory-items-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-items-dialog.tsx) | 已审保留：按维护能力组装商品列表或编辑表单；调度按修订号提交整组商品 |
 | [components/dashboard/customer-inventory/customer-inventory-order-card-parts.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-card-parts.tsx) | 已审保留：复用订单金额、字段和商品入口展示；按已确认条件调度订单动作 |
-| [components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx) | 已审保留：组装新建、编辑、备注和付款确认表单；按动作提交字段、商品和订单版本 |
+| [components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/customer-inventory/customer-inventory-order-filters.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-filters.tsx) | 已审保留：渲染订单筛选条件和日期快捷入口 |
 | [components/dashboard/customer-inventory/customer-inventory-order-item-editor.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-item-editor.tsx) | 已审保留：维护商品行输入与稳定标识；序列化整组商品 |
 | [components/dashboard/customer-inventory/customer-inventory-orders-section.tsx](../../../components/dashboard/customer-inventory/customer-inventory-orders-section.tsx) | 已审保留：组装订单筛选、分页和空状态；呈现桌面表格和手机卡片 |

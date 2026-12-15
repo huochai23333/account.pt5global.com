@@ -415,18 +415,6 @@
     },
     {
       "repo": "web",
-      "file": "app/(workspace)/[workspace]/reimbursements/page.tsx",
-      "module": "expenses",
-      "sha256": "bff4d86ed0f036db6c00c5955108838dc1b9fb680cedcc2eb740c0630ddee482",
-      "lines": 8,
-      "longestLine": 79,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "app/(workspace)/[workspace]/reviews/page.tsx",
       "module": "reviews",
       "sha256": "9f70d6a3601e5f7c5c7f57d30d723cc36487eb5397a09e08afae9d5ba4f6fc2f",
@@ -537,20 +525,18 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/workspace-global-pages.tsx",
       "module": "workspace",
-      "sha256": "e1100f984b02704c39291a51da1da392b5c39cbcfd6f3ecb4ee53d44681166ff",
-      "lines": 216,
-      "longestLine": 95,
+      "sha256": "cdd2162c98d2fdfd88a4dc8e1e8020148c8a748175473646051844a23722f28b",
+      "lines": 180,
+      "longestLine": 99,
       "parseErrors": 0,
       "declarations": [
         "generateWorkspaceAccountsMetadata",
         "generateWorkspaceAnnouncementsMetadata",
         "generateWorkspaceCompanyExpensesMetadata",
-        "generateWorkspaceOperatorReimbursementsMetadata",
         "generateWorkspaceSettingsMetadata",
         "renderWorkspaceAccountsPage",
         "renderWorkspaceAnnouncementsPage",
         "renderWorkspaceCompanyExpensesPage",
-        "renderWorkspaceOperatorReimbursementsPage",
         "renderWorkspaceSettingsPage",
         "getGlobalPageConfig"
       ],
@@ -831,9 +817,9 @@
       "repo": "web",
       "file": "app/api/company-templates/[templateId]/content/route.ts",
       "module": "templates",
-      "sha256": "93858206d06587cebb775e554a24aeab97adab2e2c4a9053a31a9771c909d248",
+      "sha256": "e3a32a277a7bbb88c96a1548bdc58a7ca42872b9697a13e701c8bf05b2413f56",
       "lines": 62,
-      "longestLine": 125,
+      "longestLine": 133,
       "parseErrors": 0,
       "declarations": [
         "GET",
@@ -1083,6 +1069,21 @@
       "longestLine": 96,
       "parseErrors": 0,
       "declarations": [
+        "POST"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "app/api/mail/health/route.ts",
+      "module": "mail",
+      "sha256": "52eb4ae24f477962da2296ad0f522f8730d91321050c71f94c1d63b2a3745d43",
+      "lines": 39,
+      "longestLine": 89,
+      "parseErrors": 0,
+      "declarations": [
+        "GET",
         "POST"
       ],
       "reviewKind": "static_structure_scan",
@@ -1394,6 +1395,21 @@
     },
     {
       "repo": "web",
+      "file": "app/api/sales-leads/followup/route.ts",
+      "module": "sales-leads",
+      "sha256": "b75e7a1e87600850b27cd85f4aac42bd5bfe2e624c7fa1f02bdbc1583577315e",
+      "lines": 108,
+      "longestLine": 95,
+      "parseErrors": 0,
+      "declarations": [
+        "waitingReplies",
+        "GET"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "app/api/wholesale/order-assessment/route.ts",
       "module": "wholesale-orders",
       "sha256": "3e390a246b38d8072a2713d7862f21ddb076c10ac0931fa97ddbec67c30cbf10",
@@ -1412,9 +1428,9 @@
       "repo": "web",
       "file": "app/auth.css",
       "module": "design-system",
-      "sha256": "6c8060f46116208f860a50189cfee941cd3aab520ab7970d0f9f3cbd32905aaa",
-      "lines": 64,
-      "longestLine": 86,
+      "sha256": "09c9c75bd069e93f5f60674b808f7400e3d195b155afbbf90c15f4aee26b6eda",
+      "lines": 46,
+      "longestLine": 46,
       "parseErrors": 0,
       "declarations": [],
       "reviewKind": "static_structure_scan",
@@ -1488,8 +1504,8 @@
       "repo": "web",
       "file": "app/base.css",
       "module": "design-system",
-      "sha256": "0b7aa406b7e5d5393c659f0c41128f42243a66c1e338b9792ca5a791a2f77664",
-      "lines": 260,
+      "sha256": "bb8a7eba0d587ec3567108a4f70b676d20c2f3a224edc36ffd118cc37e46d1e6",
+      "lines": 247,
       "longestLine": 106,
       "parseErrors": 0,
       "declarations": [],
@@ -1527,9 +1543,9 @@
       "repo": "web",
       "file": "app/error.tsx",
       "module": "workspace",
-      "sha256": "6e4e2695b3477214ddf086299e09def153306194f6b60282034c541d5f6f79a6",
-      "lines": 94,
-      "longestLine": 95,
+      "sha256": "a59be9f49aa38cf3729ee0b256a79cc41d8591ff2601892aa7c703963e0af26c",
+      "lines": 103,
+      "longestLine": 105,
       "parseErrors": 0,
       "declarations": [
         "Error",
@@ -1610,8 +1626,8 @@
       "repo": "web",
       "file": "app/theme.css",
       "module": "design-system",
-      "sha256": "20dcdd6c82b17e77df69e3efc328958f1d51dbaf35ac46f19c10f2f7ce8987c2",
-      "lines": 267,
+      "sha256": "1e548e01ff43792f33fae9590b0ff3c37624620104529b9069ade7a8d26e0fda",
+      "lines": 235,
       "longestLine": 76,
       "parseErrors": 0,
       "declarations": [],
@@ -1706,9 +1722,9 @@
       "repo": "web",
       "file": "components/auth/auth-hero-panel.tsx",
       "module": "auth",
-      "sha256": "81d3eb536bfe9e79ba97469f0f2fadecedf3eef1f3f0b9def3d26478a1891cea",
+      "sha256": "d2c044f7fdfbed2cbddff85c4684bfe75de7b429dbc78d8fcb288c763d591e92",
       "lines": 106,
-      "longestLine": 165,
+      "longestLine": 148,
       "parseErrors": 0,
       "declarations": [
         "AuthHeroPanel"
@@ -1720,7 +1736,7 @@
       "repo": "web",
       "file": "components/auth/auth-loading-shell.tsx",
       "module": "auth",
-      "sha256": "110a710b00301d012bb071daf95f1f0201346672ebec4effd65c949293fd9f2e",
+      "sha256": "8258ffd806f80d01f86f4dbd11f5526ec63eb895dde8599e9ee02ef5c5934b75",
       "lines": 70,
       "longestLine": 116,
       "parseErrors": 0,
@@ -1735,7 +1751,7 @@
       "repo": "web",
       "file": "components/auth/auth-password-field.tsx",
       "module": "auth",
-      "sha256": "a9797711f5a638c2d1bbdd9bac55eaf89cc4e0f306a6750b236e1dfb4a8371b4",
+      "sha256": "4708df4ecb74cad9ea4f17cdaf36a2ebce319a0825d971d439cbaba0aff08051",
       "lines": 75,
       "longestLine": 170,
       "parseErrors": 0,
@@ -1968,7 +1984,7 @@
       "repo": "web",
       "file": "components/auth/register-phone-field.tsx",
       "module": "auth",
-      "sha256": "8ec0566ae64580dd96b24d47df5e14597a6e3ad435d559deafe823d15c3f098e",
+      "sha256": "bc5b8015d34b04f35b6a1495a13cac0d57297acc53b082b0d7896bee8464fe2f",
       "lines": 125,
       "longestLine": 243,
       "parseErrors": 0,
@@ -2409,9 +2425,9 @@
       "repo": "web",
       "file": "components/dashboard/admin-reviews/admin-review-media-preview.tsx",
       "module": "reviews",
-      "sha256": "ffecf3f61e790d013366124fadb35ce52eef042d5d6e453fe5c511f8793c4c7a",
+      "sha256": "797a4970dc9b39fdb441e901a4e64a7fbace127b0ffc53bb74d2f59d97bee854",
       "lines": 167,
-      "longestLine": 173,
+      "longestLine": 157,
       "parseErrors": 0,
       "declarations": [
         "MediaPreviewDialog",
@@ -2545,7 +2561,7 @@
       "repo": "web",
       "file": "components/dashboard/admin-section-placeholder.tsx",
       "module": "shared-utilities",
-      "sha256": "d3efbfc13ed9d6650466f8fd6a60253db7b8c18958cd50fb057728680610668b",
+      "sha256": "d66a5b035a3f34371e8188cbe8f1a9a27264c3bfec4f9d41200543e6725dc04e",
       "lines": 49,
       "longestLine": 158,
       "parseErrors": 0,
@@ -2573,7 +2589,7 @@
       "repo": "web",
       "file": "components/dashboard/admin-shell-desktop-nav.tsx",
       "module": "workspace",
-      "sha256": "33668d2c08ad5239894f222fc666b07db6e0f518f8ab0f032726ef88608d45d9",
+      "sha256": "fe3e69679ecb8b8b2e464b1bb6ba1d7ee49b22555a5918d85145cb1315b0d069",
       "lines": 80,
       "longestLine": 142,
       "parseErrors": 0,
@@ -2587,9 +2603,9 @@
       "repo": "web",
       "file": "components/dashboard/admin-shell-mobile-nav.tsx",
       "module": "workspace",
-      "sha256": "ddb6ae74447519142a10bc63789bdd81b20e86d0bbf698aab31f2729dc58f936",
+      "sha256": "ce77e3751fbd5d826855ac74b1bb61954faa93a72d280467d03e370c2a1a3d74",
       "lines": 127,
-      "longestLine": 264,
+      "longestLine": 262,
       "parseErrors": 0,
       "declarations": [
         "AdminShellMobileNav"
@@ -2601,8 +2617,8 @@
       "repo": "web",
       "file": "components/dashboard/admin-shell-nav-links.tsx",
       "module": "workspace",
-      "sha256": "80292e303c9b53ad326e087e611daa37e65bae2328b728464cc47ae14545010b",
-      "lines": 176,
+      "sha256": "e5f0e976f313f561c2e162e1c781ee207a53e6dde6fa814a1e362f51cbfd9415",
+      "lines": 175,
       "longestLine": 123,
       "parseErrors": 0,
       "declarations": [
@@ -2642,7 +2658,7 @@
       "repo": "web",
       "file": "components/dashboard/admin-shell-nav.tsx",
       "module": "workspace",
-      "sha256": "b5e34885385c1e71841c7680b8d7a1c1a211f79f44b6e1c9085fc44d5791ceea",
+      "sha256": "15d4609e1033e636e60d248c5542ffe0e8881f91b1940b35c4b6914e12b4296b",
       "lines": 44,
       "longestLine": 77,
       "parseErrors": 0,
@@ -2656,8 +2672,8 @@
       "repo": "web",
       "file": "components/dashboard/admin-shell.tsx",
       "module": "workspace",
-      "sha256": "43be41f81b921b71db6e4df6cf782e4287892c75a97fd460643ed2f23d6cf4e7",
-      "lines": 222,
+      "sha256": "10996e7276877691c45f7d14707962019a075604df97ce0da048f11816a375df",
+      "lines": 217,
       "longestLine": 193,
       "parseErrors": 0,
       "declarations": [
@@ -2702,9 +2718,9 @@
       "repo": "web",
       "file": "components/dashboard/ai-assistant/ai-assistant-panel.tsx",
       "module": "assistant",
-      "sha256": "a8718eed06c88eeee51ba15e0dda58a0b3084c9276570d19c6b5273bba252b55",
+      "sha256": "ab03c79074e0a86757178ac829db68240fcbb6473aba9704968ae4747c599a4d",
       "lines": 298,
-      "longestLine": 321,
+      "longestLine": 281,
       "parseErrors": 0,
       "declarations": [
         "AiAssistantPanel",
@@ -3242,6 +3258,26 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/company-expenses/company-claims.tsx",
+      "module": "expenses",
+      "sha256": "f481140dbecb9d691e46603c620763273437c8d7844f65bbcf81f5b8b559516e",
+      "lines": 323,
+      "longestLine": 97,
+      "parseErrors": 0,
+      "declarations": [
+        "claimsOf",
+        "periodsOf",
+        "employeesOf",
+        "ClaimFilters",
+        "ClaimActions",
+        "periodAt",
+        "ClaimDialog"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/company-expenses/company-expense-form-dialog.tsx",
       "module": "expenses",
       "sha256": "f76a4a80e9d74cf39f9afae4e4724e234d00fde84888930856d41000483a4c16",
@@ -3258,9 +3294,9 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-client.tsx",
       "module": "expenses",
-      "sha256": "30aaeb53d37b8c4156c95ab76bba514644ac9d1f67c12561e09ea1f2dada4857",
-      "lines": 107,
-      "longestLine": 140,
+      "sha256": "7b11824e263a1eb801f959214cadf0ed7df1dc52fa848832c38d04d22cb74b36",
+      "lines": 120,
+      "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
         "CompanyExpensesClient"
@@ -3286,8 +3322,8 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-display.ts",
       "module": "expenses",
-      "sha256": "1cbebb1733d3472c8fd0240035c3a48957ff3356e19c567cd511512309345d38",
-      "lines": 74,
+      "sha256": "907f6bd4169847a60cdcdf49e3abefcaf9b29d08165ef52acbd2dcd541e8f8db",
+      "lines": 86,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -3304,8 +3340,8 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-filters.tsx",
       "module": "expenses",
-      "sha256": "d83e13369014844cd019270a7cd08fcabb391d196bee3528c489898d7db921db",
-      "lines": 119,
+      "sha256": "1eb90e38ee23712b382a946e24f2d4fc55e79901a8202d3c33963a76effc969e",
+      "lines": 127,
       "longestLine": 86,
       "parseErrors": 0,
       "declarations": [
@@ -3337,9 +3373,9 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-header.tsx",
       "module": "expenses",
-      "sha256": "c9725ffe526b7fe7cca9cb104779605f0a1d27d4ea5e9b274f85d25652dfd794",
-      "lines": 28,
-      "longestLine": 69,
+      "sha256": "9239d9388c836e7a0d3647d48c039c8db25c869392660629e9deb9cbfa63f3eb",
+      "lines": 33,
+      "longestLine": 70,
       "parseErrors": 0,
       "declarations": [
         "CompanyExpensesHeaderSection"
@@ -3351,8 +3387,8 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-list.tsx",
       "module": "expenses",
-      "sha256": "ca6afb791fd99092a6b6b3499e35ab55fc49599de82c60a1227f540f18635c48",
-      "lines": 186,
+      "sha256": "f50d1b48bd2f64627c23cf791e9761b98bdc797dc9c6e84068a3b368b90c30a0",
+      "lines": 216,
       "longestLine": 159,
       "parseErrors": 0,
       "declarations": [
@@ -3378,9 +3414,9 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-summary.tsx",
       "module": "expenses",
-      "sha256": "7d99603fb5ed78115d5d4d422da092c1b492bff9f29fd2f520e3c20530254b1a",
-      "lines": 54,
-      "longestLine": 75,
+      "sha256": "1c9294e1ca8ee823bb67e2fe9b66cc30ba0be5d3289cb6bc075a7d50a9e13d52",
+      "lines": 60,
+      "longestLine": 76,
       "parseErrors": 0,
       "declarations": [
         "CompanyExpensesSummarySection"
@@ -3406,9 +3442,9 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/use-company-expenses-view-model.ts",
       "module": "expenses",
-      "sha256": "5a5e66a8c99d3fd15456ef5b0d6fff1f12b6361be41eb6948cad6f9d61910d63",
-      "lines": 220,
-      "longestLine": 101,
+      "sha256": "adea470ebe6d1cf55cccfb9904e56f7a6f6d00881868489a306b58fbea303d98",
+      "lines": 293,
+      "longestLine": 88,
       "parseErrors": 0,
       "declarations": [
         "useCompanyExpensesViewModel"
@@ -3928,7 +3964,7 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-attachments-dialog.tsx",
       "module": "inventory",
-      "sha256": "a8ec440c363a530964993e3fb3bf2fe51f682b225e5bb18831b6ab5b73b79ffd",
+      "sha256": "2a0fc9787827aea9836fe9421f8ed89eb238d775c0e2eb1faec4ff7ab3af5578",
       "lines": 182,
       "longestLine": 158,
       "parseErrors": 0,
@@ -3999,7 +4035,7 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-credit-dialogs.tsx",
       "module": "inventory",
-      "sha256": "28f6483ab81ce9b710adc86775a21e43413b037543ec5bc47932174b2c08f619",
+      "sha256": "34c4d55d57339db363418040078e5a29c7c31bc835813fd3657005ce4f673793",
       "lines": 86,
       "longestLine": 106,
       "parseErrors": 0,
@@ -4027,7 +4063,7 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-credit-lifecycle-dialogs.tsx",
       "module": "inventory",
-      "sha256": "f48c476bec34c0ce83697b269472cf6750c92f00f291d29cb1be6c6b25ea6dec",
+      "sha256": "21c6d414b6f8912b3a36927860fe00b0ad0bee9389f09e6ee10d8bf2c0f2d31b",
       "lines": 201,
       "longestLine": 106,
       "parseErrors": 0,
@@ -4041,7 +4077,7 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-credit-manage-dialog.tsx",
       "module": "inventory",
-      "sha256": "257cb353c260b4800cd34fa75151795a1a14eda33d2461249346232e554ced61",
+      "sha256": "705877f2cf8e5edd4267d016b2269a285969e8764b87b4495d0e5e815dcbc463",
       "lines": 321,
       "longestLine": 113,
       "parseErrors": 0,
@@ -4071,7 +4107,7 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-credit-review-dialog.tsx",
       "module": "inventory",
-      "sha256": "d3b788eb50b102fc4b15ff6ea3cfbb6a197524dc6a5c6a24b9e843b9208a9f44",
+      "sha256": "3fccb2c76900e5d99e68ad19ee19b38e0ac7f8ecc00ae6e73dd2ba2765eb4a34",
       "lines": 210,
       "longestLine": 79,
       "parseErrors": 0,
@@ -4187,7 +4223,7 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx",
       "module": "inventory",
-      "sha256": "f82bbaa9933727bd1b2313e808b04739682634516d8b8e0a01416e610084766f",
+      "sha256": "e251f425f837476087743e40eb470572a789b9cbaa0847dc639f2378e3bc3f7d",
       "lines": 299,
       "longestLine": 90,
       "parseErrors": 0,
@@ -4322,7 +4358,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-collection-section.tsx",
       "module": "design-system",
-      "sha256": "1e246988488460400e3df7d2b34edfda7e2b81e6cdffe4cb1a1f5397a9f823df",
+      "sha256": "92bf48a68ee2698eec6e5d7e85e461163e9f3f161c2dd6014b090b00a0f0502c",
       "lines": 168,
       "longestLine": 141,
       "parseErrors": 0,
@@ -4372,7 +4408,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-dialog.tsx",
       "module": "design-system",
-      "sha256": "7a25ed26ce56a4f61693da7d0a6fd940ea6b739e4aaff5423b9c862a022cf603",
+      "sha256": "381bbc33d738ae1aa04fb832dd7b999187228de3b47426e25b089dd522a3f4b1",
       "lines": 155,
       "longestLine": 371,
       "parseErrors": 0,
@@ -4401,7 +4437,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-form-dialog.tsx",
       "module": "design-system",
-      "sha256": "f5119430eb2494b23d8faea2c09e2429f687812206f0795169d6aa9f3fc7c7eb",
+      "sha256": "1ae6eed7884e3553172c5dbbe979f96458dc6943f2cbddf917a5d4f478d83713",
       "lines": 122,
       "longestLine": 77,
       "parseErrors": 0,
@@ -4556,7 +4592,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-home/dashboard-home-invite-section.tsx",
       "module": "home",
-      "sha256": "31ac239ea18b6d9b8ad57db43dcaa6ad681d6012d70703c2f1db59c72fd93271",
+      "sha256": "ac82859e39bb98980a74095e0d2404841898bd3c90c6e708a1580dd771975dea",
       "lines": 356,
       "longestLine": 133,
       "parseErrors": 0,
@@ -4643,7 +4679,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-home/dashboard-home-sections.tsx",
       "module": "home",
-      "sha256": "b94b006c0ca71a9602ba29e9489fd489c5819c00568c1f9259fbdfbaa3967374",
+      "sha256": "491033357b6f39d52e48c9c50d7cdc4984f3abb9415dcbe635b911d79d2376a9",
       "lines": 113,
       "longestLine": 141,
       "parseErrors": 0,
@@ -4756,9 +4792,9 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-home/dashboard-home-widget-card.tsx",
       "module": "home",
-      "sha256": "71ec185f1bdd95f9699ce427abef8f8d7ca1ac26d76752342061cc2b403a9349",
+      "sha256": "c670b32da08390bb9cf1ca523057d11ce89db679ac6f02fc324d9295011c3152",
       "lines": 281,
-      "longestLine": 201,
+      "longestLine": 187,
       "parseErrors": 0,
       "declarations": [
         "DashboardHomeWidgetCard",
@@ -5131,9 +5167,9 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-section-header.tsx",
       "module": "design-system",
-      "sha256": "2bba0f32f09ed8c3f30dbeabcdc1c862de4c4ff52d65d66bc6a71099e07bfbe0",
+      "sha256": "1c5c5cc2699b07ccb1ac2d4f991988efa027587260798ae7b219699a5830741d",
       "lines": 281,
-      "longestLine": 170,
+      "longestLine": 158,
       "parseErrors": 0,
       "declarations": [
         "DashboardSectionHeader",
@@ -5148,7 +5184,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-section-panel.tsx",
       "module": "design-system",
-      "sha256": "868576d826a5bdcc538035ddd8cd21a0b7f9349e4a696f77b5446b322fbbef03",
+      "sha256": "5b04c1777c1990a7754ead64231693ea31c9b4786884fe9f8dbecf48bfebc8e3",
       "lines": 294,
       "longestLine": 113,
       "parseErrors": 0,
@@ -5245,7 +5281,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-account-center-section.tsx",
       "module": "profile",
-      "sha256": "aa1260d00cbd6d999df24124f1cafbeb089966ff3cc501cfd0f75c04cf22dc81",
+      "sha256": "300519f85b3ddc51273e42e50eae8def5e338b394420d5a8e9075fde86ab966f",
       "lines": 88,
       "longestLine": 85,
       "parseErrors": 0,
@@ -5304,7 +5340,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-my-content-sections.tsx",
       "module": "profile",
-      "sha256": "4fda60b4a0d73d77b78d119b1af8f24c8bd3e0ea8bcfc40f30c514c1a2df164e",
+      "sha256": "7590ae6d64596f50369eb2be882140cd3061c377564d612af535bbd22609b80a",
       "lines": 190,
       "longestLine": 248,
       "parseErrors": 0,
@@ -5336,7 +5372,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-client.tsx",
       "module": "profile",
-      "sha256": "8ce6ef2d761fb4470c066e073896a6370fcff86044b1334744eec35fd7ed4e7d",
+      "sha256": "da0452ef216a0962270d37c4230f1cc9dac9c44d4c0fbcde3a70e42851dbd64f",
       "lines": 110,
       "longestLine": 95,
       "parseErrors": 0,
@@ -5393,7 +5429,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-media-dialog-actions.tsx",
       "module": "profile",
-      "sha256": "d5b38a1e859ea50ca446db3a990d6051c509aff881c0cde9a3f667a9aca00924",
+      "sha256": "64083a5089a04bf9cb36bb8f61f24d798e29e7169a64c508fe2733d0c8a34a9a",
       "lines": 96,
       "longestLine": 122,
       "parseErrors": 0,
@@ -5435,7 +5471,7 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-my/dashboard-shared-my-sections.tsx",
       "module": "profile",
-      "sha256": "f4faaacd6f7e923c95405c28367d4635ff44746c22b9ddb78914222dc42eee4d",
+      "sha256": "7c76403923549f6634c79ee5e71223d9cbd02f296e26a942edcb474f8a7da3a4",
       "lines": 117,
       "longestLine": 236,
       "parseErrors": 0,
@@ -5619,9 +5655,9 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-photo-stack-preview.tsx",
       "module": "profile",
-      "sha256": "ee945145ad1288227c6e55003d23b7652ba00586f7f01492196c25ebf9670902",
+      "sha256": "96ccc29577c40cb4a68a0a83f7a943d331e7807c31b084b48f9a1541093e896b",
       "lines": 64,
-      "longestLine": 141,
+      "longestLine": 125,
       "parseErrors": 0,
       "declarations": [
         "PhotoStackPreview"
@@ -6115,7 +6151,7 @@
       "repo": "web",
       "file": "components/dashboard/exchange-rates/exchange-rates-client.tsx",
       "module": "exchange-rates",
-      "sha256": "c1d7d3b1cf0103670fafedbdb25ec846dbc8b75c13090213befba7e0a9459821",
+      "sha256": "e25cc2644be9933cda09895da8274df557b02ba0e9fa87321774b8f457a6f502",
       "lines": 216,
       "longestLine": 89,
       "parseErrors": 0,
@@ -6129,7 +6165,7 @@
       "repo": "web",
       "file": "components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx",
       "module": "exchange-rates",
-      "sha256": "b99ca3ec735aa7b253690d827b47c0c6ee4f5e23681e0d89b48dbf40aec8faa8",
+      "sha256": "86b0439c64bf709b6900448c9548e3114a17d675bf6d8a189f029df453d09fee",
       "lines": 131,
       "longestLine": 139,
       "parseErrors": 0,
@@ -6435,6 +6471,20 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/mail/mail-health-panel.tsx",
+      "module": "mail",
+      "sha256": "a810df803650a3af4cc7d22f7563576a97d1bbc85e5386069697b80fb4e053e4",
+      "lines": 190,
+      "longestLine": 121,
+      "parseErrors": 0,
+      "declarations": [
+        "MailHealthPanel"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/mail/mail-intake-rules-panel.tsx",
       "module": "mail",
       "sha256": "6df6dd1c5bbe99e74b2c4abc7a0a43b445fbd1c54ec094ee4e302014baf6fd99",
@@ -6465,7 +6515,7 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-quarantine-panel.tsx",
       "module": "mail",
-      "sha256": "38a166bdc0595a20bf7312197d651bdff086e008fb267b62e34964f9c0e7a38b",
+      "sha256": "fc2e9864cc64d12c3d9d90cde073342e79d5b12ef8f1641d31e95c2144288d1e",
       "lines": 188,
       "longestLine": 127,
       "parseErrors": 0,
@@ -6510,7 +6560,7 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-thread-detail.tsx",
       "module": "mail",
-      "sha256": "7725b368e33c0cb7aad9e9bd8b6ee054b03fdd78c6cb068595b61d7f08ddd05c",
+      "sha256": "e15e79d6475257e2947edb0036a7d8ec0af70fe8d3a9e1949e7d88bd52b07c15",
       "lines": 223,
       "longestLine": 198,
       "parseErrors": 0,
@@ -6735,237 +6785,6 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursement-confirm-dialog.tsx",
-      "module": "expenses",
-      "sha256": "0de89a1cd8395de0aef7365c9801fbc7c832698c1bc696b7922bbf70475e8cdf",
-      "lines": 66,
-      "longestLine": 92,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementConfirmDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursement-form-dialog.tsx",
-      "module": "expenses",
-      "sha256": "310d66333c174cb4d4388d2aa18a12574fd95bf262cad962ba13acc486bee35e",
-      "lines": 92,
-      "longestLine": 170,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementFormDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-client.tsx",
-      "module": "expenses",
-      "sha256": "00bbbf53845651144f3195891eb5450ac9e90b48c87fbff0239e1fb20121159a",
-      "lines": 85,
-      "longestLine": 94,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementsClient"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-copy.ts",
-      "module": "expenses",
-      "sha256": "202f250c892aee6156e96bc08cb85db0696d0813ea127d0b984e35763354d0d5",
-      "lines": 98,
-      "longestLine": 81,
-      "parseErrors": 0,
-      "declarations": [
-        "createOperatorReimbursementsCopy"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-display.ts",
-      "module": "expenses",
-      "sha256": "38e98d03b9841a76d74067511caf974e76b6967b495ce782f9a7220a07d05c3a",
-      "lines": 61,
-      "longestLine": 81,
-      "parseErrors": 0,
-      "declarations": [
-        "formatOperatorReimbursementAmount",
-        "formatOperatorReimbursementDate",
-        "formatOperatorReimbursementDateTime",
-        "formatOperatorReimbursementPeriod"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-filters.tsx",
-      "module": "expenses",
-      "sha256": "fa6c6f35f25a9bff17dde94a91a2f1ead3d21bb5b6392cb8adf4fbe4d7722c57",
-      "lines": 130,
-      "longestLine": 86,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementsFilterSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-form.ts",
-      "module": "expenses",
-      "sha256": "b00506553888136c75905f43c4b0b2a38c803bcb55a7fa5e471ff937898f4901",
-      "lines": 134,
-      "longestLine": 93,
-      "parseErrors": 0,
-      "declarations": [
-        "createEmptyOperatorReimbursementForm",
-        "toOperatorReimbursementInput",
-        "toOperatorReimbursementErrorMessage",
-        "isOperatorReimbursementDate",
-        "getTodayDateInputValue"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-header.tsx",
-      "module": "expenses",
-      "sha256": "ec9cd1eec8e49951a1a6ba831627a82da40846bde84e2c7397b1fc6b4f431463",
-      "lines": 80,
-      "longestLine": 132,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementsHeaderSection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-list.tsx",
-      "module": "expenses",
-      "sha256": "9545ed02ba10f47281e8ea2149029acde54599ef8cace1258dbe8c249f45f7d6",
-      "lines": 203,
-      "longestLine": 144,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementsListSection",
-        "OperatorReimbursementCard"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-results.tsx",
-      "module": "expenses",
-      "sha256": "dfc0bb1b9c9d88cd15f528cbaa88e8bae7b5457bbed21979f52185ab3c87fa99",
-      "lines": 80,
-      "longestLine": 99,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementsResults"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-sections.tsx",
-      "module": "expenses",
-      "sha256": "49091066e4e1ee0a9bc5c000173103292abae6b0238da3a1aa9f768b43c16e93",
-      "lines": 4,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/operator-reimbursements-summary.tsx",
-      "module": "expenses",
-      "sha256": "627045064cba7550734796bad81b965e1ad6106141d6f04a9e2f8a7ca92ea7b8",
-      "lines": 69,
-      "longestLine": 86,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementsSummarySection"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/use-operator-reimbursement-actions.ts",
-      "module": "expenses",
-      "sha256": "3c23e7607221dec3e279861db9b2e5621ee58b0cd245b0aba3d9b8d0ab1fcf77",
-      "lines": 116,
-      "longestLine": 114,
-      "parseErrors": 0,
-      "declarations": [
-        "useOperatorReimbursementActions"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/use-operator-reimbursement-form.ts",
-      "module": "expenses",
-      "sha256": "0fb3bbbf1b57ea0874c89b44ae2a40a4993ff219c26b55f562990ac79ffc4fa1",
-      "lines": 123,
-      "longestLine": 126,
-      "parseErrors": 0,
-      "declarations": [
-        "useOperatorReimbursementForm"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/use-operator-reimbursements-query.ts",
-      "module": "expenses",
-      "sha256": "be8f92238eab405664bf3ffa7dc2d611c4acbf8e493a883ed07b15dc5b8ff942",
-      "lines": 170,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "useOperatorReimbursementsQuery",
-        "getOperatorReimbursementFilterKey"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/operator-reimbursements/use-operator-reimbursements-view-model.ts",
-      "module": "expenses",
-      "sha256": "f741b1e0651c062c8451cbb3b57805b12e5dfa223ccd08d97a5918c04fb247ee",
-      "lines": 54,
-      "longestLine": 87,
-      "parseErrors": 0,
-      "declarations": [
-        "useOperatorReimbursementsViewModel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "components/dashboard/person-notes/person-private-note-dialog.tsx",
       "module": "accounts",
       "sha256": "b9589ab54977d8257846c694be9d388c510697ba4c82da5948bef9696b9d6b8d",
@@ -6997,9 +6816,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-action-dialog.tsx",
       "module": "sales-leads",
-      "sha256": "ca0c62705c0e9cf7ca3af7cb8e6eda562f7f14a09c97b3c22cc7612e7323f651",
-      "lines": 150,
-      "longestLine": 98,
+      "sha256": "cb156540b5606c60a0007452a41bb6f9ed825791e933268cb986cf6d8bddc667",
+      "lines": 179,
+      "longestLine": 114,
       "parseErrors": 0,
       "declarations": [
         "SalesLeadActionDialog"
@@ -7011,8 +6830,8 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-cards.tsx",
       "module": "sales-leads",
-      "sha256": "3bd75ec4fcd1d34263696f27b7c9e178ca2b847a2a42cd75beb2aa2d4aeb18ac",
-      "lines": 165,
+      "sha256": "7caba6e8dd1a381253ade3a1856edf94a40fedd10c5dc8373390a5360a0cb589",
+      "lines": 175,
       "longestLine": 110,
       "parseErrors": 0,
       "declarations": [
@@ -7068,12 +6887,26 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-detail-dialog.tsx",
       "module": "sales-leads",
-      "sha256": "02a8390de659d511cdd85aa6d8fd74c8a85bc50695457dc27b6b77e47760788a",
-      "lines": 79,
-      "longestLine": 89,
+      "sha256": "014d5681b43d6967a66c7702d501b15336ab997638907938aa484ed4d58b5e66",
+      "lines": 98,
+      "longestLine": 112,
       "parseErrors": 0,
       "declarations": [
         "SalesLeadDetailDialog"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/sales-leads/sales-lead-followup-panel.tsx",
+      "module": "sales-leads",
+      "sha256": "3dfbeba40c97c58f45adac30343f7efd18266a4e0137d190afb79827fe796e9f",
+      "lines": 312,
+      "longestLine": 234,
+      "parseErrors": 0,
+      "declarations": [
+        "SalesLeadFollowupPanel"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -7096,8 +6929,8 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-list-row.tsx",
       "module": "sales-leads",
-      "sha256": "c6b1a0ae41b078b8d59655592232f663f9b7559ebc0e9cdefb14d2d9e147fac0",
-      "lines": 217,
+      "sha256": "4f8e03cc97ca34653b51f98885916ab16081c5a720873aa5a56895e38b7b6c38",
+      "lines": 227,
       "longestLine": 132,
       "parseErrors": 0,
       "declarations": [
@@ -7125,7 +6958,7 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-progress-section.tsx",
       "module": "sales-leads",
-      "sha256": "fc769199bf374390337078778592f21fb0e02b2bc61da4afa814b8952e4ac03c",
+      "sha256": "6141d82038dd7f92af1583670f3ac7ba5ae73cdf4221bdd19379fe4d4dd09bc6",
       "lines": 31,
       "longestLine": 155,
       "parseErrors": 0,
@@ -7182,9 +7015,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-client.tsx",
       "module": "sales-leads",
-      "sha256": "06ca0baa809dd99e24031a47edba8bb27c90ee519a7636739e472d1cb7c08e06",
-      "lines": 123,
-      "longestLine": 90,
+      "sha256": "6950cff268790efe80a557c8f1fcd50596bd2e0fa9eb9c56d8bb4c2c5eda11e5",
+      "lines": 126,
+      "longestLine": 111,
       "parseErrors": 0,
       "declarations": [
         "SalesLeadsClient"
@@ -7196,11 +7029,12 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-display.ts",
       "module": "sales-leads",
-      "sha256": "e20b598adf76eab310e657a73f6bd2fbcd7d9dfa9d004ce83c77bba51fe8387c",
-      "lines": 37,
+      "sha256": "8ec164c23b6439bf8679d6cf11b34ce1d4309f4bcb2959130dc551b99dcbc1cc",
+      "lines": 44,
       "longestLine": 140,
       "parseErrors": 0,
       "declarations": [
+        "canSuggestLeadReturn",
         "formatLeadDate",
         "formatLeadCountdown",
         "toExternalHref"
@@ -7212,7 +7046,7 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-results-section.tsx",
       "module": "sales-leads",
-      "sha256": "f848c0ab89310b3bc85bd9297a81eed8303a7de478a28589b61b2b761cbb3ad8",
+      "sha256": "5dbf062b76ccaee25041314c5c6de37944d3926a34e9d5694760d84467ec0387",
       "lines": 106,
       "longestLine": 142,
       "parseErrors": 0,
@@ -7254,9 +7088,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-lead-actions.ts",
       "module": "sales-leads",
-      "sha256": "54dfd350d9aa939f55d37b4a152d5ed9c4ae07f047de94547f37586f75e99bbb",
-      "lines": 88,
-      "longestLine": 111,
+      "sha256": "e562fba5c3c6bc311a3857731558a7d95e6ee2c3611b3a729f9092f41dc9ec02",
+      "lines": 118,
+      "longestLine": 178,
       "parseErrors": 0,
       "declarations": [
         "useSalesLeadActions"
@@ -7282,8 +7116,8 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-leads-display.ts",
       "module": "sales-leads",
-      "sha256": "3acc76b63e4bc770904133401ca94361384ca7a552e21acb52097b3b413e2abb",
-      "lines": 50,
+      "sha256": "62069f9d4600b43b4b16daae97b605ec494b0848796518b450fcb1a521bd55f0",
+      "lines": 51,
       "longestLine": 128,
       "parseErrors": 0,
       "declarations": [
@@ -7298,7 +7132,7 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-leads-list.ts",
       "module": "sales-leads",
-      "sha256": "32f7da7047aeae7d94b02d99c7886661c7acf50995434a961a91c705f6c4a0d0",
+      "sha256": "e1165db55f9afff211ec439db456941bf59436531c0e0081a73031a95cab96ef",
       "lines": 54,
       "longestLine": 114,
       "parseErrors": 0,
@@ -7389,6 +7223,20 @@
       "parseErrors": 0,
       "declarations": [
         "ClientWholesaleOrdersTable"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/wholesale/commission-action-dialog.tsx",
+      "module": "wholesale-commission",
+      "sha256": "8345c049a80e7a3750c7798b59c036a4a025eba1792c86092dd5e8e0438ae56a",
+      "lines": 119,
+      "longestLine": 98,
+      "parseErrors": 0,
+      "declarations": [
+        "CommissionActionDialog"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -7669,7 +7517,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-action-feedback.tsx",
       "module": "wholesale-orders",
-      "sha256": "712571ca3fc8291f1e6448f21cdcd1dab07610c7178cea54f91cf8902938a20d",
+      "sha256": "f7de2dde99547632d071dd68795d320d9cf57669e8d2c19ed39172180e52ca00",
       "lines": 30,
       "longestLine": 88,
       "parseErrors": 0,
@@ -7865,7 +7713,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-customer-details.tsx",
       "module": "wholesale-people",
-      "sha256": "a1f1188e8084d095a128a96d06e279bce627cf5c7621682c7f11552215466600",
+      "sha256": "d7d5a083fb8221da806396b62a181b7a5c142a4b068dffa4643df6da87d9c988",
       "lines": 119,
       "longestLine": 114,
       "parseErrors": 0,
@@ -7893,7 +7741,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-customer-form.tsx",
       "module": "wholesale-people",
-      "sha256": "ee923ce5ff141575c42012a1f61516f8f282e29277d448c87aacb6e4eb9c5a2a",
+      "sha256": "ffca35d464b97c3d8315c3112da08cf65b00e8dbdc3a099c8b333200f3373e96",
       "lines": 165,
       "longestLine": 139,
       "parseErrors": 0,
@@ -8003,7 +7851,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-logistics-assignment-dialog.tsx",
       "module": "logistics",
-      "sha256": "17260c041878c516dc9913e7b7a816bf5759ffada9658d0502d8d48c2c092376",
+      "sha256": "9c1cdb0d6ea323e0c77d0d0ff5f9852fe43d2b7b58756e638ee3f5872f2bedcf",
       "lines": 357,
       "longestLine": 125,
       "parseErrors": 0,
@@ -8018,7 +7866,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-logistics-assignment-history.tsx",
       "module": "logistics",
-      "sha256": "c9e3f1cb7d0f7069978e8275d166974569f7d9a683a619865ac9fc397ae42c0a",
+      "sha256": "6330009cc942fff99209a7224d22d0094bba1c6845771d673de2fe62baa17ef3",
       "lines": 154,
       "longestLine": 118,
       "parseErrors": 0,
@@ -8269,7 +8117,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-filters.tsx",
       "module": "wholesale-orders",
-      "sha256": "f141a42e8d331d50b4637c1fc09d28265511b9e41d917e5c24aacefb56a23bee",
+      "sha256": "f3a101cbab2e4b70ef58becf081bb542098088d0cc40fc49b7703204126a2569",
       "lines": 240,
       "longestLine": 100,
       "parseErrors": 0,
@@ -8697,7 +8545,7 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx",
       "module": "settlements",
-      "sha256": "4f372f66fe1ee5332ddc1b16cda0bd9bc73410a075c4971d05d3ef477bf03744",
+      "sha256": "ca1883c2c3f2223c96a44d8b9334d120e4c3285566acf1a8cd4f0e855a1069cf",
       "lines": 195,
       "longestLine": 116,
       "parseErrors": 0,
@@ -8803,9 +8651,9 @@
       "repo": "web",
       "file": "components/dashboard/workspace-account-menu.tsx",
       "module": "workspace",
-      "sha256": "3f32c5fd374117fd06bd609789b78149b896a2d831a346632fe602c095fd49d2",
+      "sha256": "c5fa4401d91b9f37805cc6dbd75853b0276d6cdc39d19f87eac7a801b2873783",
       "lines": 209,
-      "longestLine": 548,
+      "longestLine": 508,
       "parseErrors": 0,
       "declarations": [
         "WorkspaceAccountMenu"
@@ -8833,9 +8681,9 @@
       "repo": "web",
       "file": "components/dashboard/workspace-customization-sidebar.tsx",
       "module": "workspace",
-      "sha256": "d7fb77f58fcaf4aff344c9f6ba407bf0b33bdef40cd0eab109cc7228bc24dc96",
+      "sha256": "66d9c706ba027708c9514ab8493f91b359624155ea369af014a0f8631db4572f",
       "lines": 67,
-      "longestLine": 211,
+      "longestLine": 194,
       "parseErrors": 0,
       "declarations": [
         "WorkspaceCustomizationSidebarProvider",
@@ -8863,7 +8711,7 @@
       "repo": "web",
       "file": "components/dashboard/workspace-loading-shell.tsx",
       "module": "workspace",
-      "sha256": "7d56f1dd38e05785b13fa6f202f815a8cb22f2f0eeee23bd3d9680ec1e02a25f",
+      "sha256": "18ec878a3af03b682a3594082c9e7100feeff1eab8e687c470deda22abebd568",
       "lines": 91,
       "longestLine": 149,
       "parseErrors": 0,
@@ -8896,9 +8744,9 @@
       "repo": "web",
       "file": "components/i18n/language-toggle.tsx",
       "module": "localization",
-      "sha256": "0e84541fc3bf8d4796849e0fd0b2d64bb6bf294457ea6fa84a8dc987e16cb907",
+      "sha256": "246b0dfaaa2270b49fcc6bc3c9b20721ad183e99c75bdd6a1c490fe4e2d944f0",
       "lines": 209,
-      "longestLine": 211,
+      "longestLine": 208,
       "parseErrors": 0,
       "declarations": [
         "LanguageToggle",
@@ -8967,9 +8815,9 @@
       "repo": "web",
       "file": "components/legal/legal-page.tsx",
       "module": "public-content",
-      "sha256": "d82f9ca5cbd64a4f8110c446dd6c404493ee1345ef7e67c1b5678a45ba5cbb58",
-      "lines": 130,
-      "longestLine": 148,
+      "sha256": "efd9adcaecea34dbc30f50574146c5ae5757e47772530a0a83f497494b353a8c",
+      "lines": 122,
+      "longestLine": 135,
       "parseErrors": 0,
       "declarations": [
         "LegalPage"
@@ -9053,7 +8901,7 @@
       "repo": "web",
       "file": "components/ui/button.tsx",
       "module": "design-system",
-      "sha256": "da6a11fc02c4491429097e2a349b8319fb388c7e5e5019e24b4d10a743dd96fa",
+      "sha256": "10c4ab49e7945e0a58dcba84dff7acb75cae674db8000f8e404b5163765eb0fd",
       "lines": 59,
       "longestLine": 154,
       "parseErrors": 0,
@@ -9123,9 +8971,9 @@
       "repo": "web",
       "file": "components/ui/date-picker-popup.tsx",
       "module": "design-system",
-      "sha256": "0dde419cd98c46ebd4ee8c90be35e29c139ead0427e8f0893f68c5ef229cc53b",
+      "sha256": "c7a7ea00244952b40fe04ac4cecabe6e5ec6d60f104d73e6cb433990ef9c239a",
       "lines": 153,
-      "longestLine": 342,
+      "longestLine": 302,
       "parseErrors": 0,
       "declarations": [
         "DatePickerPopup"
@@ -9280,9 +9128,9 @@
       "repo": "web",
       "file": "components/ui/select.tsx",
       "module": "design-system",
-      "sha256": "bab382680ac9fa97fe2035dc94cd4ff5c9bc8e3699f12bb4003c74bf8eee6613",
+      "sha256": "060814ed87117f71a35c9467db96b19ac556965a0ae39dccc48171afa4f9b320",
       "lines": 215,
-      "longestLine": 286,
+      "longestLine": 246,
       "parseErrors": 0,
       "declarations": [
         "Select"
@@ -9308,9 +9156,9 @@
       "repo": "web",
       "file": "components/ui/surface.tsx",
       "module": "design-system",
-      "sha256": "6f5900a73f1d43eaae3ebb4a7c35400b1fc733f2c5d4323f52a1d7f90ab8af13",
+      "sha256": "600bafae35bf4e091c714755d9c33f7663750853cb6c7a8d588144de5c0cb9d1",
       "lines": 61,
-      "longestLine": 143,
+      "longestLine": 132,
       "parseErrors": 0,
       "declarations": [
         "Surface"
@@ -9713,8 +9561,8 @@
       "repo": "web",
       "file": "lib/ai-assistant/assistant-workspace-context.ts",
       "module": "assistant",
-      "sha256": "70a6572dbbc8ea91a1d72fadb62cc9fd1e6617c556a8268b9a0da01cac8ec158",
-      "lines": 327,
+      "sha256": "5b10f886e870d0de2a488965511a4118e600a706170a78d46383e27e03f4537f",
+      "lines": 325,
       "longestLine": 166,
       "parseErrors": 0,
       "declarations": [
@@ -10273,13 +10121,14 @@
       "repo": "web",
       "file": "lib/company-expenses.ts",
       "module": "expenses",
-      "sha256": "6c918c296ee1c2baafa4f1e74a4d2a67161b06090a1c19b7ff672f6725073b08",
-      "lines": 273,
+      "sha256": "5533c985c920e85898127209e31101ab5c1ae0adc2b5341b4b1bbdf24ca5284d",
+      "lines": 331,
       "longestLine": 122,
       "parseErrors": 0,
       "declarations": [
         "canManageCompanyExpenses",
         "getCompanyExpensesPageData",
+        "deleteClaim",
         "createCompanyExpense",
         "CompanyExpenseCreateRejected",
         "getCompanyExpenseDraftKey",
@@ -10443,8 +10292,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/frame-bridge.ts",
       "module": "templates",
-      "sha256": "6d553e11ae9b51e680e23787e18f176d4edf55048005e62edc3ccf7344c17ce4",
-      "lines": 43,
+      "sha256": "a54705f2d5b13bfc6ff87dd251db17758a8c248182ab00ed96671f7be7d39180",
+      "lines": 44,
       "longestLine": 251,
       "parseErrors": 0,
       "declarations": [
@@ -10457,9 +10306,9 @@
       "repo": "web",
       "file": "lib/company-templates/documents/generic-adapter.ts",
       "module": "templates",
-      "sha256": "1054ac467f1babc102b9449392139aca312f84a82e5aa6af3961b361eaa42e63",
-      "lines": 368,
-      "longestLine": 106,
+      "sha256": "4cc6f000965beef10509a4b5439507574c8e168f0933b7c92badca78c22d491d",
+      "lines": 396,
+      "longestLine": 147,
       "parseErrors": 0,
       "declarations": [
         "installGenericTemplateAdapter"
@@ -10512,6 +10361,20 @@
     },
     {
       "repo": "web",
+      "file": "lib/company-templates/documents/quotation-tools.ts",
+      "module": "templates",
+      "sha256": "dd09dd907fe46e108660f110245c35019f4a96c0d987a85e042506179487ee8b",
+      "lines": 400,
+      "longestLine": 294,
+      "parseErrors": 0,
+      "declarations": [
+        "installQuotationTools"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/company-templates/documents/repository.ts",
       "module": "templates",
       "sha256": "fee24e8e1bd17c363c7ddd84ead2946c4b7b8ad427734c4aeeec580c595496cf",
@@ -10546,9 +10409,9 @@
       "repo": "web",
       "file": "lib/company-templates/frame-document.ts",
       "module": "templates",
-      "sha256": "8c099cfdce7381d29b1b3fed75e4e0b2789d1d00578216cbb789faac52553001",
-      "lines": 15,
-      "longestLine": 136,
+      "sha256": "4ff019e13a660411abe602ef1958b139787db564edb4473708bb8cc3fafa7869",
+      "lines": 17,
+      "longestLine": 148,
       "parseErrors": 0,
       "declarations": [
         "addCompanyTemplateReadySignal"
@@ -10828,8 +10691,8 @@
       "repo": "web",
       "file": "lib/dashboard-home-role-task-counts.ts",
       "module": "home",
-      "sha256": "c0f758f5b8e535756ad61b7f0af6bf2c7a76f9a65b3a20a8253b790e3277e57c",
-      "lines": 62,
+      "sha256": "7bf6ecd8041c2fa0d8cd04c6f6a39523b00643749df190bb06d70e984fd80269",
+      "lines": 53,
       "longestLine": 95,
       "parseErrors": 0,
       "declarations": [
@@ -11405,7 +11268,7 @@
       "repo": "web",
       "file": "lib/help-center-content.ts",
       "module": "public-content",
-      "sha256": "e83252e079fd7f9f2e665bca3821560619b5408293fe3a7d8090e2a0b69d25f3",
+      "sha256": "4012bef8802a886b746b532b9e2a6d94f5deb38a5fec9902e6e6ee4d566b4be2",
       "lines": 157,
       "longestLine": 220,
       "parseErrors": 0,
@@ -11883,6 +11746,20 @@
     },
     {
       "repo": "web",
+      "file": "lib/mail/mail-health.ts",
+      "module": "mail",
+      "sha256": "3cdbf4f414220b35aae352e65d87b4cf4a9c388f2d239c88e353f142020ad03e",
+      "lines": 74,
+      "longestLine": 97,
+      "parseErrors": 0,
+      "declarations": [
+        "readMailHealth"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/mail/mail-identity.ts",
       "module": "mail",
       "sha256": "7a4a07939e9bdb5b5475534c3ed0996edb3ed7d5a23dc3fd3192f2862003a548",
@@ -12269,6 +12146,24 @@
     },
     {
       "repo": "web",
+      "file": "lib/mail/mail-recovery.ts",
+      "module": "mail",
+      "sha256": "8c02ccd8066218ba66296514a3424a6905c05cd946074ec855174f00460c5849",
+      "lines": 143,
+      "longestLine": 137,
+      "parseErrors": 0,
+      "declarations": [
+        "activeMailbox",
+        "checkGoogle",
+        "reconcile",
+        "replayPage",
+        "backfill"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/mail/mail-reply-context.ts",
       "module": "mail",
       "sha256": "79b5980c108340cf0831fe6616e25882b793b42d0772de8d88188ac76f07cdc9",
@@ -12435,8 +12330,8 @@
       "repo": "web",
       "file": "lib/mail/mail-worker.ts",
       "module": "mail",
-      "sha256": "f71a8dc5e2dff5153d328b211466e571def41e4c93618187214cd61d7f010d0b",
-      "lines": 107,
+      "sha256": "f979dcb37695988e934736ecd5f546d4a027818aea7f1d5449baa89214dedae6",
+      "lines": 108,
       "longestLine": 87,
       "parseErrors": 0,
       "declarations": [
@@ -12503,70 +12398,13 @@
       "repo": "web",
       "file": "lib/operator-reimbursement-receipts.ts",
       "module": "expenses",
-      "sha256": "ca23c2174f962fa79e6b60e93555d236eb328ab3383eeb2b1f4952c9deaa0564",
-      "lines": 36,
-      "longestLine": 88,
+      "sha256": "2c9affaeab5ea5e3c5e3c235c895d028514b3fd977921724ea2f2e1444d272c5",
+      "lines": 41,
+      "longestLine": 76,
       "parseErrors": 0,
       "declarations": [
         "requireOperatorReimbursementBatchReceipt"
       ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/operator-reimbursements-mutations.ts",
-      "module": "expenses",
-      "sha256": "65b601b8f40d458d7777a9a12f0086c8072ba8621d3f56231dd79092ef2c2c1d",
-      "lines": 117,
-      "longestLine": 128,
-      "parseErrors": 0,
-      "declarations": [
-        "OperatorReimbursementCreateRejected",
-        "createOperatorReimbursement",
-        "getOperatorReimbursementDraftKey",
-        "deleteOperatorReimbursement",
-        "reimburseOperatorPeriod",
-        "toOperatorReimbursementPayload"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/operator-reimbursements-queries.ts",
-      "module": "expenses",
-      "sha256": "ed9d8a42573544157ec2a17335caed744db6337c4e71b6621d3641a731c6a146",
-      "lines": 26,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "getOperatorReimbursementsPageData"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/operator-reimbursements-types.ts",
-      "module": "expenses",
-      "sha256": "52f22d239da1a45415c16e90abc70faec03e02f945ea7ea765877b9a2b2c981d",
-      "lines": 76,
-      "longestLine": 80,
-      "parseErrors": 0,
-      "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/operator-reimbursements.ts",
-      "module": "expenses",
-      "sha256": "3bf79b9f1b612d8883b89d01bc5e361a083e5517f5197a5f6136025b8fc08179",
-      "lines": 4,
-      "longestLine": 52,
-      "parseErrors": 0,
-      "declarations": [],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
@@ -12795,10 +12633,28 @@
     },
     {
       "repo": "web",
+      "file": "lib/sales-lead-followup.ts",
+      "module": "sales-leads",
+      "sha256": "cdca89b1179256997bf3171079ac4cef0228b11795f9ddec3832fe684791dee0",
+      "lines": 102,
+      "longestLine": 106,
+      "parseErrors": 0,
+      "declarations": [
+        "classifyFollowups",
+        "queueRows",
+        "briefRate",
+        "matchPendingReplies",
+        "pendingForAssignment"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/sales-lead-write.ts",
       "module": "sales-leads",
-      "sha256": "bd3edb709397d4057450c69213c0d6f1e841d314759840f3596dd1e373c42530",
-      "lines": 76,
+      "sha256": "10b9cbb7aeb705b71cb0cf6a24a740065a667b250f7aa652b9f7fedd3a6f7eac",
+      "lines": 104,
       "longestLine": 120,
       "parseErrors": 0,
       "declarations": [
@@ -12807,6 +12663,7 @@
         "addSalesLeadContact",
         "returnSalesLead",
         "assignSalesLead",
+        "writeLeadReview",
         "requestSalesLeadSync",
         "runLeadRpc"
       ],
@@ -12817,9 +12674,9 @@
       "repo": "web",
       "file": "lib/sales-leads-types.ts",
       "module": "sales-leads",
-      "sha256": "376117a2bbaf845c87b9e90c2bb68831443c33c6cb08efdaa5a84de5befa5d90",
-      "lines": 119,
-      "longestLine": 93,
+      "sha256": "5237abfcc5e3e9320501df16331313b789c1dd3992a4806d97285ab07c4cc914",
+      "lines": 122,
+      "longestLine": 114,
       "parseErrors": 0,
       "declarations": [],
       "reviewKind": "static_structure_scan",
@@ -13401,12 +13258,27 @@
       "repo": "web",
       "file": "lib/wholesale-commission-settlement.ts",
       "module": "wholesale-commission",
-      "sha256": "31fc565e179f5f84d0ec5dff5b2a400a30e992c41dc35d0423bde85d154613f6",
+      "sha256": "fa8c271bcad817f44b7aff05380c34da6b8006a977a053135730435723dbf33b",
       "lines": 54,
       "longestLine": 114,
       "parseErrors": 0,
       "declarations": [
         "settlePendingWholesaleCommission"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/wholesale-commission-state.ts",
+      "module": "wholesale-commission",
+      "sha256": "dea2560c45463888bf75bf2fbd4b68d67291bbc1f86bd90a610943dfbd5b5474",
+      "lines": 67,
+      "longestLine": 95,
+      "parseErrors": 0,
+      "declarations": [
+        "commissionState",
+        "commissionTotals"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -13956,8 +13828,8 @@
       "repo": "web",
       "file": "lib/workspace-business-modules.ts",
       "module": "workspace",
-      "sha256": "d89d266c2e3b9af925b2317ccc83ebcd3ca69b7abc4e0062eb885d8287189008",
-      "lines": 242,
+      "sha256": "1272746f657b0ae8f238a2192d2d1b1ecd95b2495dad2916c22c48556f1f97ea",
+      "lines": 240,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -13977,8 +13849,8 @@
       "repo": "web",
       "file": "lib/workspace-config.ts",
       "module": "workspace",
-      "sha256": "8a35ce9804146b8454440ee236a96496aa07b945f87cf87633743c522d5733d7",
-      "lines": 346,
+      "sha256": "58f98622b6cf4fada5b5b4ebc87f8dfe59141cc76b2a78913db432483770bf39",
+      "lines": 341,
       "longestLine": 130,
       "parseErrors": 0,
       "declarations": [
@@ -14743,96 +14615,6 @@
       "longestLine": 168,
       "parseErrors": 0,
       "declarations": [],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "app/api/mail/health/route.ts",
-      "module": "mail",
-      "sha256": "52eb4ae24f477962da2296ad0f522f8730d91321050c71f94c1d63b2a3745d43",
-      "lines": 39,
-      "longestLine": 89,
-      "parseErrors": 0,
-      "declarations": [
-        "GET",
-        "POST"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/mail/mail-health-panel.tsx",
-      "module": "mail",
-      "sha256": "a810df803650a3af4cc7d22f7563576a97d1bbc85e5386069697b80fb4e053e4",
-      "lines": 190,
-      "longestLine": 121,
-      "parseErrors": 0,
-      "declarations": [
-        "MailHealthPanel"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/wholesale/commission-action-dialog.tsx",
-      "module": "wholesale-commission",
-      "sha256": "8345c049a80e7a3750c7798b59c036a4a025eba1792c86092dd5e8e0438ae56a",
-      "lines": 119,
-      "longestLine": 98,
-      "parseErrors": 0,
-      "declarations": [
-        "CommissionActionDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/mail/mail-health.ts",
-      "module": "mail",
-      "sha256": "3cdbf4f414220b35aae352e65d87b4cf4a9c388f2d239c88e353f142020ad03e",
-      "lines": 74,
-      "longestLine": 97,
-      "parseErrors": 0,
-      "declarations": [
-        "readMailHealth"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/mail/mail-recovery.ts",
-      "module": "mail",
-      "sha256": "28660e19e8bf5a1f7b33539037d5cd92d1cd94c314fd28e4e279ee2cf639a0c4",
-      "lines": 143,
-      "longestLine": 137,
-      "parseErrors": 0,
-      "declarations": [
-        "activeMailbox",
-        "checkGoogle",
-        "reconcile",
-        "replayPage",
-        "backfill"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "lib/wholesale-commission-state.ts",
-      "module": "wholesale-commission",
-      "sha256": "dea2560c45463888bf75bf2fbd4b68d67291bbc1f86bd90a610943dfbd5b5474",
-      "lines": 67,
-      "longestLine": 95,
-      "parseErrors": 0,
-      "declarations": [
-        "commissionState",
-        "commissionTotals"
-      ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     }

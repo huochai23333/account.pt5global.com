@@ -4,9 +4,9 @@ export const maintenanceModules = [
     id: "operations",
     title: "业务操作凭证与共享后台运行",
     status: "共享",
-    purpose: "维护共享后台运行、幂等写入和 Storage 凭证。管理员历史页保留在停用的旅游栏目。",
+    purpose: "维护共享后台运行、幂等写入和 Storage 凭证。",
     flow: "操作入口 → 运行编号和尝试号 → 后台落终态 → 当前会话按原运行编号读回 → 页面反馈",
-    permissions: "运行查询仅允许启用的请求人或管理员，写入尝试由有权服务执行。历史页还受旅游业务启用守卫限制。",
+    permissions: "运行查询仅允许启用的请求人或管理员，写入尝试由有权服务执行。",
     evidence: "运行编号、终态、完成时间和预期计数相符；具体写入还需行版本、对象或外部凭证。",
     maintenance: "沿[操作凭证与运行账本](../explanation/operation-run-flow.md)定位读写入口；新增写入口同步登记 operation-contracts。",
     verification:

@@ -49,7 +49,7 @@
 | [app/api/assistant/settlement-release/route.ts](../../../app/api/assistant/settlement-release/route.ts) | 已审保留：校验身份与动作；调度结汇发布服务；返回发布编号或明确错误 |
 | [components/dashboard/ai-assistant/ai-assistant-client.tsx](../../../components/dashboard/ai-assistant/ai-assistant-client.tsx) | 已审拆分：助手面板开合和 Escape；组合会话 Hook 与面板 |
 | [components/dashboard/ai-assistant/ai-assistant-history.ts](../../../components/dashboard/ai-assistant/ai-assistant-history.ts) | 已审保留：生成用户可读对话历史 |
-| [components/dashboard/ai-assistant/ai-assistant-panel.tsx](../../../components/dashboard/ai-assistant/ai-assistant-panel.tsx) | 已审拆分：新对话确认和面板关闭；消息列表及滚动反馈；问题输入与提交 |
+| [components/dashboard/ai-assistant/ai-assistant-panel.tsx](../../../components/dashboard/ai-assistant/ai-assistant-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/ai-assistant/ai-assistant-request.ts](../../../components/dashboard/ai-assistant/ai-assistant-request.ts) | 已审拆分：发送与读取聊天请求；映射接口错误为日常语言 |
 | [components/dashboard/ai-assistant/ai-assistant-response.ts](../../../components/dashboard/ai-assistant/ai-assistant-response.ts) | 已审拆分：校验结构化响应；构造消息和待确认卡 |
 | [components/dashboard/ai-assistant/ai-assistant-ui-types.ts](../../../components/dashboard/ai-assistant/ai-assistant-ui-types.ts) | 已审保留：定义 AiAssistantSettlementReleaseState、AiAssistantUiMessage 等3项同模块类型合同 |
@@ -58,5 +58,5 @@
 | [lib/ai-assistant/assistant-event-stream.ts](../../../lib/ai-assistant/assistant-event-stream.ts) | 已审保留：客户端流事件与终态校验 |
 | [lib/ai-assistant/assistant-prompt.ts](../../../lib/ai-assistant/assistant-prompt.ts) | 已审保留：组织模型消息与系统提示 |
 | [lib/ai-assistant/assistant-types.ts](../../../lib/ai-assistant/assistant-types.ts) | 已审保留：定义 AiAssistantMessageRole、AiAssistantChatMessage 等13项同模块类型合同 |
-| [lib/ai-assistant/assistant-workspace-context.ts](../../../lib/ai-assistant/assistant-workspace-context.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/ai-assistant/assistant-workspace-context.ts](../../../lib/ai-assistant/assistant-workspace-context.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/ai-assistant/deepseek-client.ts](../../../lib/ai-assistant/deepseek-client.ts) | 已审拆分：供应商请求边界；SSE 与内部事件转换；回调和流收尾 |

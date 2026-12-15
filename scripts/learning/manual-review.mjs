@@ -97,11 +97,21 @@ if (
     Object.entries(entry.sources).flatMap(([repo, files]) =>
       files.map((file) => {
         const old = prior.get(`${repo}:${file}`);
-        if (old) return { ...old, module: entry.id };
+        // 仅在显式同步清单时归档旧结论。对变更后的源码重新排队，绝不自动签署。
+        if (old) {
+          if (!reviewed.has(old.status) || restricted.test(file))
+            return { ...old, module: entry.id };
+          const target = path.resolve(repositoryRoots[repo], file);
+          if (!target.startsWith(path.resolve(repositoryRoots[repo]) + path.sep))
+            throw new Error(`人工审查路径越界：${file}`);
+          const sha = createHash("sha256").update(fs.readFileSync(target)).digest("hex");
+          if (sha === old.sha256) return { ...old, module: entry.id };
+        }
         return {
           repo,
           file,
           module: entry.id,
+          ...(old ? { previousReview: old } : {}),
           status: restricted.test(file) ? "blocked" : "pending",
           sha256: null,
           responsibilities: [],

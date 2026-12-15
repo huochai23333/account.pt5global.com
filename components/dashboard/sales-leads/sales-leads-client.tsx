@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import type { SalesLeadPageData } from "@/lib/sales-leads-types";
 import { SalesLeadActionDialog } from "./sales-lead-action-dialog";
 import { SalesLeadDetailDialog } from "./sales-lead-detail-dialog";
+import { SalesLeadFollowupPanel } from "./sales-lead-followup-panel";
 import { SalesLeadRules } from "./sales-lead-rules";
 import { SalesLeadsResultsSection } from "./sales-leads-results-section";
 import { SalesLeadsSyncStatus } from "./sales-leads-sync-status";
@@ -71,6 +72,7 @@ export function SalesLeadsClient({ initialData }: { initialData: SalesLeadPageDa
         />
       }
     >
+      <SalesLeadFollowupPanel snapshot={view.data} open={view.openDetail} busy={Boolean(view.actionPending)} />
       <SalesLeadRules />
       <DashboardSegmentedTabs
         onChange={view.setBoard}

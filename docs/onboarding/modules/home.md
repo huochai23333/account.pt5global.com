@@ -46,28 +46,28 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/(workspace)/[workspace]/home/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/home/page.tsx) | 已审保留：首页服务端组装 |
+| [app/(workspace)/[workspace]/home/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/home/page.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/dashboard-home/dashboard-home-announcements-widget.tsx](../../../components/dashboard/dashboard-home/dashboard-home-announcements-widget.tsx) | 已审保留：首页公告卡展示 |
-| [components/dashboard/dashboard-home/dashboard-home-client.tsx](../../../components/dashboard/dashboard-home/dashboard-home-client.tsx) | 待重新审查：摘要或审查内容已失效。 |
+| [components/dashboard/dashboard-home/dashboard-home-client.tsx](../../../components/dashboard/dashboard-home/dashboard-home-client.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/dashboard-home/dashboard-home-clock-section.tsx](../../../components/dashboard/dashboard-home/dashboard-home-clock-section.tsx) | 已审保留：共享分钟时钟订阅；上海时区格式化；各密度时钟展示 |
 | [components/dashboard/dashboard-home/dashboard-home-customizer-copy.ts](../../../components/dashboard/dashboard-home/dashboard-home-customizer-copy.ts) | 已审保留：定义 HomeCustomizerCopy 等1项同模块类型合同 |
 | [components/dashboard/dashboard-home/dashboard-home-customizer.tsx](../../../components/dashboard/dashboard-home/dashboard-home-customizer.tsx) | 已审保留：首页布局及待办 Hook 组装；卡片编辑和过渡意图；网格、侧栏和弹窗编排 |
 | [components/dashboard/dashboard-home/dashboard-home-display.ts](../../../components/dashboard/dashboard-home/dashboard-home-display.ts) | 已审保留：首页姓名与公告日期格式化 |
 | [components/dashboard/dashboard-home/dashboard-home-invite-action-button.tsx](../../../components/dashboard/dashboard-home/dashboard-home-invite-action-button.tsx) | 已审保留：邀请码/链接动作按钮展示 |
 | [components/dashboard/dashboard-home/dashboard-home-invite-links.ts](../../../components/dashboard/dashboard-home/dashboard-home-invite-links.ts) | 已审保留：邀请动作与链接构造；剪贴板写入边界 |
-| [components/dashboard/dashboard-home/dashboard-home-invite-section.tsx](../../../components/dashboard/dashboard-home/dashboard-home-invite-section.tsx) | 已审保留：邀请码三种密度展示；复制意图与结果反馈 |
+| [components/dashboard/dashboard-home/dashboard-home-invite-section.tsx](../../../components/dashboard/dashboard-home/dashboard-home-invite-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/dashboard-home/dashboard-home-layout-save-feedback.tsx](../../../components/dashboard/dashboard-home/dashboard-home-layout-save-feedback.tsx) | 已审保留：首页布局保存状态与重试展示 |
 | [components/dashboard/dashboard-home/dashboard-home-layout.ts](../../../components/dashboard/dashboard-home/dashboard-home-layout.ts) | 已审保留：布局模型、尺寸约束与避让计算 |
 | [components/dashboard/dashboard-home/dashboard-home-manager-dialog.tsx](../../../components/dashboard/dashboard-home/dashboard-home-manager-dialog.tsx) | 已审保留：布局管理弹窗展示；重复组件实例标签 |
-| [components/dashboard/dashboard-home/dashboard-home-role-tasks.tsx](../../../components/dashboard/dashboard-home/dashboard-home-role-tasks.tsx) | 已审保留：岗位快捷入口选择与显示 |
-| [components/dashboard/dashboard-home/dashboard-home-sections.tsx](../../../components/dashboard/dashboard-home/dashboard-home-sections.tsx) | 已审保留：问候与公告区块展示 |
+| [components/dashboard/dashboard-home/dashboard-home-role-tasks.tsx](../../../components/dashboard/dashboard-home/dashboard-home-role-tasks.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/dashboard-home/dashboard-home-sections.tsx](../../../components/dashboard/dashboard-home/dashboard-home-sections.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/dashboard-home/dashboard-home-todo-copy.ts](../../../components/dashboard/dashboard-home/dashboard-home-todo-copy.ts) | 已审拆分：待办文案合同和字典读取 |
 | [components/dashboard/dashboard-home/dashboard-home-todo-dialog.tsx](../../../components/dashboard/dashboard-home/dashboard-home-todo-dialog.tsx) | 已审保留：待办编辑表单展示；删除确认展示 |
 | [components/dashboard/dashboard-home/dashboard-home-todo-display.ts](../../../components/dashboard/dashboard-home/dashboard-home-todo-display.ts) | 已审拆分：待办表单转换与校验；待办筛选和计数；上海截止日期显示 |
 | [components/dashboard/dashboard-home/dashboard-home-todo-list.tsx](../../../components/dashboard/dashboard-home/dashboard-home-todo-list.tsx) | 已审保留：待办行及筛选按钮展示 |
 | [components/dashboard/dashboard-home/dashboard-home-todo-section.tsx](../../../components/dashboard/dashboard-home/dashboard-home-todo-section.tsx) | 已审保留：待办区组装与交互调度 |
 | [components/dashboard/dashboard-home/dashboard-home-widget-adjust-dialog.tsx](../../../components/dashboard/dashboard-home/dashboard-home-widget-adjust-dialog.tsx) | 已审保留：组件位置及尺寸调节面板 |
-| [components/dashboard/dashboard-home/dashboard-home-widget-card.tsx](../../../components/dashboard/dashboard-home/dashboard-home-widget-card.tsx) | 已审保留：静止定位容器与编辑内容组装 |
+| [components/dashboard/dashboard-home/dashboard-home-widget-card.tsx](../../../components/dashboard/dashboard-home/dashboard-home-widget-card.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/dashboard-home/dashboard-home-widget-content.tsx](../../../components/dashboard/dashboard-home/dashboard-home-widget-content.tsx) | 已审保留：首页组件内容分派；组件展示密度推导 |
 | [components/dashboard/dashboard-home/dashboard-home-widget-interactions.ts](../../../components/dashboard/dashboard-home/dashboard-home-widget-interactions.ts) | 已审保留：指针拖动、缩放与取消清理 |
 | [components/dashboard/dashboard-home/dashboard-home-widget-meta.ts](../../../components/dashboard/dashboard-home/dashboard-home-widget-meta.ts) | 已审保留：组件图标映射 |
@@ -82,6 +82,6 @@
 | [components/dashboard/dashboard-home/use-dashboard-home-todos.ts](../../../components/dashboard/dashboard-home/use-dashboard-home-todos.ts) | 已审拆分：待办表单与草稿；编辑/删除弹窗意图；待办写入调度 |
 | [components/dashboard/dashboard-home/use-dashboard-home-widget-resize-handle.ts](../../../components/dashboard/dashboard-home/use-dashboard-home-widget-resize-handle.ts) | 已审保留：边缘命中与把手可见状态 |
 | [lib/dashboard-home-layouts.ts](../../../lib/dashboard-home-layouts.ts) | 已审保留：当前用户布局读取、受控保存及返回规范化 |
-| [lib/dashboard-home-role-task-counts.ts](../../../lib/dashboard-home-role-task-counts.ts) | 已审保留：岗位待处理计数读取 |
-| [lib/dashboard-home.ts](../../../lib/dashboard-home.ts) | 待重新审查：摘要或审查内容已失效。 |
+| [lib/dashboard-home-role-task-counts.ts](../../../lib/dashboard-home-role-task-counts.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/dashboard-home.ts](../../../lib/dashboard-home.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/user-todos.ts](../../../lib/user-todos.ts) | 已审保留：本人待办查询与分页；待办写入与规范化 |
