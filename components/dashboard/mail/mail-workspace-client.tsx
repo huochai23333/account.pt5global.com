@@ -20,6 +20,7 @@ import type {
 import { cn } from "@/lib/utils";
 
 import { MailAdminPanel } from "./mail-admin-panel";
+import { MailHealthPanel } from "./mail-health-panel";
 import { MailConnectionNotice } from "./mail-connection-notice";
 import { MailFeishuNotice } from "./mail-feishu-notice";
 import { MailFeishuStatus } from "./mail-feishu-status";
@@ -55,7 +56,10 @@ export function MailWorkspaceClient(props: {
   const [view, setView] = useState<MailWorkspaceView>(
     props.connectionFeedback ? "settings" : "inbox",
   );
-  const state = useMailWorkspace({ ...props, watchOpenThread: view === "inbox" });
+  const state = useMailWorkspace({
+    ...props,
+    watchOpenThread: view === "inbox",
+  });
   const [bulkRuleOption, setBulkRuleOption] = useState<"none" | "sender" | "domain">("none");
   const intake = useMailIntake({
     isAdmin: props.isAdmin,
@@ -130,6 +134,7 @@ export function MailWorkspaceClient(props: {
         />
       }
     >
+      {props.isAdmin && <MailHealthPanel detail={view === "settings"} />}
       <MailConnectionNotice feedback={props.connectionFeedback} />
       <MailFeishuNotice reason={props.feishuFeedback} />
       <MailWorkspaceTabs
@@ -164,8 +169,13 @@ export function MailWorkspaceClient(props: {
             onBulkQuarantine={() => {
               const threads = state.threads
                 .filter((thread) => intake.selectedActiveIds.includes(thread.id))
-                .map((thread) => ({ threadId: thread.id, expectedVersion: thread.version }));
-              void intake.quarantineThreads(threads, { createRule: bulkRuleOption });
+                .map((thread) => ({
+                  threadId: thread.id,
+                  expectedVersion: thread.version,
+                }));
+              void intake.quarantineThreads(threads, {
+                createRule: bulkRuleOption,
+              });
             }}
             onBulkRuleOption={setBulkRuleOption}
             onFilter={(filters) => void state.loadThreads(filters)}
@@ -197,7 +207,10 @@ export function MailWorkspaceClient(props: {
             onQuarantine={() =>
               state.selected
                 ? void intake.quarantineThreads([
-                    { threadId: state.selected.id, expectedVersion: state.selected.version },
+                    {
+                      threadId: state.selected.id,
+                      expectedVersion: state.selected.version,
+                    },
                   ])
                 : undefined
             }

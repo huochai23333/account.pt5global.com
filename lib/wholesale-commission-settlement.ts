@@ -1,30 +1,54 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { withRequestTimeout } from "./request-timeout";
+import type { CommissionAction } from "./wholesale-commission-state";
 
-export async function settlePendingWholesaleCommission(supabase: SupabaseClient, commissionId: string) {
-  const settledAt = new Date().toISOString();
-  // 状态与编号一起作为更新条件。断线重试或另一位管理员先结算，都不能覆盖原时间。
-  const { data, error } = await withRequestTimeout(
-    supabase.from("wholesale_commissions")
-      .update({ settled_at: settledAt, status: "settled" })
-      .eq("id", commissionId)
-      .eq("status", "pending")
-      .select("id")
-      .maybeSingle<{ id: string }>(),
-  ).catch(() => ({ data: null, error: new Error("unconfirmed") }));
-  if (!error && data?.id !== commissionId) return "changed";
-
-  // 写入响应可能丢失。用登录用户现有权限单独读回，匹配本次提交的记录和时间。
-  const receipt = await withRequestTimeout(
-    supabase.from("wholesale_commissions")
-      .select("id,status,settled_at")
-      .eq("id", commissionId)
-      .maybeSingle<{ id: string; status: string; settled_at: string | null }>(),
+export async function settlePendingWholesaleCommission(
+  supabase: SupabaseClient,
+  action: CommissionAction,
+) {
+  const orderId = action.kind === "assign" ? action.order.id : action.commission.order_id;
+  const rpc =
+    action.kind === "assign"
+      ? supabase.rpc("assign_missing_order_salesperson", {
+          p_order: orderId,
+          p_salesperson: action.salesperson,
+          p_version: action.order.updated_at,
+        })
+      : supabase.rpc("settle_wholesale_commission", {
+          p_id: action.commission.id,
+          p_request: action.request,
+          p_beneficiary: action.commission.beneficiary_user_id,
+          p_amount: action.commission.commission_amount_rmb,
+          p_version: action.commission.calculated_at,
+        });
+  const result = await withRequestTimeout(rpc).catch(() => null);
+  const read = await withRequestTimeout(
+    supabase
+      .from("wholesale_commissions")
+      .select(
+        "id,status,settled_at,settled_by_user_id,settlement_request_id,commission_amount_rmb,beneficiary_user_id",
+      )
+      .eq("order_id", orderId)
+      .maybeSingle(),
   ).catch(() => null);
-  if (!receipt || receipt.error || receipt.data?.id !== commissionId) return "unconfirmed";
-  const row = receipt.data;
-  if (row.status === "settled" && row.settled_at && Date.parse(row.settled_at) === Date.parse(settledAt)) {
+  const row = read?.data;
+  if (!row || read?.error) return "unconfirmed";
+  if (action.kind === "assign") {
+    if (
+      result?.data === orderId &&
+      row.status === "pending" &&
+      row.beneficiary_user_id === action.salesperson
+    )
+      return "assigned";
+  } else if (
+    row.id === action.commission.id &&
+    row.status === "settled" &&
+    row.settled_at &&
+    row.settled_by_user_id &&
+    row.settlement_request_id === action.request &&
+    Number(row.commission_amount_rmb) === Number(action.commission.commission_amount_rmb) &&
+    row.beneficiary_user_id === action.commission.beneficiary_user_id
+  )
     return "confirmed";
-  }
-  return row.status === "pending" ? "unconfirmed" : "changed";
+  return result?.error || row.status !== "pending" ? "changed" : "unconfirmed";
 }

@@ -3,25 +3,16 @@ export function getWholesaleOrderRpcPayload(formData: FormData) {
   return {
     p_courier_company: optionalString(formData.get("courier_company")),
     p_customer_id: requiredString(formData.get("customer_id")),
-    p_customer_payment_amount: nonnegativeNumber(
-      formData.get("customer_payment_amount"),
-    ),
-    p_customer_payment_currency:
-      optionalString(formData.get("customer_payment_currency")) ?? "CNY",
-    p_international_shipping_fee: nonnegativeNumber(
-      formData.get("international_shipping_fee"),
-    ),
+    p_customer_payment_amount: nonnegativeNumber(formData.get("customer_payment_amount")),
+    p_customer_payment_currency: optionalString(formData.get("customer_payment_currency")) ?? "CNY",
+    p_international_shipping_fee: nonnegativeNumber(formData.get("international_shipping_fee")),
     p_notes: optionalString(formData.get("notes")),
     p_order_month: normalizeMonth(formData.get("order_month")),
     p_other_fee: nonnegativeNumber(formData.get("other_fee")),
     p_payment_platform: optionalString(formData.get("payment_platform")),
-    p_product_purchase_amount: nonnegativeNumber(
-      formData.get("product_purchase_amount"),
-    ),
-    p_referral_commission_fee: nonnegativeNumber(
-      formData.get("referral_commission_fee"),
-    ),
-    p_sales_user_id: optionalString(formData.get("sales_user_id")),
+    p_product_purchase_amount: nonnegativeNumber(formData.get("product_purchase_amount")),
+    p_referral_commission_fee: nonnegativeNumber(formData.get("referral_commission_fee")),
+    p_sales_user_id: requiredString(formData.get("sales_user_id")),
     p_small_order_count: nonnegativeInteger(formData.get("small_order_count")),
   };
 }
@@ -30,9 +21,7 @@ export function getWholesaleOrderCreateRpcPayload(formData: FormData) {
   return {
     ...getWholesaleOrderRpcPayload(formData),
     // 这个随机编号只描述一次保存动作，不包含客户或金额等业务信息。
-    p_creation_request_id: requiredString(
-      formData.get("creation_request_id"),
-    ),
+    p_creation_request_id: requiredString(formData.get("creation_request_id")),
   };
 }
 
@@ -167,9 +156,7 @@ export function toWholesaleActionErrorMessage(error: unknown) {
     return "这笔收款刚刚被其他人调整过，请刷新后按最新金额重新分配。";
   }
 
-  if (
-    normalized.includes("wholesale_settlement_release_commission_already_paid")
-  ) {
+  if (normalized.includes("wholesale_settlement_release_commission_already_paid")) {
     return "相关订单的业务员提成已经发放，请先处理已发提成后再调整分配。";
   }
 
@@ -196,10 +183,7 @@ export function toWholesaleActionErrorMessage(error: unknown) {
     return "这个币种的汇率还没有准备好，请先到汇率设置中补充。";
   }
 
-  if (
-    normalized.includes("daily order counter exceeded") ||
-    normalized.includes("duplicate key")
-  ) {
+  if (normalized.includes("daily order counter exceeded") || normalized.includes("duplicate key")) {
     return "订单编号暂时没有生成成功，请稍后再试。";
   }
 

@@ -62,8 +62,7 @@ export function MailAdminPanel(props: {
               {t("companyMailbox")}
             </h2>
             <p className="mt-1 break-words text-sm text-content-muted">
-              {props.summary?.mailbox.maskedEmail ?? t("notConnected")} ·{" "}
-              {props.summary?.mailbox.health === "active" ? t("healthy") : t("needsAttention")}
+              {props.summary?.mailbox.maskedEmail ?? t("notConnected")}
             </p>
           </div>
           <Button
@@ -96,7 +95,9 @@ export function MailAdminPanel(props: {
           {t("averageFirstReply")}
           {props.metrics?.averageFirstReplyMinutes == null
             ? t("noData")
-            : t("minutes", { count: Math.round(props.metrics.averageFirstReplyMinutes) })}
+            : t("minutes", {
+                count: Math.round(props.metrics.averageFirstReplyMinutes),
+              })}
         </p>
       </Surface>
       <Surface>

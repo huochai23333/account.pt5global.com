@@ -54,7 +54,7 @@ export async function recoverInterruptedMailTasks() {
 
 export async function renewMailWatchIfNeeded() {
   const supabase = getSupabaseServiceRoleClient();
-  const before = new Date(Date.now() + 24 * 60 * 60_000).toISOString();
+  const before = new Date(Date.now() + 48 * 60 * 60_000).toISOString();
   const watches = await supabase
     .from("mail_shared_mailbox_watches")
     .select("mailbox_id,expiration")
@@ -79,8 +79,11 @@ export async function renewMailWatchIfNeeded() {
         .eq("mailbox_id", watch.mailbox_id)
         .select("mailbox_id,expiration")
         .single();
-      if (savedError || savedData?.mailbox_id !== watch.mailbox_id ||
-          Date.parse(String(savedData.expiration)) !== expiration.getTime())
+      if (
+        savedError ||
+        savedData?.mailbox_id !== watch.mailbox_id ||
+        Date.parse(String(savedData.expiration)) !== expiration.getTime()
+      )
         throw new Error("邮箱续订结果没有确认保存。", { cause: savedError });
       renewed += 1;
     } catch (error) {
@@ -94,7 +97,9 @@ export async function renewMailWatchIfNeeded() {
         .select("mailbox_id,renewal_error")
         .single();
       if (failureError || failureData?.mailbox_id !== watch.mailbox_id)
-        throw new Error("邮箱续订失败原因没有确认保存。", { cause: failureError });
+        throw new Error("邮箱续订失败原因没有确认保存。", {
+          cause: failureError,
+        });
     }
   }
   return renewed;

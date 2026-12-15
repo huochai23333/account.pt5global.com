@@ -11,16 +11,9 @@ import {
   DashboardFilterField,
   dashboardFilterInputClassName,
 } from "@/components/dashboard/dashboard-section-panel";
-import {
-  buildOrderCurrencyOptions,
-  formatEditableNumericValue,
-} from "./wholesale-order-currency";
+import { buildOrderCurrencyOptions, formatEditableNumericValue } from "./wholesale-order-currency";
 import type { ExchangeRateRow } from "@/lib/exchange-rates";
-import type {
-  WholesaleCustomer,
-  WholesaleOrder,
-  WholesaleProfile,
-} from "@/lib/wholesale";
+import type { WholesaleCustomer, WholesaleOrder, WholesaleProfile } from "@/lib/wholesale";
 import {
   dedupeWholesaleCurrencyOptions,
   WHOLESALE_PAYMENT_PLATFORM_OPTIONS,
@@ -29,10 +22,7 @@ import {
   hasWholesaleOrderFieldChanges,
   toMonthInputValue,
 } from "./wholesale-order-edit-form-utils";
-import {
-  WholesaleField,
-  WholesaleSubmitButton,
-} from "./wholesale-ui";
+import { WholesaleField, WholesaleSubmitButton } from "./wholesale-ui";
 import { useWholesaleOrderFees } from "./use-wholesale-order-fees";
 import { useWholesaleOrderDraft } from "./use-wholesale-order-draft";
 import { WholesaleOrderFeeFields } from "./wholesale-order-fee-fields";
@@ -99,10 +89,7 @@ export function WholesaleOrderEditDialog({
         onSubmit={async (event) => {
           event.preventDefault();
           const formData = new FormData(event.currentTarget);
-          const hasOrderChanges = hasWholesaleOrderFieldChanges(
-            formData,
-            order,
-          );
+          const hasOrderChanges = hasWholesaleOrderFieldChanges(formData, order);
           if (hasOrderChanges && !(await onUpdateOrder(formData))) return;
           // 没有修改时直接关闭；保存失败时保留输入，方便用户检查后重试。
           draft.clearDraft();
@@ -112,11 +99,7 @@ export function WholesaleOrderEditDialog({
         <FormControls.Input name="order_id" type="hidden" value={order.id} />
         {!canReassignOrder ? (
           <>
-            <FormControls.Input
-              name="customer_id"
-              type="hidden"
-              value={order.customer_id}
-            />
+            <FormControls.Input name="customer_id" type="hidden" value={order.customer_id} />
             <FormControls.Input
               name="sales_user_id"
               type="hidden"
@@ -146,10 +129,15 @@ export function WholesaleOrderEditDialog({
             required
           />
         </DashboardFilterField>
-        <DashboardFilterField label={uiText("attribute002")}>
+        <DashboardFilterField label={uiText("attribute002")} required>
           <Select
             aria-label={uiText("attribute002")}
-            defaultValue={order.sales_user_id ?? ""}
+            required={canReassignOrder}
+            defaultValue={
+              salesAccounts.some((p) => p.status === "active" && p.user_id === order.sales_user_id)
+                ? (order.sales_user_id ?? "")
+                : ""
+            }
             disabled={!canReassignOrder}
             name="sales_user_id"
             options={[
@@ -159,10 +147,12 @@ export function WholesaleOrderEditDialog({
                 ),
                 value: "",
               },
-              ...salesAccounts.map((profile) => ({
-                label: profile.name || profile.email,
-                value: profile.user_id,
-              })),
+              ...salesAccounts
+                .filter((p) => p.status === "active")
+                .map((profile) => ({
+                  label: profile.name || profile.email,
+                  value: profile.user_id,
+                })),
             ]}
           />
         </DashboardFilterField>
@@ -175,9 +165,7 @@ export function WholesaleOrderEditDialog({
           type="number"
         />
         <WholesaleField
-          defaultValue={formatEditableNumericValue(
-            order.product_purchase_amount,
-          )}
+          defaultValue={formatEditableNumericValue(order.product_purchase_amount)}
           label={uiText("attribute004")}
           min={0}
           name="product_purchase_amount"
@@ -186,9 +174,7 @@ export function WholesaleOrderEditDialog({
           type="number"
         />
         <WholesaleField
-          defaultValue={formatEditableNumericValue(
-            order.international_shipping_fee,
-          )}
+          defaultValue={formatEditableNumericValue(order.international_shipping_fee)}
           label={uiText("attribute005")}
           min={0}
           name="international_shipping_fee"
@@ -206,9 +192,7 @@ export function WholesaleOrderEditDialog({
           type="number"
         />
         <WholesaleField
-          defaultValue={formatEditableNumericValue(
-            order.referral_commission_fee,
-          )}
+          defaultValue={formatEditableNumericValue(order.referral_commission_fee)}
           label={uiText("attribute007")}
           min={0}
           name="referral_commission_fee"
@@ -241,9 +225,7 @@ export function WholesaleOrderEditDialog({
           />
         </DashboardFilterField>
         <WholesaleField
-          defaultValue={formatEditableNumericValue(
-            order.customer_payment_amount,
-          )}
+          defaultValue={formatEditableNumericValue(order.customer_payment_amount)}
           label={uiText("attribute010")}
           min={0}
           name="customer_payment_amount"
@@ -288,9 +270,7 @@ export function WholesaleOrderEditDialog({
           </DashboardFilterField>
         </div>
         <div className="flex justify-end md:col-span-2 xl:col-span-4">
-          <WholesaleSubmitButton pending={pending}>
-            {uiText("saveAction")}
-          </WholesaleSubmitButton>
+          <WholesaleSubmitButton pending={pending}>{uiText("saveAction")}</WholesaleSubmitButton>
         </div>
       </form>
     </DashboardDialog>
@@ -301,21 +281,16 @@ function useWholesaleCurrencyOptions(
   order: WholesaleOrder | null,
 ) {
   return useMemo(() => {
-    const options = dedupeWholesaleCurrencyOptions(
-      buildOrderCurrencyOptions(exchangeRates),
-    );
+    const options = dedupeWholesaleCurrencyOptions(buildOrderCurrencyOptions(exchangeRates));
     const orderCurrency = order?.customer_payment_currency;
     // 公共构造函数包含人民币固定汇率，编辑页不另行计算折让。
     const nextOptions = [...options];
     const hasOrderCurrency =
-      !orderCurrency ||
-      nextOptions.some((option) => option.currency === orderCurrency);
+      !orderCurrency || nextOptions.some((option) => option.currency === orderCurrency);
     if (!hasOrderCurrency && orderCurrency) {
       nextOptions.push({
         currency: orderCurrency,
-        dailyExchangeRate: formatEditableNumericValue(
-          order?.settlement_exchange_rate,
-        ),
+        dailyExchangeRate: formatEditableNumericValue(order?.settlement_exchange_rate),
         transactionRate: "",
       });
     }

@@ -1,4 +1,5 @@
 "use client";
+import type { CommissionAction } from "@/lib/wholesale-commission-state";
 
 import { StatusBadge } from "@/components/ui/status-badge";
 import { RecordCard } from "@/components/ui/data-display";
@@ -7,7 +8,8 @@ import { ResponsiveDataView } from "@/components/ui/responsive-data-view";
 import { useTranslations } from "next-intl";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { DashboardTableFrame } from "@/components/dashboard/dashboard-section-panel";
-import { Button } from "@/components/ui/button";
+import { CommissionActionDialog } from "./commission-action-dialog";
+import { commissionState } from "@/lib/wholesale-commission-state";
 import type {
   WholesaleCommission,
   WholesaleCustomer,
@@ -26,7 +28,7 @@ type WholesaleCommissionRecordsProps = {
   canAdmin: boolean;
   commissions: WholesaleCommission[];
   customersById: Map<string, WholesaleCustomer>;
-  onSettleCommission: (commissionId: string) => void;
+  onSettleCommission: (action: CommissionAction) => void;
   orderById: Map<string, WholesaleOrder>;
   pendingKey: string | null;
   profilesById: Map<string, WholesaleProfile>;
@@ -47,9 +49,7 @@ export function WholesaleCommissionRecords({
   profilesById,
 }: WholesaleCommissionRecordsProps) {
   const t = useTranslations("WholesaleBusiness.orderFees");
-  const statusText = useTranslations("UiText.components_dashboard_wholesale_wholesale_commission_section");
-  // 表格、手机卡片和状态筛选共用同一份双语状态。
-  const statusLabels = { pending: statusText("text004"), settled: statusText("text005"), cancelled: statusText("text006") };
+  const statusText = useTranslations("WholesaleBusiness.commissionBoards");
   return (
     <>
       <ResponsiveDataView
@@ -108,7 +108,9 @@ export function WholesaleCommissionRecords({
                           {getCustomerName(customersById, commission.customer_id)}
                         </WholesaleTd>
                         <WholesaleTd className="whitespace-normal">
-                          {getProfileName(profilesById, commission.beneficiary_user_id)}
+                          {commission.beneficiary_user_id
+                            ? getProfileName(profilesById, commission.beneficiary_user_id)
+                            : statusText("missing")}
                         </WholesaleTd>
                         <WholesaleTd className="whitespace-normal">
                           <p>{formatCurrency(commission.order_payment_rmb_amount)}</p>
@@ -129,12 +131,22 @@ export function WholesaleCommissionRecords({
                         </WholesaleTd>
                         <WholesaleTd className="whitespace-normal">
                           <StatusBadge tone={getCommissionTone(commission.status)}>
-                            {statusLabels[commission.status]}
+                            {statusText(
+                              commissionState(
+                                commission,
+                                order,
+                                profilesById.get(commission.beneficiary_user_id ?? ""),
+                              ),
+                            )}
                           </StatusBadge>
                         </WholesaleTd>
                         {canAdmin ? (
                           <WholesaleTd className="whitespace-normal">
-                            <SettleButton
+                            <CommissionActionDialog
+                              key={commission.id + commission.calculated_at + order?.updated_at}
+                              order={order}
+                              profiles={profilesById}
+                              customer={getCustomerName(customersById, commission.customer_id)}
                               commission={commission}
                               onSettleCommission={onSettleCommission}
                               pendingKey={pendingKey}
@@ -165,13 +177,21 @@ export function WholesaleCommissionRecords({
                       </p>
                     </div>
                     <StatusBadge tone={getCommissionTone(commission.status)}>
-                      {statusLabels[commission.status]}
+                      {statusText(
+                        commissionState(
+                          commission,
+                          order,
+                          profilesById.get(commission.beneficiary_user_id ?? ""),
+                        ),
+                      )}
                     </StatusBadge>
                   </div>
                   <div className="mt-3 grid gap-2 break-words text-sm text-content-muted">
                     <p>
                       <UiMessage id="components_dashboard_wholesale_wholesale_commission_records.text009" />
-                      {getProfileName(profilesById, commission.beneficiary_user_id)}
+                      {commission.beneficiary_user_id
+                        ? getProfileName(profilesById, commission.beneficiary_user_id)
+                        : statusText("missing")}
                     </p>
                     <p>
                       <UiMessage id="components_dashboard_wholesale_wholesale_commission_records.text010" />
@@ -192,7 +212,11 @@ export function WholesaleCommissionRecords({
                     </p>
                   </div>
                   {canAdmin ? (
-                    <SettleButton
+                    <CommissionActionDialog
+                      key={commission.id + commission.calculated_at + order?.updated_at}
+                      order={order}
+                      profiles={profilesById}
+                      customer={getCustomerName(customersById, commission.customer_id)}
                       className="mt-4"
                       commission={commission}
                       onSettleCommission={onSettleCommission}
@@ -206,29 +230,5 @@ export function WholesaleCommissionRecords({
         }
       />
     </>
-  );
-}
-function SettleButton({
-  className = "",
-  commission,
-  onSettleCommission,
-  pendingKey,
-}: {
-  className?: string;
-  commission: WholesaleCommission;
-  onSettleCommission: (commissionId: string) => void;
-  pendingKey: string | null;
-}) {
-  return (
-    <Button
-      className={className}
-      disabled={commission.status !== "pending" || pendingKey === "commission:settle"}
-      onClick={() => onSettleCommission(commission.id)}
-      size="compact"
-      type="button"
-      variant="primary"
-    >
-      <UiMessage id="components_dashboard_wholesale_wholesale_commission_records.text013" />
-    </Button>
   );
 }

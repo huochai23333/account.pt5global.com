@@ -199,3 +199,39 @@ test("完成事务的响应丢失时，失败入口读回同一领取的完成�
   assert.equal(records.watch.history_id, "130");
   assert.equal(records.audit.length, 1);
 });
+
+test("历史补收逐条保存，恢复后不重读已归档页，也不触发新信通知", async () => {
+  const {dependencies}=createFixture();
+  let pages=0, interrupted=true, stored;
+  const visited=[];
+  const {replayPage}=loadMailSource("mail-recovery",{
+    ...dependencies,
+    "./mail-google-api":{gmailJson:async (_,path)=>{
+       const q=new URL(path,"https://mock.invalid").searchParams;
+       assert.equal(q.get("labelIds"),"INBOX");
+       assert.match(q.get("q"),/^after:\d+ before:\d+$/);
+       pages++;
+       if(pages===1)return {messages:[{id:"first"},{id:"second"}],nextPageToken:"page2"};
+       assert.equal(q.get("pageToken"),"page2");
+       return {messages:[{id:"third"}]};
+    }},
+    "./mail-inbound-worker":{processInboundMessage:async(_,token,id,historical)=>{
+      assert.equal(historical,true);
+      if(interrupted&&id==="second"){interrupted=false;throw Error("offline");}
+      visited.push(id);
+      return {first:"added",second:"duplicates",third:"ignored"}[id];
+    }}
+  });
+  const state={mailbox_id:mailboxId,since_at:cutover,until_at:published,remaining:[],duplicates:0,added:0,ignored:0};
+  const save=async s=>{stored=structuredClone(s)};
+  await assert.rejects(replayPage(state,"mock",save),/offline/);
+  assert.deepEqual(stored.remaining,["second"]);
+  assert.equal(stored.added,1);
+  await replayPage(structuredClone(stored),"mock",save);
+  assert.equal(pages,1);
+  await replayPage(structuredClone(stored),"mock",save);
+  assert.deepEqual(visited,["first","second","third"]);
+  assert.equal(stored.duplicates,1);
+  assert.equal(stored.ignored,1);
+  assert.ok(stored.completed_at);
+});

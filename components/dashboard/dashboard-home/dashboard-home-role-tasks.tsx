@@ -1,3 +1,4 @@
+import { MailHealthPanel } from "../mail/mail-health-panel";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -36,8 +37,14 @@ function getRoleTasks(
       return [
         ...(wholesale
           ? [
-              { key: "settlements" as const, path: "/finance/wholesale/settlement-releases" },
-              { key: "creditOrders" as const, path: "/finance/wholesale/inventory-orders" },
+              {
+                key: "settlements" as const,
+                path: "/finance/wholesale/settlement-releases",
+              },
+              {
+                key: "creditOrders" as const,
+                path: "/finance/wholesale/inventory-orders",
+              },
             ]
           : []),
         { key: "companyExpenses", path: "/finance/company-expenses" },
@@ -70,7 +77,10 @@ function getRoleTasks(
         ...(wholesale
           ? [
               { key: "orders" as const, path: "/manager/wholesale/orders" },
-              { key: "referrals" as const, path: "/manager/wholesale/referrals" },
+              {
+                key: "referrals" as const,
+                path: "/manager/wholesale/referrals",
+              },
             ]
           : []),
         { key: "my", path: "/manager/my" },
@@ -78,7 +88,12 @@ function getRoleTasks(
     case "recruiter":
       return [
         ...(wholesale
-          ? [{ key: "referrals" as const, path: "/recruiter/wholesale/referrals" }]
+          ? [
+              {
+                key: "referrals" as const,
+                path: "/recruiter/wholesale/referrals",
+              },
+            ]
           : []),
         { key: "my", path: "/recruiter/my" },
       ];
@@ -109,6 +124,7 @@ export function DashboardHomeRoleTasks({
       aria-labelledby="home-role-tasks-title"
       className="rounded-surface-panel border border-border-subtle bg-surface-panel p-4 sm:p-5"
     >
+      {role === "administrator" && <MailHealthPanel home />}
       <h2 className="text-base font-bold text-content-strong" id="home-role-tasks-title">
         {t("title")}
       </h2>

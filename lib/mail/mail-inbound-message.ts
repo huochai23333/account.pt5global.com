@@ -35,8 +35,9 @@ export async function persistInboundMessage(
   mailboxId: string,
   accessToken: string,
   message: GmailFullMessage,
+  historical = false,
 ) {
-  if (!message.labelIds?.includes("INBOX")) return;
+  if (!message.labelIds?.includes("INBOX")) return "ignored" as const;
   const supabase = getSupabaseServiceRoleClient();
   const duplicate = await supabase
     .from("mail_messages")
@@ -45,7 +46,7 @@ export async function persistInboundMessage(
     .eq("provider_message_id", message.id)
     .maybeSingle();
   if (duplicate.error) throw new Error("来信重复状态暂时无法确认。", { cause: duplicate.error });
-  if (duplicate.data) return;
+  if (duplicate.data) return "duplicates" as const;
   const envelope = parseEnvelope(message);
   const customerEmail = extractEmailAddresses(envelope.from)[0];
   if (!customerEmail) throw new UnsupportedInboundMessageError("missing_sender");
@@ -53,8 +54,12 @@ export async function persistInboundMessage(
   const recipientHistory = await loadInboundRecipientHistory(mailboxId, customerEmail);
   if (!recipientHistory.known) {
     // 陌生来信到这里立即结束：不解析正文、不下载附件，也不创建业务会话。
-    await recordIgnoredUnknownInbound({ mailboxId, providerMessageId: message.id, occurredAt });
-    return;
+    await recordIgnoredUnknownInbound({
+      mailboxId,
+      providerMessageId: message.id,
+      occurredAt,
+    });
+    return "ignored" as const;
   }
   const existing = await supabase
     .from("mail_threads")
@@ -132,7 +137,7 @@ export async function persistInboundMessage(
     }
 
     const targetIds =
-      intake.status !== "active"
+      historical || intake.status !== "active"
         ? []
         : routing.assignedMemberId
           ? [routing.assignedMemberId]
@@ -150,7 +155,10 @@ export async function persistInboundMessage(
           assigned_user_id: routing.assignedMemberId,
           ref_code: refCode,
           routing_source: intake.status === "active" ? routing.source : "quarantine",
-          routing_evidence: { ...routing.evidence, conflicting: routing.conflicting },
+          routing_evidence: {
+            ...routing.evidence,
+            conflicting: routing.conflicting,
+          },
           name_hint_user_ids: routing.nameHintMemberIds,
           intake_status: intake.status,
           quarantine_reason: intake.reason,
@@ -195,13 +203,18 @@ export async function persistInboundMessage(
     if (
       commitError ||
       !committed ||
-      Number(committed.attachment_count) !== staged.length ||
-      Number(committed.notification_count) !== targetIds.length
+      (committed.created &&
+        (Number(committed.attachment_count) !== staged.length ||
+          Number(committed.notification_count) !== targetIds.length))
     ) {
       throw new Error("来信归档结果没有全部确认。", { cause: commitError });
     }
     // 并发重放可能返回已有邮件，此轮上传的对象没有被引用，应按精确路径清理。
-    if (!committed.created) await deleteUnreferencedInboundObjects(stagedPaths);
+    if (!committed.created) {
+      await deleteUnreferencedInboundObjects(stagedPaths);
+      return "duplicates" as const;
+    }
+    return intake.status === "active" ? ("added" as const) : ("quarantined" as const);
   } catch (error) {
     await deleteUnreferencedInboundObjects(stagedPaths).catch(() => undefined);
     throw error;

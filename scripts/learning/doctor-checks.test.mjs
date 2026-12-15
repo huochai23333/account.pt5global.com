@@ -153,7 +153,7 @@ test("npx 实际执行的 npm 版本优先于外层继承的提示", () => {
 test("后台任务拒绝云端、其他项目端口、冒名网关和携带凭据的地址", () => {
   assert(
     isLocalJobEndpoint(
-      "http://supabase_kong_pt5-dropshipping:8000/functions/v1/user-media-image-review",
+      "http://supabase_kong_pt5-dropshipping:8000/functions/v1/user-media-cleanup",
     ),
   );
   for (const url of [

@@ -1,4 +1,5 @@
 "use client";
+import type { CommissionAction } from "@/lib/wholesale-commission-state";
 
 import { useTranslations } from "next-intl";
 import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segmented-tabs";
@@ -12,7 +13,7 @@ import { WholesalePageShell } from "./wholesale-ui";
 
 type Props = {
   initialData: WholesalePageData;
-  onSettleCommission: (id: string) => void;
+  onSettleCommission: (action: CommissionAction) => void;
   pendingKey: string | null;
 };
 
@@ -31,7 +32,10 @@ export function WholesaleCommissionPage({ initialData, onSettleCommission, pendi
         <>
           {initialData.commissionBoards.length > 1 ? (
             <DashboardSegmentedTabs
-              options={initialData.commissionBoards.map((key) => ({ key, label: t(key) }))}
+              options={initialData.commissionBoards.map((key) => ({
+                key,
+                label: t(key),
+              }))}
               onChange={selectBoard}
               value={board}
             />

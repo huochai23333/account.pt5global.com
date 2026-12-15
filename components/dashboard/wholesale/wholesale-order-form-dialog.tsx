@@ -1,7 +1,7 @@
 "use client";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { DashboardFilterField } from "@/components/dashboard/dashboard-section-panel";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -9,11 +9,7 @@ import { Select } from "@/components/ui/select";
 import { buildOrderCurrencyOptions } from "./wholesale-order-currency";
 import type { ExchangeRateRow } from "@/lib/exchange-rates";
 import type { WholesaleCustomer, WholesaleProfile } from "@/lib/wholesale";
-import {
-  WholesaleField,
-  WholesaleSubmitButton,
-  WholesaleTextarea,
-} from "./wholesale-ui";
+import { WholesaleField, WholesaleSubmitButton, WholesaleTextarea } from "./wholesale-ui";
 import {
   dedupeWholesaleCurrencyOptions,
   WHOLESALE_PAYMENT_PLATFORM_OPTIONS,
@@ -31,7 +27,10 @@ type WholesaleOrderFormDialogProps = {
   pending: boolean;
   salesAccounts: WholesaleProfile[];
 };
-export function WholesaleOrderFormDialog({
+export function WholesaleOrderFormDialog(props: WholesaleOrderFormDialogProps) {
+  return <OrderForm key={String(props.open)} {...props} />;
+}
+function OrderForm({
   customers,
   exchangeRates,
   onCreateOrder,
@@ -40,6 +39,8 @@ export function WholesaleOrderFormDialog({
   pending,
   salesAccounts,
 }: WholesaleOrderFormDialogProps) {
+  const [salesId, setSalesId] = useState("");
+  const activeSales = salesAccounts.filter((p) => p.status === "active");
   const feePreview = useWholesaleOrderFees(String(open));
   const uiText = useTranslations(
     "UiText.components_dashboard_wholesale_wholesale_order_form_dialog",
@@ -58,9 +59,7 @@ export function WholesaleOrderFormDialog({
     discardMessage: uiText("discardDraftConfirm"),
   });
   const currencyOptions = useMemo(() => {
-    const options = dedupeWholesaleCurrencyOptions(
-      buildOrderCurrencyOptions(exchangeRates),
-    );
+    const options = dedupeWholesaleCurrencyOptions(buildOrderCurrencyOptions(exchangeRates));
     // 公共币种构造函数已经提供 CNY 固定汇率 1，创建页直接复用同一规则。
     return options;
   }, [exchangeRates]);
@@ -90,6 +89,10 @@ export function WholesaleOrderFormDialog({
           <Select
             aria-label={uiText("attribute003")}
             name="customer_id"
+            onValueChange={(customerId) => {
+              const owner = customers.find((c) => c.id === customerId)?.assigned_sales_user_id;
+              setSalesId(activeSales.find((p) => p.user_id === owner)?.user_id ?? "");
+            }}
             options={[
               {
                 label: (
@@ -105,10 +108,13 @@ export function WholesaleOrderFormDialog({
             required
           />
         </DashboardFilterField>
-        <DashboardFilterField label={uiText("attribute004")}>
+        <DashboardFilterField label={uiText("attribute004")} required>
           <Select
             aria-label={uiText("attribute004")}
             name="sales_user_id"
+            required
+            value={salesId}
+            onValueChange={setSalesId}
             options={[
               {
                 label: (
@@ -116,7 +122,7 @@ export function WholesaleOrderFormDialog({
                 ),
                 value: "",
               },
-              ...salesAccounts.map((profile) => ({
+              ...activeSales.map((profile) => ({
                 label: profile.name || profile.email,
                 value: profile.user_id,
               })),

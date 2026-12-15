@@ -1,4 +1,5 @@
 "use client";
+import type { CommissionAction } from "@/lib/wholesale-commission-state";
 
 import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-records";
 
@@ -27,13 +28,8 @@ import type {
   WholesaleOrder,
   WholesaleProfile,
 } from "@/lib/wholesale";
-import {
-  formatCurrency,
-} from "./wholesale-display";
-import {
-  WholesaleEmptyState,
-  WholesaleStatGrid,
-} from "./wholesale-ui";
+import { formatCurrency } from "./wholesale-display";
+import { WholesaleEmptyState, WholesaleStatGrid } from "./wholesale-ui";
 import { useWholesaleIncentiveViewModel } from "./use-wholesale-incentive-view-model";
 import { WholesaleCommissionRecords } from "./wholesale-commission-records";
 type WholesaleCommissionSectionProps = {
@@ -41,7 +37,7 @@ type WholesaleCommissionSectionProps = {
   commissionRuleSettings: CommissionRuleSetting[];
   commissions: WholesaleCommission[];
   customersById: Map<string, WholesaleCustomer>;
-  onSettleCommission: (commissionId: string) => void;
+  onSettleCommission: (action: CommissionAction) => void;
   orders: WholesaleOrder[];
   pendingKey: string | null;
   profilesById: Map<string, WholesaleProfile>;
@@ -61,20 +57,39 @@ export function WholesaleCommissionSection({
   const uiText = useTranslations(
     "UiText.components_dashboard_wholesale_wholesale_commission_section",
   );
-  const { incentiveSearch, setIncentiveSearch, incentiveStatusFilter, setIncentiveStatusFilter,
-    incentiveSalesFilter, setIncentiveSalesFilter, orderById, commissionDescription,
-    filteredCommissions, totalCommission, pendingCommission, salesAccounts, hasActiveFilters } =
-    useWholesaleIncentiveViewModel({ commissions, customersById, orders, profilesById, commissionRuleSettings });
+  const {
+    incentiveSearch,
+    setIncentiveSearch,
+    incentiveStatusFilter,
+    setIncentiveStatusFilter,
+    incentiveSalesFilter,
+    setIncentiveSalesFilter,
+    orderById,
+    commissionDescription,
+    filteredCommissions,
+    paidCommission,
+    reviewCommission,
+    pendingCommission,
+    salesAccounts,
+    hasActiveFilters,
+  } = useWholesaleIncentiveViewModel({
+    commissions,
+    customersById,
+    orders,
+    profilesById,
+    commissionRuleSettings,
+  });
   return (
     <div className="space-y-6">
       <p className="text-sm text-content-muted">{commissionDescription}</p>
+      <p className="text-sm text-content-muted">{boardText("filtered")}</p>
       <WholesaleStatGrid
         stats={[
           {
             icon: <CircleDollarSign className="size-4" />,
-            label: boardText("incentiveTotal"),
+            label: boardText("paidTotal"),
             tone: "success",
-            value: formatCurrency(totalCommission),
+            value: formatCurrency(paidCommission),
           },
           {
             icon: <Clock3 className="size-4" />,
@@ -84,9 +99,9 @@ export function WholesaleCommissionSection({
           },
           {
             icon: <ReceiptText className="size-4" />,
-            label: boardText("incentiveRecords"),
+            label: boardText("reviewTotal"),
             tone: "info",
-            value: `${commissions.length}`,
+            value: formatCurrency(reviewCommission),
           },
           {
             icon: <ListFilter className="size-4" />,
@@ -156,6 +171,10 @@ export function WholesaleCommissionSection({
                   ),
                   value: ALL,
                 },
+                ...(["waiting", "exempt", "review"] as const).map((value) => ({
+                  value,
+                  label: boardText(value),
+                })),
                 {
                   label: (
                     <UiMessage id="components_dashboard_wholesale_wholesale_commission_section.text004" />
@@ -187,19 +206,25 @@ export function WholesaleCommissionSection({
             title={uiText("attribute009")}
           />
         ) : (
-          <DashboardPagedRecords items={filteredCommissions}
-            queryKey={JSON.stringify([incentiveSearch, incentiveStatusFilter, incentiveSalesFilter])}>
+          <DashboardPagedRecords
+            items={filteredCommissions}
+            queryKey={JSON.stringify([
+              incentiveSearch,
+              incentiveStatusFilter,
+              incentiveSalesFilter,
+            ])}
+          >
             {(pageRows) => (
               <>
-              <WholesaleCommissionRecords
-                canAdmin={canAdmin}
-                commissions={pageRows}
-                customersById={customersById}
-                onSettleCommission={onSettleCommission}
-                orderById={orderById}
-                pendingKey={pendingKey}
-                profilesById={profilesById}
-              />
+                <WholesaleCommissionRecords
+                  canAdmin={canAdmin}
+                  commissions={pageRows}
+                  customersById={customersById}
+                  onSettleCommission={onSettleCommission}
+                  orderById={orderById}
+                  pendingKey={pendingKey}
+                  profilesById={profilesById}
+                />
               </>
             )}
           </DashboardPagedRecords>
