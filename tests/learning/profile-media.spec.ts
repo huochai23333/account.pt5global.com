@@ -119,6 +119,12 @@ for (const language of ["zh", "en"] as const) {
       });
       await page.goto("/admin/reviews");
       await page.getByRole("button", { name: new RegExp(messages.Reviews.tabs.media) }).click();
+      await expect(
+        page
+          .getByText(messages.ReviewsUI.media.columns.preview, { exact: true })
+          .filter({ visible: true })
+          .first(),
+      ).toBeVisible();
       const row = page.getByRole("article").filter({ hasText: learningUser.runId });
       await row
         .getByRole("button", {

@@ -18,10 +18,7 @@ import {
 const SIGNED_URL_TTL_SECONDS = 60 * 60;
 const SIGNED_URL_CONCURRENCY = 4;
 const PENDING_MEDIA_REVIEW_SELECT =
-  "asset_id,user_id,name,email,kind,bucket_name,storage_path,original_name,mime_type,file_size_bytes,status,created_at,ai_review_status,ai_review_decision,ai_review_risk_score,ai_review_reasons,ai_review_provider,ai_review_model,ai_review_completed_at,ai_review_error_message";
-
-export type AiImageReviewStatus = "queued" | "processing" | "completed" | "failed";
-export type AiImageReviewDecision = "auto_pass" | "manual_review";
+  "asset_id,user_id,name,email,kind,bucket_name,storage_path,original_name,mime_type,file_size_bytes,status,created_at";
 
 export type PendingPrivacyReviewRow = {
   request_id: string;
@@ -48,14 +45,6 @@ export type PendingMediaReviewRow = {
   file_size_bytes: number;
   status: PrivacyRequestStatus;
   created_at: string;
-  ai_review_status: AiImageReviewStatus | null;
-  ai_review_decision: AiImageReviewDecision | null;
-  ai_review_risk_score: number | null;
-  ai_review_reasons: string[] | null;
-  ai_review_provider: string | null;
-  ai_review_model: string | null;
-  ai_review_completed_at: string | null;
-  ai_review_error_message: string | null;
 };
 
 export type PendingMediaReviewWithPreview = PendingMediaReviewRow & {
