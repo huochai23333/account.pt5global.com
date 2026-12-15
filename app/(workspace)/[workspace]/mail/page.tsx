@@ -24,7 +24,7 @@ export default async function WorkspaceMailPage({ params, searchParams }: {
   ]);
 
   return (
-    <ScopedIntlProvider namespaces={["MailWorkspace"]}>
+    <ScopedIntlProvider namespaces={["MailHealth", "MailWorkspace"]}>
       <DashboardConfirmProvider>
         <MailWorkspaceClient
           backHref={`${config.basePath}/home`}

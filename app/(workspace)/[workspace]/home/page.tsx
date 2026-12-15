@@ -29,7 +29,7 @@ export default async function WorkspaceHomePage({
 
   return (
     <ScopedIntlProvider
-      namespaces={["DashboardHome", "DashboardShared", "Announcements"]}
+      namespaces={["MailHealth", "DashboardHome", "DashboardShared", "Announcements"]}
     >
       <DashboardHomeClient initialData={initialData} />
     </ScopedIntlProvider>
