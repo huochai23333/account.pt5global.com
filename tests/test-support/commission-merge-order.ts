@@ -119,14 +119,15 @@ export function createCommissionMergeOrder(execute: ExecuteSql) {
       if (
         old.status !== "pending" ||
         next.status !== "settled" ||
+          !next.settled_by_user_id || !next.settlement_request_id ||
         typeof next.settled_at !== "string" ||
         !Number.isFinite(Date.parse(next.settled_at)) ||
         next._xmin === old._xmin
       )
         throw new Error("commission_order_terminal_invalid");
-      // 此表没有updated_at；只允许状态、结算时间和行版本变化，金额、受益人及其他子行必须不变。
+      // 此表没有updated_at；只允许状态、结算时间、操作人、请求编号和行版本变化，金额、受益人及其他子行必须不变。
       const normalized = structuredClone(actual);
-      for (const field of ["status", "settled_at", "_xmin"])
+      for (const field of ["status", "settled_at", "settled_by_user_id", "settlement_request_id", "_xmin"])
         normalized.commissions[0][field] = old[field];
       if (!isDeepStrictEqual(normalized, before))
         throw new Error("commission_order_unexpected_write");

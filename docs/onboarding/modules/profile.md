@@ -24,9 +24,9 @@
 
 ## 数据库调用与关联测试
 
-源码中直接调用的数据库函数：`approve_profile_change_request`、`claim_user_media_image_review_attempt`、`get_current_salesman_business_boards`、`reject_profile_change_request`、`request_user_media_image_review`、`submit_profile_change_request`。
+源码中直接调用的数据库函数：`approve_profile_change_request`、`get_current_salesman_business_boards`、`reject_profile_change_request`、`submit_profile_change_request`。
 
-源码中直接引用的数据表/存储桶：`internal_job_request_secrets`、`pending_user_profile_change_requests`、`user_media_assets`、`user_media_image_ai_reviews`、`user_privacy_data`、`user_privacy_requests`、`user_profiles`、`user_roles_data`。
+源码中直接引用的数据表/存储桶：`pending_user_profile_change_requests`、`user_media_assets`、`user_privacy_data`、`user_privacy_requests`、`user_profiles`、`user_roles_data`。
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
@@ -42,10 +42,8 @@
 - [web: tests/e2e/profile-operation-receipts.spec.ts](../../../tests/e2e/profile-operation-receipts.spec.ts)
 - [web: tests/e2e/user-media-operation-receipts.spec.ts](../../../tests/e2e/user-media-operation-receipts.spec.ts)
 - [web: tests/test-support/user-media-owned-case.ts](../../../tests/test-support/user-media-owned-case.ts)
-- [supabase: supabase/tests/user_media_image_review_claim.sql](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_image_review_claim.sql)
-- [supabase: supabase/tests/user_media_image_review_provider.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_image_review_provider.test.mjs)
-- [supabase: supabase/tests/user_media_image_review_retry.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_image_review_retry.test.mjs)
 - [supabase: supabase/tests/user_media_storage_receipts.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_storage_receipts.test.mjs)
+- [supabase: supabase/tests/manual_media_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/manual_media_review.sql)
 - [supabase: supabase/tests/user_media_upload_boundaries.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_upload_boundaries.test.mjs)
 - [supabase: supabase/tests/user_media_upload_policy.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_upload_policy.test.mjs)
 
@@ -104,15 +102,9 @@
 | 文件 | 阅读重点 |
 | --- | --- |
 | [supabase/functions/user-media-cleanup/index.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-cleanup/index.ts) | 已审保留：后台请求鉴权；分批到期媒体清理；清理运行终态 |
-| [supabase/functions/user-media-image-review/batch-outcome.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-image-review/batch-outcome.ts) | 已审保留：图片整批审核结果归并 |
-| [supabase/functions/user-media-image-review/index.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-image-review/index.ts) | 已审保留：审核请求准入；逐图处理调度；整批运行归档 |
-| [supabase/functions/user-media-image-review/provider.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-image-review/provider.ts) | 已审保留：供应商请求签名；图片传输；外部审核凭证解析 |
-| [supabase/functions/user-media-image-review/repository.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-image-review/repository.ts) | 已审保留：待审与已完成资产读取；单图审核持久化 |
-| [supabase/functions/user-media-image-review/types.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-image-review/types.ts) | 已审保留：定义 ReviewProvider、ReviewDecision 等4项同模块类型合同 |
 | [supabase/functions/user-media-mutate/delete-handler.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-mutate/delete-handler.ts) | 已审保留：媒体删除请求准入；存储删除与补偿；数据库登记及运行归档 |
 | [supabase/functions/user-media-mutate/index.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-mutate/index.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [supabase/functions/user-media-mutate/shared.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-mutate/shared.ts) | 待重新审查：摘要或审查内容已失效。 |
 | [supabase/functions/user-media-mutate/upload-handler.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-mutate/upload-handler.ts) | 已审拆分：上传输入准入；媒体登记事务协调；运行结果与失败补偿调度 |
 | [supabase/functions/user-media-mutate/upload-policy.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-mutate/upload-policy.ts) | 已审保留：上传文件类型/大小规则；媒体路径生成 |
-| [supabase/functions/user-media-mutate/upload-review.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-mutate/upload-review.ts) | 已审拆分：上传图片审核派发与记录核对 |
 | [supabase/functions/user-media-mutate/upload-storage.ts](../../../../PT5-dropshipping-supabase/supabase/functions/user-media-mutate/upload-storage.ts) | 已审拆分：媒体对象上传及独立读回；本次对象失败补偿 |

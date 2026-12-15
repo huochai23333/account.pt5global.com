@@ -3560,8 +3560,8 @@
       "repo": "supabase",
       "file": "supabase/config.toml",
       "module": "tooling",
-      "status": "refactored",
-      "sha256": "293b241e238c1fe3e465593a07df320da3f12affad4eca46c17b67c04e83e4cd",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "本机服务端口与初始化",
         "Auth/Storage配置",
@@ -4134,117 +4134,6 @@
     },
     {
       "repo": "supabase",
-      "file": "supabase/functions/user-media-image-review/batch-outcome.ts",
-      "module": "profile",
-      "status": "retained",
-      "sha256": "bbd1a1792c6a7774a94eb25718324f07cbfb049d3b66fea569635ddf5e9b4eb5",
-      "responsibilities": [
-        "图片整批审核结果归并"
-      ],
-      "reason": "纯集合推导，不读库或调用供应商；重试既有完成项保留成功凭证。",
-      "dataFlow": "requested/completed/reviewable/reviewed/failed ids → 去重计数与 partial outcome",
-      "permissionBoundary": "只解释已核验的输入集合，不授予对象权限。",
-      "verification": [
-        "npm run check:edge（Web仓库）",
-        "Node --test supabase/tests/user_media_*.test.mjs",
-        "tests/learning/profile-media.spec.ts 本地 disabled 供应商的真实 Edge/Storage/审核链；其它缺口见 unresolved"
-      ],
-      "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "supabase",
-      "file": "supabase/functions/user-media-image-review/index.ts",
-      "module": "profile",
-      "status": "retained",
-      "sha256": "53034bffca7a33998df11a6b2126ea3fe3c55b262b10da6269272c73cdd36206",
-      "responsibilities": [
-        "审核请求准入",
-        "逐图处理调度",
-        "整批运行归档"
-      ],
-      "reason": "供应商、数据仓储、整批结果已经独立；入口保留作业控制流和运行状态。",
-      "dataFlow": "secret + requested ids → repository → provider → complete/fail → batch outcome/finish",
-      "permissionBoundary": "共享密钥只用于后台触发，使用服务端资产集合；不能把供应商 HTTP 成功当审核完成。",
-      "verification": [
-        "npm run check:edge（Web仓库）",
-        "Node --test supabase/tests/user_media_*.test.mjs",
-        "tests/learning/profile-media.spec.ts 本地 disabled 供应商的真实 Edge/Storage/审核链；其它缺口见 unresolved"
-      ],
-      "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "supabase",
-      "file": "supabase/functions/user-media-image-review/provider.ts",
-      "module": "profile",
-      "status": "retained",
-      "sha256": "d7f6765fedb7fe31b178317f2aa42e977698d59703d81595ba525a632563d071",
-      "responsibilities": [
-        "供应商请求签名",
-        "图片传输",
-        "外部审核凭证解析"
-      ],
-      "reason": "签名与响应规范化服务同一供应商协议，未混入数据库状态或页面；默认 disabled 转人工。",
-      "dataFlow": "provider config → signed Tencent request → RequestId + explicit suggestion → ReviewResult",
-      "permissionBoundary": "外部令牌只读环境；缺少 RequestId/明确结论拒绝成功。",
-      "verification": [
-        "npm run check:edge（Web仓库）",
-        "Node --test supabase/tests/user_media_*.test.mjs",
-        "tests/learning/profile-media.spec.ts 本地 disabled 供应商的真实 Edge/Storage/审核链；其它缺口见 unresolved"
-      ],
-      "unresolved": [
-        "真实腾讯供应商未调用；本地 disabled 不替代真实供应商验收。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "supabase",
-      "file": "supabase/functions/user-media-image-review/repository.ts",
-      "module": "profile",
-      "status": "retained",
-      "sha256": "510aa77e08d421aa25f77211edc8eb963a9a5c6cbc7babf7024a3967f85c16d4",
-      "responsibilities": [
-        "待审与已完成资产读取",
-        "单图审核持久化"
-      ],
-      "reason": "数据库仓储与供应商/作业循环分离；所有写入检查单图状态和实际影响。",
-      "dataFlow": "queued ids → eligible assets → claim processing → complete/fail rows",
-      "permissionBoundary": "服务端按审核资产编号与租约处理；重复已完成项不再次当作待审。",
-      "verification": [
-        "npm run check:edge（Web仓库）",
-        "Node --test supabase/tests/user_media_*.test.mjs",
-        "tests/learning/profile-media.spec.ts 本地 disabled 供应商的真实 Edge/Storage/审核链；其它缺口见 unresolved"
-      ],
-      "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "supabase",
-      "file": "supabase/functions/user-media-image-review/types.ts",
-      "module": "profile",
-      "status": "retained",
-      "sha256": "56c7cf61c8b80f8f0fb803c3a1aee057bb683c4bda57042e04d897e169022e16",
-      "responsibilities": [
-        "定义 ReviewProvider、ReviewDecision 等4项同模块类型合同"
-      ],
-      "reason": "已阅读类型声明；运行时读取、写入和展示均不在此文件，保持领域类型集中可查，不改字段合同。",
-      "dataFlow": "所属模块的服务/组件通过 type import 使用 ReviewProvider；编译后不执行运行逻辑",
-      "permissionBoundary": "类型本身不授予权限；实际服务与数据库继续校验身份和字段范围。",
-      "verification": [
-        "npm run check:edge"
-      ],
-      "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_type_contract_structure",
-      "reviewedAt": "2026-11-03"
-    },
-    {
-      "repo": "supabase",
       "file": "supabase/functions/user-media-mutate/delete-handler.ts",
       "module": "profile",
       "status": "retained",
@@ -4315,8 +4204,8 @@
       "repo": "supabase",
       "file": "supabase/functions/user-media-mutate/upload-handler.ts",
       "module": "profile",
-      "status": "refactored",
-      "sha256": "a4695fbfebcf1d9ec8d7cedb05dec8680eaa2394283903471e7fb1e7f3036d16",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "上传输入准入",
         "媒体登记事务协调",
@@ -4347,27 +4236,6 @@
       "reason": "纯输入与路径策略不访问数据库或权限，便于初学者单独理解与测试。",
       "dataFlow": "FormData → nonempty Files → image/video limits → user-scoped unique path",
       "permissionBoundary": "路径绑定上层验证过的 userId；本模块不能自行信任请求用户编号。",
-      "verification": [
-        "npm run check:edge（Web仓库）",
-        "Node --test supabase/tests/user_media_*.test.mjs",
-        "tests/learning/profile-media.spec.ts 本地 disabled 供应商的真实 Edge/Storage/审核链；其它缺口见 unresolved"
-      ],
-      "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "supabase",
-      "file": "supabase/functions/user-media-mutate/upload-review.ts",
-      "module": "profile",
-      "status": "refactored",
-      "sha256": "c90d0bbeed7ca6e6d46c77edccd1bcfbfea29eac099682206e115cb73cc5d110",
-      "responsibilities": [
-        "上传图片审核派发与记录核对"
-      ],
-      "reason": "审核派发独立于文件传输和媒体登记；返回实际数量由协调器判定部分完成。",
-      "dataFlow": "inserted image ids → request review → operation id + exact review rows count",
-      "permissionBoundary": "服务端已登记资产集合；视频不进图片审核；缺操作编号不能判成功。",
       "verification": [
         "npm run check:edge（Web仓库）",
         "Node --test supabase/tests/user_media_*.test.mjs",
@@ -11752,77 +11620,6 @@
     },
     {
       "repo": "supabase",
-      "file": "supabase/tests/user_media_image_review_claim.sql",
-      "module": "verification",
-      "status": "refactored",
-      "sha256": "839d2e0ba64d6e735ad2c82db54c44864181674b624ece2b74168dfd8fd37837",
-      "responsibilities": [
-        "随机单图登记及过期夹具准备",
-        "首次、拒绝重复和超时恢复的回执/数据库行核对",
-        "后台实际执行及浏览器角色拒绝边界"
-      ],
-      "reason": "同一SQL测试的三项相关职责清晰，保留原业务调用/状态语义；补准入和权威凭证，不为行数制造小模块。",
-      "dataFlow": "随机媒体登记 → 实际service_role认领 → 非空回执及真实审核行 → processing重领拒绝 → 准备11分钟过期并读回 → 实际恢复为2 → 浏览器两角色目标函数拒绝 → 整事务回滚。",
-      "permissionBoundary": "只在物理核验过的无网络/无端口/tmpfs结构副本、off0/0执行；SQL身份不是Auth登录，旅游不启用，disabled不是实际AI；未读未执行原受限Web认证入口。",
-      "verification": [
-        "原两正常与五错误条件共七次旧源码实际执行，五错误均误过",
-        "当前九次原生矩阵：两正常、五拒绝、恢复后两正常；154表/455函数逐次恢复",
-        "审核SQL维护三步骤逐字执行，含两份原SQL及逐套完整快照",
-        "npm run check:learning；完整门槛仍拒绝待审/受限",
-        "完整证据 output/learning-review-sql-source-review-20261110/final-verification.json"
-      ],
-      "unresolved": [
-        "真实页面/Auth/Storage/供应商、双Worker竞争与进程宕机恢复另验；原受限Web完整套件not_run。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "supabase",
-      "file": "supabase/tests/user_media_image_review_provider.test.mjs",
-      "module": "verification",
-      "status": "retained",
-      "sha256": "e7c41234cb9dc94bbf4da73232bcfaeb8d00aa19927dcb4af828a29dae6b0348",
-      "responsibilities": [
-        "合成供应商回执解析断言"
-      ],
-      "reason": "完整阅读68行及真实解析器/调用边界，主题单一；英文注释改为中文边界解释，可执行语法不变，保留。",
-      "dataFlow": "合成传输/错误/RequestId/结论/分数→真实纯解析函数→外部编号及结果断言。",
-      "permissionBoundary": "不调用腾讯、不读取环境凭证；合成编号不证明真实审核或数据库提交。",
-      "verification": [
-        "既有69项原生单元通过记录 2026-11-06T13-21-54-070Z",
-        "media-tests-comment-integrity.json 可执行语法一致"
-      ],
-      "unresolved": [
-        "未穷举Review/Block与分数异常；不计真实供应商验收。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "full_test_and_call_chain_read_comment_only_syntax_preservation"
-    },
-    {
-      "repo": "supabase",
-      "file": "supabase/tests/user_media_image_review_retry.test.mjs",
-      "module": "verification",
-      "status": "retained",
-      "sha256": "ee6c8c62c2db8a33aa4cfad2f9d578e2df2d2ce99d20a81fc9041d6086ac97e7",
-      "responsibilities": [
-        "重试批次计数与结果断言"
-      ],
-      "reason": "完整阅读47行及batch-outcome和处理器，补充纯计算边界中文注释后48行；原三测试步骤不变，保留。",
-      "dataFlow": "编号集合→此前完成/本轮成功/失败/不可处理→partial_failed或succeeded计数。",
-      "permissionBoundary": "仅内存集合计算，不持有Auth或数据库；不证明图片终态已写入。",
-      "verification": [
-        "既有69项原生单元通过记录 2026-11-06T13-21-54-070Z",
-        "media-tests-comment-integrity.json 可执行语法一致"
-      ],
-      "unresolved": [
-        "空批次、重复或交叠输入未单独穷举；真实处理器应另验。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "full_test_and_call_chain_read_comment_only_syntax_preservation"
-    },
-    {
-      "repo": "supabase",
       "file": "supabase/tests/user_media_storage_receipts.test.mjs",
       "module": "verification",
       "status": "refactored",
@@ -11855,8 +11652,8 @@
       "repo": "supabase",
       "file": "supabase/tests/user_media_upload_boundaries.test.mjs",
       "module": "verification",
-      "status": "retained",
-      "sha256": "c6c7676df054db72e4ff45106c7d7b8cf27be89774f869719504dc72ac940232",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "存储与审核边界故障回归"
       ],
@@ -12863,8 +12660,8 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/home/page.tsx",
       "module": "home",
-      "status": "retained",
-      "sha256": "1af6f512f16f7b35d2270fca830fff4479703f63fdc47a777cb24adcb4b11b58",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "首页服务端组装"
       ],
@@ -12930,8 +12727,8 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/mail/page.tsx",
       "module": "mail",
-      "status": "retained",
-      "sha256": "5e22e1d27eec7c5cc4b3dfd0b0fd38660df38b307d12c63b392802e456efffef",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "角色路由与首屏组装"
       ],
@@ -14108,8 +13905,8 @@
       "repo": "web",
       "file": "app/api/mail/tasks/process/route.ts",
       "module": "mail",
-      "status": "retained",
-      "sha256": "7db7ee09487dff1cc7d01d98311253146b02d8fd8dcade85802a37686ea0e9b6",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "认证后台触发请求",
         "调度邮件后台任务"
@@ -15899,8 +15696,8 @@
       "repo": "web",
       "file": "components/dashboard/admin-reviews/media-review-list.tsx",
       "module": "reviews",
-      "status": "refactored",
-      "sha256": "e6d5471fd020c1a6c721fd9d63104beb85d844011e1cca0ac8c8342a4d55bf5a",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "展示媒体待审记录及空态",
         "映射后台识别状态并转发审核与预览"
@@ -18917,8 +18714,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-home/dashboard-home-role-tasks.tsx",
       "module": "home",
-      "status": "retained",
-      "sha256": "6fe5abb07d8f4efc1dccbcde717be440269aa05cf2ee06f7fcbe96c4a5462d0b",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "岗位快捷入口选择与显示"
       ],
@@ -21347,8 +21144,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-admin-panel.tsx",
       "module": "mail",
-      "status": "retained",
-      "sha256": "b82e265bd1f0e34ce34616c0d9573cd3e455e78c31925eee95159906230db6f2",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "邮箱与指标展示",
         "分析报告表单",
@@ -21685,8 +21482,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-workspace-client.tsx",
       "module": "mail",
-      "status": "retained",
-      "sha256": "28423954f55d2d42726b5f88dc29e57c53f02173f5a5701d8134e557a5ac1e50",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "组合工作台标签与面板",
         "调度视图和局部交互"
@@ -23013,8 +22810,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/use-wholesale-actions.ts",
       "module": "wholesale-orders",
-      "status": "refactored",
-      "sha256": "da547391aa4cf1c9ef2b89282b82fb08d9b61bc9b44d7da8389a664098976737",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "组装批发操作",
         "提供订单和客户别名的双语提示"
@@ -23057,8 +22854,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/use-wholesale-incentive-view-model.ts",
       "module": "wholesale-commission",
-      "status": "retained",
-      "sha256": "ed6a769badeaa801a148102da4b3f0ba209824b15b4295dad16ddf5491f40104",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "维护提成筛选",
         "计算提成列表的展示选项和汇总",
@@ -23415,8 +23212,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-action-utils.ts",
       "module": "wholesale-orders",
-      "status": "retained",
-      "sha256": "95e07e9cfb216bdc3ccea05973c213606de187ab1b67882a1da4ff815ca81042",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "构造创建和修改订单的请求载荷",
         "规范化共享表单字段",
@@ -23440,8 +23237,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-business-actions.ts",
       "module": "wholesale-orders",
-      "status": "refactored",
-      "sha256": "6bb5ddee94544719088df6910fda18618a71cae7808d601f97de6bdcea728456",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "调度推荐关系录入",
         "调度批发提成结算与界面结果"
@@ -23507,8 +23304,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-commission-page.tsx",
       "module": "wholesale-commission",
-      "status": "retained",
-      "sha256": "69a60359c6016c4d8264e41987399d35d3a5010f5949d0864f207b031789a1a1",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "组装服务端许可的两个标签",
         "隔离展示每个标签的读取失败"
@@ -23530,8 +23327,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-commission-records.tsx",
       "module": "wholesale-commission",
-      "status": "refactored",
-      "sha256": "4158639d9d3f517d927ca91539f1e2ae79f0a77df88445e112152055c4bfa1d8",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "展示桌面表格和手机卡片",
         "根据行状态渲染结算按钮"
@@ -23551,8 +23348,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-commission-section.tsx",
       "module": "wholesale-commission",
-      "status": "retained",
-      "sha256": "ceb4edff23d42f1bc7e40aea92e4867b3076b61c9f6de6982c9cfea2e0463ce0",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "组装规则说明及提成摘要",
         "连接筛选控件和独立视图模型",
@@ -24166,8 +23963,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-edit-dialog.tsx",
       "module": "wholesale-orders",
-      "status": "refactored",
-      "sha256": "d594c5a4b2c0b99d042b9179ea2a9dec222b4af88ebf3e774743adac14e8ead4",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "编辑弹窗组装",
         "编辑字段与提交调度"
@@ -24254,8 +24051,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-form-dialog.tsx",
       "module": "wholesale-orders",
-      "status": "refactored",
-      "sha256": "39218f223a5b611e9bb994785fb7e69dc3e1ae3723656849269c5956d524d12c",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "创建弹窗组装",
         "连接草稿和预览"
@@ -25781,8 +25578,8 @@
       "repo": "web",
       "file": "config/operation-contracts.json",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "8a07db562af8a2ecc0d5eec65e9d7a42ceec493579032c477b8e21e171b253d5",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "声明写操作触发入口和最终凭证",
         "声明重试、失败提示及源码归属"
@@ -26248,8 +26045,8 @@
       "repo": "web",
       "file": "lib/admin-reviews.ts",
       "module": "reviews",
-      "status": "refactored",
-      "sha256": "e8fe2bd8b8e0808b3b8a13028ad72c89e26fea5a309f758dbdfd042d24598f3a",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "验证审核读取会话",
         "分批读取三类待审列表",
@@ -29063,8 +28860,8 @@
       "repo": "web",
       "file": "lib/mail/mail-google-api.ts",
       "module": "mail",
-      "status": "refactored",
-      "sha256": "6b2d297d625543fa325ebbad1fe336445e96cd364f54b520905001de4e2288e1",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "发送共用 Gmail 请求并解释 HTTP 失败"
       ],
@@ -29105,8 +28902,8 @@
       "repo": "web",
       "file": "lib/mail/mail-google-credentials.ts",
       "module": "mail",
-      "status": "refactored",
-      "sha256": "404d3b1fee654333cd45bdb0c7e2f3c3fecdf9438e683e11e891f725583c42ba",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "读取、刷新并核对共享邮箱凭据",
         "续订 Gmail Watch"
@@ -29236,8 +29033,8 @@
       "repo": "web",
       "file": "lib/mail/mail-inbound-message.ts",
       "module": "mail",
-      "status": "retained",
-      "sha256": "c3a326f5d5d4f2f99cc2d16f09e39779f330840574460edefaf3691d32837ac8",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "接收判定与分配",
         "附件暂存及扫描",
@@ -29301,8 +29098,8 @@
       "repo": "web",
       "file": "lib/mail/mail-inbound-worker.ts",
       "module": "mail",
-      "status": "refactored",
-      "sha256": "fa3e3ee83526e7f0137fae1cf9810355feb181713e82d9432904c62277d9a20a",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "领取及重试入站事件",
         "供应商同步位置",
@@ -29369,8 +29166,8 @@
       "repo": "web",
       "file": "lib/mail/mail-maintenance.ts",
       "module": "mail",
-      "status": "refactored",
-      "sha256": "2fb150fec0d2ca24034d93197a83e8c9a31bc8f2d13054237833f7fe6a0fc5aa",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "恢复超期后台锁",
         "续订 Gmail 通知并保存结果",
@@ -29930,8 +29727,8 @@
       "repo": "web",
       "file": "lib/mail/mail-worker.ts",
       "module": "mail",
-      "status": "retained",
-      "sha256": "a927966f18ed8548792a4238956b284326541396b3956f4c74cbff92090c1dc1",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "邮件后台阶段编排"
       ],
@@ -31233,8 +31030,8 @@
       "repo": "web",
       "file": "lib/wholesale-commission-settlement.ts",
       "module": "wholesale-commission",
-      "status": "refactored",
-      "sha256": "6d2f074178715703eeb2a627c1aecea3fc02cb6b1654536fd41c33675a32f4ff",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "条件更新待结算提成",
         "独立核对最终记录及本次时间"
@@ -32034,8 +31831,8 @@
       "repo": "web",
       "file": "messages/en.json",
       "module": "localization",
-      "status": "refactored",
-      "sha256": "a349b1122fb79fb7d5dd426498d9f5f6d7e6fe990bdf8ceb3ff1d0588ea4767c",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "提供当前语言的业务命名空间与页面文案"
       ],
@@ -32056,8 +31853,8 @@
       "repo": "web",
       "file": "messages/zh.json",
       "module": "localization",
-      "status": "refactored",
-      "sha256": "692e40d9671a79db1575bb64b3173ed56d5d98f811825e7cc6970e058fec9828",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "提供当前语言的业务命名空间与页面文案"
       ],
@@ -33036,8 +32833,8 @@
       "repo": "web",
       "file": "scripts/learning/doctor-checks.test.mjs",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "ff6f242b9492b0415d0092b54eb3a552adde74b2c3ef79a69f28498317e94fcb",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "验证只读诊断的配置与地址分类",
         "验证维护命令的预览、重载和回滚"
@@ -34591,8 +34388,8 @@
       "repo": "web",
       "file": "scripts/mail-inbound-recovery.test.cjs",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "908c27f792fb25a6747cf07075dcd99eee07ce58b3a8efc5c5475c2c15c0fa31",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "构造隔离 Gmail、归档和数据库边界",
         "验证真实分页、回补调度及 Watch 续订结果"
@@ -41190,8 +40987,8 @@
       "repo": "web",
       "file": "tests/e2e/wholesale-commission-merge.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "276d593e46b8a6cd0cfd242be476c095ff53bc357465d901429a8c67c9019a2a",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "十个页面场景与岗位范围",
         "独立金额及结算终态断言",
@@ -42762,8 +42559,8 @@
       "repo": "web",
       "file": "tests/learning/profile-media.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "c9cd366cee2478ad8e8b2592efb9a7e2d9ae8596d856db3e40393eeb73368f4f",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "媒体页面完整流程调度",
         "独立业务终态与诊断",
@@ -42860,8 +42657,8 @@
       "repo": "web",
       "file": "tests/learning/wholesale-commission-settlement.spec.ts",
       "module": "verification",
-      "status": "retained",
-      "sha256": "3fc55a4eb8c11bd2c8e70ea554dbbc9e4490972e0eefe03822cad8a25cb34aae",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "从真实页面触发提成结算并注入网络故障",
         "独立核对记录版本和清理夹具",
@@ -43529,8 +43326,8 @@
       "repo": "web",
       "file": "tests/test-support/commission-merge-order.ts",
       "module": "verification",
-      "status": "retained",
-      "sha256": "ca142a457ff2471633ca5ee52564b5dfadafb4bb1b93216d613a3bcad5b2e2ad",
+      "status": "pending",
+      "sha256": null,
       "responsibilities": [
         "自有订单及结汇事务准备",
         "完整数据图及真实提成终态凭证",
@@ -44973,6 +44770,186 @@
       ],
       "reviewer": "Codex",
       "reviewMethod": "source_read_and_actual_docker_http_storage_sql_retry_verification"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/wholesale/commission-action-dialog.tsx",
+      "module": "wholesale-commission",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "lib/wholesale-commission-state.ts",
+      "module": "wholesale-commission",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "app/api/mail/health/route.ts",
+      "module": "mail",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/mail/mail-health-panel.tsx",
+      "module": "mail",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "lib/mail/mail-health.ts",
+      "module": "mail",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "lib/mail/mail-recovery.ts",
+      "module": "mail",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/wholesale-commission-state.test.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/tests/wholesale_and_mail_guards.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261215065113_manual_media_only.sql",
+      "module": "database-history",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261215065116_wholesale_commission_guard.sql",
+      "module": "database-history",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261215065119_mail_inbound_recovery.sql",
+      "module": "database-history",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/tests/manual_media_review.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     }
   ]
 }

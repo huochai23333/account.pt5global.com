@@ -107,29 +107,12 @@
   {
     "operationId": "user-media-upload",
     "trigger": "用户上传个人媒体",
-    "completionEvidence": "Storage 对象、媒体记录和返回 ID 数量一致；图片审核状态单独返回",
+    "completionEvidence": "Storage 对象、媒体记录和返回 ID 数量一致，图片和视频均已进入人工待审队列",
     "timeoutSeconds": 300,
     "retryDelaysSeconds": [],
     "idempotency": "浏览器生成的上传请求编号",
     "failureMessage": "文件没有全部上传成功，请刷新后核对。",
     "ownerRole": "authenticated",
-    "sources": [
-      "lib/user-media-mutations.ts"
-    ]
-  },
-  {
-    "operationId": "user-media-image-review",
-    "trigger": "图片上传或定时补偿",
-    "completionEvidence": "每张图片都有单独审核结果；任一失败则整体为部分失败",
-    "timeoutSeconds": 600,
-    "retryDelaysSeconds": [
-      60,
-      300,
-      900
-    ],
-    "idempotency": "媒体记录 ID",
-    "failureMessage": "部分图片还没有完成审核。",
-    "ownerRole": "administrator",
     "sources": [
       "lib/user-media-mutations.ts"
     ]

@@ -756,9 +756,7 @@
 | [supabase/tests/signup_business_wizard.sql](../../../../PT5-dropshipping-supabase/supabase/tests/signup_business_wizard.sql) | 已审保留：核对匿名邀请码的业务约束；验证注册触发器产生或回滚客户和推荐；验证管理员开通和重复提交 |
 | [supabase/tests/template_document_drafts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/template_document_drafts.sql) | 已审保留：独立草稿的版本和转正；所有者及当前目录授权；原编号重送和事务回滚 |
 | [supabase/tests/template_document_folder_boundaries.sql](../../../../PT5-dropshipping-supabase/supabase/tests/template_document_folder_boundaries.sql) | 已审保留：目录生命周期与非空保护断言；业务撤回和旧凭证实时授权断言 |
-| [supabase/tests/user_media_image_review_claim.sql](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_image_review_claim.sql) | 已审拆分：随机单图登记及过期夹具准备；首次、拒绝重复和超时恢复的回执/数据库行核对；后台实际执行及浏览器角色拒绝边界 |
-| [supabase/tests/user_media_image_review_provider.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_image_review_provider.test.mjs) | 已审保留：合成供应商回执解析断言 |
-| [supabase/tests/user_media_image_review_retry.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_image_review_retry.test.mjs) | 已审保留：重试批次计数与结果断言 |
+| [supabase/tests/manual_media_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/manual_media_review.sql) | 待审 | 图片与视频进入人工审核队列，由管理员决定是否通过。 |
 | [supabase/tests/user_media_storage_receipts.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_storage_receipts.test.mjs) | 已审拆分：目录身份与分页；删除前后错误传播；真实清理引擎回归 |
 | [supabase/tests/user_media_upload_boundaries.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_upload_boundaries.test.mjs) | 已审保留：存储与审核边界故障回归 |
 | [supabase/tests/user_media_upload_policy.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/user_media_upload_policy.test.mjs) | 已审保留：上传输入与对象路径规则断言 |

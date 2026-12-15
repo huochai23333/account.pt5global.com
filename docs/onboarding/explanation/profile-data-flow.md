@@ -26,11 +26,11 @@
 
 1. `shared.ts` 核对当前账号与可执行岗位，`upload-policy.ts` 校验类型、大小和路径。
 2. `upload-handler.ts` 创建防重复运行。重放已有意图时返回原凭证；新意图调用 `upload-storage.ts` 上传并用成功目录读取确认精确对象，然后登记 `user_media_assets`。
-3. `upload-review.ts` 为图片请求审核并核对触发器建立的审核记录。视频不发图片审核。数量不一致须返回部分完成；已有待审记录但派发暂时失败沿用现有恢复机制。
+3. 上传凭证核对资产数量及 pending 状态，图片和视频均直接进入人工审核队列。
 4. 出错时按本次已记录的对象和资产编号补偿。删除请求成功后还需确认对象消失，不能直接认定清理完成。
-5. `user-media-image-review` 读取待审对象、调用明确配置的供应商、持久化单图结论及整批运行凭证。`disabled` 表示本地转人工，不是 AI 自动批准。管理员从审核页确认通过后，资产才成为 `pass`。
+5. 管理员在审核中心预览并选择通过或拒绝。核对审核人及决定后，只有 pass 状态的资产可以公开展示。
 
-完成验证要同时看到资产编号、文件字节/哈希、审核运行终态、批准人及刷新结果。删除还要看到资料为零、`storage.objects` 为零和成功 LIST 中精确对象不存在。后台运行保留审计凭证，不能用删掉凭证的方式清理测试。
+完成验证要同时看到资产编号、文件字节/哈希、人工审核决定、批准人及刷新结果。删除还要看到资料为零、`storage.objects` 为零和成功 LIST 中精确对象不存在。后台运行保留审计凭证，不能用删掉凭证的方式清理测试。
 
 同名文件与目录可能同时出现在 LIST 中，目录的 id=null 不能遮住后续文件。[对象凭证原理及调用方](../../../../PT5-dropshipping-supabase/docs/onboarding/storage-object-receipts.md)说明本次修复与核对。profile-media 的专属子对象在准备前记录路径，失败也准确回收；其清理另用独立 SQL/目录断言。控制台仅按已知受控断线与签名 503 分类，其余错误/警告会使验收失败，消息正文不写入报告。
 
@@ -56,7 +56,7 @@
 
 [原媒体回执测试维护](user-media-receipt-tests.md)说明原凭据入口、UUID文件意图、对象SHA/内容版本、完整媒体/评估行、local会话撤销和分阶段回收。真实SDK/SQL与Chrome协议独立记录，原两个产品页面仍未执行。
 
-先按[本地启动](../how-to/local-development.md)和[验证前提](../how-to/verification.md)准备。使用项目声明的 npm，复用已有 Web 服务；媒体用例还需本地 Edge 运行且 `USER_MEDIA_IMAGE_REVIEW_PROVIDER=disabled`。
+先按[本地启动](../how-to/local-development.md)和[验证前提](../how-to/verification.md)准备。使用项目声明的 npm，复用已有 Web 服务；媒体用例还需本地 Edge 运行并已应用人工审核迁移。
 
 ```powershell
 npm run test:learning:browser -- profile-maintenance.spec.ts profile-invite-read.spec.ts profile-media.spec.ts --output=output/本次专属目录
@@ -65,4 +65,4 @@ npm run test:media-preview-cache
 npm run check:edge
 ```
 
-新套件只使用自己的账号和夹具，包含中英文、1440/390px、真实表单操作、独立数据库/Storage 读回、刷新和限定清理。它不加载受限的历史测试辅助入口，不代表原套件或真实图片供应商验收通过。失败原始日志与本地证据目录由[验证报告](../implementation-report.md)说明。
+新套件只使用自己的账号和夹具，包含中英文、1440/390px、真实表单操作、独立数据库/Storage 读回、刷新和限定清理。它不加载受限的历史测试辅助入口，不代表原套件验收通过。失败原始日志与本地证据目录由[验证报告](../implementation-report.md)说明。

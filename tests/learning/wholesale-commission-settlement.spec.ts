@@ -7,7 +7,6 @@ import { expect, test } from "./fixtures";
 
 for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
   const text = (locale === "zh" ? zh : en).UiText;
-  const records = text.components_dashboard_wholesale_wholesale_commission_records;
   const filters = text.components_dashboard_wholesale_wholesale_commission_section;
   const feedback = (locale === "zh" ? zh : en).WholesaleBusiness.commissionBoards;
   test(`批发提成重复提交与结算回执 ${locale}/${width}`, async ({ page, learningUser }, testInfo) => {
@@ -20,28 +19,28 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       select id, order_id, status, settled_at, settled_by_user_id, commission_amount_rmb, xmin::text as version
       from public.wholesale_commissions where id='${id}'
     ) r), 'null'::json);`));
-    const target = new RegExp(`/wholesale_commissions\\?.*id=eq\\.${id}`);
+    const target = new RegExp("/(rpc/settle_wholesale_commission$|wholesale_commissions[?].*order_id=eq[.]"+orderId+")");
     const errors: string[] = [];
     let writes = 0;
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("request", (request) => {
-      if (target.test(request.url()) && request.method() === "PATCH") writes += 1;
+      if (target.test(request.url()) && request.method() === "POST") writes += 1;
     });
     try {
-      // 夹具模拟数据库已经计算的提成。实际结算只能从浏览器点击。
       executeLearningSql(`begin;
         insert into public.wholesale_customers(id,unique_name,created_by_user_id,salesman_commission_cohort)
           values ('${customerId}','${name}','${owner}','new');
-        insert into public.wholesale_orders(id,order_number,customer_id,created_by_user_id,order_month,ordered_at,customer_payment_amount,customer_payment_currency)
-          values ('${orderId}','${name}','${customerId}','${owner}',date_trunc('month',now())::date,now(),100,'CNY');
-        insert into public.wholesale_commissions(id,order_id,customer_id,beneficiary_user_id,status,commission_amount_rmb,parameter_version_id)
-          select '${id}',id,'${customerId}','${owner}','pending',10,salesman_commission_parameter_version_id
-          from public.wholesale_orders where id='${orderId}'
-          on conflict (order_id) do update set id=excluded.id,beneficiary_user_id=excluded.beneficiary_user_id,
-            customer_id=excluded.customer_id,status=excluded.status,commission_amount_rmb=excluded.commission_amount_rmb;
+        set local request.jwt.claim.sub='${owner}';
+        insert into public.wholesale_orders(id,order_number,customer_id,created_by_user_id,sales_user_id,order_month,ordered_at,customer_payment_amount,customer_payment_currency,product_purchase_amount)
+          select '${orderId}','${name}','${customerId}','${owner}',user_id,date_trunc('month',now())::date,now(),10000,'CNY',9000
+          from public.user_profiles where public.has_salesman_business_access(user_id,'wholesale') limit 1;
+        insert into public.wholesale_order_settlements(order_id,settlement_amount,settlement_exchange_rate,settled_on)
+          values('${orderId}',10000,1,current_date);
+        update public.wholesale_commissions set id='${id}' where order_id='${orderId}';
         commit;`);
       const before = read();
-      expect(before).toMatchObject({ id, order_id: orderId, status: "pending", settled_at: null, commission_amount_rmb: 10 });
+      expect(before).toMatchObject({ id, order_id: orderId, status: "pending", settled_at: null });
+      expect(before.commission_amount_rmb).toBeGreaterThan(0);
       await page.setViewportSize({ width, height: 900 });
       await loginLearningUser(page, learningUser);
       await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
@@ -50,14 +49,14 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const search = board.getByPlaceholder(filters.attribute005);
       await search.fill(name);
       const row = board.locator("tr:visible, article:visible").filter({ hasText: name });
-      const settle = row.getByRole("button", { name: records.text013.trim(), exact: true });
+      const settle = row.getByRole("button", { name: feedback.confirm, exact: true });
       await expect(settle).toBeEnabled();
       await page.route(target, async (route) => {
         if (route.request().method() === "GET" && locale === "zh") {
           await route.abort("connectionreset");
           return;
         }
-        if (route.request().method() === "PATCH" && writes === 1) {
+        if (route.request().method() === "POST" && writes === 1) {
           const response = await route.fetch({ maxRetries: 0 });
           expect(response.ok()).toBe(true);
           expect(read().status).toBe("settled");
@@ -66,33 +65,36 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
         }
         await route.continue();
       });
-      await settle.evaluate((button: HTMLButtonElement) => {
+      await settle.click();
+      const confirm=page.getByRole("dialog").getByRole("button",{name:feedback.confirm,exact:true});
+      await confirm.evaluate((button: HTMLButtonElement) => {
         button.click();
         button.click();
       });
       await expect.poll(() => read().status).toBe("settled");
       const committed = read();
       expect(committed.version).not.toBe(before.version);
-      expect(committed).toMatchObject({ id, order_id: orderId, commission_amount_rmb: 10, settled_at: expect.any(String) });
+      expect(committed).toMatchObject({ id, order_id: orderId, commission_amount_rmb: before.commission_amount_rmb, settled_by_user_id:owner,settled_at: expect.any(String) });
       expect(writes).toBe(1);
       if (locale === "zh") {
         await expect(page.getByText(feedback.settlementUnconfirmed, { exact: true })).toBeVisible({ timeout: 25_000 });
         await expect(settle).toBeEnabled();
         await page.unroute(target);
-        const retry = page.waitForResponse((response) => target.test(response.url()) && response.request().method() === "PATCH");
+        const retry = page.waitForResponse((response) => target.test(response.url()) && response.request().method() === "POST");
         await settle.click();
+        await confirm.click();
         await retry;
         expect(read(), "重试不能改写已结算时间或版本").toEqual(committed);
         await expect(page.getByText(feedback.settlementChanged, { exact: true })).toBeVisible();
         await expect(page.getByText(feedback.settlementSaved, { exact: true })).toHaveCount(0);
       } else {
         await expect(page.getByText(feedback.settlementSaved, { exact: true })).toBeVisible();
-        await expect(settle).toBeDisabled();
+        await expect(settle).toHaveCount(0);
       }
       await page.reload();
       await search.fill(name);
-      await expect(settle).toBeDisabled();
-      await expect(row.getByText(filters.text005.trim(), { exact: true })).toBeVisible();
+      await expect(settle).toHaveCount(0);
+      await expect(row.getByText(feedback.settled, { exact: true })).toBeVisible();
       expect(read()).toEqual(committed);
       expect(errors).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -120,7 +122,7 @@ test.describe("客户提成权限", () => {
     await loginLearningUser(page, learningUser);
     for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const messages = locale === "zh" ? zh : en;
-      const records = messages.UiText.components_dashboard_wholesale_wholesale_commission_records;
+      const records = messages.WholesaleBusiness.commissionBoards;
       await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
       await page.setViewportSize({ width, height: 900 });
       // 刻意在地址中要求内部标签，权限仍应以服务端允许范围为准。
@@ -128,7 +130,7 @@ test.describe("客户提成权限", () => {
       const expectReferralOnly = async () => {
         await expect(page.locator('[data-commission-board="referrals"]')).toBeVisible();
         await expect(page.locator('[data-commission-board="salesman"]')).toHaveCount(0);
-        await expect(page.getByRole("button", { name: records.text013.trim(), exact: true })).toHaveCount(0);
+        await expect(page.getByRole("button", { name: records.confirm, exact: true })).toHaveCount(0);
       };
       await expectReferralOnly();
       await page.reload();

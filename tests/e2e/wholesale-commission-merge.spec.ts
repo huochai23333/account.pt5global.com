@@ -183,7 +183,7 @@ for (const role of [
       const condition =
         role === "administrator" ? "true" : `beneficiary_user_id=${q(userId)}`;
       const amount = sql(
-        `select coalesce(sum(commission_amount_rmb),0) from public.wholesale_commissions where ${condition};`,
+        `select coalesce(sum(commission_amount_rmb),0) from public.wholesale_commissions c where c.status='pending' and exists(select from public.wholesale_orders o where o.id=c.order_id and o.status='settled' and o.sales_user_id=c.beneficiary_user_id and public.has_salesman_business_access(o.sales_user_id,'wholesale')) and ${condition};`,
       );
       const total = new Intl.NumberFormat("zh-CN", {
         style: "currency",
@@ -192,11 +192,11 @@ for (const role of [
       await expect(
         panel(page, "salesman")
           .locator('[data-slot="metric-card"]')
-          .filter({ hasText: "提成合计" }),
+          .filter({ hasText: "待结算提成" }),
       ).toContainText(total);
       if (role !== "administrator")
         await expect(
-          panel(page, "salesman").getByRole("button", { name: "标记结算" }),
+          panel(page, "salesman").getByRole("button", { name: "确认已发放" }),
         ).toHaveCount(0);
       await page
         .getByRole("button", { name: "客户推荐佣金", exact: true })
@@ -240,12 +240,11 @@ test("管理员从合并页结算提成，刷新及重复访问保持同一最�
   expect(before.status).toBe("pending");
   expect(Number(before.commission_amount_rmb)).toBeGreaterThan(0);
   // 受控负例只改变浏览器收到的回执：零行不能显示成功，也不能改变真实记录。
-  await page.route("**/rest/v1/wholesale_commissions?**", async (route) => {
-    const url = new URL(route.request().url());
+  await page.route("**/rest/v1/rpc/settle_wholesale_commission", async (route) => {
     // 只拦截本次拥有的提成，不能把另一订单的写入也变成零影响。
     if (
-      route.request().method() !== "PATCH" ||
-      url.searchParams.get("id") !== `eq.${before.id}`
+      route.request().method() !== "POST" ||
+      route.request().postDataJSON().p_id !== before.id
     )
       return route.continue();
     await route.fulfill({
@@ -254,19 +253,21 @@ test("管理员从合并页结算提成，刷新及重复访问保持同一最�
       body: "[]",
     });
   });
-  await row.getByRole("button", { name: "标记结算" }).click();
+  await row.getByRole("button", { name: "确认已发放" }).click();
+  await page.getByRole("dialog").getByRole("button", {name:"确认已发放"}).click();
   await expect(
-    page.getByText("操作没有成功，请检查内容和权限后再试。", { exact: true }),
+    page.getByText("暂时无法确认结算结果，请刷新页面核对后再试。", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByText("提成已标记为已结算。", { exact: true }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "标记结算", exact: true }).first(),
+    page.getByRole("button", { name: "确认已发放", exact: true }).first(),
   ).toBeEnabled();
   fixture.order.assertUnchanged();
-  await page.unroute("**/rest/v1/wholesale_commissions?**");
-  await row.getByRole("button", { name: "标记结算" }).click();
+  await page.unroute("**/rest/v1/rpc/settle_wholesale_commission");
+  await row.getByRole("button", { name: "确认已发放" }).click();
+  await page.getByRole("dialog").getByRole("button", {name:"确认已发放"}).click();
   await expect
     .poll(
       () =>
@@ -282,7 +283,7 @@ test("管理员从合并页结算提成，刷新及重复访问保持同一最�
   await page.reload();
   await panel(page, "salesman").getByRole("searchbox").fill(orderNumber);
   await expect(row).toContainText("已结算");
-  await expect(row.getByRole("button", { name: "标记结算" })).toBeDisabled();
+  await expect(row.getByRole("button", { name: "确认已发放" })).toHaveCount(0);
   expect(
     sql(
       `select count(*) from public.wholesale_commissions where order_id=${q(orderId)};`,
