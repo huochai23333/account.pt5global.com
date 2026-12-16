@@ -5,6 +5,9 @@ import zh from "../../messages/zh.json" with { type: "json" };
 import { executeLearningSql } from "../../scripts/learning/local-fixture-session.mjs";
 import { expect, test } from "./fixtures";
 
+// 故意使用西半球时区，确保纯日期不会回退一天，处理时间与服务端一致。
+test.use({ timezoneId: "America/Los_Angeles" });
+
 for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
   const text = (locale === "zh" ? zh : en).UiText;
   const copy = text.components_dashboard_wholesale_wholesale_settlement_release_allocation_dialog;
@@ -38,6 +41,11 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       commit;`);
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" && /hydrat|React error #418/i.test(message.text())) {
+        errors.push(message.text());
+      }
+    });
     try {
       await page.route("**/rpc/request_settlement_exchange_rate_repair", (route) => route.abort());
       await page.setViewportSize({ width, height: 900 });
@@ -115,9 +123,21 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
         expect.objectContaining({ order_id: secondOrderId, settlement_amount: 688 }),
         partial.settlements[0],
       ]);
-      await page.reload();
+      const expected = JSON.parse(executeLearningSql(`select json_build_object(
+        'date',to_char(r.received_on,'YYYY/MM/DD'),
+        'handled',to_char(max(a.created_at) at time zone 'Asia/Shanghai','YYYY/MM/DD HH24:MI'))
+        from public.wholesale_settlement_releases r
+        join public.wholesale_settlement_release_allocations a on a.release_id=r.id
+        where r.id='${releaseId}' and a.status='active' group by r.received_on;`));
+      const response = await page.reload();
       await search.fill(name);
       await expect(row).toContainText(table.status.allocated);
+      expect(errors).toEqual([]);
+      const html = await response!.text();
+      for (const value of [expected.date, expected.handled]) {
+        expect(html.includes(`>${value}</td>`), `服务端应显示 ${value}`).toBe(true);
+        await expect(row.getByRole("cell", { name: value, exact: true })).toBeVisible();
+      }
       await row.getByRole("button", { name: table.text014.trim() }).click();
       await input(firstOrderId).fill("0");
       const save = dialog.getByRole("button", { name: copy.saveAllocations });

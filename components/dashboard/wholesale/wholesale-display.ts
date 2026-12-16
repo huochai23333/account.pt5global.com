@@ -1,3 +1,4 @@
+import { ORDER_DATE_TIME_ZONE } from "@/lib/order-date-range";
 import type { WholesaleCustomer, WholesaleProfile } from "@/lib/wholesale";
 
 export const WHOLESALE_STATUS_LABELS = {
@@ -86,6 +87,8 @@ export function formatDate(value: string | null | undefined) {
   }
 
   return new Intl.DateTimeFormat("zh-CN", {
+    // 收款日、订单月份是日历日期，不能随访问者所在时区回退到前一天。
+    timeZone: ORDER_DATE_TIME_ZONE,
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -108,6 +111,7 @@ export function formatDateTime(
   }
 
   return new Intl.DateTimeFormat(locale, {
+    timeZone: ORDER_DATE_TIME_ZONE,
     day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
