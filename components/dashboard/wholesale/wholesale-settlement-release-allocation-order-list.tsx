@@ -38,6 +38,10 @@ export function WholesaleSettlementReleaseAllocationOrderList({
         <DashboardSearchInput
           ariaLabel={uiText("searchLabel")}
           onChange={onSearchTextChange}
+          onKeyDown={(event) => {
+            // 搜索在输入时生效，回车不能触发表单的默认保存。
+            if (event.key === "Enter") event.preventDefault();
+          }}
           placeholder={uiText("searchPlaceholder")}
           value={searchText}
         />

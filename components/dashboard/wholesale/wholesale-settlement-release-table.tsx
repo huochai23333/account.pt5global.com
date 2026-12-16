@@ -40,7 +40,7 @@ type WholesaleSettlementReleaseTableProps = {
   canPublish: boolean;
   customersById: Map<string, WholesaleCustomer>;
   onCancelRelease: (releaseId: string) => Promise<boolean>;
-  onOpenAllocation: (release: WholesaleSettlementRelease) => void;
+  onOpenAllocation: (release: WholesaleSettlementRelease, adjust: boolean) => void;
   ordersById: Map<string, WholesaleOrder>;
   pendingKey: string | null;
   profilesById: Map<string, WholesaleProfile>;
@@ -67,7 +67,7 @@ export function WholesaleSettlementReleaseTable({
     <WholesaleTable minWidth={1480}>
       <thead>
         <tr>
-          <WholesaleTh className={wholesaleStickyFirstThClassName}>
+          <WholesaleTh className={`${wholesaleStickyFirstThClassName} max-sm:static!`}>
             <UiMessage id="components_dashboard_wholesale_wholesale_settlement_release_table.text001" />
           </WholesaleTh>
           <WholesaleTh>
@@ -127,7 +127,7 @@ export function WholesaleSettlementReleaseTable({
               key={release.id}
             >
               <WholesaleTd
-                className={`${wholesaleStickyFirstTdClassName} min-w-[230px] px-4 py-3`}
+                className={`${wholesaleStickyFirstTdClassName} max-sm:static! min-w-[230px] px-4 py-3`}
               >
                 <div className="space-y-1 whitespace-normal">
                   <p className="font-semibold [overflow-wrap:anywhere]">
@@ -199,7 +199,7 @@ export function WholesaleSettlementReleaseTable({
                   {canAllocate && release.status !== "cancelled" ? (
                     <Button
                       disabled={allocationPending}
-                      onClick={() => onOpenAllocation(release)}
+                      onClick={() => onOpenAllocation(release, release.status === "allocated")}
                       size="compact"
                       type="button"
                       variant="primary"
@@ -210,6 +210,17 @@ export function WholesaleSettlementReleaseTable({
                         <CircleDollarSign className="size-3.5" />
                       )}
                       <AllocationActionLabel status={release.status} />
+                    </Button>
+                  ) : null}
+                  {canAllocate && release.status === "partially_allocated" ? (
+                    <Button
+                      disabled={allocationPending}
+                      onClick={() => onOpenAllocation(release, true)}
+                      size="compact"
+                      type="button"
+                      variant="outline"
+                    >
+                      {uiText("text014")}
                     </Button>
                   ) : null}
                   {canPublish && release.status === "pending" ? (

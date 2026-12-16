@@ -149,23 +149,22 @@ test.describe("wholesale settlement releases", () => {
         });
         await expect(
           wholesaleAllocationInput(continueDialog, first.orderNumber),
-        ).toHaveValue("1000.00");
+        ).toHaveValue("");
         await expect(
           wholesaleAllocationInput(continueDialog, second.orderNumber),
-        ).toHaveValue("500.00");
+        ).toHaveValue("");
         await continueDialog
-          .getByRole("button", { name: "按最早订单重新分配" })
+          .getByRole("button", { name: "按最早订单分配余额" })
           .click();
         await expect(
           wholesaleAllocationInput(continueDialog, first.orderNumber),
-        ).toHaveValue(first.amount);
+        ).toHaveValue((Number(first.amount) - 1000).toFixed(2));
         await expect(
           wholesaleAllocationInput(continueDialog, second.orderNumber),
-        ).toHaveValue(second.amount);
+        ).toHaveValue((Number(second.amount) - 500).toFixed(2));
         fixture.begin("full");
-        await continueDialog
-          .getByRole("button", { name: "保存全部分配" })
-          .click();
+        await continueDialog.getByRole("button", { name: "保存新增分配" }).click();
+        await salesmanPage.getByRole("button", { name: "确认调整并保存" }).click();
         await expect(
           salesmanPage.getByText("结汇收款分配已保存。"),
         ).toBeVisible();

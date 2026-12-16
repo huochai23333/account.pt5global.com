@@ -63,13 +63,15 @@ test("本月未分配按收款月统计，三种角色均可查看并随分配�
     const salesmanValue = salesmanPage.locator('[data-slot="metric-card"]').filter({ hasText: "本月未分配金额" }).locator(":scope > div").last();
     for (const [amount, expected, buttonName] of [
       ["40", "¥124,353.70 / US$50,203.40", "开始分配"],
-      ["60", "¥124,333.70 / US$50,203.40", "继续分配"],
-      ["100", "¥124,293.70 / US$50,203.40", "继续分配"],
+      ["20", "¥124,333.70 / US$50,203.40", "继续分配"],
+      ["40", "¥124,293.70 / US$50,203.40", "继续分配"],
     ]) {
       await row.getByRole("button", { name: buttonName }).click();
       const dialog = salesmanPage.getByRole("dialog");
       await dialog.locator('input[type="number"]').first().fill(amount);
-      await dialog.getByRole("button", { name: "保存全部分配" }).click();
+      const append = buttonName === "继续分配";
+      await dialog.getByRole("button", { name: append ? "保存新增分配" : "保存全部分配" }).click();
+      if (append) await dialog.getByRole("button", { name: "确认调整并保存" }).click();
       await expect(salesmanValue).toHaveText(expected);
     }
     await row.getByRole("button", { name: "调整分配" }).click();

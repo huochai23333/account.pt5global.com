@@ -5,7 +5,8 @@ import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-re
 import * as FormControls from "@/components/ui/form-controls";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useState, useTransition } from "react";
 import { Plus, RefreshCcw, ReceiptText } from "lucide-react";
 import {
   DashboardFilterField,
@@ -92,8 +93,15 @@ export function WholesaleSettlementReleaseSection({
     "UiText.components_dashboard_wholesale_wholesale_settlement_release_table",
   );
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
-  const [selectedAllocationRelease, setSelectedAllocationRelease] =
-    useState<WholesaleSettlementRelease | null>(null);
+  const router = useRouter();
+  const [refreshing, startRefresh] = useTransition();
+  const refreshOrders = () => startRefresh(() => router.refresh());
+  const [selection, setSelection] = useState<{
+    release: WholesaleSettlementRelease;
+    adjust: boolean;
+  } | null>(null);
+  const selectedAllocationRelease = selection?.release;
+  const currentRelease = releases.find((item) => item.id === selectedAllocationRelease?.id);
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState(ALL);
   const ordersById = useMemo(
@@ -235,7 +243,11 @@ export function WholesaleSettlementReleaseSection({
                 canPublish={canPublish}
                 customersById={customersById}
                 onCancelRelease={onCancelRelease}
-                onOpenAllocation={setSelectedAllocationRelease}
+                onOpenAllocation={(release, adjust) => {
+                  setSelection({ release, adjust });
+                  // 其他标签页可能刚建单。刷新服务端列表，保留弹窗内的搜索和输入。
+                  refreshOrders();
+                }}
                 ordersById={ordersById}
                 pendingKey={pendingKey}
                 profilesById={profilesById}
@@ -263,13 +275,18 @@ export function WholesaleSettlementReleaseSection({
         />
       ) : null}
 
-      {selectedAllocationRelease ? (
+      {selection && selectedAllocationRelease ? (
         <WholesaleSettlementReleaseAllocationDialog
+          adjust={selection.adjust}
+          refreshing={refreshing}
+          onRefreshOrders={refreshOrders}
+          stale={currentRelease?.allocation_revision !== selectedAllocationRelease.allocation_revision ||
+            currentRelease?.status !== selectedAllocationRelease.status}
           allocations={allocations}
           customers={customers}
           onClearAllocations={onClearAllocations}
           onOpenChange={(open) => {
-            if (!open) setSelectedAllocationRelease(null);
+            if (!open) setSelection(null);
           }}
           onSaveAllocations={onSaveAllocations}
           orderSettlements={orderSettlements}

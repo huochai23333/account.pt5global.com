@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import en from "../../messages/en.json" with { type: "json" };
 import zh from "../../messages/zh.json" with { type: "json" };
-import { executeLearningSql, loginLearningUser } from "../../scripts/learning/local-fixture-session.mjs";
+import { executeLearningSql } from "../../scripts/learning/local-fixture-session.mjs";
 import { expect, test } from "./fixtures";
 
 const clearPath = "**/rpc/clear_wholesale_settlement_release_allocations";
@@ -12,7 +12,7 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
   const copy = text.components_dashboard_wholesale_wholesale_settlement_release_allocation_dialog;
   const table = text.components_dashboard_wholesale_wholesale_settlement_release_table;
   const section = text.components_dashboard_wholesale_wholesale_settlement_release_section;
-  test(`清空结汇分配后以原冲销记录确认终态 ${locale}/${width}`, async ({ page, learningUser }, testInfo) => {
+  test(`清空结汇分配后以原冲销记录确认终态 ${locale}/${width}`, async ({ page, learningUser, learningStaff }, testInfo) => {
     const releaseId = randomUUID();
     const customerId = randomUUID();
     const firstOrderId = randomUUID();
@@ -32,9 +32,9 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
     executeLearningSql(`begin;
       insert into public.wholesale_customers(id,unique_name,created_by_user_id,salesman_commission_cohort)
         values ('${customerId}','${name}','${owner}','new');
-      insert into public.wholesale_orders(id,order_number,customer_id,created_by_user_id,order_month,ordered_at,customer_payment_amount,customer_payment_currency)
-        values ('${firstOrderId}','${name}-1','${customerId}','${owner}',date_trunc('month',now())::date,now()-interval '2 days',60,'CNY'),
-          ('${secondOrderId}','${name}-2','${customerId}','${owner}',date_trunc('month',now())::date,now()-interval '1 day',80,'CNY');
+      insert into public.wholesale_orders(id,order_number,customer_id,created_by_user_id,sales_user_id,order_month,ordered_at,customer_payment_amount,customer_payment_currency)
+        values ('${firstOrderId}','${name}-1','${customerId}','${owner}','${learningStaff.id}',date_trunc('month',now())::date,now()-interval '2 days',60,'CNY'),
+          ('${secondOrderId}','${name}-2','${customerId}','${owner}','${learningStaff.id}',date_trunc('month',now())::date,now()-interval '1 day',80,'CNY');
       insert into public.wholesale_settlement_releases(id,customer_id,customer_name,release_amount,release_currency,received_on,published_by_user_id)
         values ('${releaseId}','${customerId}','${name}',100,'CNY',(now() at time zone 'Asia/Shanghai')::date,'${owner}');
       commit;`);
@@ -49,12 +49,17 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
     try {
       await page.route("**/rpc/request_settlement_exchange_rate_repair", (route) => route.abort());
       await page.setViewportSize({ width, height: 900 });
-      await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
-        await page.keyboard.press("Escape");
-      });
-      await loginLearningUser(page, learningUser);
+      page.setDefaultTimeout(15000);
+      await page.goto("/login");
+      await page.locator('input[name="email"]').fill(learningUser.email);
+      await page.locator('input[name="password"]').fill(learningUser.password);
+      await page.locator('form button[type="submit"]').click();
+      await page.waitForURL("**/admin/home");
       await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
       await page.goto("/admin/wholesale/settlement-releases");
+      const acknowledge = (locale === "zh" ? zh : en).DashboardShell.announcements.acknowledge;
+      const notice = page.getByRole("button", { name: acknowledge, exact: true });
+      await page.addLocatorHandler(notice, async () => { await notice.click(); });
       const search = page.getByRole("textbox", { name: section.attribute006, exact: true });
       await search.fill(name);
       const row = page.getByTestId(`wholesale-settlement-release-row-${releaseId}`);
