@@ -31,6 +31,9 @@ export type ExchangeRateCopy = {
     inputPrompt: (label: string) => string;
     invalidFormat: (label: string) => string;
     originalCurrencyRequired: string;
+    foreignCurrency: string;
+    todayOnly: string;
+    olderQuote: string;
     quotedAtRequired: string;
     targetCurrencyRequired: string;
   };
@@ -57,6 +60,9 @@ export function createExchangeRateCopy(
       inputPrompt: (label) => t("validation.inputPrompt", { label }),
       invalidFormat: (label) => t("validation.invalidFormat", { label }),
       originalCurrencyRequired: t("validation.originalCurrencyRequired"),
+      foreignCurrency: t("validation.foreignCurrency"),
+      todayOnly: t("validation.todayOnly"),
+      olderQuote: t("validation.olderQuote"),
       quotedAtRequired: t("validation.quotedAtRequired"),
       targetCurrencyRequired: t("validation.targetCurrencyRequired"),
     },
@@ -143,6 +149,11 @@ export function toExchangeRateErrorMessage(
   copy: ExchangeRateCopy,
 ) {
   const rawMessage = getRawErrorMessage(error);
+
+  // 编辑期间自动抓取可能已更新报价，数据库仍以最新记录为准。
+  if (rawMessage.includes("较旧报价不能覆盖较新报价")) return copy.validation.olderQuote;
+  if (rawMessage.includes("人工修改只能更正今天")) return copy.validation.todayOnly;
+  if (rawMessage.includes("人工录入请填写今天")) return copy.validation.quotedAtRequired;
 
   if (rawMessage.includes("duplicate key")) {
     return copy.errors.duplicateKey;

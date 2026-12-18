@@ -258,7 +258,7 @@ function ClaimDialog({
             <>
               <div className="grid gap-4 sm:grid-cols-2">
                 <DashboardFormField label={t("date")} required>
-                  <DatePicker value={date} onValueChange={setDate} />
+                  <DatePicker disabled={busy} max={today} value={date} onValueChange={setDate} />
                 </DashboardFormField>
                 <DashboardFormField label={t("amount")} required>
                   <Input

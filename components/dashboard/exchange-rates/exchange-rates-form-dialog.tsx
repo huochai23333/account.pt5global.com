@@ -2,6 +2,7 @@
 
 import * as FormControls from "@/components/ui/form-controls";
 import { DatePicker } from "@/components/ui/date-picker";
+import { getBeijingDateString } from "@/lib/exchange-rate-display";
 
 import { useTranslations } from "next-intl";
 
@@ -38,6 +39,7 @@ export function ExchangeRateFormDialog({
   onSubmit,
 }: ExchangeRateFormDialogProps) {
   const t = useTranslations("ExchangeRates");
+  const today = getBeijingDateString();
 
   return (
     <FormDialog
@@ -72,6 +74,7 @@ export function ExchangeRateFormDialog({
               onFieldChange("originalCurrency", event.target.value)
             }
             placeholder={t("dialogs.placeholders.originalCurrency")}
+            readOnly={mode === "edit"}
             type="text"
             value={formState.originalCurrency}
           />
@@ -80,10 +83,7 @@ export function ExchangeRateFormDialog({
         <DashboardFormField label={t("dialogs.fields.targetCurrency")} required>
           <FormControls.Input
             disabled={pending}
-            onChange={(event) =>
-              onFieldChange("targetCurrency", event.target.value)
-            }
-            placeholder={t("dialogs.placeholders.targetCurrency")}
+            readOnly
             type="text"
             value={formState.targetCurrency}
           />
@@ -112,6 +112,8 @@ export function ExchangeRateFormDialog({
         <DashboardFormField label={t("dialogs.fields.quotedAt")} required>
           <DatePicker
             disabled={pending}
+            min={today}
+            max={today}
             onValueChange={(value) => onFieldChange("quotedAt", `${value}T${formState.quotedAt.split("T")[1] ?? ""}`)}
             value={formState.quotedAt.slice(0, 10)}
           />

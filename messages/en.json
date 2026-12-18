@@ -2336,6 +2336,7 @@
       "backHome": "Back to My Page",
       "emptyTitle": "History Is Empty",
       "emptyDescription": "There are no FX rate history records yet. New rates will appear here in reverse chronological order.",
+      "noManualEdit": "Manual editing unavailable",
       "noMatchTitle": "No Matching Results",
       "noMatchDescription": "No history records match the current filters.",
       "columns": {
@@ -2389,7 +2390,10 @@
     },
     "validation": {
       "originalCurrencyRequired": "Please enter the original currency code.",
-      "targetCurrencyRequired": "Please enter the target currency code.",
+      "targetCurrencyRequired": "The target currency must be CNY.",
+      "foreignCurrency": "Enter a three-letter foreign currency code, such as USD. The CNY rate is fixed at 1.",
+      "todayOnly": "You can only correct today's quote for the same currency (Beijing time). Fetch historical quotes by date.",
+      "olderQuote": "The quote time is earlier than the saved quote. Check the latest record and the publication time.",
       "inputPrompt": "Please enter the {label}.",
       "invalidFormat": "The {label} format is invalid.",
       "greaterThanZero": "The {label} must be greater than 0.",
@@ -2695,7 +2699,7 @@
         "count": "Enter a whole number greater than 0.",
         "tierOrder": "Waybill thresholds must increase from the first tier to the third.",
         "reason": "Enter a change reason with at least 2 characters.",
-        "effectiveTime": "Choose a valid start time."
+        "effectiveTime": "Choose a start time later than the current time in Beijing."
       },
       "feedback": {
         "updateSuccess": "Commission rules have been updated.",

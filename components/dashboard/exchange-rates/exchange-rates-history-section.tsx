@@ -13,6 +13,7 @@ import { MetaGrid, MetaItem, RecordCard } from "@/components/ui/data-display";
 import * as FormControls from "@/components/ui/form-controls";
 import { ResponsiveDataView } from "@/components/ui/responsive-data-view";
 import {
+  getBeijingDateString,
   getExchangeRateSourceKind,
   normalizeCurrencyCode,
   type ExchangeRateRow,
@@ -254,6 +255,7 @@ function HistoryDesktopTable({
               {canManage ? (
                 <td className="px-3 py-4">
                   <HistoryActions
+                    row={row}
                     deleting={deletePendingId === row.id}
                     onDelete={() => onDeleteRow(row)}
                     onEdit={() => onEditRow(row)}
@@ -316,6 +318,7 @@ function HistoryMobileCard({
       {canManage ? (
         <div className="mt-4">
           <HistoryActions
+            row={row}
             deleting={deleting}
             onDelete={() => onDeleteRow(row)}
             onEdit={() => onEditRow(row)}
@@ -327,22 +330,29 @@ function HistoryMobileCard({
 }
 
 function HistoryActions({
+  row,
   deleting,
   onDelete,
   onEdit,
 }: {
+  row: ExchangeRateRow;
   deleting: boolean;
   onDelete: () => void;
   onEdit: () => void;
 }) {
   const t = useTranslations("ExchangeRates");
+  const editable = row.rate_date === getBeijingDateString() && row.original_currency !== "CNY";
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button onClick={onEdit} size="compact" type="button" variant="outline">
-        <PencilLine className="size-3.5" />
-        {t("actions.edit")}
-      </Button>
+      {editable ? (
+        <Button onClick={onEdit} size="compact" type="button" variant="outline">
+          <PencilLine className="size-3.5" />
+          {t("actions.edit")}
+        </Button>
+      ) : (
+        <span className="text-xs text-content-muted">{t("history.noManualEdit")}</span>
+      )}
       <Button disabled={deleting} onClick={onDelete} size="compact" type="button" variant="danger">
         {deleting ? (
           <LoaderCircle className="size-3.5 animate-spin" />

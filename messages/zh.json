@@ -2336,6 +2336,7 @@
       "backHome": "返回我的页面",
       "emptyTitle": "历史记录暂时为空",
       "emptyDescription": "当前还没有历史汇率记录，后续新增后会按时间倒序展示。",
+      "noManualEdit": "不可手动编辑",
       "noMatchTitle": "没有匹配结果",
       "noMatchDescription": "没有找到符合当前筛选条件的历史记录。",
       "columns": {
@@ -2389,7 +2390,10 @@
     },
     "validation": {
       "originalCurrencyRequired": "请输入原始货币代码。",
-      "targetCurrencyRequired": "请输入目标货币代码。",
+      "targetCurrencyRequired": "目标货币必须为人民币（CNY）。",
+      "foreignCurrency": "请输入三位外币代码，例如 USD。人民币汇率由系统固定为 1。",
+      "todayOnly": "只能更正北京时间当天同一币种的报价。历史报价请用“按日期补充”。",
+      "olderQuote": "报价时间不能早于已保存的报价。请核对发布时间和最新记录。",
       "inputPrompt": "请输入{label}。",
       "invalidFormat": "{label}格式不正确。",
       "greaterThanZero": "{label}必须大于 0。",
@@ -2695,7 +2699,7 @@
         "count": "请输入大于 0 的整数数量。",
         "tierOrder": "三个运单档位必须从小到大排列。",
         "reason": "请填写至少 2 个字的修改原因。",
-        "effectiveTime": "请选择有效的开始使用时间。"
+        "effectiveTime": "请选择晚于当前北京时间的生效时间。"
       },
       "feedback": {
         "updateSuccess": "佣金规则已更新。",

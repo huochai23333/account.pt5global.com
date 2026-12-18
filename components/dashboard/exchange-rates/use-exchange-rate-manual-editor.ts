@@ -123,7 +123,7 @@ export function useExchangeRateManualEditor({
 
   const handleEditRate = useCallback(async () => {
     if (!supabase || !canManage || formSaveInProgress.current || !editingRate) return;
-    const parsed = parseExchangeRateForm(editFormState, copy);
+    const parsed = parseExchangeRateForm(editFormState, copy, editingRate);
     if (!parsed.ok) {
       setEditDialogFeedback({ tone: "error", message: parsed.message });
       return;

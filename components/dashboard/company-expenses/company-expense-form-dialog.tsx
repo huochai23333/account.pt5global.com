@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import * as FormControls from "@/components/ui/form-controls";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
@@ -72,7 +71,6 @@ export function CompanyExpenseFormDialog({
   pending,
 }: CompanyExpenseFormDialogProps) {
   const createMode = !editingExpense;
-  const dateFields = useRef<HTMLDivElement>(null);
   const currencyOptions = Array.from(
     new Set([...companyExpenseCurrencyOptions, formState.currencyCode]),
   );
@@ -83,19 +81,14 @@ export function CompanyExpenseFormDialog({
       description={createMode ? copy.createDescription : copy.editDescription}
       feedback={feedback}
       onOpenChange={onOpenChange}
-      onSubmit={() => {
-        // 手输无效日期时，日期控件会保留上次的有效值，不能用旧值入账。
-        const invalid = dateFields.current?.querySelector<HTMLInputElement>("input:invalid");
-        if (invalid) return void invalid.reportValidity();
-        onSubmit();
-      }}
+      onSubmit={onSubmit}
       open={open}
       pending={pending}
       submitDisabled={Boolean(dateError)}
       submitLabel={createMode ? copy.createSubmit : copy.editSubmit}
       title={createMode ? copy.createTitle : copy.editTitle}
     >
-      <div className="grid gap-4 md:grid-cols-2" ref={dateFields}>
+      <div className="grid gap-4 md:grid-cols-2">
         <DashboardFormField label={copy.expenseMonthLabel} required>
           <DatePicker
             mode="month"

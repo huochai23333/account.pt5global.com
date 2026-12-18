@@ -111,7 +111,7 @@ export function useBusinessParameterSettingsViewModel({
       editor.effectiveMode === "scheduled"
         ? shanghaiLocalInputToIso(editor.effectiveLocal)
         : null;
-    if (editor.effectiveMode === "scheduled" && !effectiveFrom) {
+    if (editor.effectiveMode === "scheduled" && (!effectiveFrom || Date.parse(effectiveFrom) <= Date.now())) {
       setFeedback({ message: t("validation.effectiveTime"), tone: "error" });
       return;
     }

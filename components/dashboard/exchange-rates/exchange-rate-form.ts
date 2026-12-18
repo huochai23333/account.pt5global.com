@@ -19,9 +19,9 @@ export function createExchangeRateFormState(
 ): ExchangeRateFormState {
   return {
     dailyExchangeRate: defaults?.dailyExchangeRate ?? "",
-    quotedAt: defaults?.quotedAt ?? "",
+    quotedAt: defaults?.quotedAt ?? `${getBeijingDateString()}T`,
     originalCurrency: defaults?.originalCurrency ?? "",
-    targetCurrency: defaults?.targetCurrency ?? "",
+    targetCurrency: defaults?.targetCurrency ?? "CNY",
   };
 }
 
@@ -39,31 +39,34 @@ export function createExchangeRateFormStateFromRow(
 export function parseExchangeRateForm(
   formState: ExchangeRateFormState,
   copy: ExchangeRateCopy,
+  editing?: ExchangeRateRow,
 ):
   | { ok: true; payload: ExchangeRateFormInput }
   | { ok: false; message: string } {
   const originalCurrency = normalizeCurrencyCode(formState.originalCurrency);
   const targetCurrency = normalizeCurrencyCode(formState.targetCurrency);
+  const today = getBeijingDateString();
+  if (editing && (editing.rate_date !== today || editing.original_currency !== originalCurrency)) {
+    return { ok: false, message: copy.validation.todayOnly };
+  }
+  if (!originalCurrency) {
+    return { ok: false, message: copy.validation.originalCurrencyRequired };
+  }
+  if (!/^[A-Z]{3}$/.test(originalCurrency) || originalCurrency === "CNY") {
+    return { ok: false, message: copy.validation.foreignCurrency };
+  }
+  if (targetCurrency !== "CNY") {
+    return { ok: false, message: copy.validation.targetCurrencyRequired };
+  }
   // 人工录入必须填写真实报价时间；不能把保存时刻冒充银行的发布时间。
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(formState.quotedAt)
-    || formState.quotedAt.slice(0, 10) !== getBeijingDateString()
-    || !Number.isFinite(Date.parse(`${formState.quotedAt}+08:00`))
-    || Date.parse(`${formState.quotedAt}+08:00`) > Date.now()) {
+  const quotedAt = Date.parse(`${formState.quotedAt}+08:00`);
+  if (!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(formState.quotedAt)
+    || formState.quotedAt.slice(0, 10) !== today
+    || !Number.isFinite(quotedAt) || quotedAt > Date.now()) {
     return { ok: false, message: copy.validation.quotedAtRequired };
   }
-
-  if (!originalCurrency) {
-    return {
-      ok: false,
-      message: copy.validation.originalCurrencyRequired,
-    };
-  }
-
-  if (!targetCurrency) {
-    return {
-      ok: false,
-      message: copy.validation.targetCurrencyRequired,
-    };
+  if (editing?.provider_updated_at && quotedAt < Date.parse(editing.provider_updated_at)) {
+    return { ok: false, message: copy.validation.olderQuote };
   }
 
   const dailyExchangeRate = parsePositiveNumber(

@@ -40,6 +40,15 @@ test.describe("设计系统治理守卫", () => {
       await item.getByTestId("home-todo-edit-button").click();
       const dialog = page.getByRole("dialog", { name: "编辑待办" });
       await expectStandardFormContract(dialog);
+      const due = dialog.getByTestId("home-todo-dialog-due-date");
+      await due.fill("2026-02-30");
+      await due.press("Tab");
+      await dialog.getByTestId("home-todo-dialog-save").click();
+      await expect(due).toBeFocused();
+      await expect(due).toHaveAttribute("aria-invalid", "true");
+      await expect(dialog).toBeVisible();
+      await due.fill("");
+      await due.press("Tab");
       const titleInput = dialog.getByLabel("待办事项");
       await titleInput.fill("");
       await dialog.getByRole("button", { name: "保存", exact: true }).click();

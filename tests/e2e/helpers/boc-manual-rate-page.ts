@@ -30,7 +30,8 @@ export function registerBocManualRateCase() {
       });
       // XTS 是专用测试货币代码；合成手工报价不计入中行外部核对。
       await dialog.getByLabel("原始货币").fill("XTS");
-      await dialog.getByLabel("目标货币").fill("CNY");
+      await expect(dialog.getByLabel("目标货币")).toHaveValue("CNY");
+      await expect(dialog.getByLabel("目标货币")).not.toBeEditable();
       await dialog.getByLabel("原始现汇买入汇率（每 1 外币）").fill("7");
       await fillDateControl(
         dialog.getByLabel("中行报价时间（北京时间）"),

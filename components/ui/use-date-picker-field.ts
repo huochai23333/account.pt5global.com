@@ -168,6 +168,8 @@ export function useDatePickerField({
     inputFocusedRef.current = true;
   }
   function handleInvalid() {
+    // 保留已有的范围错误，避免浏览器校验将它替换为笼统的格式错误。
+    if (error) return;
     // 保留浏览器把焦点带回第一个无效字段的默认行为，同时显示系统内一致的错误说明。
     const invalidKey =
       mode === "month"

@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { ActionGroup } from "@/components/ui/action-group";
+import { validateDatePickers } from "@/components/ui/date-picker-validation";
 import { Button } from "../ui/button";
 import { Field, Textarea } from "../ui/form-controls";
 import { DashboardDialog } from "./dashboard-dialog";
@@ -58,7 +59,9 @@ export function FormDialog({
             data-testid={submitTestId}
             disabled={pending || submitDisabled}
             loading={pending}
-            onClick={onSubmit}
+            onClick={(event) => {
+              if (validateDatePickers(event.currentTarget.closest('[role="dialog"]'))) onSubmit();
+            }}
             type="button"
             wrap
           >

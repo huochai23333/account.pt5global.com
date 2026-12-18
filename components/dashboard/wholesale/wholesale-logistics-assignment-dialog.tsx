@@ -16,6 +16,7 @@ import {
 } from "@/components/dashboard/dashboard-section-panel";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
+import { validateDatePickers } from "@/components/ui/date-picker-validation";
 import { Select } from "@/components/ui/select";
 import type { WholesaleCustomer, WholesaleProfile } from "@/lib/wholesale";
 import type {
@@ -114,8 +115,18 @@ export function WholesaleLogisticsAssignmentDialog({
     setSplitInterval(false);
   };
 
+  const splitting = Boolean(editing && splitInterval);
+  const splitTime = splitting && splitFromDate
+    ? Date.parse(`${splitFromDate}T00:00:00+08:00`)
+    : null;
+  // 拆分点必须严格位于原区间内部，不能形成零长度的归属记录。
+  const outside = splitTime !== null && (
+    !Number.isFinite(splitTime) ||
+    (editing?.effective_from && splitTime <= Date.parse(editing.effective_from)) ||
+    (editing?.effective_to && splitTime >= Date.parse(editing.effective_to))
+  );
   const save = async () => {
-    if (!salesUserId) return;
+    if (!salesUserId || outside || (splitting && splitTime === null)) return;
 
     if (!editing) {
       if (selectedStores.length === 0) return;
@@ -132,10 +143,7 @@ export function WholesaleLogisticsAssignmentDialog({
       return;
     }
 
-    const effectiveFrom =
-      splitInterval && splitFromDate
-        ? new Date(`${splitFromDate}T00:00:00+08:00`).toISOString()
-        : null;
+    const effectiveFrom = splitTime === null ? null : new Date(splitTime).toISOString();
     const succeeded = await onChange({
       assignment: editing,
       customerId: customerId || null,
@@ -170,11 +178,13 @@ export function WholesaleLogisticsAssignmentDialog({
               saving ||
               !salesUserId ||
               (!editing && selectedStores.length === 0) ||
-              (Boolean(editing) && splitInterval && !splitFromDate)
+              (splitting && (!splitFromDate || Boolean(outside)))
             }
             loading={Boolean(saving)}
             wrap
-            onClick={() => void save()}
+            onClick={(event) => {
+              if (validateDatePickers(event.currentTarget.closest('[role="dialog"]'))) void save();
+            }}
             type="button"
           >
             {saving ? t("assignments.saving") : t("assignments.save")}
@@ -329,6 +339,11 @@ export function WholesaleLogisticsAssignmentDialog({
                 rootClassName="mt-3"
                 type="radio"
               />
+              {outside ? (
+                <p className="mt-2 text-sm text-status-danger" role="alert">
+                  {t("assignmentFeedback.dateOutside")}
+                </p>
+              ) : null}
             </div>
           ) : (
             <p className="mt-4 text-sm leading-6 text-content-muted">

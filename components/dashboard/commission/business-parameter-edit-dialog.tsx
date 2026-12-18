@@ -11,6 +11,7 @@ import {
 import { FeedbackNotice } from "@/components/dashboard/dashboard-shared-ui";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
+import { validateDatePickers } from "@/components/ui/date-picker-validation";
 import { ChoiceField, Input } from "@/components/ui/form-controls";
 import type { CommissionRuleConfig } from "@/lib/commission-settings";
 
@@ -65,7 +66,9 @@ export function BusinessParameterEditDialog({
           <Button
             data-testid="business-parameter-review-publish"
             disabled={pending}
-            onClick={onPublish}
+            onClick={(event) => {
+              if (validateDatePickers(event.currentTarget.closest('[role="dialog"]'))) onPublish();
+            }}
             type="button"
             wrap
           >

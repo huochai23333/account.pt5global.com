@@ -3,10 +3,11 @@
 
 import { Bot, Cable, LoaderCircle, Settings2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
+import { validateDatePickers } from "@/components/ui/date-picker-validation";
 import { Field } from "@/components/ui/form-controls";
 import { Surface } from "@/components/ui/surface";
 import type {
@@ -37,6 +38,7 @@ export function MailAdminPanel(props: {
   const t = useTranslations("MailWorkspace");
   const [start, setStart] = useState(today(-30));
   const [end, setEnd] = useState(today());
+  const reportDates = useRef<HTMLDivElement>(null);
   const metricItems = useMemo(
     () =>
       props.metrics
@@ -106,7 +108,7 @@ export function MailAdminPanel(props: {
           {t("reportTitle")}
         </h2>
         <p className="mt-1 text-sm leading-6 text-content-muted">{t("reportDescription")}</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2" ref={reportDates}>
           <Field label={t("startDate")}>
             <DatePicker onValueChange={setStart} value={start} />
           </Field>
@@ -117,7 +119,9 @@ export function MailAdminPanel(props: {
         <Button
           className="mt-4 w-full sm:w-auto"
           disabled={props.busy !== null}
-          onClick={() => props.onReport(start, end)}
+          onClick={() => {
+            if (validateDatePickers(reportDates.current)) props.onReport(start, end);
+          }}
           type="button"
         >
           {props.busy === "ai-report" ? (
