@@ -1177,10 +1177,11 @@
         "notGenerated": "未产生"
       },
       "summary": {
-        "currentRange": "当前筛选概览：{from}—{to}",
+        "currentRange": "当前筛选概览",
+        "dateRange": "{from} — {to}",
         "allTime": "全期查单概览",
-        "expand": "（展开）",
-        "collapse": "（收起）",
+        "expand": "展开",
+        "collapse": "收起",
         "orderCount": "订单",
         "customerPaymentRmb": "客户实付",
         "grossProfit": "毛利",
@@ -3556,7 +3557,8 @@
     },
     "components_dashboard_wholesale_wholesale_customers_section": {
       "attribute003": "客户管理",
-      "text001": " 新增客户档案 "
+      "selectRegistered": "选择已注册客户",
+      "text001": "新增客户档案"
     },
     "components_dashboard_wholesale_wholesale_order_assessment_panel": {
       "text004": " 当前筛选条件下没有订单，调整日期或筛选条件后再生成评估。 ",
@@ -3904,6 +3906,8 @@
       "statMonthlyMissingRates": "{count} 笔分配缺少收款日美元汇率，请先补齐汇率。",
       "statMonthlyUnavailable": "暂无法计算",
       "statMonthlyUnavailableHelp": "当前无法核对统计，请稍后刷新。",
+      "summaryScope": "以下统计涵盖全部可见收款记录。搜索和筛选只影响下方列表。",
+      "listCount": "当前匹配 {count} 条，共 {total} 条",
       "statRecords": "发布记录",
       "statUnallocatedAmount": "尚未分配金额",
       "statWaiting": "待继续分配"

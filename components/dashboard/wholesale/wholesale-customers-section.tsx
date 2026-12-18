@@ -1,7 +1,7 @@
 "use client";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useMemo, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, UserRoundSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ClientBusinessAddDialog } from "@/components/dashboard/client-business-add-dialog";
 import { useTranslations } from "next-intl";
@@ -93,7 +93,7 @@ export function WholesaleCustomersSection({
     <WholesalePageShell
       actions={
         canEdit || canAddRegisteredCustomer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="grid w-full min-w-0 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-end">
             {canAddRegisteredCustomer ? (
               <Button
                 size="default"
@@ -101,8 +101,8 @@ export function WholesaleCustomersSection({
                 type="button"
                 variant="outline"
               >
-                <Plus className="size-4" />
-                {accessT("add")}
+                <UserRoundSearch className="size-4" />
+                {uiText("selectRegistered")}
               </Button>
             ) : null}
             {canEdit ? (

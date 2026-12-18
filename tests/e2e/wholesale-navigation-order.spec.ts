@@ -40,7 +40,12 @@ for (const role of ["administrator", "salesman"] as const) {
 
       await page.setViewportSize({ width: 375, height: 812 });
       const header = page.locator("header").first();
-      await header.getByRole("button", { name: locale === "zh" ? "批发业务 / 批发订单" : "Wholesale Business / Wholesale Orders", exact: true }).click();
+      const menu = header.getByRole("button", { name: locale === "zh" ? "批发业务 / 批发订单" : "Wholesale Business / Wholesale Orders", exact: true });
+      await expect(menu.getByText(locale === "zh" ? "批发订单" : "Wholesale Orders", { exact: true })).toBeVisible();
+      expect(await menu.locator("span").evaluateAll((labels) =>
+        labels.every((label) => label.scrollWidth <= label.clientWidth + 1),
+      )).toBe(true);
+      await menu.click();
       const mobileLinks = header.locator(`nav[aria-hidden="false"] a[href^="${prefix}"]`);
       await expect(mobileLinks).toHaveCount(expected.length);
       expect(await mobileLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")?.split("/").pop()))).toEqual(expected);

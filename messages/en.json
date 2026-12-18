@@ -1177,10 +1177,11 @@
         "notGenerated": "Not available"
       },
       "summary": {
-        "currentRange": "Filtered summary: {from}–{to}",
+        "currentRange": "Filtered summary",
+        "dateRange": "{from} – {to}",
         "allTime": "All-time order summary",
-        "expand": "(expand)",
-        "collapse": "(collapse)",
+        "expand": "Expand",
+        "collapse": "Collapse",
         "orderCount": "Orders",
         "customerPaymentRmb": "Customer Paid",
         "grossProfit": "Gross Profit",
@@ -3556,7 +3557,8 @@
     },
     "components_dashboard_wholesale_wholesale_customers_section": {
       "attribute003": "Customer management",
-      "text001": " Add new customer profile "
+      "selectRegistered": "Select registered customer",
+      "text001": "Create customer profile"
     },
     "components_dashboard_wholesale_wholesale_order_assessment_panel": {
       "text004": " There are no orders under the current filter conditions. Adjust the date or filter conditions before generating an evaluation. ",
@@ -3904,6 +3906,8 @@
       "statMonthlyMissingRates": "{count} allocations need the USD rate for the payment date.",
       "statMonthlyUnavailable": "Unavailable",
       "statMonthlyUnavailableHelp": "We cannot verify this total right now. Please refresh later.",
+      "summaryScope": "Totals cover all payments you can view. Search and filters apply only to the list below.",
+      "listCount": "{count} of {total} payments match",
       "statRecords": "Posted payments",
       "statUnallocatedAmount": "Unallocated amount",
       "statWaiting": "Needs allocation"

@@ -174,6 +174,7 @@ export function WholesaleSettlementReleaseSection({
           </Button>
         ) : null
       }
+      meta={uiText("summaryScope")}
       title={uiText("attribute003")}
     >
       <WholesaleSettlementReleaseSummary
@@ -200,6 +201,11 @@ export function WholesaleSettlementReleaseSection({
           </Button>
         }
         ariaLabel={uiText("attribute004")}
+        description={
+          <span aria-live="polite">
+            {uiText("listCount", { count: filteredReleases.length, total: releases.length })}
+          </span>
+        }
       >
         <div className="mb-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_220px]">
           <DashboardFilterField label={uiText("attribute005")}>

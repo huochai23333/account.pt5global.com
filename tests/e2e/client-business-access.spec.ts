@@ -54,7 +54,7 @@ async function addClientFromBusinessPage({
   await page.goto(path);
   await expectWorkspaceShell(page);
   await expectNotForbiddenPage(page);
-  await page.getByRole("button", { name: "添加客户", exact: true }).click();
+  await page.getByRole("button", { name: "选择已注册客户", exact: true }).click();
 
   const dialog = page.getByRole("dialog", { name: dialogName });
   await dialog

@@ -64,7 +64,12 @@ export function AdminShellMobileNav({
           ) : (
             <ActiveIcon className="size-4 shrink-0" />
           )}
-          <span className="min-w-0 truncate text-sm font-semibold">{activeLabel}</span>
+          <span className="grid min-w-0 gap-0.5 [overflow-wrap:anywhere]">
+            {activeItem.groupLabel ? (
+              <span className="text-xs font-medium text-content-muted">{activeItem.groupLabel}</span>
+            ) : null}
+            <span className="text-sm font-semibold">{activeItem.label}</span>
+          </span>
         </span>
         <ChevronDown
           className={cn(

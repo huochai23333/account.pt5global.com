@@ -164,7 +164,7 @@ export function MobileAdminNavLink({
       ) : (
         <Icon className="size-4 shrink-0" />
       )}
-      <span className="min-w-0 flex-1 truncate font-medium">{item.label}</span>
+      <span className="min-w-0 flex-1 font-medium [overflow-wrap:anywhere]">{item.label}</span>
       {item.badgeCount ? (
         <span className="min-w-5 rounded-full bg-status-danger px-1.5 py-0.5 text-center text-[11px] font-bold text-white">
           {item.badgeCount > 99 ? "99+" : item.badgeCount}

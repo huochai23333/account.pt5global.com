@@ -19,12 +19,7 @@ export function WholesaleOrderSummary({
   summary: WholesaleOrderPageSummary;
 }) {
   const t = useTranslations("WholesaleBusiness.ordersUi");
-  const rangeLabel = appliedFilters.searchMode === "exact_all_time"
-    ? t("summary.allTime")
-    : t("summary.currentRange", {
-      from: appliedFilters.orderedFromDate.replaceAll("-", "/"),
-      to: appliedFilters.orderedToDate.replaceAll("-", "/"),
-    });
+  const allTime = appliedFilters.searchMode === "exact_all_time";
   const stats = [
     {
       icon: <PackageCheck className="size-4" />,
@@ -64,8 +59,18 @@ export function WholesaleOrderSummary({
       desktop={<WholesaleStatGrid stats={stats} />}
       mobile={
         <details className="group rounded-control-large border border-border-subtle bg-surface-panel">
-          <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
-            {rangeLabel}<span className="ml-2 group-open:hidden">{t("summary.expand")}</span><span className="ml-2 hidden group-open:inline">{t("summary.collapse")}</span>
+          <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-4 py-3 text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
+            <span>{allTime ? t("summary.allTime") : t("summary.currentRange")}</span>
+            <span className="whitespace-nowrap group-open:hidden">{t("summary.expand")}</span>
+            <span className="hidden whitespace-nowrap group-open:block">{t("summary.collapse")}</span>
+            {!allTime && (
+              <span className="col-span-full text-xs font-medium tabular-nums text-content-muted">
+                {t("summary.dateRange", {
+                  from: appliedFilters.orderedFromDate.replaceAll("-", "/"),
+                  to: appliedFilters.orderedToDate.replaceAll("-", "/"),
+                })}
+              </span>
+            )}
           </summary>
           <div className="border-t border-border-subtle p-4">
             <WholesaleStatGrid stats={stats} />

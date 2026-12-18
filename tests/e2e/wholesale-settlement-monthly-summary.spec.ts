@@ -78,7 +78,11 @@ test("本月有效分配缺少美元换算汇率时不展示部分合计", async
     await salesmanPage.reload();
     await expect(monthlyCard).toContainText("暂无法计算");
 
+    await expect(salesmanPage.getByText(/搜索和筛选只影响下方列表/)).toBeVisible();
+    const paymentList = salesmanPage.getByRole("region", { name: "结汇收款列表" });
     await salesmanPage.getByLabel("搜索收款").fill(note);
+    await expect(paymentList.getByText(/当前匹配 1 条，共 \d+ 条/)).toBeVisible();
+    await expect(monthlyCard).toContainText("暂无法计算");
     await releaseRow.getByRole("button", { name: "调整分配" }).click();
     const adjustDialog = salesmanPage.getByRole("dialog", {
       name: "调整收款分配",

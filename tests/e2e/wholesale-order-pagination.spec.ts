@@ -140,7 +140,12 @@ test.describe("wholesale order pagination", () => {
     await page.goto("/admin/wholesale/orders");
 
     await expect(page.getByLabel("搜索订单")).toBeVisible();
-    await expect(page.getByText(/当前筛选概览.*（展开）/)).toBeVisible();
+    const summary = page.locator("summary").filter({ hasText: "当前筛选概览" });
+    await expect(summary.getByText("展开", { exact: true })).toBeVisible();
+    await expect(summary).toContainText(/\d{4}\/\d{2}\/\d{2} — \d{4}\/\d{2}\/\d{2}/);
+    await summary.click();
+    await expect(summary.getByText("收起", { exact: true })).toBeVisible();
+    await summary.click();
     await expect(
       page.locator('[data-testid^="wholesale-order-card-"]'),
     ).toHaveCount(20);
