@@ -106,6 +106,7 @@ export function CompanyExpensesClient({
 
       <CompanyExpenseFormDialog
         copy={copy.dialog}
+        dateError={viewModel.dateError}
         editingExpense={viewModel.editingExpense}
         feedback={viewModel.dialogFeedback}
         formState={viewModel.formState}

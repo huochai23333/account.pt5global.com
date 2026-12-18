@@ -6,7 +6,7 @@ import {
   expectWorkspaceShell,
   loginAs,
 } from "./helpers/auth";
-import { fillDateControl } from "./helpers/date-control";
+import { expectDateControlValue, fillDateControl } from "./helpers/date-control";
 import { chooseSelectOption } from "./helpers/select-control";
 import { test } from "./helpers/company-expense-fixture";
 import { shanghaiDate } from "../test-support/shanghai-calendar";
@@ -48,10 +48,18 @@ test.describe("company expenses", () => {
     await page.getByRole("button", { name: "新增费用" }).click();
     const dialog = page.getByRole("dialog", { name: "新增费用" });
     await expect(dialog).toBeVisible();
-    await fillDateControl(
-      dialog.getByLabel("所属月份"),
-      month,
-    );
+    const monthInput = dialog.getByLabel("所属月份");
+    const paidInput = dialog.getByLabel(/付款日期/);
+    const otherMonth = month.endsWith("-01") ? "2024-02" : "2024-01";
+    await fillDateControl(monthInput, otherMonth);
+    await fillDateControl(paidInput, `${month}-01`);
+    await expectDateControlValue(monthInput, month);
+    await fillDateControl(monthInput, otherMonth);
+    await expect(dialog.getByText(/付款日期与所属月份不一致/)).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "保存费用" })).toBeDisabled();
+    await expectDateControlValue(paidInput, `${month}-01`);
+    await fillDateControl(monthInput, month);
+    await expect(dialog.getByRole("button", { name: "保存费用" })).toBeEnabled();
     await dialog.getByLabel("费用名称").fill(title);
     await chooseSelectOption(dialog.getByLabel("费用分类"), {
       value: "office",

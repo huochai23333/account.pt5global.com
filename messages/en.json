@@ -674,6 +674,7 @@
       "editDescription": "Saved changes will update this expense record.",
       "expenseMonthLabel": "Month",
       "expenseDateLabel": "Paid date (optional; can be added later)",
+      "expenseDateHint": "Choosing a paid date also sets the expense month.",
       "titleLabel": "Expense Name",
       "titlePlaceholder": "Example: Office rent",
       "categoryLabel": "Category",
@@ -698,6 +699,7 @@
       "missingAmount": "Enter an amount.",
       "invalidAmount": "Enter an amount greater than 0 with up to two decimal places.",
       "invalidMonth": "Choose a month.",
+      "dateMonthMismatch": "The paid date falls outside the expense month. Change the month, or edit or clear the paid date.",
       "notFoundError": "This expense record no longer exists.",
       "permissionError": "This account cannot manage company expenses.",
       "unknownError": "Expense could not be saved. Please try again later."

@@ -39,12 +39,13 @@ export const test = base.extend<{ expenseFixture: ExpenseFixture; }>({
         expectSaved: async (month) => {
           const { data, error } = await admin
             .from("company_expenses")
-            .select("id,title,category,amount,currency_code,expense_month,payee,note,created_by_user_id")
+            .select("id,title,category,amount,currency_code,expense_month,expense_date,payee,note,created_by_user_id")
             .eq("title", title)
             .single();
           expect(error).toBeNull();
           expect(data).toMatchObject({
             title, category: "office", currency_code: "CNY", expense_month: `${month}-01`,
+            expense_date: `${month}-01`,
             payee: "自动测试收款方", note: "用于公司费用页面回归测试",
           });
           if (!data) throw new Error("expense_test_record_missing");

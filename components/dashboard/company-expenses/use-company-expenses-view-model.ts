@@ -35,6 +35,7 @@ type CompanyExpensesViewModelCopy = {
   deleteSuccess: string;
   invalidAmount: string;
   invalidMonth: string;
+  dateMonthMismatch: string;
   missingAmount: string;
   missingTitle: string;
   notFoundError: string;

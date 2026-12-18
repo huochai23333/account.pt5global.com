@@ -674,6 +674,7 @@
       "editDescription": "修改后会同步更新费用记录。",
       "expenseMonthLabel": "所属月份",
       "expenseDateLabel": "付款日期（选填，可后补）",
+      "expenseDateHint": "选择付款日期后，所属月份会自动同步。",
       "titleLabel": "费用名称",
       "titlePlaceholder": "例如：办公室房租",
       "categoryLabel": "费用分类",
@@ -698,6 +699,7 @@
       "missingAmount": "请填写金额。",
       "invalidAmount": "请输入大于 0 的金额，最多保留两位小数。",
       "invalidMonth": "请选择所属月份。",
+      "dateMonthMismatch": "付款日期与所属月份不一致。请调整月份，或修改、清空付款日期。",
       "notFoundError": "这条费用记录已经不存在。",
       "permissionError": "当前账号不能维护公司费用。",
       "unknownError": "费用暂时没有保存成功，请稍后再试。"

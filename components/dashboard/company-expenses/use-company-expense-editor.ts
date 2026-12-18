@@ -15,8 +15,10 @@ import { getCurrentUser } from "@/lib/current-session-auth";
 import {
   createCompanyExpenseFormFromRow,
   createEmptyCompanyExpenseForm,
+  hasExpenseDateMismatch,
   toCompanyExpenseErrorMessage,
   toCompanyExpenseInput,
+  updateExpenseField,
   type CompanyExpenseFormState,
 } from "./company-expenses-form";
 
@@ -102,6 +104,7 @@ export function useCompanyExpenseEditor(
   }
 
   return {
+    dateError: hasExpenseDateMismatch(formState) ? copy.dateMonthMismatch : undefined,
     dialogFeedback: errorMessage ? { tone: "error" as const, message: errorMessage } : null,
     dialogOpen,
     editingExpense,
@@ -114,7 +117,7 @@ export function useCompanyExpenseEditor(
     openEditDialog,
     submitPending,
     updateFormField<Key extends keyof CompanyExpenseFormState>(field: Key, value: CompanyExpenseFormState[Key]) {
-      setFormState((current) => ({ ...current, [field]: value }));
+      setFormState((current) => updateExpenseField(current, field, value));
     },
   };
 }

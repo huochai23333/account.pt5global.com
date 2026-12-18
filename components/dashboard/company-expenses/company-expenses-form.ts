@@ -17,6 +17,7 @@ export type CompanyExpenseFormState = {
 };
 
 type CompanyExpenseErrorCopy = {
+  dateMonthMismatch: string;
   invalidAmount: string;
   invalidMonth: string;
   missingAmount: string;
@@ -56,6 +57,22 @@ export function createCompanyExpenseFormFromRow(
   };
 }
 
+export function updateExpenseField<Key extends keyof CompanyExpenseFormState>(
+  current: CompanyExpenseFormState,
+  field: Key,
+  value: CompanyExpenseFormState[Key],
+): CompanyExpenseFormState {
+  // 付款日期决定所属月份。只改月份时保留原付款日期，由用户决定是否更正或清空。
+  if (field === "expenseDate" && value) {
+    return { ...current, expenseDate: value, expenseMonth: value.slice(0, 7) };
+  }
+  return { ...current, [field]: value };
+}
+
+export function hasExpenseDateMismatch({ expenseDate, expenseMonth }: CompanyExpenseFormState) {
+  return Boolean(expenseDate && expenseDate.slice(0, 7) !== expenseMonth);
+}
+
 export function toCompanyExpenseInput(
   formState: CompanyExpenseFormState,
   copy: CompanyExpenseErrorCopy,
@@ -66,6 +83,10 @@ export function toCompanyExpenseInput(
 
   if (!formState.expenseMonth.trim()) {
     throw new Error(copy.invalidMonth);
+  }
+
+  if (hasExpenseDateMismatch(formState)) {
+    throw new Error(copy.dateMonthMismatch);
   }
 
   if (!formState.amount.trim()) {
@@ -99,6 +120,7 @@ export function toCompanyExpenseErrorMessage(
   const normalizedMessage = message.toLowerCase();
 
   if (
+    message === copy.dateMonthMismatch ||
     message === copy.invalidAmount ||
     message === copy.invalidMonth ||
     message === copy.missingAmount ||
