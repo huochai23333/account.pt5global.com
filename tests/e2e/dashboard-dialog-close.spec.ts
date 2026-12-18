@@ -44,5 +44,11 @@ for (const width of [1440, 390]) {
     await clickOriginalCenter(page, assistant, 'section[aria-label] button[aria-label^="关闭PT5"]');
     await expect(assistant).toHaveAttribute("aria-expanded", "false");
     await expect(assistant).toBeFocused();
+    const bell = page.getByRole("button", { name: "查看公告" });
+    for (let i = 0; i < 2; i++) {
+      await bell.click();
+      await page.getByRole("dialog").getByRole("button", { name: "关闭弹窗" }).click();
+      await expect(bell).toBeFocused();
+    }
   });
 }

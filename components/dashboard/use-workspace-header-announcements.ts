@@ -72,7 +72,8 @@ export function useWorkspaceHeaderAnnouncements({
       const nextState = await getWorkspaceAnnouncementsState(supabase);
 
       if (!readInProgress.current && generation === readGeneration.current) {
-        applyAnnouncementsState(nextState);
+        // 手动刷新只更新公告和角标，不让迟到的响应重开用户已关闭的弹窗。
+        setAnnouncementsState(nextState);
       }
     } catch {
       if (!readInProgress.current && generation === readGeneration.current) {
@@ -81,7 +82,7 @@ export function useWorkspaceHeaderAnnouncements({
     } finally {
       setLoading(false);
     }
-  }, [applyAnnouncementsState, copy.loadError, supabase]);
+  }, [copy.loadError, supabase]);
 
   const markUnreadAsRead = useCallback(async () => {
     const unread = announcementsState.unreadAnnouncements;

@@ -41,7 +41,7 @@ export function WorkspaceAnnouncementAction({
       <DesignButton
         aria-label={t("announcements.open")}
         className="relative flex min-h-11 min-w-11 items-center justify-center rounded-full text-primary transition-colors hover:bg-surface-interactive"
-        disabled={announcements.loading}
+        aria-busy={announcements.loading || undefined}
         onClick={announcements.openRecentAnnouncements}
         type="button"
       >
