@@ -38,6 +38,8 @@ export function formatWholesaleLogisticsDateTime(
   if (Number.isNaN(date.getTime())) return "—";
 
   return new Intl.DateTimeFormat(locale, {
+    // 归属按上海零点拆分，服务端首屏和浏览器必须用同一业务时区。
+    timeZone: "Asia/Shanghai",
     dateStyle: "medium",
     timeStyle: "short",
   }).format(date);
