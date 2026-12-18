@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, type RefObject } from "react";
+import { useLayoutEffect, useEffectEvent, type RefObject } from "react";
 
 const focusableSelector = [
   "a[href]",
@@ -31,7 +31,8 @@ export function useDashboardDialogFocus({
 }) {
   const close = useEffectEvent(onClose);
 
-  useEffect(() => {
+  // 首次绘制前锁定滚动、接管键盘，避免按钮因滚动条变化偏移。
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!active || !dialog) return;
 
@@ -40,9 +41,7 @@ export function useDashboardDialogFocus({
     openDialogs.push(dialog);
 
     const isTop = () => openDialogs.at(-1) === dialog;
-    const frame = requestAnimationFrame(() => {
-      if (isTop()) focusFirst(dialog);
-    });
+    if (!dialog.contains(returnTarget)) focusFirst(dialog);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       // 选择器和日期浮层可能先接管按键，已处理的事件无需再交给外层弹窗。
@@ -59,7 +58,6 @@ export function useDashboardDialogFocus({
     return () => {
       const wasTop = isTop();
       openDialogs.splice(openDialogs.indexOf(dialog), 1);
-      cancelAnimationFrame(frame);
       window.removeEventListener("keydown", handleKeyDown);
       if (!openDialogs.length) {
         restoreScroll?.();

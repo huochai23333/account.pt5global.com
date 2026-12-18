@@ -1,7 +1,7 @@
 /** 工作台 AI 助手：组合或展示本模块已准备的数据；交互回调沿上层状态与服务处理，不在展示中重新实现业务规则。 */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 import { usePathname } from "next/navigation";
 import { Bot, MessageCircle } from "lucide-react";
@@ -26,7 +26,7 @@ export function AiAssistantClient() {
     pathname,
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) {
       return;
     }
@@ -46,25 +46,23 @@ export function AiAssistantClient() {
 
   return (
     <>
-      <AnimatePresence>
-        {open ? (
-          <AiAssistantPanel
-            busy={chat.busy}
-            copy={copy}
-            errorMessage={chat.errorMessage}
-            input={chat.input}
-            locale={assistantLocale}
-            messages={chat.messages}
-            onCancelSettlementRelease={chat.cancelSettlementRelease}
-            onClose={() => setOpen(false)}
-            onConfirmSettlementRelease={chat.confirmSettlementRelease}
-            onInputChange={chat.setInput}
-            onReset={chat.reset}
-            onSend={chat.sendMessage}
-            pending={chat.pending}
-          />
-        ) : null}
-      </AnimatePresence>
+      {open ? (
+        <AiAssistantPanel
+          busy={chat.busy}
+          copy={copy}
+          errorMessage={chat.errorMessage}
+          input={chat.input}
+          locale={assistantLocale}
+          messages={chat.messages}
+          onCancelSettlementRelease={chat.cancelSettlementRelease}
+          onClose={() => setOpen(false)}
+          onConfirmSettlementRelease={chat.confirmSettlementRelease}
+          onInputChange={chat.setInput}
+          onReset={chat.reset}
+          onSend={chat.sendMessage}
+          pending={chat.pending}
+        />
+      ) : null}
 
       <motion.button
         aria-expanded={open}
