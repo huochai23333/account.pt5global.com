@@ -53,6 +53,14 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const dialog = page.getByRole("dialog", { name: copy.assignments.title });
       await settings.click();
       const history = dialog.locator("article").filter({ hasText: store });
+      const sales = dialog.getByRole("combobox", { name: copy.assignments.sales, exact: true });
+      const client = dialog.getByRole("combobox", { name: copy.assignments.customer, exact: true });
+      await history.getByRole("button", { name: copy.assignments.adjust, exact: true }).click();
+      await client.click();
+      await page.getByRole("option", { name: customer, exact: true }).click();
+      await dialog.getByRole("button", { name: copy.assignments.back, exact: true }).click();
+      await expect(sales).toContainText(copy.assignments.chooseSales);
+      await expect(client).toContainText(copy.assignments.noCustomer);
       await history.getByRole("button", { name: copy.assignments.adjust, exact: true }).click();
       await dialog.getByRole("combobox", { name: copy.assignments.customer, exact: true }).click();
       await page.getByRole("option", { name: customer, exact: true }).click();
@@ -81,6 +89,8 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
         await expect(dialog.getByRole("heading", { name: copy.assignments.newAssignment, exact: true })).toBeVisible();
         await expect(dialog.getByText(copy.assignmentFeedback.changed, { exact: true })).toBeVisible();
         await expect(history).toHaveCount(2);
+        await expect(sales).toContainText(copy.assignments.chooseSales);
+        await expect(client).toContainText(copy.assignments.noCustomer);
         await expect(history.filter({ hasText: customer })).toHaveCount(1);
       } else {
         await expect(dialog.getByText(copy.assignmentFeedback.unconfirmed, { exact: true })).toBeVisible();

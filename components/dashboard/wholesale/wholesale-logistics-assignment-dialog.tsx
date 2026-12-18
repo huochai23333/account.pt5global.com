@@ -64,8 +64,11 @@ export function WholesaleLogisticsAssignmentDialog({
     useState<WholesaleLogisticsStoreAssignment | null>(null);
   const [selectedStores, setSelectedStores] = useState<string[]>([]);
   const [storeSearch, setStoreSearch] = useState("");
-  const [salesUserId, setSalesUserId] = useState("");
-  const [customerId, setCustomerId] = useState("");
+  // 调整历史期间保留新增草稿，返回或保存调整时不能带入历史负责人和客户。
+  const [newOwner, setNewOwner] = useState({ salesUserId: "", customerId: "" });
+  const [editOwner, setEditOwner] = useState({ salesUserId: "", customerId: "" });
+  const { salesUserId, customerId } = editing ? editOwner : newOwner;
+  const setOwner = editing ? setEditOwner : setNewOwner;
   const [splitFromDate, setSplitFromDate] = useState("");
   const [splitInterval, setSplitInterval] = useState(false);
   const [openedAt, setOpenedAt] = useState(0);
@@ -76,8 +79,7 @@ export function WholesaleLogisticsAssignmentDialog({
     setEditing(null);
     setSelectedStores([]);
     setStoreSearch("");
-    setSalesUserId("");
-    setCustomerId("");
+    setNewOwner({ salesUserId: "", customerId: "" });
     setSplitFromDate("");
     setSplitInterval(false);
     // 弹窗打开时固定一个参考时间，渲染期间不再调用当前时间，保证列表判断稳定。
@@ -88,13 +90,11 @@ export function WholesaleLogisticsAssignmentDialog({
     return new Set(
       assignments
         .filter((assignment) => {
-          const from = assignment.effective_from
-            ? new Date(assignment.effective_from).getTime()
-            : Number.NEGATIVE_INFINITY;
+          // 已排期的店铺也不能重复分配，与分配接口的冲突规则保持一致。
           const to = assignment.effective_to
             ? new Date(assignment.effective_to).getTime()
             : Number.POSITIVE_INFINITY;
-          return from <= openedAt && openedAt < to;
+          return openedAt < to;
         })
         .map((assignment) => normalizeStoreName(assignment.store_name)),
     );
@@ -109,8 +109,7 @@ export function WholesaleLogisticsAssignmentDialog({
 
   const startEditing = (assignment: WholesaleLogisticsStoreAssignment) => {
     setEditing(assignment);
-    setSalesUserId(assignment.sales_user_id);
-    setCustomerId(assignment.customer_id ?? "");
+    setEditOwner({ salesUserId: assignment.sales_user_id, customerId: assignment.customer_id ?? "" });
     setSplitFromDate("");
     setSplitInterval(false);
   };
@@ -137,8 +136,7 @@ export function WholesaleLogisticsAssignmentDialog({
       );
       if (succeeded) {
         setSelectedStores([]);
-        setSalesUserId("");
-        setCustomerId("");
+        setNewOwner({ salesUserId: "", customerId: "" });
       }
       return;
     }
@@ -276,7 +274,7 @@ export function WholesaleLogisticsAssignmentDialog({
             <DashboardFilterField label={t("assignments.sales")}>
               <Select
                 aria-label={t("assignments.sales")}
-                onValueChange={setSalesUserId}
+                onValueChange={(id) => setOwner((owner) => ({ ...owner, salesUserId: id }))}
                 options={[
                   { label: t("assignments.chooseSales"), value: "" },
                   ...salesProfiles.map((profile) => ({
@@ -293,7 +291,7 @@ export function WholesaleLogisticsAssignmentDialog({
             <DashboardFilterField label={t("assignments.customer")}>
               <Select
                 aria-label={t("assignments.customer")}
-                onValueChange={setCustomerId}
+                onValueChange={(id) => setOwner((owner) => ({ ...owner, customerId: id }))}
                 options={[
                   { label: t("assignments.noCustomer"), value: "" },
                   ...customers.map((customer) => ({

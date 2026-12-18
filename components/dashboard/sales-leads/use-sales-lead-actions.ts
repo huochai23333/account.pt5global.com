@@ -16,7 +16,7 @@ import {
 import type { SalesLead, SalesLeadContactInput, SalesLeadDetail } from "@/lib/sales-leads-types";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
 
-import { canSuggestLeadReturn } from "./sales-leads-display";
+import { canSuggestLeadReturn, isFollowUpAllowed } from "./sales-leads-display";
 
 export type LeadAction = "contact" | "return" | "assign" | "suggest" | "keep" | "delete";
 export type LeadActionInput = {
@@ -99,6 +99,13 @@ export function useSalesLeadActions(onClaimed: () => void, refresh: () => Promis
     } else if (input.action === "contact" && input.contact) {
       if (!detail?.lead.current_assignment_id || detail.lead.id !== input.leadId) {
         throw new Error("sales_lead_not_active");
+      }
+      // 弹窗可能长时间保持打开，提交时再核对一次实际时钟。
+      const now = Date.now();
+      const expiry = detail.lead.expires_at;
+      if (!expiry || !(Date.parse(expiry) > now)) throw new Error("sales_lead_not_active");
+      if (input.contact.nextFollowUpAt && !isFollowUpAllowed(input.contact.nextFollowUpAt, now, expiry)) {
+        throw new Error("sales_lead_follow_up_outside_claim");
       }
       await addSalesLeadContact(supabase, { leadId: input.leadId, ...input.contact }, detail.lead);
     } else if (input.action === "return") {

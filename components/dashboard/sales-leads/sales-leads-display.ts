@@ -1,5 +1,20 @@
 import type { SalesLead } from "@/lib/sales-leads-types";
 
+// 日期框精确到分钟且包含端点，跟进时间则必须严格晚于现在、早于认领截止时间。
+export function followUpMinutes(now: number, expiresAt: string | null) {
+  const shanghaiMinute = (time: number) =>
+    new Date(time + 8 * 3_600_000).toISOString().slice(0, 16);
+  const expiry = Date.parse(expiresAt ?? "");
+  const min = shanghaiMinute(now + 60_000);
+  const max = Number.isFinite(expiry) ? shanghaiMinute(expiry - 1) : undefined;
+  return { min, max };
+}
+
+export function isFollowUpAllowed(iso: string, now: number, expiresAt: string | null) {
+  const time = Date.parse(iso);
+  return now < time && time < Date.parse(expiresAt ?? "");
+}
+
 // 本人归属由数据库判断，页面另检查状态和到期时间，避免旧列表继续显示入口。
 export function canSuggestLeadReturn(lead: SalesLead, now: number) {
   return lead.status === "claimed" && lead.can_suggest === true &&

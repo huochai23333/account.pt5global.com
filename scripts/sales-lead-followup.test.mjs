@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { followUpMinutes, isFollowUpAllowed } from "../components/dashboard/sales-leads/sales-leads-display.ts";
 import {
   classifyFollowups,
   queueRows,
@@ -9,6 +10,16 @@ import {
 } from "../lib/sales-lead-followup.ts";
 
 const asOf = "2026-12-15T15:00:00Z";
+test("follow-up minutes exclude exact boundaries and cross Shanghai midnight", () => {
+  const now = Date.parse("2026-12-15T15:59:05Z");
+  const end = "2026-12-16T03:30:00Z";
+  assert.deepEqual(followUpMinutes(now, end), { min: "2026-12-16T00:00", max: "2026-12-16T11:29" });
+  assert.equal(followUpMinutes(now, "2026-12-16T03:30:01Z").max, "2026-12-16T11:30");
+  assert.equal(isFollowUpAllowed(end, now, end), false);
+  assert.equal(isFollowUpAllowed("2026-12-16T11:29:00+08:00", now, end), true);
+  assert.equal(isFollowUpAllowed("2026-12-16T11:29:00+08:00", Date.parse("2026-12-16T03:29Z"), end), false);
+  assert.equal(isFollowUpAllowed("2026-12-16T11:29:00+08:00", now, null), false);
+});
 const base = {
   id: "lead",
   claimed: asOf,

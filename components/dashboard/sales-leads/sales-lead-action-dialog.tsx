@@ -9,11 +9,11 @@ import {
   DashboardFormTextarea,
   FormDialog,
 } from "@/components/dashboard/dashboard-form-dialog";
-import { getShanghaiDatePickerValue } from "@/components/ui/date-picker-values";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
 import type { SalesLeadPerson } from "@/lib/sales-leads-types";
 
+import { followUpMinutes } from "./sales-leads-display";
 import type { LeadAction, LeadActionInput } from "./use-sales-lead-actions";
 
 const REASONS = ["invalid_contact", "wrong_target", "duplicate", "closed", "incorrect", "spam", "other"] as const;
@@ -32,6 +32,8 @@ const OUTCOMES = [
 export function SalesLeadActionDialog({
   action,
   errorCode,
+  expiresAt,
+  now,
   leadId,
   leadName,
   onClose,
@@ -41,6 +43,8 @@ export function SalesLeadActionDialog({
 }: {
   action: LeadAction | null;
   errorCode: string | null;
+  expiresAt: string | null;
+  now: number;
   leadId: string | null;
   leadName: string;
   onClose: () => void;
@@ -73,6 +77,7 @@ export function SalesLeadActionDialog({
   if (!action || !leadId) return null;
 
   const isContact = action === "contact";
+  const { min, max } = followUpMinutes(now, expiresAt);
   const title = t(`dialogs.${action}.title`);
   const suggest = action === "suggest";
   const decision = action === "keep" || action === "delete";
@@ -141,9 +146,16 @@ export function SalesLeadActionDialog({
               value={outcome}
             />
           </DashboardFormField>
-          <DashboardFormField className="sm:col-span-2" label={t("fields.nextFollowUp")}>
+          <DashboardFormField
+            className="sm:col-span-2"
+            hint={max && (min <= max
+              ? t("fields.followUpLimit", { time: max.replace("T", " ") })
+              : t("fields.noFollowUpTime"))}
+            label={t("fields.nextFollowUp")}
+          >
             <DatePicker
-              min={getShanghaiDatePickerValue("datetime-local")}
+              min={min}
+              max={max}
               mode="datetime-local"
               onValueChange={setNextFollowUpAt}
               value={nextFollowUpAt}

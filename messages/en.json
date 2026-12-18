@@ -3238,6 +3238,8 @@
       "timeRemaining": "Time remaining to convert",
       "assignee": "Current owner",
       "nextFollowUp": "Next follow-up (Shanghai time)",
+      "followUpLimit": "Optional. Choose a future time up to {time}.",
+      "noFollowUpTime": "This claim expires shortly. Leave the time blank to save the contact record.",
       "sourceDate": "Lead date",
       "channel": "Contact method",
       "outcome": "Contact result",

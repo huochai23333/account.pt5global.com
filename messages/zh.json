@@ -3238,6 +3238,8 @@
       "timeRemaining": "剩余转客户时间",
       "assignee": "当前负责人",
       "nextFollowUp": "下次跟进（上海时间）",
+      "followUpLimit": "可留空。请选择未来时间，最晚可选 {time}。",
+      "noFollowUpTime": "认领即将到期，请留空此项，直接保存联系记录。",
       "sourceDate": "线索日期",
       "channel": "联系方法",
       "outcome": "联系结果",
