@@ -41,9 +41,8 @@ for (const width of [1440, 390]) {
     await expect(trigger).toBeFocused();
     await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
     const assistant = page.getByTestId("ai-assistant-launcher");
-    if (await assistant.count()) {
-      await clickOriginalCenter(page, assistant, 'section[aria-label] button[aria-label^="关闭PT5"]');
-      await expect(assistant).toHaveAttribute("aria-expanded", "false");
-    }
+    await clickOriginalCenter(page, assistant, 'section[aria-label] button[aria-label^="关闭PT5"]');
+    await expect(assistant).toHaveAttribute("aria-expanded", "false");
+    await expect(assistant).toBeFocused();
   });
 }

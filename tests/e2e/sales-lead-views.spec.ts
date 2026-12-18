@@ -87,13 +87,15 @@ test.describe("sales lead display modes", () => {
       await expect(info.locator("dl > div").filter({ has: page.locator("dt").getByText("客户画像", { exact: true }) }).locator("dd")).toHaveText(profile);
       await expandedArea(page, rows(page).nth(1), "展开资料");
       expect(historyRequests).toBe(0);
-      await first.getByRole("button", { name: "查看详情", exact: true }).click();
+      const openDetails = first.getByRole("button", { name: "查看详情", exact: true });
+      await openDetails.click();
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(page.getByRole("dialog").locator("dl > div").filter({ has: page.locator("dt").getByText("客户画像", { exact: true }) }).locator("dd")).toHaveText(profile);
       expect(await page.locator("[id]").evaluateAll((nodes) => {
         const ids = nodes.map((node) => node.id); return ids.filter((id, index) => ids.indexOf(id) !== index);
       })).toEqual([]);
       await page.keyboard.press("Escape");
+      await expect(openDetails).toBeFocused();
 
       if (role === "administrator") {
         await page.getByRole("button", { name: "全部认领" }).click();

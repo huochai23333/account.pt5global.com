@@ -179,6 +179,7 @@ export function SalesLeadListRow({
               <Button
                 data-testid={`suggest-lead-${lead.id}`}
                 disabled={pending !== null}
+                focusableWhenDisabled
                 onClick={() => onOpen(lead, true)}
                 size="compact" variant="outline" wrap
               >
@@ -187,6 +188,7 @@ export function SalesLeadListRow({
             ) : null}
             <Button
               disabled={pending === lead.id}
+              focusableWhenDisabled
               onClick={() => onOpen(lead)}
               size="compact"
               variant="outline"
