@@ -6,7 +6,6 @@ type MailEnv = {
   emailHashSecret: string;
   sharedMailboxEmail: string;
   attachmentBucket: string;
-  attachmentScannerUrl: string | null;
   siteUrl: string;
 };
 
@@ -26,7 +25,6 @@ export function getMailEnv(): MailEnv {
     emailHashSecret,
     sharedMailboxEmail: process.env.MAIL_SHARED_MAILBOX_EMAIL?.trim().toLowerCase() || "chinapt5@gmail.com",
     attachmentBucket: process.env.MAIL_ATTACHMENT_BUCKET?.trim() || "pt5-mail-attachments",
-    attachmentScannerUrl: process.env.MAIL_ATTACHMENT_SCANNER_URL?.trim() || null,
     siteUrl: getConfiguredPublicOrigin(),
   };
 }

@@ -163,7 +163,7 @@
 | [lib/mail/mail-agent-profile-service.ts](../../../lib/mail/mail-agent-profile-service.ts) | 已审拆分：读取管理员发件配置列表；读取指定成员或本人的配置；按预期版本保存并核对回执 |
 | [lib/mail/mail-agent-provisioning.ts](../../../lib/mail/mail-agent-provisioning.ts) | 已审拆分：为新成员生成不冲突的标识；确认首次发件资料建档 |
 | [lib/mail/mail-ai-stream.ts](../../../lib/mail/mail-ai-stream.ts) | 已审拆分：申请和释放生成额度；协调供应商流及终态账本 |
-| [lib/mail/mail-attachment-service.ts](../../../lib/mail/mail-attachment-service.ts) | 已审拆分：附件上传和扫描；授权下载 |
+| [lib/mail/mail-attachment-service.ts](../../../lib/mail/mail-attachment-service.ts) | 已审拆分：附件上传和登记；授权下载 |
 | [lib/mail/mail-confirmed-rejection.ts](../../../lib/mail/mail-confirmed-rejection.ts) | 已审保留：确定性邮件拒绝类型 |
 | [lib/mail/mail-connection-feedback.ts](../../../lib/mail/mail-connection-feedback.ts) | 已审保留：定义 Gmail 连接结果与固定原因 |
 | [lib/mail/mail-connection-navigation.ts](../../../lib/mail/mail-connection-navigation.ts) | 已审保留：生成固定邮箱页回跳；维护短时成功凭证 Cookie |
@@ -211,7 +211,7 @@
 | [lib/mail/mail-routing.ts](../../../lib/mail/mail-routing.ts) | 已审保留：解释会话和历史联系人依据；提取别名、引用和姓名提示；决定分配结果及冲突证据 |
 | [lib/mail/mail-security.ts](../../../lib/mail/mail-security.ts) | 已审保留：生成随机数和摘要；加密并验证邮件密文；生成盲索引与展示脱敏 |
 | [lib/mail/mail-service.ts](../../../lib/mail/mail-service.ts) | 已审拆分：工作台摘要；列表分页；会话详情查询 |
-| [lib/mail/mail-storage.ts](../../../lib/mail/mail-storage.ts) | 已审保留：净化附件文件名；管理私有附件对象的上传、读取和删除；查询附件扫描结果 |
+| [lib/mail/mail-storage.ts](../../../lib/mail/mail-storage.ts) | 已审保留：净化附件文件名；管理私有附件对象的上传、读取和删除 |
 | [lib/mail/mail-thread-access.ts](../../../lib/mail/mail-thread-access.ts) | 已审拆分：限定服务身份的会话访问范围；区分明确缺行与暂时失败 |
 | [lib/mail/mail-thread-mutations.ts](../../../lib/mail/mail-thread-mutations.ts) | 已审拆分：记录已读；事务转交与审计；修改会话状态 |
 | [lib/mail/mail-types.ts](../../../lib/mail/mail-types.ts) | 已审拆分：定义 MailIdentity、MailSenderRole 等18项同模块类型合同 |

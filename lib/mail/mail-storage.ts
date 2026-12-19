@@ -60,17 +60,3 @@ export async function deleteEncryptedObjects(paths: string[]) {
     { confirmationMessage: "附件文件没有全部删除，请稍后重试。", timeoutMessage: "附件删除确认超时，请稍后重试。" },
   );
 }
-
-/** 扫描服务必须明确确认安全，附件才允许进入发信任务。 */
-export async function scanAttachment(bytes: Buffer, filename: string) {
-  const scannerUrl = getMailEnv().attachmentScannerUrl;
-  if (!scannerUrl) return { clean: false, reason: "附件扫描服务尚未配置。" };
-  const response = await fetch(scannerUrl, {
-    method: "POST",
-    headers: { "content-type": "application/octet-stream", "x-filename": encodeURIComponent(filename) },
-    body: new Uint8Array(bytes),
-  });
-  if (!response.ok) return { clean: false, reason: `附件扫描失败：${response.status}` };
-  const result = (await response.json()) as { clean?: boolean; reason?: string };
-  return { clean: result.clean === true, reason: result.reason ?? null };
-}

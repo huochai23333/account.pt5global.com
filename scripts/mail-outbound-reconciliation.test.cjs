@@ -17,7 +17,7 @@ function loadWorker(dependencies, sourceName = 'mail-outbound-worker.ts') {
   vm.runInThisContext('(function(require,module,exports,fetch){' + output + '\n})', { filename })((name) => {
     if (Object.hasOwn(dependencies, name)) return dependencies[name];
     // 拆分后的真实内容与归档模块继续使用同一组隔离外部边界，不能用空实现替代业务逻辑。
-    if (['./mail-outbound-content', './mail-outbound-persistence', './mail-google-outbound', './mail-google-api'].includes(name)) {
+    if (['./mail-outbound-content', './mail-outbound-persistence', './mail-google-outbound', './mail-google-api', './mail-attachment-policy'].includes(name)) {
       return loadWorker(dependencies, name.slice(2) + '.ts');
     }
     throw new Error('未隔离的依赖：' + name);
@@ -50,9 +50,15 @@ let lookups = 0;
 let sentChecks = 0;
 let failProviderReceipt = true;
 let savedMessage = null;
+const uploads = [
+  { id: 'new', scan_status: 'not_required', scan_error: null },
+  { id: 'draft', scan_status: 'quarantined', scan_error: '附件扫描服务尚未配置。' },
+].map(row => ({ ...row, storage_path: row.id, filename_enc: row.id + '.xlsx', byte_size: 5,
+  content_type_enc: 'application/octet-stream', expires_at: '2099-01-01T00:00:00Z', consumed_at: null }));
+const archived = [];
 const job = {
   id: 'job-id', mailbox_id: 'mailbox', actor_user_id: 'actor', thread_id: 'thread',
-  payload_enc: JSON.stringify({ to: ['customer@example.test'], cc: [], bcc: [], textBody: 'Hello', htmlBody: '', subject: 'Quote', attachmentIds: [] }),
+  payload_enc: JSON.stringify({ to: ['customer@example.test'], cc: [], bcc: [], textBody: 'Hello', htmlBody: '', subject: 'Quote', attachmentIds: ['new', 'draft'] }),
   status: 'pending', attempt_count: 0, provider_message_id: null, provider_thread_id: null,
   dispatch_started_at: null, rfc_message_id: null, created_at: '2026-09-23T00:00:00Z',
 };
@@ -79,6 +85,15 @@ async function fakeGmailFetch(address, init) {
   throw new Error('不在测试范围的 Gmail 请求');
 }
 const client = clientFor((query) => {
+  if (query.table === 'mail_uploads') {
+    if (query.action === 'update') return ok({ id: archived.at(-1).storage_path });
+    assert.match(query.fields, /scan_error/);
+    return ok(uploads);
+  }
+  if (query.table === 'mail_attachments' && query.action === 'insert') {
+    archived.push(query.values);
+    return ok({ id: query.values.storage_path });
+  }
   if (query.table === 'mail_shared_mailboxes') return ok({ email_enc: 'company@example.test', status: 'active' });
   if (query.table === 'mail_agent_profiles') return ok({ enabled: true, alias_local_part: 'sales', ref_prefix: 'SALES', sender_display_name_enc: 'Sales', signature_html_enc: '' });
   if (query.table === 'mail_threads') {
@@ -104,7 +119,10 @@ const client = clientFor((query) => {
 });
 
 class Composer {
-  constructor(options) { this.options = options; }
+  constructor(options) {
+    assert.deepEqual(options.attachments.map(item => item.filename), ['new.xlsx', 'draft.xlsx']);
+    this.options = options;
+  }
   compile() { return { build: async () => Buffer.from(`Message-ID: ${this.options.messageId}\r\n\r\nHello`)}; }
 }
 const worker = loadWorker({
@@ -118,10 +136,17 @@ const worker = loadWorker({
     getSharedAccessToken: async () => 'isolated-token',
   },
   './mail-recipient-service': { recordSuccessfulOutboundRecipients: async () => {} },
-  './mail-storage': {},
+  './mail-storage': { downloadEncryptedObject: async () => Buffer.from('quote').toString('base64') },
 });
 
 (async () => {
+  const policy = loadWorker({}, 'mail-attachment-policy.ts');
+  assert.equal(policy.outboundAttachmentStatus({ scan_status: 'clean' }), 'clean');
+  for (const status of ['quarantined', 'failed', 'pending', 'unknown']) {
+    assert.equal(policy.outboundAttachmentStatus({ scan_status: status, scan_error: 'blocked' }), null);
+    assert.equal(policy.isAvailableAttachment(status), false);
+  }
+  assert.equal(policy.isAvailableAttachment('not_required'), true);
   await worker.processOutboundJobBatch();
   assert.equal(job.status, 'retrying');
   assert.equal(job.dispatch_started_at !== null, true);
@@ -132,5 +157,6 @@ const worker = loadWorker({
   assert.equal(sends, 1);
   assert.equal(lookups, 1);
   assert.equal(sentChecks, 1);
+  assert.deepEqual(archived.map(row => row.scan_status), ['not_required', 'not_required']);
   console.log(JSON.stringify({ sends, lookups, sentChecks, finalStatus: job.status }));
 })().catch((error) => { console.error(error); process.exitCode = 1; });

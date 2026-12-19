@@ -2,19 +2,19 @@ import { randomUUID } from "node:crypto";
 
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
+import { isAvailableAttachment } from "./mail-attachment-policy";
 import { getMailEnv } from "./mail-env";
 import { decryptMailValue, encryptMailValue } from "./mail-security";
 import {
   cleanAttachmentFilename,
   deleteEncryptedObjects,
   downloadEncryptedObject,
-  scanAttachment,
   uploadEncryptedObject,
 } from "./mail-storage";
 import { assertThreadAccess, databaseError } from "./mail-thread-access";
 import type { MailIdentity } from "./mail-types";
 
-/** 附件上传、扫描和下载独立处理，下载仍需重新核对会话归属。 */
+/** 上传由当前发件人持有，归档后下载需重新核对会话归属。 */
 
 export async function uploadMailAttachment(identity: MailIdentity, input: {
   filename: string;
@@ -27,11 +27,7 @@ export async function uploadMailAttachment(identity: MailIdentity, input: {
   const id = randomUUID();
   const storagePath = `${identity.userId}/uploads/${id}`;
   const encrypted = encryptMailValue(bytes.toString("base64"), getMailEnv().contentKey);
-  const [stored, scan] = await Promise.all([
-    uploadEncryptedObject(storagePath, encrypted),
-    scanAttachment(bytes, filename),
-  ]);
-  const status = scan.clean ? "clean" : "quarantined";
+  const stored = await uploadEncryptedObject(storagePath, encrypted);
   const { data, error } = await getSupabaseServiceRoleClient().from("mail_uploads").insert({
     id,
     user_id: identity.userId,
@@ -40,8 +36,7 @@ export async function uploadMailAttachment(identity: MailIdentity, input: {
     content_type_enc: encryptMailValue(input.contentType || "application/octet-stream", getMailEnv().contentKey),
     byte_size: bytes.length,
     cipher_sha256: stored.cipherSha256,
-    scan_status: status,
-    scan_error: scan.clean ? null : scan.reason,
+    scan_status: "not_required",
   }).select("id,byte_size,scan_status").single();
   if (error || data?.id !== id) {
     await deleteEncryptedObjects([storagePath]).catch(() => undefined);
@@ -56,7 +51,7 @@ export async function downloadMailAttachment(identity: MailIdentity, attachmentI
     .select("id,message_id,storage_path,filename_enc,content_type_enc,scan_status")
     .eq("id", attachmentId).maybeSingle();
   if (error) databaseError("附件权限暂时无法确认。", error);
-  if (!attachment || attachment.scan_status !== "clean") throw new Error("附件不存在或仍在安全检查中。");
+  if (!attachment || !isAvailableAttachment(attachment.scan_status)) throw new Error("附件不存在或不可下载。");
   const { data: message, error: messageError } = await supabase.from("mail_messages")
     .select("thread_id").eq("id", attachment.message_id).single();
   if (messageError || !message) databaseError("附件所属会话暂时无法确认。", messageError);

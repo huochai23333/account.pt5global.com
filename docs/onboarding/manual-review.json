@@ -18062,7 +18062,7 @@
       "responsibilities": [
         "授权附件下载响应"
       ],
-      "reason": "下载字节、安全检查与会话授权委托附件服务，接口设置私有缓存策略及附件头。",
+      "reason": "下载字节、可用状态与会话授权委托附件服务，接口设置私有缓存策略及附件头。",
       "dataFlow": "附件编号 → 安全记录及正文 → 下载响应",
       "permissionBoundary": "每次读取由附件服务核对归属和检查状态。",
       "verification": [
@@ -19438,12 +19438,12 @@
       "status": "refactored",
       "sha256": "9d8f0c42abaec616cba89979e557090dc8b67178cf54a8e85d319bffff65e93d",
       "responsibilities": [
-        "附件上传和扫描",
+        "附件上传和登记",
         "授权下载"
       ],
-      "reason": "上传管理密文、扫描与登记；下载按附件关联回查会话，原权限函数改从直接模块引入。",
-      "dataFlow": "文件字节 → 密文对象和扫描结果；附件编号 → 会话与对象 → 下载",
-      "permissionBoundary": "只能下载获准会话的已通过安全检查附件。",
+      "reason": "上传管理密文与登记；下载按附件关联回查会话，原权限函数改从直接模块引入。",
+      "dataFlow": "文件字节 → 密文对象和上传记录；附件编号 → 会话与对象 → 下载",
+      "permissionBoundary": "只能下载获准会话的可用附件。",
       "verification": [
         "npm run test:mail-intake",
         "npm run test:mail-security",
@@ -19841,7 +19841,7 @@
       "sha256": null,
       "responsibilities": [
         "接收判定与分配",
-        "附件暂存及扫描",
+        "附件加密暂存",
         "原子归档和结果核对"
       ],
       "reason": "单封邮件的业务编排，解析与暂存清理独立。先确认是已联系邮箱再读取正文。",
@@ -20067,7 +20067,7 @@
         "MIME 与稳定标识构建"
       ],
       "reason": "构建只产出内容，不调用发送或保存终态；context/附件与格式构造属于发件准备，保留同层模块。",
-      "dataFlow": "job/payload → 邮箱/人员/会话/已扫描附件 → 稳定 Message-ID 与 MIME。",
+      "dataFlow": "job/payload → 邮箱/人员/会话/可用附件 → 稳定 Message-ID 与 MIME。",
       "permissionBoundary": "首次发送必须仍为负责人且 profile 可用；已发出任务只对账，不因负责人变化重复发送。",
       "verification": [
         "npm run test:mail-outbound-reconciliation"
@@ -20466,7 +20466,7 @@
       "responsibilities": [
         "净化附件文件名",
         "管理私有附件对象的上传、读取和删除",
-        "查询附件扫描结果"
+        "校验附件文件名与扩展名"
       ],
       "reason": "文件内三个职责都处于附件字节边界；调用者负责会话权限及数据库附件状态。",
       "dataFlow": "文件名校验 → 私有存储操作与对象凭证；扫描明确通过后才可发件。",

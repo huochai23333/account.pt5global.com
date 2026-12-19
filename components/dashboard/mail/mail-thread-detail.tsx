@@ -198,7 +198,7 @@ export function MailThreadDetailPanel(props: {
                     ) : (
                       item.filename
                     )}{" "}
-                    · {item.available ? t("downloadable") : t("securityChecking")}
+                    · {item.available ? t("downloadable") : t("attachmentUnavailable")}
                   </li>
                 ))}
               </ul>

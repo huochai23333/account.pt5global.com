@@ -144,7 +144,6 @@ MAIL_EMAIL_HASH_SECRET=at-least-32-random-characters
 MAIL_TASK_SECRET=background-task-secret
 MAIL_SHARED_MAILBOX_EMAIL=chinapt5@gmail.com
 MAIL_ATTACHMENT_BUCKET=pt5-mail-attachments
-MAIL_ATTACHMENT_SCANNER_URL=https://your-malware-scanner.example/scan
 GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
 GOOGLE_PUBSUB_TOPIC=projects/your-project/topics/your-topic
@@ -161,7 +160,8 @@ DEEPSEEK_MODEL=deepseek-v4-flash
 - `NEXT_PUBLIC_SITE_URL` 用于邮箱确认等服务端回跳地址，线上必须填写包含 `https://` 的完整站点根地址，并与 Supabase Auth 的 Site URL 保持一致；生产环境只接受 HTTPS 完整域名及标准端口，拒绝所有 IP、本机地址、本地域名和带路径的地址；缺失或无效时使用默认正式域名，并记录按原因去重的配置告警。告警不包含配置值。
 - `SUPABASE_SERVICE_ROLE_KEY` 只允许服务端脚本或受控管理任务使用，不能暴露到前端。
 - `MAIL_CREDENTIAL_ENCRYPTION_KEY` 与 `MAIL_CONTENT_ENCRYPTION_KEY` 分别加密授权凭据和邮件内容；`MAIL_EMAIL_HASH_SECRET` 生成客户邮箱盲索引，三者只能配置在 Next.js 服务端。`MAIL_TASK_SECRET` 保护后台补偿任务入口。
-- Google 变量用于管理员连接公司邮箱和续订 Gmail Watch；飞书变量用于员工绑定与应用私聊。附件扫描服务必须明确返回安全结果，文件才可进入发信队列。所有这些变量都不能使用 `NEXT_PUBLIC_*` 前缀。
+- Google 变量用于管理员连接公司邮箱和续订 Gmail Watch，飞书变量用于员工绑定与应用私聊。所有这些变量都不能使用 `NEXT_PUBLIC_*` 前缀。
+- 收发件附件不再调用外部扫描服务，记录为 `not_required`。继续执行文件名、类型限制、大小、归属和下载权限校验。历史上传仅兼容因未配置服务而隔离的有效草稿，其他隔离记录仍不可用。上线前先应用 `mail_attachment_scan_not_required` 数据库迁移。
 - Google 和飞书授权入口、回调与返回邮件页统一使用 `NEXT_PUBLIC_SITE_URL` 对应的公开地址，不能填写 `0.0.0.0`。仅本地外部边界测试配置 `MAIL_GOOGLE_OAUTH_BASE_URL`（提供 `/authorize`、`/token`、`/userinfo`）及 `MAIL_GOOGLE_API_BASE_URL`（Gmail 用户接口根地址）；线上应移除测试覆盖变量。Google 授权交换、身份确认与通知开通各等待最多 10 秒。
 - 飞书授权返回管理员或业务员本人的邮件页，授权记录只保存该页公开地址；失败使用固定原因显示可读提示，成功状态从实际绑定记录读取。仅开发环境的服务端令牌及身份接口复用 `MAIL_FEISHU_API_BASE_URL` 本地边界，分别等待最多 10 秒，生产固定访问官方接口。
 - 汇率凭据 `NOWAPI_APP_KEY`、`NOWAPI_SIGN` 只配置在 Supabase 服务端，具体位置见下方汇率说明。
@@ -662,7 +662,7 @@ npx playwright test tests/e2e/template-drafts.spec.ts --workers=1
 - `tests/e2e/wholesale-logistics.spec.ts` 覆盖永久档案全量筛选、分币种汇总、红色缺失运费、店铺历史归属、真实 20 条页码分页与末页 15 条、管理员/业务员/财务/无入口角色权限，以及 1440px 和 390px 的横向溢出与文字挤压。
 - `tests/e2e/legacy-tourism-disabled.spec.ts` 覆盖旅游专属账号登录、旧旅游地址、未知地址、导航与邀请入口、伪造 API 请求，以及运营账号在桌面和 390px 宽度下进入批发订单工作区；批发工作流继续由原有批发专项用例覆盖。
 - 权限回归会检查有效越权账号仍可直接返回自己的首页；开发服务器输出不应出现 `Forbidden` 性能测量异常。当前使用 Next.js 最新稳定补丁，不采用 canary 或 preview 版本。
-- `scripts/mail-intake.test.mjs` 覆盖自动别名、Ref、规则规范化、To/Cc/Bcc 去重、公司地址排除和历史负责人冲突；原邮件场景按[邮件测试维护](../onboarding/explanation/mail-test-boundaries.md)中的职责分开，使用可重建的本地完整隔离实例，并只模拟 Gmail、飞书、附件扫描和 DeepSeek 外部边界。页面用例覆盖成功发信收件人凭证、同线程回复、已知邮箱独立来信、陌生邮箱忽略、放行规则不能绕过、附件不下载、重复 Push 审计幂等，以及原有的权限、隔离、AI、附件、转交和最终 `SENT` 失败。`tests/e2e/mail-recipient-maintenance.spec.ts` 验证历史回填、预览令牌、权限拒绝、陌生会话删除、已知会话保留和 `partial_failed`。邮件页继续在 1440/390/320px 检查横向溢出。 `tests/e2e/mail-oauth.spec.ts` 从页面连接按钮验证授权、凭据与通知的真实落库，覆盖重复回调、过期、取消、权限、选错账号、缺少权限、通知失败、等待超时、部分保存失败、回程中断及伪造成功参数；仅模拟 Google 外部边界，保存失败注入只作用于本地 Docker 并在每例后删除。真实 Google OAuth、真实收发可见性和真实飞书到达需要在生产切换前单独验收。
+- `scripts/mail-intake.test.mjs` 覆盖自动别名、Ref、规则规范化、To/Cc/Bcc 去重、公司地址排除和历史负责人冲突；原邮件场景按[邮件测试维护](../onboarding/explanation/mail-test-boundaries.md)中的职责分开，使用可重建的本地完整隔离实例，并只模拟 Gmail、飞书和 DeepSeek 外部边界。页面用例覆盖成功发信收件人凭证、同线程回复、已知邮箱独立来信、陌生邮箱忽略、放行规则不能绕过、附件不下载、重复 Push 审计幂等，以及原有的权限、隔离、AI、附件、转交和最终 `SENT` 失败。`tests/e2e/mail-recipient-maintenance.spec.ts` 验证历史回填、预览令牌、权限拒绝、陌生会话删除、已知会话保留和 `partial_failed`。邮件页继续在 1440/390/320px 检查横向溢出。 `tests/e2e/mail-oauth.spec.ts` 从页面连接按钮验证授权、凭据与通知的真实落库，覆盖重复回调、过期、取消、权限、选错账号、缺少权限、通知失败、等待超时、部分保存失败、回程中断及伪造成功参数；仅模拟 Google 外部边界，保存失败注入只作用于本地 Docker 并在每例后删除。真实 Google OAuth、真实收发可见性和真实飞书到达需要在生产切换前单独验收。
 - 跳转地址回归运行 `node --experimental-strip-types --test scripts/public-site-origin.test.mjs`，覆盖生产配置、伪造转发头及角色返回边界；`mail-feishu-oauth.spec.ts` 从页面绑定按钮核对本地授权记录与飞书绑定凭证，`public-redirects.spec.ts` 检查认证、授权及八类工作台入口。发布后以正式域名复核完整跳转链，再单独验收真实外部授权。
 - 测试账号优先读取 `E2E_*` 环境变量；未设置时，若当前 `.env.local` 指向本地 Supabase，则优先从同级 `supabase/local-test-data.sql`、`supabase/supabase/local-test-data.sql` 或 `PT5-dropshipping-supabase/supabase/local-test-data.sql` 读取 `local.*@bs.test` 账号，再读取本机测试账号文件。
 - 本地 Supabase 测试数据会生成 100 条最近 30 天内的批发订单，订单列表默认范围应能直接看到足够的订单样本；协作订单 `WH-PEER-LOCAL-001` 用于验证管理员、财务和两名业务员都只使用直接修改入口。当天汇率按上海业务日期写入，午夜后运行结汇回归也必须能匹配当天汇率。

@@ -42,7 +42,7 @@ test("业务员阅读、生成并编辑建议、回复后取得数据库与 Gmai
   await expect(page.getByText("New wholesale inquiry")).toBeVisible();
 });
 
-test("业务员上传安全附件并新建邮件", async ({ page }) => {
+test("业务员上传附件后刷新草稿并直接发件", async ({ page }) => {
   await login(page, "salesman");
   await page.goto("/salesman/mail");
   await page.getByRole("button", { name: "新邮件", exact: true }).click();
@@ -59,7 +59,9 @@ test("业务员上传安全附件并新建邮件", async ({ page }) => {
       mimeType: "text/plain",
       buffer: Buffer.from("quote"),
     });
-  await expect(composer.getByText("quote.txt · 可以发送")).toBeVisible();
+  await expect(composer.getByText("quote.txt · 已上传")).toBeVisible();
+  await page.reload();
+  await expect(composer.getByText("quote.txt · 已上传")).toBeVisible();
   await composer.getByRole("button", { name: "发送邮件" }).click();
   await expect(
     page.getByText("邮件已在公司邮箱的“已发送”中确认。"),
@@ -71,7 +73,7 @@ test("业务员上传安全附件并新建邮件", async ({ page }) => {
   const { count } = await getMailAdmin()
     .from("mail_attachments")
     .select("id", { count: "exact", head: true });
-  expect(upload?.scan_status).toBe("clean");
+  expect(upload?.scan_status).toBe("not_required");
   expect(upload?.consumed_at).toBeTruthy();
   expect(count).toBe(1);
 });

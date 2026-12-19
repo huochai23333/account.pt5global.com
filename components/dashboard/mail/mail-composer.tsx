@@ -28,7 +28,11 @@ export function MailComposer(props: {
   const t = useTranslations("MailWorkspace");
   const set = (key: keyof ComposerState, value: string) =>
     props.onChange({ ...props.value, [key]: value });
-  const hasUnsafeAttachment = props.value.attachments.some((item) => item.status !== "clean");
+  const removeAttachment = (id: string) => props.onChange({
+    ...props.value,
+    attachments: props.value.attachments.filter((item) => item.id !== id),
+    attachmentIds: props.value.attachmentIds.filter((item) => item !== id),
+  });
   return (
     <section className="border-t border-border-subtle p-3 sm:p-4" data-testid="mail-composer">
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
@@ -74,9 +78,18 @@ export function MailComposer(props: {
       {props.value.attachments.length > 0 ? (
         <ul className="mt-3 space-y-1 text-xs text-content-muted">
           {props.value.attachments.map((item) => (
-            <li className="break-all" key={item.id}>
-              {item.name} ·{" "}
-              {item.status === "clean" ? t("attachmentReady") : t("attachmentChecking")}
+            <li className="flex items-center gap-2" key={item.id}>
+              <span className="min-w-0 break-all">{item.name} · {t("attachmentUploaded")}</span>
+              <Button
+                type="button"
+                variant="link"
+                size="compact"
+                aria-label={t("removeAttachmentNamed", { name: item.name })}
+                disabled={props.busy !== null || props.pendingSend}
+                onClick={() => removeAttachment(item.id)}
+              >
+                {t("removeAttachment")}
+              </Button>
             </li>
           ))}
         </ul>
@@ -109,8 +122,7 @@ export function MailComposer(props: {
             !props.canSend ||
             props.busy !== null ||
             (!props.pendingSend &&
-              (hasUnsafeAttachment ||
-                !props.value.to.trim() ||
+              (!props.value.to.trim() ||
                 !props.value.subject.trim() ||
                 !props.value.body.trim()))
           }

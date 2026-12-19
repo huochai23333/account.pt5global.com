@@ -31,6 +31,51 @@ function loadMailSource(filename, boundaries) {
   return exports;
 }
 
+test("已知客户的附件直接加密归档，不请求扫描服务", async () => {
+  const query = {
+    select() { return this; }, eq() { return this; }, is() { return this; },
+    maybeSingle: async () => ({ data: null, error: null }),
+  };
+  let receipt;
+  const client = {
+    from: () => query,
+    rpc(name, args) {
+      assert.equal(name, "commit_mail_inbound");
+      receipt = args.p_attachments;
+      return { single: async () => ({ data: { created: true, attachment_count: 1, notification_count: 0 } }) };
+    },
+  };
+  const { persistInboundMessage } = loadMailSource("mail-inbound-message", {
+    "@/lib/supabase-admin-server": { getSupabaseServiceRoleClient: () => client },
+    "./mail-env": { getMailEnv: () => ({ contentKey: "test", emailHashSecret: "test" }) },
+    "./mail-security": { createBlindIndex: () => "index", encryptMailValue: (value) => "encrypted-" + value },
+    "./mail-intake": { decideMailIntake: () => ({ status: "active" }) },
+    "./mail-intake-rules-service": { loadDecryptedMailIntakeRules: async () => [] },
+    "./mail-recipient-addresses": { extractEmailAddresses: () => ["customer@example.test"] },
+    "./mail-recipient-service": { loadInboundRecipientHistory: async () => ({ known: true, assignedMemberIds: [] }) },
+    "./mail-routing": { decideMailRouting: () => ({ assignedMemberId: null }) },
+    "./mail-routing-service": { loadMailRoutingAgents: async () => [], createUniqueMailRef: () => "REF" },
+    "./mail-inbound-persistence": { deleteUnreferencedInboundObjects: async () => {} },
+    "./mail-inbound-parser": {
+      parseEnvelope: () => ({ from: "customer@example.test" }),
+      parseMessage: async () => ({
+        attachments: [{ filename: "quote.xlsx", contentType: "application/octet-stream", bytes: Buffer.from("test") }],
+      }),
+    },
+    "./mail-storage": {
+      uploadEncryptedObject: async (_path, content) => {
+        assert.equal(content, "encrypted-dGVzdA==");
+        return { cipherSha256: "test-hash" };
+      },
+    },
+  });
+  const result = await persistInboundMessage(mailboxId, "token", { id: "test", threadId: "thread", labelIds: ["INBOX"] }, true);
+  assert.equal(result, "added");
+  assert.equal(receipt[0].scan_status, "not_required");
+  assert.equal(receipt[0].scan_error, null);
+  assert.equal(receipt[0].byte_size, 4);
+});
+
 function createFixture() {
   const watch = { mailbox_id: mailboxId, history_id: "90", expiration: "2026-09-01T10:00:00Z" };
   const mailbox = { id: mailboxId, cutover_started_at: cutover, last_synced_at: null, status: "active" };

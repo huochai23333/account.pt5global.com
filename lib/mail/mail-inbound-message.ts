@@ -10,7 +10,7 @@ import { loadInboundRecipientHistory, recordIgnoredUnknownInbound } from "./mail
 import { decideMailRouting } from "./mail-routing";
 import { createUniqueMailRef, loadMailRoutingAgents } from "./mail-routing-service";
 import { createBlindIndex, encryptMailValue } from "./mail-security";
-import { scanAttachment, uploadEncryptedObject } from "./mail-storage";
+import { uploadEncryptedObject } from "./mail-storage";
 import { deleteUnreferencedInboundObjects } from "./mail-inbound-persistence";
 import { parseEnvelope, parseMessage } from "./mail-inbound-parser";
 import type { ParsedAttachment } from "./mail-inbound-parser";
@@ -114,8 +114,6 @@ export async function persistInboundMessage(
     ParsedAttachment & {
       path: string;
       hash: string;
-      status: "clean" | "quarantined";
-      error: string | null;
     }
   >;
   try {
@@ -126,13 +124,10 @@ export async function persistInboundMessage(
         encryptMailValue(attachment.bytes.toString("base64"), getMailEnv().contentKey),
       );
       stagedPaths.push(path);
-      const scan = await scanAttachment(attachment.bytes, attachment.filename);
       staged.push({
         ...attachment,
         path,
         hash: stored.cipherSha256,
-        status: scan.clean ? "clean" : "quarantined",
-        error: scan.reason,
       });
     }
 
@@ -188,8 +183,8 @@ export async function persistInboundMessage(
           content_type_enc: encryptMailValue(attachment.contentType, getMailEnv().contentKey),
           byte_size: attachment.bytes.length,
           cipher_sha256: attachment.hash,
-          scan_status: attachment.status,
-          scan_error: attachment.error,
+          scan_status: "not_required",
+          scan_error: null,
         })),
         p_target_user_ids: targetIds,
         p_notification_reason: notificationReason,

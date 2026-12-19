@@ -13,7 +13,7 @@ import type { useMailDraftGuard } from "./use-mail-draft-guard";
 export type ComposerState = {
   mode: "new" | "reply";
   to: string; cc: string; bcc: string; subject: string; body: string;
-  attachmentIds: string[]; attachments: Array<{ id: string; name: string; status: string }>;
+  attachmentIds: string[]; attachments: Array<{ id: string; name: string }>;
 };
 
 export const EMPTY_COMPOSER: ComposerState = { mode: "new", to: "", cc: "", bcc: "", subject: "", body: "", attachmentIds: [], attachments: [] };
@@ -123,16 +123,15 @@ export function useMailWorkspaceComposer(input: {
       const uploaded = [] as ComposerState["attachments"];
       for (const file of Array.from(files)) {
         const base64 = await fileToBase64(file);
-        const receipt = await requestMailJson<{ attachmentId: string; filename: string; status: string }>("/api/mail/attachments", {
+        const receipt = await requestMailJson<{ attachmentId: string; filename: string }>("/api/mail/attachments", {
           method: "POST", body: JSON.stringify({ filename: file.name, contentType: file.type, base64 }),
         });
-        uploaded.push({ id: receipt.attachmentId, name: receipt.filename, status: receipt.status });
+        uploaded.push({ id: receipt.attachmentId, name: receipt.filename });
       }
       // 转交或切换会话后，迟到的附件不能进入另一封邮件的编辑器。
       if (viewVersion !== getViewVersion()) return;
       setComposer((current) => ({ ...current, attachments: [...current.attachments, ...uploaded], attachmentIds: [...current.attachmentIds, ...uploaded.map((item) => item.id)] }));
       if (uploaded.length > 0) draftGuard.setDirty(true);
-      if (uploaded.some((item) => item.status !== "clean")) setFeedback("附件已保存，正在等待安全检查，暂时不能发送。");
     } catch (error) {
       if (viewVersion === getViewVersion()) setFeedback(error instanceof Error ? error.message : "附件没有上传完成。");
     } finally { setBusy((current) => current === "attachment" ? null : current); }

@@ -1,5 +1,6 @@
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
+import { outboundAttachmentStatus } from "./mail-attachment-policy";
 import { getMailEnv } from "./mail-env";
 import { MailConfirmedRejection } from "./mail-confirmed-rejection";
 import { encryptMailValue } from "./mail-security";
@@ -60,7 +61,7 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
   if (message.attachmentIds.length > 0) {
     const { data: uploads, error } = await supabase
       .from("mail_uploads")
-      .select("id,byte_size,scan_status,consumed_at,expires_at")
+      .select("id,byte_size,scan_status,scan_error,consumed_at,expires_at")
       .eq("user_id", identity.userId)
       .in("id", message.attachmentIds);
     if (error) databaseError("附件状态暂时无法确认。", error);
@@ -69,12 +70,12 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
     if (
       (uploads ?? []).some(
         (upload) =>
-          upload.scan_status !== "clean" ||
+          !outboundAttachmentStatus(upload) ||
           upload.consumed_at ||
           new Date(upload.expires_at as string) <= new Date(),
       )
     ) {
-      throw new MailConfirmedRejection("部分附件未通过安全检查或已经过期。");
+      throw new MailConfirmedRejection("部分附件不可用或已经过期，请移除后重新上传。");
     }
     totalBytes = (uploads ?? []).reduce((sum, upload) => sum + Number(upload.byte_size), 0);
     if (totalBytes > 20 * 1024 * 1024)

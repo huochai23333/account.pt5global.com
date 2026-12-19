@@ -2,6 +2,7 @@
 import MailComposer from "nodemailer/lib/mail-composer/index.js";
 import sanitizeHtml from "sanitize-html";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
+import { outboundAttachmentStatus } from "./mail-attachment-policy";
 import { getMailEnv } from "./mail-env";
 import { decryptMailValue } from "./mail-security";
 import { downloadEncryptedObject } from "./mail-storage";
@@ -131,22 +132,22 @@ async function loadAttachments(job: JobRow, ids: string[]): Promise<LoadedAttach
   const result = await getSupabaseServiceRoleClient()
     .from("mail_uploads")
     .select(
-      "id,storage_path,filename_enc,content_type_enc,byte_size,cipher_sha256,scan_status,consumed_at,expires_at",
+      "id,storage_path,filename_enc,content_type_enc,byte_size,cipher_sha256,scan_status,scan_error,consumed_at,expires_at",
     )
     .eq("user_id", job.actor_user_id)
     .in("id", ids);
   if (result.error) throw new Error("附件暂时无法读取。", { cause: result.error });
-  const rows = result.data ?? [];
+  const rows = (result.data ?? []).map((row) => ({ ...row, status: outboundAttachmentStatus(row) }));
   if (
     rows.length !== ids.length ||
     rows.some(
       (row) =>
-        row.scan_status !== "clean" ||
+        !row.status ||
         (!job.dispatch_started_at &&
           (row.consumed_at || new Date(row.expires_at as string) <= new Date())),
     )
   ) {
-    throw new Error("部分附件不存在、已过期或未通过安全检查。");
+    throw new Error("部分附件不存在、已过期或不可用。");
   }
   return Promise.all(
     rows.map(async (row) => ({
@@ -165,7 +166,7 @@ async function loadAttachments(job: JobRow, ids: string[]): Promise<LoadedAttach
       filenameEnc: row.filename_enc as string,
       contentTypeEnc: row.content_type_enc as string,
       cipherSha256: row.cipher_sha256 as string,
-      scanStatus: row.scan_status as string,
+      scanStatus: row.status!,
     })),
   );
 }

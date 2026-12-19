@@ -1,5 +1,6 @@
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
+import { isAvailableAttachment } from "./mail-attachment-policy";
 import { getMailEnv } from "./mail-env";
 import { assertThreadAccess, databaseError } from "./mail-thread-access";
 import { createBlindIndex, decryptMailValue } from "./mail-security";
@@ -210,7 +211,7 @@ export async function getMailThread(identity: MailIdentity, threadId: string, op
         filename: decryptContent(String(attachment.filename_enc)),
         contentType: decryptContent(String(attachment.content_type_enc)),
         byteSize: Number(attachment.byte_size),
-        available: attachment.scan_status === "clean",
+        available: isAvailableAttachment(attachment.scan_status),
       })),
     })),
   };
