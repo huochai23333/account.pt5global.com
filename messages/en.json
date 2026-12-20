@@ -3151,7 +3151,7 @@
       "mailError": "Mailbox unavailable. Only manually flagged replies are shown.",
       "conversion": "Conversion by claim period",
       "month": "Claim month",
-      "cohortHint": "Grouped by claim month in Shanghai. Each new claim or reassignment starts a period. Rates divide first contacts within 48 hours or conversions by all periods, including open ones. Results may change.",
+      "cohortHint": "Grouped by claim month in Shanghai. Each claim or reassignment starts a period. Manual contacts and confirmed emails sent by the owner during the period to a uniquely matched address count once per period. Rates divide first contacts within 48 hours or conversions by all periods, including open ones.",
       "empty": "No records",
       "contacted": "Contacted / periods",
       "timely": "On-time first contact",
@@ -3296,6 +3296,8 @@
       "other": "Other"
     },
     "outcomes": {
+      "mail_sent": "Email sent",
+      "mailSentNote": "Automatically recorded after the mail workspace confirmed sending.",
       "reached": "Reached",
       "reply_pending": "Customer replied · action needed",
       "no_reply": "No reply",

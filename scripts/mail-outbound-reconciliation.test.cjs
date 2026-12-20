@@ -17,7 +17,7 @@ function loadWorker(dependencies, sourceName = 'mail-outbound-worker.ts') {
   vm.runInThisContext('(function(require,module,exports,fetch){' + output + '\n})', { filename })((name) => {
     if (Object.hasOwn(dependencies, name)) return dependencies[name];
     // 拆分后的真实内容与归档模块继续使用同一组隔离外部边界，不能用空实现替代业务逻辑。
-    if (['./mail-outbound-content', './mail-outbound-persistence', './mail-google-outbound', './mail-google-api', './mail-attachment-policy'].includes(name)) {
+    if (['./mail-outbound-content', './mail-outbound-persistence', './mail-google-outbound', './mail-google-api', './mail-attachment-policy', './mail-lead-contacts'].includes(name)) {
       return loadWorker(dependencies, name.slice(2) + '.ts');
     }
     throw new Error('未隔离的依赖：' + name);
@@ -113,11 +113,23 @@ const client = clientFor((query) => {
     return ok({ ...job });
   }
   throw new Error('未预期查询：' + JSON.stringify(query));
-}, async () => {
+}, async (name, args) => {
+  if (name === 'mail_lead_contact_batch') {
+    if (job.status !== 'sent') return ok({ recipients: [], leads: [] });
+    return ok({ recipients: ['receipt'], leads: [{ lead_id: 'lead', email: 'customer@example.test', updated_at: 'version' }] });
+  }
+  if (name === 'apply_mail_lead_contacts') {
+    synced.push(args);
+    if (synced.length === 1) return { data: null, error: new Error('模拟同步线索时断网') };
+    return ok({ processed: 1, linked: 1 });
+  }
+  assert.equal(name, 'claim_mail_outbound_jobs');
+  if (job.status === 'sent') return ok([]);
   job.attempt_count += 1;
   return ok([{ ...job }]);
 });
 
+const synced = [];
 class Composer {
   constructor(options) {
     assert.deepEqual(options.attachments.map(item => item.filename), ['new.xlsx', 'draft.xlsx']);
@@ -128,7 +140,7 @@ class Composer {
 const worker = loadWorker({
   '@/lib/supabase-admin-server': { getSupabaseServiceRoleClient: () => client },
   './mail-env': { getMailEnv: () => ({ contentKey: 'isolated-key', emailHashSecret: 'isolated-index' }) },
-  './mail-security': { decryptMailValue: (value) => value, encryptMailValue: (value) => value, createBlindIndex: (value) => value },
+  './mail-security': { decryptMailValue: (value) => value, encryptMailValue: (value) => value, createBlindIndex: () => 'test-index' },
   'sanitize-html': (value) => value,
   'nodemailer/lib/mail-composer/index.js': Composer,
   'server-only': {},
@@ -149,6 +161,7 @@ const worker = loadWorker({
   assert.equal(policy.isAvailableAttachment('not_required'), true);
   await worker.processOutboundJobBatch();
   assert.equal(job.status, 'retrying');
+  assert.equal(synced.length, 0);
   assert.equal(job.dispatch_started_at !== null, true);
   assert.equal(job.provider_message_id, null);
   await worker.processOutboundJobBatch();
@@ -157,6 +170,15 @@ const worker = loadWorker({
   assert.equal(sends, 1);
   assert.equal(lookups, 1);
   assert.equal(sentChecks, 1);
+  assert.deepEqual(synced, [{ p_recipients: ['receipt'], p_indices: [
+    { lead_id: 'lead', updated_at: 'version', email_hash: 'test-index' },
+  ] }]);
+  // 邮件已发出但线索同步失败。下次定时任务在没有新邮件的情况下仍应补齐联系。
+  assert.equal((await worker.processOutboundJobBatch()).processedCount, 0);
+  assert.equal(synced.length, 2);
+  assert.deepEqual(synced[0], synced[1]);
+  assert.equal(job.status, 'sent');
+  assert.equal(sends, 1);
   assert.deepEqual(archived.map(row => row.scan_status), ['not_required', 'not_required']);
   console.log(JSON.stringify({ sends, lookups, sentChecks, finalStatus: job.status }));
 })().catch((error) => { console.error(error); process.exitCode = 1; });

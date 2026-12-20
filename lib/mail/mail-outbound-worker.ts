@@ -7,6 +7,7 @@ import type { OutboundMessageInput } from "./mail-types";
 import type { JobRow } from "./mail-outbound-types";
 import { buildMime, loadContext } from "./mail-outbound-content";
 import { finalizeSentJob } from "./mail-outbound-persistence";
+import { syncMailLeadContacts } from "./mail-lead-contacts";
 
 async function processJob(job: JobRow) {
   const payload = JSON.parse(
@@ -112,6 +113,13 @@ export async function processOutboundJobBatch() {
       if (savedError || savedData?.status !== nextStatus)
         throw new Error("发信失败状态没有确认保存。", { cause: savedError });
     }
+  }
+  // 发信结果已确认。即使没有新邮件，定时任务也会继续补算历史记录。
+  // 线索同步失败只能重试同步，不能把成功的邮件改成失败或触发再次投递。
+  try {
+    await syncMailLeadContacts();
+  } catch {
+    console.warn("邮件联系记录同步未完成，将由下次定时任务重试。");
   }
   return { processedCount: jobs.length, succeededCount, failedCount };
 }
