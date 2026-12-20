@@ -428,10 +428,11 @@
     "completionEvidence": "数据库返回有效充值编号后路由确认保存；验收独立读回同一客户的会员、到期时间、收费记录和无佣金结果",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
-    "idempotency": "同页互斥；结果待确认时要求刷新并查记录，跨页面提交没有共享去重键",
+    "idempotency": "新版按同一请求编号和原到期时间核验。网络中断先刷新查询充值记录，旧客户端无编号时保留兼容语义。",
     "failureMessage": "VIP 状态没有确认保存。",
-    "ownerRole": "salesman",
+    "ownerRole": "administrator or salesman",
     "sources": [
+      "app/api/business-vip/route.ts",
       "components/dashboard/business-vip/use-business-vip-view-model.ts",
       "components/dashboard/business-vip/use-business-vip-mutation.ts",
       "lib/business-vip-management.mutations.ts"

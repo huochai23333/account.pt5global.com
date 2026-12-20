@@ -29,13 +29,17 @@ type CompanyExpenseErrorCopy = {
 
 export const companyExpenseCurrencyOptions = ["CNY", "USD", "THB"] as const;
 
-export function createEmptyCompanyExpenseForm(): CompanyExpenseFormState {
+export function createEmptyCompanyExpenseForm(now = new Date()): CompanyExpenseFormState {
   return {
     amount: "",
     category: "other",
     currencyCode: "CNY",
     expenseDate: "",
-    expenseMonth: getCurrentMonthInputValue(),
+    expenseMonth: new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+    }).format(now),
     note: "",
     payee: "",
     title: "",
@@ -147,13 +151,6 @@ export function toCompanyExpenseErrorMessage(
   }
 
   return copy.unknownError;
-}
-
-function getCurrentMonthInputValue() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-
-  return `${now.getFullYear()}-${month}`;
 }
 
 function looksLikeTechnicalCompanyExpenseError(message: string) {

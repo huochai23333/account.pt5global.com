@@ -101,9 +101,13 @@ for (const [locale, width, role, routeSegment] of [
         expect(opened.commission_count).toBe(0);
 
         // 续期由真实路由完成，随后只在浏览器边界丢弃响应。
+        const renewal: Record<string, unknown> = {};
+        let firstReceipt: unknown;
         await page.route("**/api/business-vip", async (route) => {
+          Object.assign(renewal, route.request().postDataJSON());
           const result = await route.fetch({ maxRetries: 0 });
           expect(result.ok()).toBe(true);
+          firstReceipt = await result.json();
           await route.abort("connectionreset");
         }, { times: 1 });
         await renew.click();
@@ -124,6 +128,26 @@ for (const [locale, width, role, routeSegment] of [
         });
         expect(renewed.membership.updated_at).not.toBe(opened.membership.updated_at);
         expect(renewed.commission_count).toBe(0);
+
+        // 逐项核对请求、回执和实际账单，再验证重放和跨窗口提交。
+        expect(renewal.requestId).toMatch(/^[\da-f-]{36}$/i);
+        expect(renewal.expectedExpiresAt).toBe(opened.membership.expires_at);
+        expect(firstReceipt).toEqual({ ok: true, requestId: renewal.requestId, rechargeId: renewed.records[1].id });
+        const replay = await page.request.post("/api/business-vip", { data: renewal });
+        expect(replay.status()).toBe(200);
+        expect(await replay.json()).toEqual(firstReceipt);
+        expect(read()).toEqual(renewed);
+        for (const change of [{ requestId: randomUUID() }, { note: "Changed after confirmation" }]) {
+          const conflict = await page.request.post("/api/business-vip", { data: { ...renewal, ...change } });
+          expect(conflict.status()).toBe(409);
+          expect(await conflict.json()).toEqual({ error: "processed" });
+          expect(read()).toEqual(renewed);
+        }
+        for (const change of [{ requestId: undefined }, { expectedExpiresAt: undefined }, { requestId: "invalid" }]) {
+          const malformed = await page.request.post("/api/business-vip", { data: { ...renewal, ...change } });
+          expect(malformed.status()).toBe(400);
+          expect(read()).toEqual(renewed);
+        }
 
         await page.reload();
         await search.fill(id);
@@ -168,6 +192,11 @@ test.describe("批发 VIP 的权限边界", () => {
       const denied = await page.request.post("/api/business-vip", { data: payload });
       expect(denied.status()).toBe(403);
       expect(await denied.json()).toEqual({ error: "forbidden" });
+      const deniedWithReceipt = await page.request.post("/api/business-vip", {
+        data: { ...payload, requestId: randomUUID(), expectedExpiresAt: null },
+      });
+      expect(deniedWithReceipt.status()).toBe(403);
+      expect(await deniedWithReceipt.json()).toEqual({ error: "forbidden" });
       const disabled = await page.request.post("/api/business-vip", { data: { ...payload, business: "tourism" } });
       expect(disabled.status()).toBe(400);
       expect(await disabled.json()).toEqual({ error: "invalidInput" });

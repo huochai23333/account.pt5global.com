@@ -3,10 +3,12 @@
 import * as FormControls from "@/components/ui/form-controls";
 
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { inventorySalesSelection } from "@/lib/customer-inventory-salespeople";
 import type {
   CustomerInventoryOrder,
   CustomerInventoryOrderItem,
@@ -44,6 +46,8 @@ export function CustomerInventoryOrderDialogs({
   runAction: RunInventoryAction;
 }) {
   const t = useTranslations("CustomerInventory");
+  // 父级按订单和操作类型重新挂载弹窗，保留本次操作的明确选择。
+  const [pickedSalesId, setPickedSalesId] = useState<string>();
 
   if (!dialog) return null;
 
@@ -55,17 +59,19 @@ export function CustomerInventoryOrderDialogs({
     label: customer.unique_name,
     value: customer.id,
   }));
-  const salesOptions = data.profiles
-    .filter((profile) =>
-      ["administrator", "salesman"].includes(profile.role ?? ""),
-    )
-    .map((profile) => ({
-      label: profile.name ?? profile.email ?? profile.user_id,
-      value: profile.user_id,
-    }));
+  const requiresSales = dialog.kind === "create" || dialog.kind === "edit";
+  const sales = inventorySalesSelection(
+    data.profiles,
+    order ? order.sales_user_id : data.currentUserId,
+    pickedSalesId,
+  );
+  const oldSeller = order && !sales.preferredAvailable
+    ? data.profiles.find((profile) => profile.user_id === order.sales_user_id)
+    : null;
 
   async function handleSubmit(formData: FormData) {
     const currentDialog = activeDialog;
+    if (requiresSales && !sales.value) return;
     const success = await runAction(
       actionKey,
       getSuccessMessage(currentDialog.kind, t),
@@ -79,7 +85,7 @@ export function CustomerInventoryOrderDialogs({
               p_notes: optionalValue(formData, "notes"),
               p_paid_in_full: formData.get("paidInFull") === "on",
               p_purchase_amount: numberValue(formData, "purchaseAmount"),
-              p_sales_user_id: requiredValue(formData, "salesUserId"),
+              p_sales_user_id: sales.value,
             }),
           );
           return;
@@ -95,7 +101,7 @@ export function CustomerInventoryOrderDialogs({
               p_notes: optionalValue(formData, "notes"),
               p_order_id: currentDialog.order.id,
               p_purchase_amount: numberValue(formData, "purchaseAmount"),
-              p_sales_user_id: requiredValue(formData, "salesUserId"),
+              p_sales_user_id: sales.value,
             }),
           );
           return;
@@ -145,7 +151,7 @@ export function CustomerInventoryOrderDialogs({
             {t("common.cancel")}
           </Button>
           <Button
-            disabled={pendingKey === actionKey}
+            disabled={pendingKey === actionKey || (requiresSales && !sales.value)}
             loading={pendingKey === actionKey}
             form={formId}
             type="submit"
@@ -189,17 +195,24 @@ export function CustomerInventoryOrderDialogs({
                 required
               />
             </FormControls.Field>
-            <FormControls.Field label={t("fields.salesman")} required>
+            <FormControls.Field
+              label={t("fields.salesman")}
+              hint={order && !sales.preferredAvailable
+                ? t("orderDialogs.previousSeller", {
+                    name: oldSeller?.name?.trim() || oldSeller?.email || order.sales_user_id,
+                  })
+                : undefined}
+              error={!sales.options.length ? t("orderDialogs.noSeller") : undefined}
+              required
+            >
               <Select
-                defaultValue={
-                  order?.sales_user_id ??
-                  data.currentUserId ??
-                  salesOptions[0]?.value
-                }
+                disabled={!sales.options.length || pendingKey === actionKey}
                 name="salesUserId"
-                options={salesOptions}
+                onValueChange={setPickedSalesId}
+                options={sales.options}
                 placeholder={t("placeholders.salesman")}
                 required
+                value={sales.value}
               />
             </FormControls.Field>
             <FormControls.Field label={t("fields.purchaseAmount")} required>

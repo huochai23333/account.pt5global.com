@@ -84,3 +84,15 @@ export function formatCompanyExpenseDate(value: string | null, locale: string) {
     timeZone: "Asia/Shanghai",
   }).format(new Date(`${value}T00:00:00+08:00`));
 }
+
+// 付款日是日历日期。更新和报销确认是带时区的时间戳，须先转换到北京时间再展示。
+export function formatCompanyExpenseTimestamp(value: string, locale: string) {
+  const instant = new Date(value);
+  if (Number.isNaN(instant.getTime())) return "-";
+
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Shanghai",
+  }).format(instant);
+}

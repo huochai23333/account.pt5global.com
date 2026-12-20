@@ -14,6 +14,7 @@ type BusinessVipMutationPayload = {
   note: string;
   operation: "manageWholesale";
   targetId: string;
+  expectedExpiresAt: string | null;
 };
 
 export function useBusinessVipMutation(onConfirmed: () => void) {
@@ -47,14 +48,16 @@ export function useBusinessVipMutation(onConfirmed: () => void) {
     setPageFeedback(null);
 
     try {
+      // 一次确认生成一个编号，重放同一 HTTP 请求时必须带回同一个编号。
+      const requestId = crypto.randomUUID();
       const response = await fetch("/api/business-vip", {
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, requestId }),
         headers: { "Content-Type": "application/json" },
         method: "POST",
         signal: AbortSignal.timeout(60_000),
       });
       const result = await readBusinessVipMutationResponse(response);
-      if (response.ok && result.ok) {
+      if (response.ok && result.ok && result.requestId === requestId && result.rechargeId) {
         onConfirmed();
         setPageFeedback({ tone: "success", message: successMessage });
         startRefreshing(() => router.refresh());
@@ -96,6 +99,8 @@ async function readBusinessVipMutationResponse(response: Response) {
     return {
       error: "error" in value && typeof value.error === "string" ? value.error : undefined,
       ok: "ok" in value && value.ok === true,
+      requestId: "requestId" in value ? value.requestId : undefined,
+      rechargeId: "rechargeId" in value && typeof value.rechargeId === "string" && value.rechargeId.trim(),
     };
   } catch {
     return {};

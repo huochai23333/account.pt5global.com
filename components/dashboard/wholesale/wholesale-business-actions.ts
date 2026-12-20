@@ -1,9 +1,15 @@
 import type { CommissionAction } from "@/lib/wholesale-commission-state";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
 import { settlePendingWholesaleCommission } from "@/lib/wholesale-commission-settlement";
+import { referralErrorKey } from "@/lib/wholesale-referral-rules";
 
 import { requiredString } from "./wholesale-action-utils";
 import type { RunWholesaleAction } from "./use-wholesale-action-runner";
+
+export type SubmitWholesaleReferral = (
+  formData: FormData,
+  onError: (message: string) => void,
+) => Promise<boolean>;
 
 /** 汇总体量较小的推荐和佣金写操作，避免主 hook 承载具体请求。 */
 export function createWholesaleBusinessActions(
@@ -14,22 +20,31 @@ export function createWholesaleBusinessActions(
     changed: string;
     unconfirmed: string;
   },
+  referralFeedback: Record<"saved" | ReturnType<typeof referralErrorKey>, string>,
 ) {
-  const createReferral = (formData: FormData) =>
-    runAction("referral:create", "批发推荐关系已保存。", async () => {
+  const createReferral: SubmitWholesaleReferral = (formData, onError) =>
+    runAction("referral:create", referralFeedback.saved, async () => {
       const supabase = getBrowserSupabaseClient();
       if (!supabase) throw new Error("client unavailable");
 
+      const referred = requiredString(formData.get("referred_customer_id"));
+      const referrer = requiredString(formData.get("referrer_customer_id"));
+      if (referred === referrer) throw new Error("wholesale_referral_cycle");
       const { data, error } = await supabase
         .from("wholesale_referrals")
         .insert({
-          referred_customer_id: requiredString(formData.get("referred_customer_id")),
-          referrer_customer_id: requiredString(formData.get("referrer_customer_id")),
+          referred_customer_id: referred,
+          referrer_customer_id: referrer,
         })
-        .select("id")
-        .maybeSingle<{ id: string }>();
+        .select("id,referrer_customer_id,referred_customer_id")
+        .maybeSingle<{ id: string; referrer_customer_id: string; referred_customer_id: string }>();
       if (error) throw error;
-      if (!data) throw new Error("批发推荐关系没有保存成功。");
+      if (!data?.id || data.referrer_customer_id !== referrer || data.referred_customer_id !== referred) {
+        throw new Error("wholesale_referral_unconfirmed");
+      }
+    }, {
+      onError,
+      getErrorMessage: (error) => referralFeedback[referralErrorKey(error)],
     });
 
   const settleCommission = (action: CommissionAction) =>

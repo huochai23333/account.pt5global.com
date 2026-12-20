@@ -698,12 +698,13 @@
       "repo": "web",
       "file": "app/api/business-vip/route.ts",
       "module": "vip",
-      "sha256": "42112ebbb18d714b8f97729d3e23554155625d4e3cb275e260bb5e3c7eb24052",
-      "lines": 60,
-      "longestLine": 108,
+      "sha256": "166d57eb0c1ba686fd7aca366fc927c4c1a2169a2bb7f87b50367417019f8755",
+      "lines": 81,
+      "longestLine": 110,
       "parseErrors": 0,
       "declarations": [
         "POST",
+        "readReceipt",
         "normalizeMembershipAction",
         "normalizeString",
         "isRecord"
@@ -715,9 +716,9 @@
       "repo": "web",
       "file": "app/api/company-template-document-drafts/[draftId]/content/route.ts",
       "module": "templates",
-      "sha256": "1b162ded2749e596fad7a0e6b8c7364818c41671dff0e30027b1861f37a1fb82",
-      "lines": 37,
-      "longestLine": 96,
+      "sha256": "9a7bd91251cbfef2b3df57a22748ebda5a23dd7604b83cafb8d81b58f338881f",
+      "lines": 41,
+      "longestLine": 116,
       "parseErrors": 0,
       "declarations": [
         "GET",
@@ -3115,9 +3116,9 @@
       "repo": "web",
       "file": "components/dashboard/business-vip/use-business-vip-mutation.ts",
       "module": "vip",
-      "sha256": "b8bedcb5e9006a7b78b6c0ba1d441cd3e08b440d8d87cb2c5c1852817126db4b",
-      "lines": 117,
-      "longestLine": 93,
+      "sha256": "75493681e8275cc46ac3de0c04072b049b43d6c6e3b74f3baffce9955ffaf818",
+      "lines": 122,
+      "longestLine": 107,
       "parseErrors": 0,
       "declarations": [
         "useBusinessVipMutation",
@@ -3131,8 +3132,8 @@
       "repo": "web",
       "file": "components/dashboard/business-vip/use-business-vip-view-model.ts",
       "module": "vip",
-      "sha256": "788aa62397b9b8ff719d385912e1e882c0e7f45426c45e6a12578b79d92be027",
-      "lines": 85,
+      "sha256": "9e2a75344f8823947c85cb9ef7cad8d1e9ce14b900def5aadcbf11ea94c9d6d8",
+      "lines": 86,
       "longestLine": 108,
       "parseErrors": 0,
       "declarations": [
@@ -3339,8 +3340,8 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-display.ts",
       "module": "expenses",
-      "sha256": "907f6bd4169847a60cdcdf49e3abefcaf9b29d08165ef52acbd2dcd541e8f8db",
-      "lines": 86,
+      "sha256": "86d610be01a8a9ff56938ad88164bb7d3f7bfa2daa0af0191dd92998baf15206",
+      "lines": 98,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -3348,7 +3349,8 @@
         "getCompanyExpenseMonthValue",
         "formatCompanyExpenseAmount",
         "formatCompanyExpenseMonth",
-        "formatCompanyExpenseDate"
+        "formatCompanyExpenseDate",
+        "formatCompanyExpenseTimestamp"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -3371,8 +3373,8 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-form.ts",
       "module": "expenses",
-      "sha256": "ab3bc51d7ad7c44d1eda63569fa77afc975a0a2fea6d3c79a412fc703bc9f6b1",
-      "lines": 173,
+      "sha256": "b8314522e45115376e76db319c22ebe5bf6a2780ee6cb1638e5e3f41e7e7f29d",
+      "lines": 170,
       "longestLine": 96,
       "parseErrors": 0,
       "declarations": [
@@ -3382,7 +3384,6 @@
         "hasExpenseDateMismatch",
         "toCompanyExpenseInput",
         "toCompanyExpenseErrorMessage",
-        "getCurrentMonthInputValue",
         "looksLikeTechnicalCompanyExpenseError"
       ],
       "reviewKind": "static_structure_scan",
@@ -3406,8 +3407,8 @@
       "repo": "web",
       "file": "components/dashboard/company-expenses/company-expenses-list.tsx",
       "module": "expenses",
-      "sha256": "f50d1b48bd2f64627c23cf791e9761b98bdc797dc9c6e84068a3b368b90c30a0",
-      "lines": 216,
+      "sha256": "cae146ee2d40fa8b455e41ca25a74edb7d2a29735b03186c8d65b021215b3ae0",
+      "lines": 210,
       "longestLine": 159,
       "parseErrors": 0,
       "declarations": [
@@ -3686,7 +3687,7 @@
       "repo": "web",
       "file": "components/dashboard/company-templates/documents/save-as-files.tsx",
       "module": "templates",
-      "sha256": "661c5ba031b1e2da90d54ae20813482aac1fd236890fe4c4919d35c748ec7946",
+      "sha256": "41c943f0b3e9e9125f8160e090f6808b48a45cc1afcb5318e67b16cbf31ae68b",
       "lines": 134,
       "longestLine": 276,
       "parseErrors": 0,
@@ -4242,9 +4243,9 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx",
       "module": "inventory",
-      "sha256": "e251f425f837476087743e40eb470572a789b9cbaa0847dc639f2378e3bc3f7d",
-      "lines": 299,
-      "longestLine": 90,
+      "sha256": "d012687fb13f65257667550b1b0a9f3a1da9f6e62f0366256df1f3588c8cfe18",
+      "lines": 312,
+      "longestLine": 93,
       "parseErrors": 0,
       "declarations": [
         "CustomerInventoryOrderDialogs",
@@ -7309,8 +7310,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/use-wholesale-actions.ts",
       "module": "wholesale-orders",
-      "sha256": "5f54656f9c099a98f86229d8cd6f1dc9d361d5d77cd803bb05a843f45fb68a48",
-      "lines": 105,
+      "sha256": "55400d397e59870db1fe1fa65a134cdcc74dab4b40baa4c16018adf1b7811086",
+      "lines": 113,
       "longestLine": 93,
       "parseErrors": 0,
       "declarations": [
@@ -7606,9 +7607,9 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-business-actions.ts",
       "module": "wholesale-orders",
-      "sha256": "6f94de3a4ab11ec9d06c34927f1b93bc32b76d59ea7bf8e13cc536131ce8194b",
-      "lines": 58,
-      "longestLine": 89,
+      "sha256": "df1097310f46c49f0ef08b703fa66c519487b0540cec24d248f1f2792b46beda",
+      "lines": 73,
+      "longestLine": 106,
       "parseErrors": 0,
       "declarations": [
         "createWholesaleBusinessActions"
@@ -8500,9 +8501,9 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-referrals-dialog.tsx",
       "module": "wholesale-people",
-      "sha256": "baa2578b3bd5f248e9f25cba727980506f1a17961f9484df8f7a70789f591a3d",
-      "lines": 84,
-      "longestLine": 104,
+      "sha256": "5322d03b26a908b02268b17fff756d9b51e68a5cfcda37cd39c1840ca5417211",
+      "lines": 124,
+      "longestLine": 115,
       "parseErrors": 0,
       "declarations": [
         "WholesaleReferralsDialog"
@@ -8534,8 +8535,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-referrals-section.tsx",
       "module": "wholesale-people",
-      "sha256": "6802515189c7e8a571ae34e8ff64f2f2f8f1c2b46cc52480ac54ade952ba88fe",
-      "lines": 193,
+      "sha256": "0b27a3b58905375a58f4df6bc554aa57eaa38b27066aac8ecaf0ae233895c915",
+      "lines": 195,
       "longestLine": 131,
       "parseErrors": 0,
       "declarations": [
@@ -10031,8 +10032,8 @@
       "repo": "web",
       "file": "lib/business-vip-management.mutations.ts",
       "module": "vip",
-      "sha256": "fb5cbd229b5285d967345d6198db72b8bd9f97def38e2780003a06218241410e",
-      "lines": 27,
+      "sha256": "9483b9ef07960b3a4ac4417b3a6c0e93242cf4c6cfa45fb7048e49ea39a099d1",
+      "lines": 32,
       "longestLine": 82,
       "parseErrors": 0,
       "declarations": [
@@ -10102,8 +10103,8 @@
       "repo": "web",
       "file": "lib/business-vip-management.types.ts",
       "module": "vip",
-      "sha256": "e2edbcd4535315676a72e3fa7145c7f58b3a347d06d8505755d2e409a1a68008",
-      "lines": 102,
+      "sha256": "4bad1345e2a8a7b2dce1cefe2088f4ecfcc202e252f632dc7dda7cd0284f3d65",
+      "lines": 103,
       "longestLine": 76,
       "parseErrors": 0,
       "declarations": [],
@@ -10357,11 +10358,12 @@
       "repo": "web",
       "file": "lib/company-templates/documents/frame-bridge.ts",
       "module": "templates",
-      "sha256": "a54705f2d5b13bfc6ff87dd251db17758a8c248182ab00ed96671f7be7d39180",
-      "lines": 44,
+      "sha256": "9f7103d052ac4a65d6b88a32285828ed15705cf18a19f92c1347805738644885",
+      "lines": 71,
       "longestLine": 251,
       "parseErrors": 0,
       "declarations": [
+        "draftDate",
         "documentBridge"
       ],
       "reviewKind": "static_structure_scan",
@@ -10682,6 +10684,20 @@
         "createCustomerInventoryAttachmentDownloadUrl",
         "getRequiredExtension",
         "buildStoragePath"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/customer-inventory-salespeople.ts",
+      "module": "inventory",
+      "sha256": "075e6bd281df1d61b9e03c9de65c5c77f52ca43555ab51f9681822c36ea8489a",
+      "lines": 24,
+      "longestLine": 88,
+      "parseErrors": 0,
+      "declarations": [
+        "inventorySalesSelection"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -13709,6 +13725,21 @@
         "getWholesaleReferralCommissionRows",
         "parseNumber",
         "parseNullableNumber"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/wholesale-referral-rules.ts",
+      "module": "wholesale-people",
+      "sha256": "5546cded5dda39b1fdfbfbec6b73fbf4fe2d03346ddcee3c204660f12b8c1341",
+      "lines": 24,
+      "longestLine": 107,
+      "parseErrors": 0,
+      "declarations": [
+        "blockedReferralChildren",
+        "referralErrorKey"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"

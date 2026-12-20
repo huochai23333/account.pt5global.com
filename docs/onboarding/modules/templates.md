@@ -78,7 +78,7 @@
 | [app/(company-templates)/[workspace]/company-templates/[templateId]/page.tsx](../../../app/%28company-templates%29/%5Bworkspace%5D/company-templates/%5BtemplateId%5D/page.tsx) | 已审保留：模板详情组装 |
 | [app/(company-templates)/[workspace]/company-templates/layout.tsx](../../../app/%28company-templates%29/%5Bworkspace%5D/company-templates/layout.tsx) | 已审保留：独立模板工作区外壳 |
 | [app/(company-templates)/[workspace]/company-templates/page.tsx](../../../app/%28company-templates%29/%5Bworkspace%5D/company-templates/page.tsx) | 已审保留：核对工作区后读取模板与本人草稿；组装模板入口并传递预选目录 |
-| [app/api/company-template-document-drafts/[draftId]/content/route.ts](../../../app/api/company-template-document-drafts/%5BdraftId%5D/content/route.ts) | 已审保留：读取本人的草稿和固定模板正文；返回沙箱正文及安全响应头 |
+| [app/api/company-template-document-drafts/[draftId]/content/route.ts](../../../app/api/company-template-document-drafts/%5BdraftId%5D/content/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/company-template-document-drafts/[draftId]/route.ts](../../../app/api/company-template-document-drafts/%5BdraftId%5D/route.ts) | 已审保留：返回本人草稿或已确认转正的正式文档 |
 | [app/api/company-template-document-drafts/route.ts](../../../app/api/company-template-document-drafts/route.ts) | 已审拆分：分页读取本人草稿摘要；调度授权草稿写入 |
 | [app/api/company-template-documents/[documentId]/content/route.ts](../../../app/api/company-template-documents/%5BdocumentId%5D/content/route.ts) | 已审保留：按当前权限读取固定模板正文或指南；组装受保护的 HTML 响应 |
@@ -103,7 +103,7 @@
 | [components/dashboard/company-templates/documents/document-save-as-dialog.tsx](../../../components/dashboard/company-templates/documents/document-save-as-dialog.tsx) | 已审拆分：组装位置导航、文件区和名称表单；统一提交条件与恢复提示 |
 | [components/dashboard/company-templates/documents/draft-editor.tsx](../../../components/dashboard/company-templates/documents/draft-editor.tsx) | 已审保留：组装草稿工具栏和沙箱；连接草稿保存、转正和离开确认 |
 | [components/dashboard/company-templates/documents/draft-list.tsx](../../../components/dashboard/company-templates/documents/draft-list.tsx) | 已审保留：呈现本人草稿摘要及分页；把继续和删除意图交给服务 |
-| [components/dashboard/company-templates/documents/save-as-files.tsx](../../../components/dashboard/company-templates/documents/save-as-files.tsx) | 已审拆分：另存为内容区和分页展示 |
+| [components/dashboard/company-templates/documents/save-as-files.tsx](../../../components/dashboard/company-templates/documents/save-as-files.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/company-templates/documents/save-as-name-form.tsx](../../../components/dashboard/company-templates/documents/save-as-name-form.tsx) | 已审保留：另存为名称输入 |
 | [components/dashboard/company-templates/documents/save-as-navigation.tsx](../../../components/dashboard/company-templates/documents/save-as-navigation.tsx) | 已审保留：目录路径与导航展示 |
 | [components/dashboard/company-templates/documents/save-as-new-folder.tsx](../../../components/dashboard/company-templates/documents/save-as-new-folder.tsx) | 已审拆分：子目录名称与反馈 |

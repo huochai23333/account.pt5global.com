@@ -99,4 +99,5 @@ export type BusinessVipMembershipInput = {
   action: BusinessVipMembershipAction;
   note?: string | null;
   targetId: string;
+  receipt?: { requestId: string; expectedExpiresAt: string | null };
 };

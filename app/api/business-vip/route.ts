@@ -25,16 +25,37 @@ export async function POST(request: Request) {
     }
     const action = normalizeMembershipAction(payload.action);
     const targetId = normalizeString(payload.targetId);
-    await manageWholesaleVipMembership(await getServerSupabaseClient(), {
+    const receipt = readReceipt(payload);
+    const rechargeId = await manageWholesaleVipMembership(await getServerSupabaseClient(), {
       action,
       targetId,
       note: typeof payload.note === "string" ? payload.note : null,
+      receipt,
     });
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(receipt ? { ok: true, rechargeId, requestId: receipt.requestId } : { ok: true });
   } catch (error) {
     const code = getBusinessVipErrorCode(error);
     return NextResponse.json({ error: code }, { status: STATUS_BY_ERROR_CODE[code] });
   }
+}
+
+function readReceipt(payload: Record<string, unknown>) {
+  // 只允许已打开的旧版页面省略整对字段。格式错误的请求不能退回旧接口。
+  if (!("requestId" in payload) && !("expectedExpiresAt" in payload)) return undefined;
+  const { requestId, expectedExpiresAt } = payload;
+  if (
+    typeof requestId !== "string" ||
+    !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(requestId) ||
+    (expectedExpiresAt !== null && (
+      typeof expectedExpiresAt !== "string" ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$/.test(expectedExpiresAt) ||
+      !Number.isFinite(Date.parse(expectedExpiresAt))
+    ))
+  ) {
+    throw new Error("business_vip_invalid_input");
+  }
+  // 保留来自 Postgres 的微秒值，以便在锁内与原始到期时间精确核对。
+  return { requestId, expectedExpiresAt };
 }
 
 function normalizeMembershipAction(

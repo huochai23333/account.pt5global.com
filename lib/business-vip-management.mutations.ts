@@ -12,14 +12,19 @@ export async function manageWholesaleVipMembership(
   supabase: SupabaseClient,
   input: BusinessVipMembershipInput,
 ) {
-  const targetId = normalizeRequiredId(input.targetId);
-
+  const args = {
+    p_action: input.action,
+    p_customer_id: normalizeRequiredId(input.targetId),
+    p_note: normalizeNote(input.note),
+  };
   const { data, error } = await withRequestTimeout(
-    supabase.rpc("manage_wholesale_vip_membership", {
-      p_action: input.action,
-      p_customer_id: targetId,
-      p_note: normalizeNote(input.note),
-    }),
+    input.receipt
+      ? supabase.rpc("manage_wholesale_vip_once", {
+          ...args,
+          p_request_id: input.receipt.requestId,
+          p_expected_expires_at: input.receipt.expectedExpiresAt,
+        })
+      : supabase.rpc("manage_wholesale_vip_membership", args),
   );
 
   if (error) throw error;

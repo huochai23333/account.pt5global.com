@@ -80,6 +80,7 @@
 | [scripts/learning/company-template-records.test.mjs](../../../scripts/learning/company-template-records.test.mjs) | 已审拆分：模板/文档计数和删除边界；专属标记恢复与集合残留反例；真实SDK错误响应语义 |
 | [scripts/learning/current-session-cache.test.mjs](../../../scripts/learning/current-session-cache.test.mjs) | 已审拆分：装载真实会话读取模块；构造可控 Auth 和数据库响应；核对退出、切换、重置及首轮读取 |
 | [scripts/learning/customer-alias-fixture.test.mjs](../../../scripts/learning/customer-alias-fixture.test.mjs) | 已审拆分：真实SDK与明确内存记录/HTTP模型；当前夹具VM接线与合成目标检查；归属/修订/零回执/关闭失败及三错误回归 |
+| [scripts/learning/customer-inventory-salespeople.test.mjs](../../../scripts/learning/customer-inventory-salespeople.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/dashboard-source-rules.test.mjs](../../../scripts/learning/dashboard-source-rules.test.mjs) | 已审拆分：验证精确例外路径；验证双形态规则仍生效 |
 | [scripts/learning/doctor-checks.mjs](../../../scripts/learning/doctor-checks.mjs) | 已审拆分：配置存在性规范化；本项目URL白名单；工具及已确认版本风险 |
 | [scripts/learning/doctor-checks.test.mjs](../../../scripts/learning/doctor-checks.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -130,6 +131,7 @@
 | [scripts/learning/source-validation.mjs](../../../scripts/learning/source-validation.mjs) | 已审保留：运行源码摘要验证；迁移快照绑定验证 |
 | [scripts/learning/template-document-fixture-cleanup.test.mjs](../../../scripts/learning/template-document-fixture-cleanup.test.mjs) | 已审保留：归属内存表；失败及分批反例；真实 SDK 模拟响应契约 |
 | [scripts/learning/template-draft-fixtures.test.mjs](../../../scripts/learning/template-draft-fixtures.test.mjs) | 已审拆分：故障安装/移除控制流；清理身份/快照/影响数边界；SQL字面量/去重/未知结果与OID回归 |
+| [scripts/learning/template-initial-date.test.mjs](../../../scripts/learning/template-initial-date.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/user-media-operation-verifier.test.mjs](../../../scripts/learning/user-media-operation-verifier.test.mjs) | 已审保留：本地认证依赖协议模型；公开运行凭证风险回归；自身撤销与多错误回归 |
 | [scripts/learning/user-media-owned-case.test.mjs](../../../scripts/learning/user-media-owned-case.test.mjs) | 已审保留：归属/内容/评估内存端口模型；分阶段清理与未知结果风险；原页面收尾函数错误保留 |
 | [scripts/learning/wholesale-direct-usd-settlement.test.mjs](../../../scripts/learning/wholesale-direct-usd-settlement.test.mjs) | 已审拆分：明确JSON端口与三种金额期望；完整图/请求/报价的六项风险回归；重复确认及拒绝重绑检查 |
@@ -141,6 +143,7 @@
 | [scripts/learning/wholesale-fee-transitions.test.mjs](../../../scripts/learning/wholesale-fee-transitions.test.mjs) | 已审拆分：结汇/改单业务断言 |
 | [scripts/learning/wholesale-mutation-failure-scope.test.mjs](../../../scripts/learning/wholesale-mutation-failure-scope.test.mjs) | 已审拆分：九操作及读取/Auth分类回归；并发/回包失败与假命中保护；摘要及自动收尾回归 |
 | [scripts/learning/wholesale-order-attachment-fixture.test.mjs](../../../scripts/learning/wholesale-order-attachment-fixture.test.mjs) | 已审拆分：附件成功/失败凭证回归；原会话与SQL/资产边界回归；登录前context故障回归 |
+| [scripts/learning/wholesale-referral-rules.test.mjs](../../../scripts/learning/wholesale-referral-rules.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/wholesale-release-fixture.test.mjs](../../../scripts/learning/wholesale-release-fixture.test.mjs) | 已审保留：模拟明确SQL快照；范围及未知提交回归 |
 | [scripts/learning/wholesale-settlement-page.test.mjs](../../../scripts/learning/wholesale-settlement-page.test.mjs) | 已审拆分：实际页面助手的响应时序回归 |
 | [scripts/learning/wholesale-upload-journal.test.mjs](../../../scripts/learning/wholesale-upload-journal.test.mjs) | 已审拆分：核对用户、订单、路径及大小边界；核对实际摘要、文件配对和登记来源；核对限定清理及存储失败的留证 |
@@ -708,6 +711,8 @@
 | [scripts/verify-logistics-rollback.mjs](../../../../PT5-dropshipping-supabase/scripts/verify-logistics-rollback.mjs) | 已审拆分：隔离实例与专属夹具编排；执行原回滚及可控失败核对；保存独立凭证并回收实例 |
 | [scripts/verify-logistics-worker-pg17.mjs](../../../../PT5-dropshipping-supabase/scripts/verify-logistics-worker-pg17.mjs) | 已审拆分：场景调度；分别收尾与失败归并；唯一证据与退出状态 |
 | [scripts/verify-operation-regressions.mjs](../../../../PT5-dropshipping-supabase/scripts/verify-operation-regressions.mjs) | 已审拆分：三套原/拆分SQL的事务边界检查；显式专属副本内回归调度；九表行版本及函数执行权恢复核对 |
+| [scripts/wholesale-rate-repair.test.mjs](../../../../PT5-dropshipping-supabase/scripts/wholesale-rate-repair.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/wholesale-referral-cycles.test.mjs](../../../../PT5-dropshipping-supabase/scripts/wholesale-referral-cycles.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/admin_auth_metadata_reconciliation.sql](../../../../PT5-dropshipping-supabase/supabase/tests/admin_auth_metadata_reconciliation.sql) | 已审拆分：专属Auth字段偏差与待同步凭证恢复；service_role执行与普通/匿名实际拒绝 |
 | [supabase/tests/admin_person_account_bundle.sql](../../../../PT5-dropshipping-supabase/supabase/tests/admin_person_account_bundle.sql) | 已审拆分：整体账号变更与旧快照冲突；资料角色业务范围和本次审计/补偿目标独立读回；停用管理员旧声明直接写和整笔变更拒绝 |
 | [supabase/tests/api_request_quotas.sql](../../../../PT5-dropshipping-supabase/supabase/tests/api_request_quotas.sql) | 已审拆分：并发次数、所有权及停用类别合同；临时身份/断言辅助；事件记录和实际释放状态独立核对 |
@@ -790,4 +795,5 @@
 | [supabase/tests/wholesale_order_settlement_idempotency.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_order_settlement_idempotency.sql) | 已审拆分：重试、冲突和终态验证；授权与无汇率负例 |
 | [supabase/tests/wholesale_salesman_collaboration.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_salesman_collaboration.sql) | 已审保留：验证业务员跨档案协作；核对归属修改、清单登记和变更日志；验证佣金和非成员的可见范围 |
 | [supabase/tests/wholesale_settlement_releases.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_settlement_releases.sql) | 已审拆分：核对专属身份/订单并提供财务凭证断言；调度三个职责段共享事务与状态快照；验证客户/匿名权限及最终不变状态 |
+| [supabase/tests/wholesale_vip_receipts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_vip_receipts.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/workspace_navigation_preferences.sql](../../../../PT5-dropshipping-supabase/supabase/tests/workspace_navigation_preferences.sql) | 已审拆分：真实活跃/停用客户与业务状态准入及原偏好夹具；保存返回值、本人真实行和失败保留核对；跨账号RLS、停用/匿名拒绝及事务恢复 |

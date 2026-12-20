@@ -1,14 +1,32 @@
 import { installGenericTemplateAdapter } from "./generic-adapter";
 import { installQuotationTools } from "./quotation-tools";
 
+// 已发布的两种模板通过 UTC 初始化当天日期。只识别原初始化语句，避免影响其他日期字段。
+function draftDate(content: string, createdAt: string) {
+  let field;
+  if (content.includes('document.getElementById("qDate").value=new Date().toISOString().slice(0,10);')) {
+    field = "qDate";
+  } else if (content.includes("document.getElementById('piDate').valueAsDate=new Date();")) {
+    field = "piDate";
+  } else {
+    return undefined;
+  }
+  const date = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date(createdAt));
+  return { field, date };
+}
+
 /** 共用沙箱桥：原文件不变，普通模板在运行时采集数据，本站保存权限仍留在父页。 */
 export function documentBridge(
   content: string,
   token: string,
   parentOrigin: string,
   readOnly = false,
+  initialDraftTime?: string,
 ) {
-  const config = JSON.stringify({ token, parentOrigin, readOnly }).replace(/</g, "\\u003c");
+  const initial = !readOnly && initialDraftTime ? draftDate(content, initialDraftTime) : undefined;
+  const config = JSON.stringify({ token, parentOrigin, readOnly, initial }).replace(/</g, "\\u003c");
   return (
     content +
     `<script>(function(){
@@ -26,7 +44,16 @@ export function documentBridge(
           initializing=true;
           var state=event.data.state;
           if(!state||typeof state!=='object'||Array.isArray(state))throw Error('state');
-          var expected=Object.keys(state).length?state:await snapshot();
+          var restoring=Object.keys(state).length>0;
+          if(!restoring&&config.initial){
+            var field=document.getElementById(config.initial.field);
+            if(field&&field.type==='date'&&field.value===new Date().toISOString().slice(0,10)&&field.value!==config.initial.date){
+              field.value=config.initial.date;
+              field.dispatchEvent(new Event('input',{bubbles:true}));
+              field.dispatchEvent(new Event('change',{bubbles:true}));
+            }
+          }
+          var expected=restoring?state:await snapshot();
           await api.importState(expected);
           if(canonical(await snapshot())!==canonical(expected))throw Error('roundtrip');
           api.subscribe(function(){if(!initialized||config.readOnly)return;send('dirty');clearTimeout(timer);timer=setTimeout(async function(){try{send('state',{state:await snapshot()});}catch(e){send('error');}},100);});

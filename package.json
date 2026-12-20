@@ -24,7 +24,7 @@
     "test:settlement-unallocated": "node --experimental-strip-types --test scripts/wholesale-settlement-unallocated-summary.test.mjs",
     "test:server-request-body": "node --test scripts/server-request-body.test.mjs",
     "test:assistant-stream": "node --experimental-strip-types --test scripts/assistant-event-stream.test.mjs",
-    "test:operation-receipts": "node --experimental-strip-types --test scripts/auth-operation-receipts.test.mjs scripts/operation-runs.test.mjs scripts/operator-reimbursement-receipts.test.mjs scripts/profile-operation-receipts.test.mjs scripts/storage-operation-receipts.test.mjs scripts/verified-action-outcome.test.mjs",
+    "test:operation-receipts": "node --experimental-strip-types --test scripts/auth-operation-receipts.test.mjs scripts/company-expense-dates.test.mjs scripts/operation-runs.test.mjs scripts/operator-reimbursement-receipts.test.mjs scripts/profile-operation-receipts.test.mjs scripts/storage-operation-receipts.test.mjs scripts/verified-action-outcome.test.mjs",
     "test:document-upload-recovery": "node --experimental-strip-types --test scripts/document-upload-recovery.test.mjs scripts/document-cleanup.test.mjs scripts/document-library-origin.test.mjs",
     "test:media-preview-cache": "node --experimental-strip-types --test scripts/user-media-preview-cache.test.mjs",
     "test:mail-intake": "node --experimental-strip-types --test scripts/mail-intake.test.mjs scripts/mail-routing-members.test.cjs scripts/mail-display.test.mjs",

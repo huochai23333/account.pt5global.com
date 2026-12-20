@@ -19,6 +19,7 @@ export function useWholesaleActions() {
   const orderT = useTranslations("WholesaleBusiness.ordersUi");
   const customerT = useTranslations("WholesaleBusiness.customerWrite");
   const commissionT = useTranslations("WholesaleBusiness.commissionBoards");
+  const referralT = useTranslations("WholesaleBusiness.referralsUi");
   const aliasT = useTranslations(
     "UiText.components_dashboard_wholesale_wholesale_customer_other_names",
   );
@@ -89,8 +90,15 @@ export function useWholesaleActions() {
         saved: commissionT("settlementSaved"),
         changed: commissionT("settlementChanged"),
         unconfirmed: commissionT("settlementUnconfirmed"),
+      }, {
+        saved: referralT("saved"),
+        cycle: referralT("cycle"),
+        alreadyAssigned: referralT("alreadyAssigned"),
+        changed: referralT("changed"),
+        forbidden: referralT("forbidden"),
+        unconfirmed: referralT("unconfirmed"),
       }),
-    [commissionT, runner.runAction],
+    [commissionT, referralT, runner.runAction],
   );
 
   return {

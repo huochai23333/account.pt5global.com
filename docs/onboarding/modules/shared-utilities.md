@@ -64,6 +64,7 @@
 - [web: scripts/learning/shanghai-calendar.test.mjs](../../../scripts/learning/shanghai-calendar.test.mjs)
 - [web: scripts/learning/template-document-fixture-cleanup.test.mjs](../../../scripts/learning/template-document-fixture-cleanup.test.mjs)
 - [web: scripts/learning/template-draft-fixtures.test.mjs](../../../scripts/learning/template-draft-fixtures.test.mjs)
+- [web: scripts/learning/template-initial-date.test.mjs](../../../scripts/learning/template-initial-date.test.mjs)
 - [web: scripts/minimatch-security.test.cjs](../../../scripts/minimatch-security.test.cjs)
 - [web: scripts/public-site-origin.test.mjs](../../../scripts/public-site-origin.test.mjs)
 - [web: scripts/record-test-run.test.mjs](../../../scripts/record-test-run.test.mjs)

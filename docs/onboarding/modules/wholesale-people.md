@@ -58,12 +58,13 @@
 | [components/dashboard/wholesale/wholesale-people-filters.ts](../../../components/dashboard/wholesale/wholesale-people-filters.ts) | 已审保留：筛选客户；筛选人员 |
 | [components/dashboard/wholesale/wholesale-people-section.tsx](../../../components/dashboard/wholesale/wholesale-people-section.tsx) | 已审拆分：人员页面组装；筛选和选中状态 |
 | [components/dashboard/wholesale/wholesale-people-tabs.tsx](../../../components/dashboard/wholesale/wholesale-people-tabs.tsx) | 已审拆分：客户筛选面板与分页；人员筛选面板与分页 |
-| [components/dashboard/wholesale/wholesale-referrals-dialog.tsx](../../../components/dashboard/wholesale/wholesale-referrals-dialog.tsx) | 已审保留：客户推荐录入 |
+| [components/dashboard/wholesale/wholesale-referrals-dialog.tsx](../../../components/dashboard/wholesale/wholesale-referrals-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-referrals-display.ts](../../../components/dashboard/wholesale/wholesale-referrals-display.ts) | 已审保留：按客户 ID 构树；按名称与别名筛选；分页路径展开 |
-| [components/dashboard/wholesale/wholesale-referrals-section.tsx](../../../components/dashboard/wholesale/wholesale-referrals-section.tsx) | 已审拆分：客户推荐区块与分页；搜索状态；录入调度 |
+| [components/dashboard/wholesale/wholesale-referrals-section.tsx](../../../components/dashboard/wholesale/wholesale-referrals-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/business-referrals.ts](../../../lib/business-referrals.ts) | 已审保留：生成注册推荐链接 |
 | [lib/client-business-access.ts](../../../lib/client-business-access.ts) | 已审拆分：分批读取管理员业务候选；提交开通并核对档案和授权 |
 | [lib/sales-staff-roles.ts](../../../lib/sales-staff-roles.ts) | 已审保留：销售类角色谓词 |
 | [lib/salesman-business-access.ts](../../../lib/salesman-business-access.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-people-scope.ts](../../../lib/wholesale-people-scope.ts) | 已审拆分：按客户与创建人筛选推荐关系；从可见业务对象确定所需人员资料 |
 | [lib/wholesale-profiles.ts](../../../lib/wholesale-profiles.ts) | 已审保留：批发资料与身份查询；可关联账号候选 |
+| [lib/wholesale-referral-rules.ts](../../../lib/wholesale-referral-rules.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

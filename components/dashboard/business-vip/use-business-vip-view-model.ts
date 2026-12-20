@@ -55,6 +55,7 @@ export function useBusinessVipViewModel(initialData: BusinessVipPageData) {
         note: "",
         operation: "manageWholesale",
         targetId: row.targetId,
+        expectedExpiresAt: row.expiresAt,
       },
       action === "open" ? t("feedback.wholesaleOpened") : t("feedback.wholesaleRenewed"),
     );

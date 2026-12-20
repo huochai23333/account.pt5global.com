@@ -23,6 +23,7 @@ import {
   formatCompanyExpenseAmount,
   formatCompanyExpenseDate,
   formatCompanyExpenseMonth,
+  formatCompanyExpenseTimestamp,
 } from "./company-expenses-display";
 
 type CompanyExpensesListSectionProps = {
@@ -158,19 +159,12 @@ function CompanyExpenseCard({
               <>
                 <MetaItem label={t("confirmer")}>{c.confirmer || "-"}</MetaItem>
                 <MetaItem label={t("paidAt")}>
-                  {new Intl.DateTimeFormat(locale, {
-                    timeZone: "Asia/Shanghai",
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                  }).format(new Date(c.reimbursed_at))}
+                  {formatCompanyExpenseTimestamp(c.reimbursed_at, locale)}
                 </MetaItem>
               </>
             )}
             <MetaItem label={copy.updatedAt}>
-              {formatCompanyExpenseDate(
-                expense.updated_at.slice(0, 10),
-                locale,
-              )}
+              {formatCompanyExpenseTimestamp(expense.updated_at, locale)}
             </MetaItem>
           </MetaGrid>
           {expense.note ? (

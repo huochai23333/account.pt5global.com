@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { DashboardPagedRecords } from "../dashboard-paged-records";
 import { Building2, Network, Plus, Search } from "lucide-react";
 import { WholesaleReferralsDialog } from "./wholesale-referrals-dialog";
+import type { SubmitWholesaleReferral } from "./wholesale-business-actions";
 import {
   DashboardFilterField,
   DashboardListSection,
@@ -28,7 +29,7 @@ type WholesaleReferralsSectionProps = {
   canEdit: boolean;
   customers: WholesaleCustomer[];
   customersById: Map<string, WholesaleCustomer>;
-  onCreateReferral: (formData: FormData) => Promise<boolean>;
+  onCreateReferral: SubmitWholesaleReferral;
   pendingKey: string | null;
   referrals: WholesaleReferral[];
 };
@@ -124,6 +125,7 @@ export function WholesaleReferralsSection({
 
       <WholesaleReferralsDialog
         customers={customers}
+        referrals={referrals}
         onCreateReferral={onCreateReferral}
         onOpenChange={setDialogOpen}
         open={dialogOpen}

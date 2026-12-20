@@ -24,10 +24,12 @@
 | 开通、续期及结果未知 | [操作 Hook](../../../components/dashboard/business-vip/use-business-vip-mutation.ts) 调用 [VIP 路由](../../../app/api/business-vip/route.ts)。同页提交互斥。明确确认后关闭弹窗并刷新，结果待确认时保留弹窗并暂停该客户的同页提交。 |
 | 操作历史 | [记录投影](../../../components/dashboard/business-vip/business-vip-record-projection.ts) 将资格记录整理为总表和客户弹窗所需结构。会员的正式数据和历史分别在 `wholesale_vip_memberships`、`wholesale_vip_recharges`。 |
 
-`manage_wholesale_vip_membership` 在数据库核对账号与目标客户，保存收费历史、资格及期限。开通从事务时间起算一年，续期从现有结束时间追加一年。现行批发规则记录 200 USD，且不产生业务员 VIP 佣金。两仓库的历史定义见[数据库索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
+每次点击确认，页面生成请求编号并带上列表读取的原到期时间。数据库函数 `manage_wholesale_vip_once` 核对操作者和客户权限，在同一个事务里锁定客户、核对原到期时间、调用 `manage_wholesale_vip_membership` 并登记回执。相同操作者重放同一请求时返回原收费记录编号。沿用编号却更换内容，或不同窗口依据同一个旧期限再次提交时，接口返回 409。刷新后按最新期限确认的新请求可以正常续期。部署前已打开的旧页面仍可调用旧接口，缺少请求编号的旧请求无法识别重放，操作前建议刷新。
+
+开通从事务时间起算一年，续期从现有结束时间追加一年。现行批发规则记录 200 USD，且不产生业务员 VIP 佣金。两仓库的历史定义见[数据库索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
 维护期限规则前，按[VIP 历史阅读路线](../../../../PT5-dropshipping-supabase/docs/onboarding/business-vip-history.md)区分旧审批与直接续期。直接续期从原到期时间追加一个日历年，过期较久时续期后仍可能已过期。历史函数名中的 admin 也不能代替函数体中的实际客户权限检查。
 
-收到待确认提示时，刷新页面并打开该客户的开通与续期记录。若已经有本次记录，按记录编号和期限核对结果。这个流程使用页面状态保护当前提交，跨窗口暂未共享提交编号。
+收到待确认提示时，刷新页面并打开该客户的开通与续期记录。若已经有本次记录，按记录编号和期限核对结果，避免再续一年。
 
 在 Web 仓库运行 `npm run test:learning:browser -- business-vip-receipts`。本地专属客户的开通、续期从页面发起。测试分别模拟空确认和真实保存后的响应中断，独立查询会员、收费历史、期限、处理人及佣金，最后按合成客户编号清理。这里记录的是本地数据库内的测试收费历史。

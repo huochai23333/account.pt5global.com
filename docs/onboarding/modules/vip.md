@@ -24,7 +24,7 @@
 
 ## 数据库调用与关联测试
 
-源码中直接调用的数据库函数：`list_wholesale_vip_management`、`manage_wholesale_vip_membership`。
+源码中直接调用的数据库函数：`list_wholesale_vip_management`、`manage_wholesale_vip_membership`、`manage_wholesale_vip_once`。
 
 源码中直接引用的数据表/存储桶：本模块未发现字面量 from 调用。
 
@@ -33,6 +33,7 @@
 - [web: tests/learning/business-vip-receipts.spec.ts](../../../tests/learning/business-vip-receipts.spec.ts)
 - [web: tests/learning/wholesale-vip-access-fixture.ts](../../../tests/learning/wholesale-vip-access-fixture.ts)
 - [web: tests/learning/wholesale-vip-access.spec.ts](../../../tests/learning/wholesale-vip-access.spec.ts)
+- [supabase: supabase/tests/wholesale_vip_receipts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_vip_receipts.sql)
 
 ## 源码定位
 
@@ -58,5 +59,5 @@
 | [lib/business-vip-management.normalizers.ts](../../../lib/business-vip-management.normalizers.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/business-vip-management.queries.ts](../../../lib/business-vip-management.queries.ts) | 已审保留：按会话读取批发 VIP 页 |
 | [lib/business-vip-management.ts](../../../lib/business-vip-management.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [lib/business-vip-management.types.ts](../../../lib/business-vip-management.types.ts) | 已审保留：VIP 页面、动作和凭证数据类型 |
+| [lib/business-vip-management.types.ts](../../../lib/business-vip-management.types.ts) | 待审候选：数据形状与输入输出类型 |
 | [lib/vip-memberships.ts](../../../lib/vip-memberships.ts) | 已审保留：零售服务 VIP 术语与数据形状 |

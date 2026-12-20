@@ -30,6 +30,7 @@
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
+- [web: scripts/learning/customer-inventory-salespeople.test.mjs](../../../scripts/learning/customer-inventory-salespeople.test.mjs)
 - [web: tests/e2e/customer-inventory-orders.spec.ts](../../../tests/e2e/customer-inventory-orders.spec.ts)
 - [web: tests/learning/customer-inventory-attachment-recovery.spec.ts](../../../tests/learning/customer-inventory-attachment-recovery.spec.ts)
 - [supabase: supabase/tests/customer_inventory_orders_and_credit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/customer_inventory_orders_and_credit.sql)
@@ -69,5 +70,6 @@
 | [components/dashboard/customer-inventory/use-inventory-attachment-upload.ts](../../../components/dashboard/customer-inventory/use-inventory-attachment-upload.ts) | 已审保留：维护订单关联的选中文件与待核对路径；提交上传或核对原批 |
 | [lib/customer-inventory-attachment-registration.ts](../../../lib/customer-inventory-attachment-registration.ts) | 已审保留：区分数据库明确拒绝与回执不确定；按订单及路径独立核对登记和对象 |
 | [lib/customer-inventory-attachments.ts](../../../lib/customer-inventory-attachments.ts) | 已审拆分：校验并上传表格对象；处理登记失败的安全补偿；生成私有下载链接并验证删除 |
+| [lib/customer-inventory-salespeople.ts](../../../lib/customer-inventory-salespeople.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/customer-inventory-types.ts](../../../lib/customer-inventory-types.ts) | 已审保留：定义订单、商品、附件及信贷记录形状；推导页面到期和利息展示 |
 | [lib/customer-inventory.ts](../../../lib/customer-inventory.ts) | 已审保留：按当前会话装载库存页数据；组织币种与待支付订单的汇率条件 |

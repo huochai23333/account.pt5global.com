@@ -988,6 +988,7 @@
           "scripts/learning/shanghai-calendar.test.mjs",
           "scripts/learning/template-document-fixture-cleanup.test.mjs",
           "scripts/learning/template-draft-fixtures.test.mjs",
+          "scripts/learning/template-initial-date.test.mjs",
           "scripts/minimatch-security.test.cjs",
           "scripts/public-site-origin.test.mjs",
           "scripts/record-test-run.test.mjs",
@@ -1439,7 +1440,8 @@
           "lib/sales-staff-roles.ts",
           "lib/salesman-business-access.ts",
           "lib/wholesale-people-scope.ts",
-          "lib/wholesale-profiles.ts"
+          "lib/wholesale-profiles.ts",
+          "lib/wholesale-referral-rules.ts"
         ],
         "supabase": []
       },
@@ -1571,6 +1573,7 @@
           "scripts/learning/wholesale-fee-transitions.test.mjs",
           "scripts/learning/wholesale-mutation-failure-scope.test.mjs",
           "scripts/learning/wholesale-order-attachment-fixture.test.mjs",
+          "scripts/learning/wholesale-referral-rules.test.mjs",
           "scripts/learning/wholesale-release-fixture.test.mjs",
           "scripts/learning/wholesale-settlement-page.test.mjs",
           "scripts/learning/wholesale-upload-journal.test.mjs",
@@ -1638,6 +1641,8 @@
           "tests/test-support/wholesale-release-seed.ts"
         ],
         "supabase": [
+          "scripts/wholesale-rate-repair.test.mjs",
+          "scripts/wholesale-referral-cycles.test.mjs",
           "supabase/tests/finance_wholesale_permissions.sql",
           "supabase/tests/wholesale_and_mail_guards.sql",
           "supabase/tests/wholesale_client_access_and_order_lists.sql",
@@ -1725,6 +1730,7 @@
           "components/dashboard/customer-inventory/use-inventory-attachment-upload.ts",
           "lib/customer-inventory-attachment-registration.ts",
           "lib/customer-inventory-attachments.ts",
+          "lib/customer-inventory-salespeople.ts",
           "lib/customer-inventory-types.ts",
           "lib/customer-inventory.ts"
         ],
@@ -1732,6 +1738,7 @@
       },
       "tests": {
         "web": [
+          "scripts/learning/customer-inventory-salespeople.test.mjs",
           "tests/e2e/customer-inventory-orders.spec.ts",
           "tests/learning/customer-inventory-attachment-recovery.spec.ts"
         ],
@@ -2111,7 +2118,9 @@
           "tests/learning/wholesale-vip-access-fixture.ts",
           "tests/learning/wholesale-vip-access.spec.ts"
         ],
-        "supabase": []
+        "supabase": [
+          "supabase/tests/wholesale_vip_receipts.sql"
+        ]
       },
       "entrypoints": [
         {
@@ -2122,7 +2131,8 @@
       "backendObjects": {
         "functions": [
           "list_wholesale_vip_management",
-          "manage_wholesale_vip_membership"
+          "manage_wholesale_vip_membership",
+          "manage_wholesale_vip_once"
         ],
         "tables": []
       }
@@ -3230,6 +3240,7 @@
           "scripts/learning/company-template-records.test.mjs",
           "scripts/learning/current-session-cache.test.mjs",
           "scripts/learning/customer-alias-fixture.test.mjs",
+          "scripts/learning/customer-inventory-salespeople.test.mjs",
           "scripts/learning/dashboard-source-rules.test.mjs",
           "scripts/learning/doctor-checks.mjs",
           "scripts/learning/doctor-checks.test.mjs",
@@ -3280,6 +3291,7 @@
           "scripts/learning/source-validation.mjs",
           "scripts/learning/template-document-fixture-cleanup.test.mjs",
           "scripts/learning/template-draft-fixtures.test.mjs",
+          "scripts/learning/template-initial-date.test.mjs",
           "scripts/learning/user-media-operation-verifier.test.mjs",
           "scripts/learning/user-media-owned-case.test.mjs",
           "scripts/learning/wholesale-direct-usd-settlement.test.mjs",
@@ -3291,6 +3303,7 @@
           "scripts/learning/wholesale-fee-transitions.test.mjs",
           "scripts/learning/wholesale-mutation-failure-scope.test.mjs",
           "scripts/learning/wholesale-order-attachment-fixture.test.mjs",
+          "scripts/learning/wholesale-referral-rules.test.mjs",
           "scripts/learning/wholesale-release-fixture.test.mjs",
           "scripts/learning/wholesale-settlement-page.test.mjs",
           "scripts/learning/wholesale-upload-journal.test.mjs",
@@ -3855,6 +3868,8 @@
           "scripts/verify-logistics-rollback.mjs",
           "scripts/verify-logistics-worker-pg17.mjs",
           "scripts/verify-operation-regressions.mjs",
+          "scripts/wholesale-rate-repair.test.mjs",
+          "scripts/wholesale-referral-cycles.test.mjs",
           "supabase/tests/admin_auth_metadata_reconciliation.sql",
           "supabase/tests/admin_person_account_bundle.sql",
           "supabase/tests/api_request_quotas.sql",
@@ -3937,6 +3952,7 @@
           "supabase/tests/wholesale_order_settlement_idempotency.sql",
           "supabase/tests/wholesale_salesman_collaboration.sql",
           "supabase/tests/wholesale_settlement_releases.sql",
+          "supabase/tests/wholesale_vip_receipts.sql",
           "supabase/tests/workspace_navigation_preferences.sql"
         ]
       },
@@ -4215,6 +4231,9 @@
           "supabase/migrations/20261219112211_mail_attachment_scan_not_required.sql",
           "supabase/migrations/20261220123247_sync_mail_lead_contacts.sql",
           "supabase/migrations/20261220163631_review_mail_lead_links.sql",
+          "supabase/migrations/20261220172415_prevent_wholesale_referral_cycles.sql",
+          "supabase/migrations/20261220172747_preserve_wholesale_commission_on_rate_repair.sql",
+          "supabase/migrations/20261220173325_idempotent_wholesale_vip_receipts.sql",
           "supabase/rollbacks/logistics-page-date-range.sql",
           "supabase/rollbacks/logistics-sync.sql",
           "supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql",

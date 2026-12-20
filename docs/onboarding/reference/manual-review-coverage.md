@@ -14,17 +14,17 @@
 | [共享读取、恢复与格式工具](../modules/shared-utilities.md) | 22 | 3 | 0 | 25 |
 | [汇率与金额换算](../modules/exchange-rates.md) | 41 | 8 | 0 | 49 |
 | [线索大厅](../modules/sales-leads.md) | 16 | 20 | 0 | 36 |
-| [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 21 | 4 | 0 | 25 |
+| [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 19 | 7 | 0 | 26 |
 | [批发订单与费用](../modules/wholesale-orders.md) | 57 | 16 | 0 | 73 |
-| [库存订单与专属信贷](../modules/inventory.md) | 23 | 6 | 0 | 29 |
+| [库存订单与专属信贷](../modules/inventory.md) | 23 | 7 | 0 | 30 |
 | [物流同步与档案](../modules/logistics.md) | 17 | 3 | 0 | 20 |
 | [结汇收款发布与分配](../modules/settlements.md) | 13 | 6 | 0 | 19 |
 | [批发提成与推荐佣金](../modules/wholesale-commission.md) | 7 | 7 | 0 | 14 |
 | [批发业务参数](../modules/business-settings.md) | 4 | 7 | 0 | 11 |
-| [批发 VIP](../modules/vip.md) | 9 | 9 | 0 | 18 |
+| [批发 VIP](../modules/vip.md) | 8 | 10 | 0 | 18 |
 | [公司费用与员工报销](../modules/expenses.md) | 2 | 14 | 0 | 16 |
 | [我的文档与资料文件夹](../modules/documents.md) | 61 | 0 | 0 | 61 |
-| [公司模板与云端草稿](../modules/templates.md) | 73 | 5 | 0 | 78 |
+| [公司模板与云端草稿](../modules/templates.md) | 71 | 7 | 0 | 78 |
 | [系统邮件与外部连接](../modules/mail.md) | 95 | 35 | 0 | 130 |
 | [工作台 AI 助手](../modules/assistant.md) | 16 | 3 | 0 | 19 |
 | [审核中心](../modules/reviews.md) | 7 | 4 | 0 | 11 |
@@ -32,9 +32,9 @@
 | [账号、人员档案与私有备注](../modules/accounts.md) | 29 | 2 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 665 | 80 | 2 | 747 |
-| [数据库迁移与回滚资料](../modules/database-history.md) | 245 | 16 | 0 | 261 |
-| **总计** | 1641 | 338 | 2 | 1981 |
+| [测试、合同与维护脚本](../modules/verification.md) | 665 | 86 | 2 | 753 |
+| [数据库迁移与回滚资料](../modules/database-history.md) | 245 | 19 | 0 | 264 |
+| **总计** | 1636 | 354 | 2 | 1992 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 
