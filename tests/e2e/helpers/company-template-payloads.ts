@@ -1,5 +1,12 @@
 import { createHash } from "node:crypto";
 
+/** 完整的 1×1 PNG，上传、粘贴和刷新后对照同一份原始字节。 */
+export const templatePng = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=",
+  "base64",
+);
+export const templatePngUrl = "data:image/png;base64," + templatePng.toString("base64");
+
 /** 专属合成 HTML 与上传载荷，不读取环境或账号。 */
 export function htmlFile(name: string, content: string | Buffer) {
   return {

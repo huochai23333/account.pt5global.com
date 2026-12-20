@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { loginAs } from "./helpers/auth";
-import { requireLocalAdminClient, fillPublishDialog, sha256 } from "./helpers/company-template-actions";
+import { requireLocalAdminClient, fillPublishDialog, sha256, expectTemplatePng, templatePng } from "./helpers/company-template-actions";
 import { expectDocumentContains, expectDocumentSaved, readPersonalDocument } from "./helpers/company-template-documents";
 import { genericTemplateFixture } from "./helpers/generic-template-fixture";
 import { deleteTemplate, deleteTemplateDocument } from "./helpers/company-template-records";
@@ -47,8 +47,8 @@ test("普通模板恢复闭包行、对话框回答、多选、可编辑文字�
     // 长小数是夹具原生Number的输出，用来检查闭包计算恢复；正式金额规则由业务模块验证。
     await frame.locator("#percent").selectOption("custom");
     await expect(frame.locator("#sum")).toHaveText("55.00000000000001");
-    await frame.locator("#photo").setInputFiles({ name: "test.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==", "base64") });
-    // 独立数据库确认自动保存状态和图片data URL；完整图片字节仍需另行比较。
+    await frame.locator("#photo").setInputFiles({ name: "test.png", mimeType: "image/png", buffer: templatePng });
+    // 普通模板的 blob 经画布重编码，刷新后的地址应与数据库保存的 PNG 一致。
     await expectDocumentContains(page, id, "Editable text");
     await expect.poll(async () => (await readPersonalDocument(id)).state.images[0]?.src).toMatch(/^data:image\/png;base64,/);
     const before = await readPersonalDocument(id), dialogCount = dialogs.length;
@@ -63,7 +63,7 @@ test("普通模板恢复闭包行、对话框回答、多选、可编辑文字�
     await expect(frame.locator("#note")).toHaveValue("Multiline\nnote");
     await expect(frame.locator("#editable")).toHaveText("Editable text");
     await expect(frame.locator("#choices")).toHaveValues(["a", "c"]);
-    await expect(frame.locator("#picture")).toHaveAttribute("src", /^data:image\/png;base64,/);
+    await expectTemplatePng(frame.locator("#picture"), before.state.images[0].src);
     expect(dialogs).toHaveLength(dialogCount);
     await frame.locator(".amount").nth(1).fill("40");
     await expect(frame.locator("#sum")).toHaveText("66");

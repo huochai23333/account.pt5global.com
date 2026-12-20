@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { loginAs } from './helpers/auth';
-import { requireLocalAdminClient, fillPublishDialog, expectNoPageOverflow, clickStableTemplateButton } from './helpers/company-template-actions';
+import { requireLocalAdminClient, fillPublishDialog, expectNoPageOverflow, clickStableTemplateButton, expectTemplatePng, templatePng, templatePngUrl } from './helpers/company-template-actions';
 import { readPersonalDocument, expectDocumentSaved, expectDocumentContains } from './helpers/company-template-documents';
 import { deleteTemplateFixture } from './helpers/company-template-records';
 import { cleanupTemplateDocumentFixtures } from '../test-support/template-document-fixture-cleanup';
@@ -79,17 +79,17 @@ for (const kind of ['quotation', 'invoice'] as const) {
         await frame.locator('#payCol .card').first().locator('.row').last().locator('.val').fill('Test value');
         page.once('dialog', prompt => prompt.accept('7'));
         await frame.locator('#tbody .calcsel').nth(1).selectOption('custom');
-        await frame.locator('#sealFile').setInputFiles({ name: 'test.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64') });
+        await frame.locator('#sealFile').setInputFiles({ name: 'test.png', mimeType: 'image/png', buffer: templatePng });
         await expectDocumentContains(page, id, 'Test value');
-        await expect.poll(async () => (await readPersonalDocument(id)).state.images.find((image: {
+        await expect.poll(async () => (await readPersonalDocument(id)).state.images.some((image: {
           src: string;
-        }) => image.src.startsWith('data:image/png;base64,')).src).toMatch(/^data:image\/png;base64,/);
+        }) => image.src === templatePngUrl)).toBe(true);
         await page.reload();
         await expectDocumentSaved(page);
         await expect(frame.locator('#tbody .calcsel').nth(1)).toHaveValue('custom');
         await expect(frame.locator('#tbody .amt').nth(1)).toHaveValue('1.75');
         await expect(frame.locator('#payCol .card').first().locator('.row').last().locator('.val')).toHaveValue('Test value');
-        await expect(frame.locator('#sealImg')).toHaveAttribute('src', /^data:image\/png;base64,/);
+        await expectTemplatePng(frame.locator('#sealImg'));
       }
       // 编号随本次发布产生，避免重跑覆盖原桌面/手机与数据库结果证据。
       await page.screenshot({ path: `output/template-repair-${kind}-${templateId}-desktop.png` });

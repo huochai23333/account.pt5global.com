@@ -7,11 +7,14 @@ export {
   fillPublishDialog,
   clickStableTemplateButton,
   expectNoPageOverflow,
+  expectTemplatePng,
 } from "./company-template-page-actions";
 export {
   htmlFile,
   publishMultipart,
   sha256,
+  templatePng,
+  templatePngUrl,
   withDocumentProtocol,
 } from "./company-template-payloads";
 export {

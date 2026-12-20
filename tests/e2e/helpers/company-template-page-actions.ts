@@ -1,5 +1,16 @@
-import { expect, type FrameLocator, type Page } from "@playwright/test";
-import { htmlFile } from "./company-template-payloads";
+import { expect, type FrameLocator, type Locator, type Page } from "@playwright/test";
+import { htmlFile, templatePngUrl } from "./company-template-payloads";
+
+/** 破损的图片仍可能有可见的占位框，需核对来源并等待真实元素完整解码。 */
+export async function expectTemplatePng(image: Locator, expectedUrl = templatePngUrl) {
+  await expect(image).toHaveAttribute("src", expectedUrl);
+  await expect(image).toBeVisible();
+  const size = await image.evaluate(async (node: HTMLImageElement) => {
+    await node.decode();
+    return [node.naturalWidth, node.naturalHeight];
+  });
+  expect(size).toEqual([1, 1]);
+}
 
 /** 只负责真实表单、稳定点击和布局检查；数据库凭证单独读取。 */
 // 文件选择、模板填写与独立数据库凭证放在同层工具中，正式用例只描述用户流程。

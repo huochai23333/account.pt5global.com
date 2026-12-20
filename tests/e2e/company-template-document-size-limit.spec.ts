@@ -4,6 +4,7 @@ import { cleanupTemplateDocumentFixtures } from "../test-support/template-docume
 import {
   requireLocalAdminClient,
   clickStableTemplateButton,
+  templatePng,
 } from "./helpers/company-template-actions";
 import {
   openNewDocument,
@@ -23,10 +24,7 @@ test("超限图片保留页面内容，移除后能够保存", async ({ page }) 
     const frame = page.frameLocator("iframe");
     // 真实文件输入读取图片内容；填充超过上限的数据仍留在沙箱，不提交数据库。
     const image = Buffer.concat([
-      Buffer.from(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Z4l8AAAAASUVORK5CYII=",
-        "base64",
-      ),
+      templatePng,
       Buffer.alloc(8 * 1024 * 1024),
     ]);
     await frame.locator(".photo").first().dblclick();

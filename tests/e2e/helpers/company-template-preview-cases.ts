@@ -10,6 +10,8 @@ import {
   sha256,
   clickStableTemplateButton,
   expectNoPageOverflow,
+  expectTemplatePng,
+  templatePng,
   withDocumentProtocol,
 } from "./company-template-actions";
 import { deleteTemplateFixture } from "./company-template-records";
@@ -189,14 +191,11 @@ export function registerCompanyTemplatePreviewCases(
       (window as unknown as { ensurePhotoFile: () => void }).ensurePhotoFile();
     });
     await frame.locator("#photoFileInput").setInputFiles({
-      buffer: Buffer.from(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Z4l8AAAAASUVORK5CYII=",
-        "base64",
-      ),
+      buffer: templatePng,
       mimeType: "image/png",
       name: "product.png",
     });
-    await expect(frame.locator(".photo img").first()).toBeVisible();
+    await expectTemplatePng(frame.locator("tr.prow").first().locator(".photo img"));
     await expect(frame.locator("#needBadge")).toContainText(
       "all required fields filled",
     );

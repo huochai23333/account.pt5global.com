@@ -27838,27 +27838,42 @@
       "repo": "web",
       "file": "tests/e2e/company-template-document-size-limit.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "d6a8223dd5f7370cb5a12abe86971895692d54ef545b02fe6fe500afac936d41",
-      "responsibilities": [
-        "超限拒绝与页面保留",
-        "恢复后保存和读回",
-        "专属夹具生命周期"
-      ],
-      "reason": "单独维护图片数据超限场景；主体语法结构一致，原版本不变/移除后页面保存和刷新断言保留，finally 明确回收四类记录。",
-      "dataFlow": "本地合成超限图 → 未提交的草稿 → 移除后保存 → 独立版本和刷新",
-      "permissionBoundary": "模拟图仅专属测试输入，不是用户附件；原认证限制保留。",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning",
-        "npm run check:learning",
-        "docs/onboarding/explanation/document-test-fixtures.md"
-      ],
-      "unresolved": [
-        "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_scoped_failure_tests"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/company-template-document-size-limit.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "d6a8223dd5f7370cb5a12abe86971895692d54ef545b02fe6fe500afac936d41",
+        "responsibilities": [
+          "超限拒绝与页面保留",
+          "恢复后保存和读回",
+          "专属夹具生命周期"
+        ],
+        "reason": "单独维护图片数据超限场景；主体语法结构一致，原版本不变/移除后页面保存和刷新断言保留，finally 明确回收四类记录。",
+        "dataFlow": "本地合成超限图 → 未提交的草稿 → 移除后保存 → 独立版本和刷新",
+        "permissionBoundary": "模拟图仅专属测试输入，不是用户附件；原认证限制保留。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning",
+          "npm run check:learning",
+          "docs/onboarding/explanation/document-test-fixtures.md"
+        ],
+        "unresolved": [
+          "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_scoped_failure_tests"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -27987,33 +28002,48 @@
       "repo": "web",
       "file": "tests/e2e/company-template-generic-saving.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "7d42eacbbced4ec8805f9e1ad0d580eab102ab289c1b3c852d2e2b050ecf6011",
-      "responsibilities": [
-        "普通HTML动态交互与自动保存场景",
-        "独立状态及刷新恢复断言",
-        "专属记录回收及证据输出"
-      ],
-      "reason": "119→121行；业务场景主体、测试标题和证据JSON载荷的AST结构保持。finally使用文档/模板限定清理，核对SDK错误、影响编号和独立零行；证据文件按文档UUID并以wx只创建一次。",
-      "dataFlow": "原页面场景及独立状态/刷新断言→按文档UUID以wx保存原JSON载荷→finally绑定本次模板清理文档并独立计数0→清空父版本指针、删除模板/版本并核对两集合0。",
-      "permissionBoundary": "原入口依赖固定认证及本地管理员读取链，仍保留原岗位与调用方；本批只单文件AST解析和lint，没有载入认证依赖或执行原E2E。",
-      "verification": [
-        "完整阅读两场景及已审页面/状态助手与普通HTML夹具",
-        "output/learning-template-test-readability-20261109/source-structure.json：语法、字面值、声明标志及导入结构相同",
-        "定向lint通过：2026-11-09T12-59-18-082Z-8f0ad74d-a884-4d47-b80a-987a57ec0f14",
-        "typecheck通过：2026-11-09T12-59-18-076Z-29dc771f-6030-46c3-9647-6946e19fadd8",
-        "最终17项纯记录/真实SDK边界通过：2026-11-09T13-13-32-432Z-73ff9e57-e798-49fa-8c3d-508ace566599",
-        "真实SDK/隔离PostgreSQL混合集成通过：2026-11-09T13-11-30-583Z-bf1994ed-c99b-40af-bd38-b5334756061c",
-        "output/learning-template-cleanup-20261109：真实归属拒绝及零行、两原证据保持、两原写入表达式wx重复拒绝、场景主体AST保持",
-        "定向4文件lint及typecheck通过：2026-11-09T13-13-32-432Z-94a4d05c-9299-4d72-b064-51a80cc081b4 / 13-14-07-324Z-3ec61ec7-b2a9-42d9-8402-ce40f6f08e4d"
-      ],
-      "unresolved": [
-        "原固定认证入口受访问限制，场景本轮未执行，独立学习套件不能冒充原套件通过。",
-        "当前图片仅data URL/字段状态断言，不等于实际字节完整相等。",
-        "清理助手已做真实SDK/隔离SQL混合集成；原场景与其真实DataAPI认证入口仍未执行。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/company-template-generic-saving.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "7d42eacbbced4ec8805f9e1ad0d580eab102ab289c1b3c852d2e2b050ecf6011",
+        "responsibilities": [
+          "普通HTML动态交互与自动保存场景",
+          "独立状态及刷新恢复断言",
+          "专属记录回收及证据输出"
+        ],
+        "reason": "119→121行；业务场景主体、测试标题和证据JSON载荷的AST结构保持。finally使用文档/模板限定清理，核对SDK错误、影响编号和独立零行；证据文件按文档UUID并以wx只创建一次。",
+        "dataFlow": "原页面场景及独立状态/刷新断言→按文档UUID以wx保存原JSON载荷→finally绑定本次模板清理文档并独立计数0→清空父版本指针、删除模板/版本并核对两集合0。",
+        "permissionBoundary": "原入口依赖固定认证及本地管理员读取链，仍保留原岗位与调用方；本批只单文件AST解析和lint，没有载入认证依赖或执行原E2E。",
+        "verification": [
+          "完整阅读两场景及已审页面/状态助手与普通HTML夹具",
+          "output/learning-template-test-readability-20261109/source-structure.json：语法、字面值、声明标志及导入结构相同",
+          "定向lint通过：2026-11-09T12-59-18-082Z-8f0ad74d-a884-4d47-b80a-987a57ec0f14",
+          "typecheck通过：2026-11-09T12-59-18-076Z-29dc771f-6030-46c3-9647-6946e19fadd8",
+          "最终17项纯记录/真实SDK边界通过：2026-11-09T13-13-32-432Z-73ff9e57-e798-49fa-8c3d-508ace566599",
+          "真实SDK/隔离PostgreSQL混合集成通过：2026-11-09T13-11-30-583Z-bf1994ed-c99b-40af-bd38-b5334756061c",
+          "output/learning-template-cleanup-20261109：真实归属拒绝及零行、两原证据保持、两原写入表达式wx重复拒绝、场景主体AST保持",
+          "定向4文件lint及typecheck通过：2026-11-09T13-13-32-432Z-94a4d05c-9299-4d72-b064-51a80cc081b4 / 13-14-07-324Z-3ec61ec7-b2a9-42d9-8402-ce40f6f08e4d"
+        ],
+        "unresolved": [
+          "原固定认证入口受访问限制，场景本轮未执行，独立学习套件不能冒充原套件通过。",
+          "当前图片仅data URL/字段状态断言，不等于实际字节完整相等。",
+          "清理助手已做真实SDK/隔离SQL混合集成；原场景与其真实DataAPI认证入口仍未执行。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -28100,30 +28130,45 @@
       "repo": "web",
       "file": "tests/e2e/company-template-production-protocol.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "874ab1ea365f9f96d61a1961c68778f2258df7ed8bdc904b8a90fe9e226dfc38",
-      "responsibilities": [
-        "报价单和发票原模板场景",
-        "未握手正文的恢复断言",
-        "专属草稿、文档及证据收尾"
-      ],
-      "reason": "完整阅读两模板循环和未确认正文场景，沿草稿转正、内容路由及记录核对追踪。107行展开，测试调度依赖已有输入/页面/读取/清理模块，职责清晰保留；新增早期草稿编号、四表回收、精确模板恢复及唯一结果路径。",
-      "dataFlow": "已有导出HTML→页面发布/新建→草稿位置确认→正式填写及刷新→独立状态/版本→finally限定回收，JSON按本次模板编号只创建一次。",
-      "permissionBoundary": "测试客户端由既有调用者提供，不在本模块建立或替换原受限认证；专属编号及隔离声明只限定测试范围，不替代实际业务权限。",
-      "verification": [
-        "npm run typecheck",
-        "定向 npm run lint",
-        "npm run test:learning（147通过）",
-        "npm run check:learning",
-        "output/learning-template-failure-review-20261109/ 最终凭证"
-      ],
-      "unresolved": [
-        "原认证套件未执行；图片data URL不等于图片字节一致。",
-        "内容故障仅拦截正式文档路由，须在专属页面实例验证当前草稿先保存再转正的握手时序，不靠源码宣称通过。",
-        "原1280/375、中文场景不能代替中英文1440/390及全部失败状态。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "explicit_full_source_read_call_chain_and_scoped_failure_or_isolated_sql_check"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/company-template-production-protocol.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "874ab1ea365f9f96d61a1961c68778f2258df7ed8bdc904b8a90fe9e226dfc38",
+        "responsibilities": [
+          "报价单和发票原模板场景",
+          "未握手正文的恢复断言",
+          "专属草稿、文档及证据收尾"
+        ],
+        "reason": "完整阅读两模板循环和未确认正文场景，沿草稿转正、内容路由及记录核对追踪。107行展开，测试调度依赖已有输入/页面/读取/清理模块，职责清晰保留；新增早期草稿编号、四表回收、精确模板恢复及唯一结果路径。",
+        "dataFlow": "已有导出HTML→页面发布/新建→草稿位置确认→正式填写及刷新→独立状态/版本→finally限定回收，JSON按本次模板编号只创建一次。",
+        "permissionBoundary": "测试客户端由既有调用者提供，不在本模块建立或替换原受限认证；专属编号及隔离声明只限定测试范围，不替代实际业务权限。",
+        "verification": [
+          "npm run typecheck",
+          "定向 npm run lint",
+          "npm run test:learning（147通过）",
+          "npm run check:learning",
+          "output/learning-template-failure-review-20261109/ 最终凭证"
+        ],
+        "unresolved": [
+          "原认证套件未执行；图片data URL不等于图片字节一致。",
+          "内容故障仅拦截正式文档路由，须在专属页面实例验证当前草稿先保存再转正的握手时序，不靠源码宣称通过。",
+          "原1280/375、中文场景不能代替中英文1440/390及全部失败状态。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "explicit_full_source_read_call_chain_and_scoped_failure_or_isolated_sql_check"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -29895,26 +29940,41 @@
       "repo": "web",
       "file": "tests/e2e/helpers/company-template-actions.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "47db602a44f712956aef0df56d8079575a26767dc614a59db83a2299341a9233",
-      "responsibilities": [
-        "原本地管理员准入",
-        "统一导出"
-      ],
-      "reason": "148 行原文件逐段阅读后拆开页面、载荷和凭证；原准入函数语法结构保持一致。",
-      "dataFlow": "原用例 → 原本地管理员能力/具名导出",
-      "permissionBoundary": "继续依赖原受限管理员入口，不加载替代认证。",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning",
-        "npm run check:learning",
-        "docs/onboarding/explanation/document-test-fixtures.md"
-      ],
-      "unresolved": [
-        "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_scoped_failure_tests"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/company-template-actions.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "47db602a44f712956aef0df56d8079575a26767dc614a59db83a2299341a9233",
+        "responsibilities": [
+          "原本地管理员准入",
+          "统一导出"
+        ],
+        "reason": "148 行原文件逐段阅读后拆开页面、载荷和凭证；原准入函数语法结构保持一致。",
+        "dataFlow": "原用例 → 原本地管理员能力/具名导出",
+        "permissionBoundary": "继续依赖原受限管理员入口，不加载替代认证。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning",
+          "npm run check:learning",
+          "docs/onboarding/explanation/document-test-fixtures.md"
+        ],
+        "unresolved": [
+          "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_scoped_failure_tests"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -29975,53 +30035,83 @@
       "repo": "web",
       "file": "tests/e2e/helpers/company-template-page-actions.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "e76f6ab9c87c9b34319ee148b7f16b133b54f62d613a01184174828572a7729f",
-      "responsibilities": [
-        "模板表单",
-        "稳定点击",
-        "布局检查"
-      ],
-      "reason": "表单、真实点击和视口三项同层职责，逐一比较移动前语法结构一致；独立记录读回放在 records。",
-      "dataFlow": "真实页面/iframe → 表单和稳定位置 → 可见状态",
-      "permissionBoundary": "页面仍发起操作；不以可点击或上传提示替代权威数据。",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning",
-        "npm run check:learning",
-        "docs/onboarding/explanation/document-test-fixtures.md"
-      ],
-      "unresolved": [
-        "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_scoped_failure_tests"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/company-template-page-actions.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "e76f6ab9c87c9b34319ee148b7f16b133b54f62d613a01184174828572a7729f",
+        "responsibilities": [
+          "模板表单",
+          "稳定点击",
+          "布局检查"
+        ],
+        "reason": "表单、真实点击和视口三项同层职责，逐一比较移动前语法结构一致；独立记录读回放在 records。",
+        "dataFlow": "真实页面/iframe → 表单和稳定位置 → 可见状态",
+        "permissionBoundary": "页面仍发起操作；不以可点击或上传提示替代权威数据。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning",
+          "npm run check:learning",
+          "docs/onboarding/explanation/document-test-fixtures.md"
+        ],
+        "unresolved": [
+          "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_scoped_failure_tests"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
       "file": "tests/e2e/helpers/company-template-payloads.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "9dcc25e715f80a8399064edbf38bb9d9d1c831fed4d7dc2b9310d9f54fabaa87",
-      "responsibilities": [
-        "合成文件与上传载荷",
-        "测试模板协议",
-        "内容摘要"
-      ],
-      "reason": "纯载荷模块；HTML、协议和哈希函数从原文件移动，9 个保留函数的结构对照包含本文件，无认证副作用。",
-      "dataFlow": "明确测试输入 → multipart/合成协议 → 摘要",
-      "permissionBoundary": "不读取账号或环境；最小测试协议不冒充完整真实模板适配。",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning",
-        "npm run check:learning",
-        "docs/onboarding/explanation/document-test-fixtures.md"
-      ],
-      "unresolved": [
-        "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_scoped_failure_tests"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/company-template-payloads.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "9dcc25e715f80a8399064edbf38bb9d9d1c831fed4d7dc2b9310d9f54fabaa87",
+        "responsibilities": [
+          "合成文件与上传载荷",
+          "测试模板协议",
+          "内容摘要"
+        ],
+        "reason": "纯载荷模块；HTML、协议和哈希函数从原文件移动，9 个保留函数的结构对照包含本文件，无认证副作用。",
+        "dataFlow": "明确测试输入 → multipart/合成协议 → 摘要",
+        "permissionBoundary": "不读取账号或环境；最小测试协议不冒充完整真实模板适配。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning",
+          "npm run check:learning",
+          "docs/onboarding/explanation/document-test-fixtures.md"
+        ],
+        "unresolved": [
+          "原受限 E2E 尚未运行，须满足 H/A、专属 API/Auth/数据库和夹具前提；单元或静态审查不替代原套件通过。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_scoped_failure_tests"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",

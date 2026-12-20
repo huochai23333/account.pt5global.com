@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { loginAs } from "./helpers/auth";
-import { requireLocalAdminClient, fillPublishDialog, fillQuotationRow, sha256, clickStableTemplateButton } from "./helpers/company-template-actions";
+import { requireLocalAdminClient, fillPublishDialog, fillQuotationRow, sha256, clickStableTemplateButton, expectTemplatePng, templatePng, templatePngUrl } from "./helpers/company-template-actions";
 import { expectDocumentContains, expectDocumentSaved, readPersonalDocument } from "./helpers/company-template-documents";
 import { deleteTemplate, deleteTemplateDocument } from "./helpers/company-template-records";
 test.use({ trace: "off", video: "off" });
@@ -64,7 +64,7 @@ test("老板未加接口的原报价单保存多目的地、动态产品、文�
     await expect(productPages.nth(1).locator(".f-pdp").first()).toHaveValue("");
     await expect(productPages.first().locator(".f-pdp").nth(1)).toHaveValue("Destination-specific ETA");
     await frame.locator(".photo").first().dblclick();
-    await frame.locator("#photoFileInput").setInputFiles({ name: "test.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==", "base64") });
+    await frame.locator("#photoFileInput").setInputFiles({ name: "test.png", mimeType: "image/png", buffer: templatePng });
     await expectDocumentContains(page, id, "Raw quotation restored");
     await expect.poll(async () => (await readPersonalDocument(id)).state.actions.some((action: {
       kind: string;
@@ -79,7 +79,8 @@ test("老板未加接口的原报价单保存多目的地、动态产品、文�
     await expect(frame.locator("#client")).toHaveValue("Raw quotation restored");
     await expect(frame.locator("#qDate")).toHaveValue("2020-01-02");
     await expect(frame.locator(".o-tot").first()).toHaveText(total);
-    await expect(frame.locator(".f-imgdata").first()).toHaveValue(/^data:image\/png;base64,/);
+    await expect(frame.locator(".f-imgdata").first()).toHaveValue(templatePngUrl);
+    await expectTemplatePng(frame.locator("tr.prow").first().locator(".photo img"));
     await frame.locator(".f-cny").first().fill("200");
     await expect(frame.locator(".o-tot").first()).not.toHaveText(total);
     await clickStableTemplateButton(page, frame, "+ Add product");

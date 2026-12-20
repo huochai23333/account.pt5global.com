@@ -13,6 +13,9 @@ import {
   expectNoPageOverflow,
   fillQuotationRow,
   clickStableTemplateButton,
+  expectTemplatePng,
+  templatePng,
+  templatePngUrl,
 } from "./helpers/company-template-actions";
 // 操作从真实页面发起，独立管理客户端只读取最终凭证和清理精确的测试编号。
 test.use({ video: "off" });
@@ -64,16 +67,12 @@ test("个人报价文档完整保存、恢复、管理和隔离", async ({ page,
       .locator("#customRoutes .row input")
       .nth(1)
       .fill("Account value");
-    const image = Buffer.from(
-      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Z4l8AAAAASUVORK5CYII=",
-      "base64",
-    );
     await frame.locator(".f-imgurl").first().fill("");
     await frame.locator(".photo").first().dblclick();
     await frame.locator("#photoFileInput").setInputFiles({
       name: "document.png",
       mimeType: "image/png",
-      buffer: image,
+      buffer: templatePng,
     });
     await expect(frame.locator(".f-imgdata").first()).toHaveValue(
       /^data:image\/png;base64,/,
@@ -94,7 +93,7 @@ test("个人报价文档完整保存、恢复、管理和隔离", async ({ page,
             clipboardData: transfer,
           }),
         );
-      }, image.toString("base64"));
+      }, templatePng.toString("base64"));
     await expect(frame.locator(".f-imgdata").nth(1)).toHaveValue(
       /^data:image\/png;base64,/,
     );
@@ -117,12 +116,12 @@ test("个人报价文档完整保存、恢复、管理和隔离", async ({ page,
       "Personal bank",
     );
     await expect(frame.locator("tr.prow")).toHaveCount(3);
-    await expect(frame.locator(".f-imgdata").first()).toHaveValue(
-      /^data:image\/png;base64,/,
-    );
-    await expect(frame.locator(".f-imgdata").nth(1)).toHaveValue(
-      /^data:image\/png;base64,/,
-    );
+    // 文件上传和剪贴板粘贴分别恢复到原商品行，不能只检查隐藏字段。
+    for (const index of [0, 1]) {
+      const row = frame.locator("tr.prow").nth(index);
+      await expect(row.locator(".f-imgdata")).toHaveValue(templatePngUrl);
+      await expectTemplatePng(row.locator(".photo img"));
+    }
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.screenshot({
       path: "output/company-template-documents-desktop.png",
