@@ -48,17 +48,17 @@
 | --- | --- |
 | [app/(workspace)/[workspace]/company-expenses/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/company-expenses/page.tsx) | 已审保留：导出共享页面入口与标题信息 |
 | [components/dashboard/company-expenses/company-claims.tsx](../../../components/dashboard/company-expenses/company-claims.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/company-expenses/company-expense-form-dialog.tsx](../../../components/dashboard/company-expenses/company-expense-form-dialog.tsx) | 已审拆分：显示新增和编辑费用字段；发出表单修改和提交回调 |
+| [components/dashboard/company-expenses/company-expense-form-dialog.tsx](../../../components/dashboard/company-expenses/company-expense-form-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/company-expenses/company-expenses-client.tsx](../../../components/dashboard/company-expenses/company-expenses-client.tsx) | 待审候选：页面组装或客户端交互入口 |
-| [components/dashboard/company-expenses/company-expenses-copy.ts](../../../components/dashboard/company-expenses/company-expenses-copy.ts) | 已审拆分：将本模块的双语字典映射到区块属性 |
+| [components/dashboard/company-expenses/company-expenses-copy.ts](../../../components/dashboard/company-expenses/company-expenses-copy.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/company-expenses/company-expenses-display.ts](../../../components/dashboard/company-expenses/company-expenses-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/company-expenses/company-expenses-filters.tsx](../../../components/dashboard/company-expenses/company-expenses-filters.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/company-expenses/company-expenses-form.ts](../../../components/dashboard/company-expenses/company-expenses-form.ts) | 已审拆分：构造新增或编辑费用表单；验证和转换表单输入；将已知错误映射为用户反馈 |
+| [components/dashboard/company-expenses/company-expenses-form.ts](../../../components/dashboard/company-expenses/company-expenses-form.ts) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/company-expenses/company-expenses-header.tsx](../../../components/dashboard/company-expenses/company-expenses-header.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/company-expenses/company-expenses-list.tsx](../../../components/dashboard/company-expenses/company-expenses-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/company-expenses/company-expenses-sections.tsx](../../../components/dashboard/company-expenses/company-expenses-sections.tsx) | 已审保留：统一导出费用展示区块 |
 | [components/dashboard/company-expenses/company-expenses-summary.tsx](../../../components/dashboard/company-expenses/company-expenses-summary.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/company-expenses/use-company-expense-editor.ts](../../../components/dashboard/company-expenses/use-company-expense-editor.ts) | 已审拆分：维护新增及修改弹窗草稿；锁定提交及恢复原新增编号；通知上层保存结果或给出错误反馈 |
+| [components/dashboard/company-expenses/use-company-expense-editor.ts](../../../components/dashboard/company-expenses/use-company-expense-editor.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/company-expenses/use-company-expenses-view-model.ts](../../../components/dashboard/company-expenses/use-company-expenses-view-model.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [lib/company-expenses.ts](../../../lib/company-expenses.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/operator-reimbursement-receipts.ts](../../../lib/operator-reimbursement-receipts.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

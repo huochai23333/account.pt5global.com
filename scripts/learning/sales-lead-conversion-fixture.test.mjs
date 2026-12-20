@@ -4,6 +4,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
+import {createSalesLeadCustomerDraft} from '../../components/dashboard/sales-leads/sales-lead-customer-draft.ts';
 import * as contracts from '../../tests/test-support/sales-lead-conversion-proof.ts';
 import * as sql from '../../tests/test-support/sales-lead-conversion-cleanup-sql.ts';
 import * as store from '../../tests/test-support/sales-lead-conversion-store.ts';
@@ -286,11 +287,9 @@ test('转换联系方式断言接受真实草稿生成的多行六渠道内容',
   const spec=fs.readFileSync(new URL('../../tests/e2e/sales-lead-conversion.spec.ts',import.meta.url),'utf8');
   const tree=ts.createSourceFile('conversion.ts',spec,ts.ScriptTarget.Latest,true);let expression;
   const visit=n=>{if(ts.isNewExpression(n)&&n.expression.getText(tree)==='RegExp')expression=n.getText(tree);ts.forEachChild(n,visit);};visit(tree);assert(expression);
-  const draftSource=fs.readFileSync(new URL('../../components/dashboard/sales-leads/sales-lead-customer-draft.ts',import.meta.url),'utf8'),exports={};
-  vm.runInNewContext(ts.transpileModule(draftSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{exports,require:()=>{throw Error('unexpected-draft-runtime-import');}},{timeout:2000});
   const item={id:lead,name:'专属线索',primary_source_lead_id:'source-'+lead,source_url:'https://example.invalid',email:lead+'@example.test',phone:'+44 7000 0000 01',whatsapp:'+44 7000 0000 02',website_url:'https://homepage.example.test',public_contact:'https://example.test/contact',community_url:'https://example.test/community'};
   for(const labels of [{email:'邮箱',phone:'电话',whatsapp:'WhatsApp',website_url:'官网',public_contact:'公开联系',community_url:'社群',source:'来源'},{email:'Email',phone:'Phone',whatsapp:'WhatsApp',website_url:'Website',public_contact:'Contact',community_url:'Community',source:'Source'}]){
-    const draft=exports.createSalesLeadCustomerDraft(item,labels),regex=vm.runInNewContext(expression,{lead:item,RegExp,String},{timeout:2000});assert.equal(draft.contactDetails.split('\n').length,6);assert(regex.test(draft.contactDetails));
+    const draft=createSalesLeadCustomerDraft(item,labels),regex=vm.runInNewContext(expression,{lead:item,RegExp,String},{timeout:2000});assert.equal(draft.contactDetails.split('\n').length,6);assert(regex.test(draft.contactDetails));
   }
 });
 

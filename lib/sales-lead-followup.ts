@@ -1,3 +1,5 @@
+import { usableLeadEmail } from "./sales-lead-email.ts";
+
 export type LeadWork = {
   id: string;
   name: string;
@@ -87,8 +89,8 @@ export function matchPendingReplies(
 ) {
   const unique = new Map<string, LeadWork | null>();
   for (const row of rows) {
-    const address = row.email?.trim().toLowerCase();
-    if (!address || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(address) || /[,;<>]/.test(address)) continue;
+    const address = usableLeadEmail(row.email)?.toLowerCase();
+    if (!address) continue;
     const key = hash(address);
     unique.set(key, unique.has(key) ? null : row);
   }

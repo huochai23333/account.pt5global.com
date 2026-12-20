@@ -147,7 +147,7 @@
 | [components/dashboard/wholesale/wholesale-client-contact.ts](../../../components/dashboard/wholesale/wholesale-client-contact.ts) | 已审保留：客户订单负责人名称映射 |
 | [components/dashboard/wholesale/wholesale-client.tsx](../../../components/dashboard/wholesale/wholesale-client.tsx) | 已审保留：批发板块组装；首屏资料索引；操作回调分发 |
 | [components/dashboard/wholesale/wholesale-detail-grid.tsx](../../../components/dashboard/wholesale/wholesale-detail-grid.tsx) | 已审保留：详情字段网格 |
-| [components/dashboard/wholesale/wholesale-display.ts](../../../components/dashboard/wholesale/wholesale-display.ts) | 已审拆分：批发状态显示名；金额和日期格式；目录名称显示 |
+| [components/dashboard/wholesale/wholesale-display.ts](../../../components/dashboard/wholesale/wholesale-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-order-actions.ts](../../../components/dashboard/wholesale/wholesale-order-actions.ts) | 已审拆分：订单写入调用；检查写入编号；调度局部重读 |
 | [components/dashboard/wholesale/wholesale-order-assessment-panel.tsx](../../../components/dashboard/wholesale/wholesale-order-assessment-panel.tsx) | 已审保留：触发生成；展示空数据、进行中、失败和旧结果 |
 | [components/dashboard/wholesale/wholesale-order-change-sections.tsx](../../../components/dashboard/wholesale/wholesale-order-change-sections.tsx) | 已审保留：订单变更历史分组展示 |
@@ -167,7 +167,7 @@
 | [components/dashboard/wholesale/wholesale-order-permissions.ts](../../../components/dashboard/wholesale/wholesale-order-permissions.ts) | 已审保留：订单行操作入口权限 |
 | [components/dashboard/wholesale/wholesale-order-rate-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-order-rate-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-order-settlement-records-cell.tsx](../../../components/dashboard/wholesale/wholesale-order-settlement-records-cell.tsx) | 已审保留：结汇记录单元格 |
-| [components/dashboard/wholesale/wholesale-order-summary.tsx](../../../components/dashboard/wholesale/wholesale-order-summary.tsx) | 已审保留：当前筛选汇总展示 |
+| [components/dashboard/wholesale/wholesale-order-summary.tsx](../../../components/dashboard/wholesale/wholesale-order-summary.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-order-view-data.ts](../../../components/dashboard/wholesale/wholesale-order-view-data.ts) | 已审保留：当前页数据索引 |
 | [components/dashboard/wholesale/wholesale-orders-compact-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-compact-table.tsx) | 已审拆分：紧凑表格；详情入口状态 |
 | [components/dashboard/wholesale/wholesale-orders-list-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-list-section.tsx) | 已审保留：组装分页订单列表及读取状态；选择桌面列视图与手机卡片；安放共享评估面板 |

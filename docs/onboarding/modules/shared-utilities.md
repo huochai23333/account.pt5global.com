@@ -30,6 +30,9 @@
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
+- [web: scripts/business-outcomes.test.mjs](../../../scripts/business-outcomes.test.mjs)
+- [web: scripts/company-expense-dates.test.mjs](../../../scripts/company-expense-dates.test.mjs)
+- [web: scripts/dashboard-save-validation.test.mjs](../../../scripts/dashboard-save-validation.test.mjs)
 - [web: scripts/document-archive-paths.test.mjs](../../../scripts/document-archive-paths.test.mjs)
 - [web: scripts/document-upload-recovery.test.mjs](../../../scripts/document-upload-recovery.test.mjs)
 - [web: scripts/e2e-fixture-policy.test.mjs](../../../scripts/e2e-fixture-policy.test.mjs)
@@ -72,6 +75,7 @@
 - [web: tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts)
 - [web: tests/e2e/admin-person-account-bundle.spec.ts](../../../tests/e2e/admin-person-account-bundle.spec.ts)
 - [web: tests/e2e/api-request-limits.spec.ts](../../../tests/e2e/api-request-limits.spec.ts)
+- [web: tests/e2e/dashboard-dialog-close.spec.ts](../../../tests/e2e/dashboard-dialog-close.spec.ts)
 - [web: tests/e2e/dashboard-framework.spec.ts](../../../tests/e2e/dashboard-framework.spec.ts)
 - [web: tests/e2e/dashboard-my-password-reset.spec.ts](../../../tests/e2e/dashboard-my-password-reset.spec.ts)
 - [web: tests/e2e/dashboard-numbered-pages.spec.ts](../../../tests/e2e/dashboard-numbered-pages.spec.ts)

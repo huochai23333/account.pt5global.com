@@ -47,7 +47,7 @@
 | [app/api/assistant/chat/chat-settlement-response.ts](../../../app/api/assistant/chat/chat-settlement-response.ts) | 已审拆分：识别结汇指令并构造确认资料；确认分支的角色门禁 |
 | [app/api/assistant/chat/route.ts](../../../app/api/assistant/chat/route.ts) | 已审拆分：校验登录状态和输入；选择站内指令或问答生成 |
 | [app/api/assistant/settlement-release/route.ts](../../../app/api/assistant/settlement-release/route.ts) | 已审保留：校验身份与动作；调度结汇发布服务；返回发布编号或明确错误 |
-| [components/dashboard/ai-assistant/ai-assistant-client.tsx](../../../components/dashboard/ai-assistant/ai-assistant-client.tsx) | 已审拆分：助手面板开合和 Escape；组合会话 Hook 与面板 |
+| [components/dashboard/ai-assistant/ai-assistant-client.tsx](../../../components/dashboard/ai-assistant/ai-assistant-client.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/ai-assistant/ai-assistant-history.ts](../../../components/dashboard/ai-assistant/ai-assistant-history.ts) | 已审保留：生成用户可读对话历史 |
 | [components/dashboard/ai-assistant/ai-assistant-panel.tsx](../../../components/dashboard/ai-assistant/ai-assistant-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/ai-assistant/ai-assistant-request.ts](../../../components/dashboard/ai-assistant/ai-assistant-request.ts) | 已审拆分：发送与读取聊天请求；映射接口错误为日常语言 |

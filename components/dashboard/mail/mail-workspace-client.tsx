@@ -27,6 +27,7 @@ import { MailFeishuStatus } from "./mail-feishu-status";
 import type { FeishuConnectionReason } from "@/lib/mail/mail-feishu-feedback";
 import type { MailConnectionFeedback } from "@/lib/mail/mail-connection-feedback";
 import { MailIntakeRulesPanel } from "./mail-intake-rules-panel";
+import { MailLeadLinks } from "./mail-lead-links";
 import { MailOwnSettingsPanel } from "./mail-own-settings-panel";
 import { MailQuarantinePanel } from "./mail-quarantine-panel";
 import { MailThreadDetailPanel } from "./mail-thread-detail";
@@ -159,6 +160,13 @@ export function MailWorkspaceClient(props: {
           ) : null}
         </div>
       ) : null}
+      {view === "inbox" && (
+        <MailLeadLinks
+          key={props.viewerId + String(props.isAdmin)}
+          isAdmin={props.isAdmin}
+          sending={state.busy === "send"}
+        />
+      )}
       {view === "inbox" ? (
         <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(19rem,0.8fr)_minmax(0,1.6fr)]">
           <MailThreadList

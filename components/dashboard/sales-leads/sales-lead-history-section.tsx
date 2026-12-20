@@ -33,7 +33,11 @@ export function SalesLeadHistorySection({ detail }: { detail: SalesLeadDetail })
                   </time>
                 </div>
                 <p className="mt-2 text-sm leading-6 text-content-muted">
-                  {contact.contact_outcome === "mail_sent" ? t("outcomes.mailSentNote") : contact.note}
+                  {contact.contact_outcome === "mail_sent"
+                    ? t("outcomes.mailSentNote")
+                    : contact.contact_outcome === "mail_verified"
+                      ? t("outcomes.mailVerifiedNote")
+                      : contact.note}
                 </p>
                 <p className="mt-2 text-xs text-content-muted">
                   {t("detail.recordedBy", { name: contact.author_name })}

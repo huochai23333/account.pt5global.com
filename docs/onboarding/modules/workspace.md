@@ -70,7 +70,7 @@
 | [components/dashboard/use-admin-shell-navigation.ts](../../../components/dashboard/use-admin-shell-navigation.ts) | 已审保留：当前入口与等待导航状态；预载与闲置恢复调度 |
 | [components/dashboard/use-workspace-account-switch.ts](../../../components/dashboard/use-workspace-account-switch.ts) | 已审保留：备用账号切换的交互调度 |
 | [components/dashboard/workspace-account-menu.tsx](../../../components/dashboard/workspace-account-menu.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/workspace-announcement-action.tsx](../../../components/dashboard/workspace-announcement-action.tsx) | 已审保留：公告铃铛与阅读弹窗展示 |
+| [components/dashboard/workspace-announcement-action.tsx](../../../components/dashboard/workspace-announcement-action.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/workspace-customization-sidebar.tsx](../../../components/dashboard/workspace-customization-sidebar.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/workspace-header-actions.tsx](../../../components/dashboard/workspace-header-actions.tsx) | 已审保留：顶栏入口排列 |
 | [components/dashboard/workspace-loading-shell.tsx](../../../components/dashboard/workspace-loading-shell.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

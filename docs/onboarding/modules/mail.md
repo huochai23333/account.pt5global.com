@@ -24,7 +24,7 @@
 
 ## 数据库调用与关联测试
 
-源码中直接调用的数据库函数：`assign_mail_thread`、`begin_mail_recovery`、`claim_mail_inbound_events`、`claim_mail_notifications`、`claim_mail_outbound_jobs`、`claim_mail_task`、`commit_mail_inbound`、`consume_mail_tick`、`create_mail_intake_rule`、`delete_mail_intake_rule`、`finish_mail_task`、`get_mail_average_first_reply_minutes`、`get_mail_report_metrics`、`get_mail_unread_thread_ids`、`mark_mail_thread_read`、`quarantine_mail_threads`、`query_mail_thread_page`、`record_mail_ignored_inbound`、`record_mail_intake_rule_hit`、`record_mail_rejected_inbound`、`restore_mail_thread`、`save_mail_shared_mailbox`、`settle_mail_inbound_event`、`update_mail_intake_rule`、`update_mail_thread_state`。
+源码中直接调用的数据库函数：`apply_mail_lead_contacts`、`assign_mail_thread`、`begin_mail_recovery`、`claim_mail_inbound_events`、`claim_mail_notifications`、`claim_mail_outbound_jobs`、`claim_mail_task`、`commit_mail_inbound`、`consume_mail_tick`、`create_mail_intake_rule`、`delete_mail_intake_rule`、`finish_mail_task`、`get_mail_average_first_reply_minutes`、`get_mail_report_metrics`、`get_mail_unread_thread_ids`、`list_mail_lead_links`、`mail_lead_contact_batch`、`mark_mail_thread_read`、`quarantine_mail_threads`、`query_mail_thread_page`、`record_mail_ignored_inbound`、`record_mail_intake_rule_hit`、`record_mail_rejected_inbound`、`restore_mail_thread`、`review_mail_lead_link`、`save_mail_shared_mailbox`、`settle_mail_inbound_event`、`update_mail_intake_rule`、`update_mail_thread_state`。
 
 源码中直接引用的数据表/存储桶：`mail_agent_profiles`、`mail_assignment_events`、`mail_attachments`、`mail_audit_events`、`mail_feishu_bindings`、`mail_inbound_events`、`mail_inbound_rejection_receipts`、`mail_intake_rules`、`mail_messages`、`mail_notifications`、`mail_oauth_transactions`、`mail_outbound_jobs`、`mail_outbound_recipients`、`mail_recovery`、`mail_shared_mailbox_credentials`、`mail_shared_mailbox_watches`、`mail_shared_mailboxes`、`mail_threads`、`mail_uploads`、`mail_worker_state`、`user_profiles`、`user_roles`、`user_roles_data`。
 
@@ -33,6 +33,7 @@
 - [web: scripts/learning/mail-boundary.test.mjs](../../../scripts/learning/mail-boundary.test.mjs)
 - [web: scripts/learning/mail-fixture-data.test.mjs](../../../scripts/learning/mail-fixture-data.test.mjs)
 - [web: scripts/learning/mail-fixture-records.test.mjs](../../../scripts/learning/mail-fixture-records.test.mjs)
+- [web: scripts/mail-display.test.mjs](../../../scripts/mail-display.test.mjs)
 - [web: scripts/mail-google-push.test.cjs](../../../scripts/mail-google-push.test.cjs)
 - [web: scripts/mail-inbound-recovery.test.cjs](../../../scripts/mail-inbound-recovery.test.cjs)
 - [web: scripts/mail-intake.test.mjs](../../../scripts/mail-intake.test.mjs)
@@ -79,6 +80,7 @@
 - [web: tests/learning/mail-thread-workflow.spec.ts](../../../tests/learning/mail-thread-workflow.spec.ts)
 - [web: tests/learning/mail-transfer-verification.ts](../../../tests/learning/mail-transfer-verification.ts)
 - [web: tests/test-support/mail-fixture-store.mjs](../../../tests/test-support/mail-fixture-store.mjs)
+- [supabase: scripts/mail-lead-review.test.mjs](../../../../PT5-dropshipping-supabase/scripts/mail-lead-review.test.mjs)
 - [supabase: supabase/tests/mail_inbound_atomic_recovery.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_atomic_recovery.sql)
 - [supabase: supabase/tests/mail_inbound_event_settlement.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_event_settlement.sql)
 - [supabase: supabase/tests/mail_thread_pagination_and_report_metrics.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_thread_pagination_and_report_metrics.sql)
@@ -103,6 +105,7 @@
 | [app/api/mail/feishu-connect/route.ts](../../../app/api/mail/feishu-connect/route.ts) | 已审保留：准备飞书授权入口 |
 | [app/api/mail/health/route.ts](../../../app/api/mail/health/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/mail/intake-rules/route.ts](../../../app/api/mail/intake-rules/route.ts) | 已审保留：把读取和维护请求分发给收件规则服务 |
+| [app/api/mail/lead-links/route.ts](../../../app/api/mail/lead-links/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/mail/mailbox-connect/route.ts](../../../app/api/mail/mailbox-connect/route.ts) | 已审保留：准备 Gmail 公司邮箱授权入口 |
 | [app/api/mail/metrics/route.ts](../../../app/api/mail/metrics/route.ts) | 已审保留：管理员运行统计入口 |
 | [app/api/mail/oauth/feishu/callback/route.ts](../../../app/api/mail/oauth/feishu/callback/route.ts) | 已审保留：校对并领取飞书授权；请求身份并确认绑定；返回角色邮件页 |
@@ -127,14 +130,15 @@
 | [components/dashboard/mail/mail-admin-panel.tsx](../../../components/dashboard/mail/mail-admin-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-agent-profile-card.tsx](../../../components/dashboard/mail/mail-agent-profile-card.tsx) | 已审保留：呈现发件资料字段和即时预览；将编辑和保存意图交给工作台 |
 | [components/dashboard/mail/mail-client-request.ts](../../../components/dashboard/mail/mail-client-request.ts) | 已审保留：隔离区 JSON 请求适配 |
-| [components/dashboard/mail/mail-composer.tsx](../../../components/dashboard/mail/mail-composer.tsx) | 已审保留：撰写输入展示；附件与发送动作呈现 |
+| [components/dashboard/mail/mail-composer.tsx](../../../components/dashboard/mail/mail-composer.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-connection-notice.tsx](../../../components/dashboard/mail/mail-connection-notice.tsx) | 已审保留：邮箱授权回跳提示 |
-| [components/dashboard/mail/mail-display.ts](../../../components/dashboard/mail/mail-display.ts) | 已审拆分：邮件时间展示 |
+| [components/dashboard/mail/mail-display.ts](../../../components/dashboard/mail/mail-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-draft-storage.ts](../../../components/dashboard/mail/mail-draft-storage.ts) | 已审保留：当前标签页草稿读写 |
 | [components/dashboard/mail/mail-feishu-notice.tsx](../../../components/dashboard/mail/mail-feishu-notice.tsx) | 已审保留：飞书连接失败提示 |
 | [components/dashboard/mail/mail-feishu-status.tsx](../../../components/dashboard/mail/mail-feishu-status.tsx) | 已审保留：飞书绑定入口与显示 |
 | [components/dashboard/mail/mail-health-panel.tsx](../../../components/dashboard/mail/mail-health-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-intake-rules-panel.tsx](../../../components/dashboard/mail/mail-intake-rules-panel.tsx) | 已审保留：呈现新规则表单；呈现现有规则与编辑回调 |
+| [components/dashboard/mail/mail-lead-links.tsx](../../../components/dashboard/mail/mail-lead-links.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-own-settings-panel.tsx](../../../components/dashboard/mail/mail-own-settings-panel.tsx) | 已审保留：组装业务员自己的发件设置卡片 |
 | [components/dashboard/mail/mail-quarantine-panel.tsx](../../../components/dashboard/mail/mail-quarantine-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-send-flow.ts](../../../components/dashboard/mail/mail-send-flow.ts) | 已审保留：发件意图恢复与入队；等待发送终态 |
@@ -148,14 +152,16 @@
 | [components/dashboard/mail/use-mail-draft-guard.ts](../../../components/dashboard/mail/use-mail-draft-guard.ts) | 已审保留：草稿离开确认 |
 | [components/dashboard/mail/use-mail-intake-rules.ts](../../../components/dashboard/mail/use-mail-intake-rules.ts) | 已审拆分：读取和暂存收件规则；提交规则增删改并核对回执 |
 | [components/dashboard/mail/use-mail-intake.ts](../../../components/dashboard/mail/use-mail-intake.ts) | 已审拆分：维护隔离页和详情状态；维护收件列表的批量勾选；调度隔离、恢复及删除 |
+| [components/dashboard/mail/use-mail-lead-links.ts](../../../components/dashboard/mail/use-mail-lead-links.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/mail/use-mail-secondary-data.ts](../../../components/dashboard/mail/use-mail-secondary-data.ts) | 已审保留：次要资料并发加载；独立重试状态 |
 | [components/dashboard/mail/use-mail-thread-access.ts](../../../components/dashboard/mail/use-mail-thread-access.ts) | 已审拆分：前台会话权限复查；请求生命周期与失效回调 |
 | [components/dashboard/mail/use-mail-thread-mutations.ts](../../../components/dashboard/mail/use-mail-thread-mutations.ts) | 已审拆分：提交当前会话状态和转交；校对写入回执并更新显示 |
 | [components/dashboard/mail/use-mail-thread-opening.ts](../../../components/dashboard/mail/use-mail-thread-opening.ts) | 已审拆分：管理详情选择和取消；在同一会话记录已读并核对回执 |
-| [components/dashboard/mail/use-mail-workspace-composer.ts](../../../components/dashboard/mail/use-mail-workspace-composer.ts) | 已审拆分：回复编辑与备份；附件上传并绑定当前视图；发送与恢复原任务 |
+| [components/dashboard/mail/use-mail-workspace-composer.ts](../../../components/dashboard/mail/use-mail-workspace-composer.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/mail/use-mail-workspace-services.ts](../../../components/dashboard/mail/use-mail-workspace-services.ts) | 已审拆分：发件人设置；外部账号连接 |
 | [components/dashboard/mail/use-mail-workspace.ts](../../../components/dashboard/mail/use-mail-workspace.ts) | 已审拆分：组装工作台领域状态和 Hooks；协调摘要、列表和当前详情；发起管理员副本删除并刷新 |
 | [lib/email-code-settings.ts](../../../lib/email-code-settings.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/mail/lead-link-types.ts](../../../lib/mail/lead-link-types.ts) | 待审候选：数据形状与输入输出类型 |
 | [lib/mail/mail-admin-deletion.ts](../../../lib/mail/mail-admin-deletion.ts) | 已审保留：清理系统副本的附件；记录删除审计并核对会话删除 |
 | [lib/mail/mail-admin-reporting.ts](../../../lib/mail/mail-admin-reporting.ts) | 已审保留：管理员运行指标；日期报告上下文 |
 | [lib/mail/mail-agent-directory.ts](../../../lib/mail/mail-agent-directory.ts) | 已审拆分：读取在职管理员与业务员；提供可分配业务员名单 |
@@ -163,13 +169,14 @@
 | [lib/mail/mail-agent-profile-service.ts](../../../lib/mail/mail-agent-profile-service.ts) | 已审拆分：读取管理员发件配置列表；读取指定成员或本人的配置；按预期版本保存并核对回执 |
 | [lib/mail/mail-agent-provisioning.ts](../../../lib/mail/mail-agent-provisioning.ts) | 已审拆分：为新成员生成不冲突的标识；确认首次发件资料建档 |
 | [lib/mail/mail-ai-stream.ts](../../../lib/mail/mail-ai-stream.ts) | 已审拆分：申请和释放生成额度；协调供应商流及终态账本 |
-| [lib/mail/mail-attachment-service.ts](../../../lib/mail/mail-attachment-service.ts) | 已审拆分：附件上传和登记；授权下载 |
+| [lib/mail/mail-attachment-policy.ts](../../../lib/mail/mail-attachment-policy.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/mail/mail-attachment-service.ts](../../../lib/mail/mail-attachment-service.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-confirmed-rejection.ts](../../../lib/mail/mail-confirmed-rejection.ts) | 已审保留：确定性邮件拒绝类型 |
 | [lib/mail/mail-connection-feedback.ts](../../../lib/mail/mail-connection-feedback.ts) | 已审保留：定义 Gmail 连接结果与固定原因 |
 | [lib/mail/mail-connection-navigation.ts](../../../lib/mail/mail-connection-navigation.ts) | 已审保留：生成固定邮箱页回跳；维护短时成功凭证 Cookie |
 | [lib/mail/mail-connection-page-data.ts](../../../lib/mail/mail-connection-page-data.ts) | 已审保留：将 URL 查询转换为经验证的反馈 |
 | [lib/mail/mail-connection-receipt.ts](../../../lib/mail/mail-connection-receipt.ts) | 已审保留：签发短时邮箱连接凭证；核对签名及当前邮箱终态 |
-| [lib/mail/mail-env.ts](../../../lib/mail/mail-env.ts) | 已审保留：统一读取邮件服务配置 |
+| [lib/mail/mail-env.ts](../../../lib/mail/mail-env.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-feishu-feedback.ts](../../../lib/mail/mail-feishu-feedback.ts) | 已审保留：定义飞书失败结果与固定原因 |
 | [lib/mail/mail-feishu-navigation.ts](../../../lib/mail/mail-feishu-navigation.ts) | 已审保留：生成飞书回跳失败响应 |
 | [lib/mail/mail-feishu-provider.ts](../../../lib/mail/mail-feishu-provider.ts) | 已审保留：交换飞书授权码并查询人员身份；持久化绑定凭证 |
@@ -188,15 +195,16 @@
 | [lib/mail/mail-inbound-worker.ts](../../../lib/mail/mail-inbound-worker.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-intake-rules-service.ts](../../../lib/mail/mail-intake-rules-service.ts) | 已审拆分：读取启用规则供来信判断；读取与维护管理员规则；记录命中回执 |
 | [lib/mail/mail-intake.ts](../../../lib/mail/mail-intake.ts) | 已审保留：规范化规则输入；决定是否隔离来信 |
+| [lib/mail/mail-lead-contacts.ts](../../../lib/mail/mail-lead-contacts.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-maintenance.ts](../../../lib/mail/mail-maintenance.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-notification-worker.ts](../../../lib/mail/mail-notification-worker.ts) | 已审保留：领取通知并读取接收对象；请求飞书并确认送达凭证；保存失败重试或人工处理状态 |
 | [lib/mail/mail-oauth-provider-urls.ts](../../../lib/mail/mail-oauth-provider-urls.ts) | 已审拆分：构造 Google 和飞书的授权地址 |
 | [lib/mail/mail-oauth-transactions.ts](../../../lib/mail/mail-oauth-transactions.ts) | 已审拆分：生成 Google PKCE 配对；登记并单次领取授权事务 |
-| [lib/mail/mail-outbound-content.ts](../../../lib/mail/mail-outbound-content.ts) | 已审保留：发件上下文和附件读取；MIME 与稳定标识构建 |
+| [lib/mail/mail-outbound-content.ts](../../../lib/mail/mail-outbound-content.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-outbound-persistence.ts](../../../lib/mail/mail-outbound-persistence.ts) | 已审保留：会话与已发消息归档；附件与收件索引归档；发送最终凭证保存 |
-| [lib/mail/mail-outbound-service.ts](../../../lib/mail/mail-outbound-service.ts) | 已审拆分：发件意图验证与任务创建；出站状态读取与恢复 |
+| [lib/mail/mail-outbound-service.ts](../../../lib/mail/mail-outbound-service.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-outbound-types.ts](../../../lib/mail/mail-outbound-types.ts) | 已审保留：定义 JobRow、Context 等3项同模块类型合同 |
-| [lib/mail/mail-outbound-worker.ts](../../../lib/mail/mail-outbound-worker.ts) | 已审保留：单封发送及按 Message-ID 对账；批量领取与串行处理；失败终态保存 |
+| [lib/mail/mail-outbound-worker.ts](../../../lib/mail/mail-outbound-worker.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-page-data.ts](../../../lib/mail/mail-page-data.ts) | 已审保留：首屏数据编排 |
 | [lib/mail/mail-quarantine-receipt.ts](../../../lib/mail/mail-quarantine-receipt.ts) | 已审拆分：逐个校对批量隔离回执 |
 | [lib/mail/mail-quarantine-restore.ts](../../../lib/mail/mail-quarantine-restore.ts) | 已审拆分：验证可恢复会话和来信；重建负责人及引用依据；提交恢复并返回凭证 |
@@ -210,8 +218,8 @@
 | [lib/mail/mail-routing-service.ts](../../../lib/mail/mail-routing-service.ts) | 已审拆分：路由可用成员读取；新邮件引用编号生成 |
 | [lib/mail/mail-routing.ts](../../../lib/mail/mail-routing.ts) | 已审保留：解释会话和历史联系人依据；提取别名、引用和姓名提示；决定分配结果及冲突证据 |
 | [lib/mail/mail-security.ts](../../../lib/mail/mail-security.ts) | 已审保留：生成随机数和摘要；加密并验证邮件密文；生成盲索引与展示脱敏 |
-| [lib/mail/mail-service.ts](../../../lib/mail/mail-service.ts) | 已审拆分：工作台摘要；列表分页；会话详情查询 |
-| [lib/mail/mail-storage.ts](../../../lib/mail/mail-storage.ts) | 已审保留：净化附件文件名；管理私有附件对象的上传、读取和删除 |
+| [lib/mail/mail-service.ts](../../../lib/mail/mail-service.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/mail/mail-storage.ts](../../../lib/mail/mail-storage.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-thread-access.ts](../../../lib/mail/mail-thread-access.ts) | 已审拆分：限定服务身份的会话访问范围；区分明确缺行与暂时失败 |
 | [lib/mail/mail-thread-mutations.ts](../../../lib/mail/mail-thread-mutations.ts) | 已审拆分：记录已读；事务转交与审计；修改会话状态 |
 | [lib/mail/mail-types.ts](../../../lib/mail/mail-types.ts) | 已审拆分：定义 MailIdentity、MailSenderRole 等18项同模块类型合同 |

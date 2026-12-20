@@ -53,7 +53,7 @@
 | [components/dashboard/wholesale/wholesale-customer-mutations.ts](../../../components/dashboard/wholesale/wholesale-customer-mutations.ts) | 已审拆分：提交别名追加并验证回执；提交档案编辑和确认客户编号；删除后按客户编号独立读回 |
 | [components/dashboard/wholesale/wholesale-customer-other-names.tsx](../../../components/dashboard/wholesale/wholesale-customer-other-names.tsx) | 已审保留：展示已存名称；维护展开和失败后保留输入 |
 | [components/dashboard/wholesale/wholesale-customers-directory.tsx](../../../components/dashboard/wholesale/wholesale-customers-directory.tsx) | 已审保留：客户目录响应式显示 |
-| [components/dashboard/wholesale/wholesale-customers-section.tsx](../../../components/dashboard/wholesale/wholesale-customers-section.tsx) | 已审拆分：客户页面组装；弹窗状态；纳入业务候选投影 |
+| [components/dashboard/wholesale/wholesale-customers-section.tsx](../../../components/dashboard/wholesale/wholesale-customers-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-people-directory.tsx](../../../components/dashboard/wholesale/wholesale-people-directory.tsx) | 已审保留：业务员目录响应式显示 |
 | [components/dashboard/wholesale/wholesale-people-filters.ts](../../../components/dashboard/wholesale/wholesale-people-filters.ts) | 已审保留：筛选客户；筛选人员 |
 | [components/dashboard/wholesale/wholesale-people-section.tsx](../../../components/dashboard/wholesale/wholesale-people-section.tsx) | 已审拆分：人员页面组装；筛选和选中状态 |

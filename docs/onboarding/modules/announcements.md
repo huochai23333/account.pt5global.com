@@ -48,7 +48,7 @@
 | [components/dashboard/announcements/announcements-sections.tsx](../../../components/dashboard/announcements/announcements-sections.tsx) | 已审拆分：呈现管理入口；呈现状态和受众筛选；渲染分页列表与行动按钮 |
 | [components/dashboard/announcements/use-announcement-row-actions.ts](../../../components/dashboard/announcements/use-announcement-row-actions.ts) | 已审拆分：集中处理发布、下线和删除；管理同步锁、确认和动作反馈 |
 | [components/dashboard/announcements/use-announcements-view-model.ts](../../../components/dashboard/announcements/use-announcements-view-model.ts) | 已审拆分：同步管理页查询结果；管理分页前的筛选；管理草稿/编辑表单与提交 |
-| [components/dashboard/use-workspace-header-announcements.ts](../../../components/dashboard/use-workspace-header-announcements.ts) | 已审拆分：管理铃铛列表和读取竞态；管理自动与手动弹窗；按已确认编号推进已读状态 |
+| [components/dashboard/use-workspace-header-announcements.ts](../../../components/dashboard/use-workspace-header-announcements.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [lib/announcement-mutations.ts](../../../lib/announcement-mutations.ts) | 已审拆分：构造草稿和编辑数据；执行公告的表写入并核对回执 |
 | [lib/announcements.ts](../../../lib/announcements.ts) | 已审拆分：定义公告及表单的领域结构；读取工作台或管理员公告列表 |
 | [lib/public-announcements.ts](../../../lib/public-announcements.ts) | 已审保留：获取匿名可读的最新公告；以固定周期缓存公共结果 |

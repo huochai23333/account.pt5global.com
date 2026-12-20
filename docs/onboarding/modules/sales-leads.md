@@ -69,16 +69,16 @@
 | [components/dashboard/sales-leads/sales-lead-cards.tsx](../../../components/dashboard/sales-leads/sales-lead-cards.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/sales-leads/sales-lead-contact-info.tsx](../../../components/dashboard/sales-leads/sales-lead-contact-info.tsx) | 已审保留：联系方式字段组 |
 | [components/dashboard/sales-leads/sales-lead-customer-dialog.tsx](../../../components/dashboard/sales-leads/sales-lead-customer-dialog.tsx) | 已审保留：客户草稿；转化表单 |
-| [components/dashboard/sales-leads/sales-lead-customer-draft.ts](../../../components/dashboard/sales-leads/sales-lead-customer-draft.ts) | 已审保留：从线索映射客户草稿 |
+| [components/dashboard/sales-leads/sales-lead-customer-draft.ts](../../../components/dashboard/sales-leads/sales-lead-customer-draft.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-lead-detail-dialog.tsx](../../../components/dashboard/sales-leads/sales-lead-detail-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/sales-leads/sales-lead-followup-panel.tsx](../../../components/dashboard/sales-leads/sales-lead-followup-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/sales-leads/sales-lead-history-section.tsx](../../../components/dashboard/sales-leads/sales-lead-history-section.tsx) | 已审保留：联系及领取周期历史 |
+| [components/dashboard/sales-leads/sales-lead-history-section.tsx](../../../components/dashboard/sales-leads/sales-lead-history-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-lead-list-row.tsx](../../../components/dashboard/sales-leads/sales-lead-list-row.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/sales-leads/sales-lead-list.tsx](../../../components/dashboard/sales-leads/sales-lead-list.tsx) | 已审保留：线索表格布局 |
 | [components/dashboard/sales-leads/sales-lead-progress-section.tsx](../../../components/dashboard/sales-leads/sales-lead-progress-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-lead-public-info.tsx](../../../components/dashboard/sales-leads/sales-lead-public-info.tsx) | 已审保留：公开资料分区展示 |
 | [components/dashboard/sales-leads/sales-lead-rules.tsx](../../../components/dashboard/sales-leads/sales-lead-rules.tsx) | 已审保留：规则文案呈现 |
-| [components/dashboard/sales-leads/sales-lead-value.tsx](../../../components/dashboard/sales-leads/sales-lead-value.tsx) | 已审保留：联系链接转换；普通文本显示 |
+| [components/dashboard/sales-leads/sales-lead-value.tsx](../../../components/dashboard/sales-leads/sales-lead-value.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-leads-client.tsx](../../../components/dashboard/sales-leads/sales-leads-client.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/sales-leads/sales-leads-display.ts](../../../components/dashboard/sales-leads/sales-leads-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-leads-results-section.tsx](../../../components/dashboard/sales-leads/sales-leads-results-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
@@ -90,6 +90,7 @@
 | [components/dashboard/sales-leads/use-sales-leads-list.ts](../../../components/dashboard/sales-leads/use-sales-leads-list.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/sales-leads/use-sales-leads-page.ts](../../../components/dashboard/sales-leads/use-sales-leads-page.ts) | 已审拆分：组合页面状态；导入运行跟踪 |
 | [lib/sales-lead-customer.ts](../../../lib/sales-lead-customer.ts) | 已审拆分：客户转化请求；独立读回 |
+| [lib/sales-lead-email.ts](../../../lib/sales-lead-email.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/sales-lead-followup.ts](../../../lib/sales-lead-followup.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/sales-lead-write.ts](../../../lib/sales-lead-write.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/sales-leads-types.ts](../../../lib/sales-leads-types.ts) | 待审候选：数据形状与输入输出类型 |

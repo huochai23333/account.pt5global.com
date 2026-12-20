@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { usableLeadEmail } from "../lib/sales-lead-email.ts";
+import { createSalesLeadCustomerDraft } from "../components/dashboard/sales-leads/sales-lead-customer-draft.ts";
 import { followUpMinutes, isFollowUpAllowed } from "../components/dashboard/sales-leads/sales-leads-display.ts";
 import {
   classifyFollowups,
@@ -77,21 +79,47 @@ test("manual and mailbox flags count once per claim and replies are prioritised"
 });
 test("skip ambiguous mail and ignore messages before a claim or already handled", () => {
   const addresses = [
-    " A@EXAMPLE.ORG ",
-    "a@example.org",
+    " A@EXAMPLE.TEST ",
+    "a@example.test",
     "a@x.org,b@y.org",
     "a@b@c.example",
     null,
-    "B@example.org",
+    "B@example.test",
   ];
   const matches = matchPendingReplies(
     addresses.map((email) => ({ ...base, email })),
     (value) => value,
   );
-  assert.deepEqual([...matches.keys()], ["b@example.org"]);
+  assert.deepEqual([...matches.keys()], ["b@example.test"]);
   assert.equal(pendingForAssignment(base, "2026-12-15T14:59:59Z"), false);
   assert.equal(pendingForAssignment({ ...base, last: asOf }, asOf), false);
   assert.equal(pendingForAssignment({ ...base, last: asOf }, "2026-12-15T15:01:00Z"), true);
+});
+test("scraped files, sample addresses and monitoring keys cannot become customer contacts or reply matches", () => {
+  const key = "a1".repeat(16);
+  const invalid = [
+    null, undefined, " ", "logo@2x.PNG", "hero@2x.jpg", "icon@4x-1-1.png", "picture@640x-80.jpg",
+    "logo@2x-8-1629196371-768x768.png", "icon@2x-32x32.png", "photo@2x.webp", "style@11.css",
+    "sales@EXAMPLE.COM", "sales@uk.example.net", "me@example.org", "test@48g9-.bybgnptut",
+    key + "@o429123.ingest.us.sentry.io", key + "@o370643.ingest.sentry.io",
+    key + "@relay-pdx.sentry.insops.net", key + "@sentry.io", "user@x..com", "user@-x.com",
+    "user@x.test?bcc=attacker", "users@x.test,other@y.test", "https://example.com",
+    "Joblink@maine.gov", "labor.vjl@vermont.gov", "DERSHelpDesk@azdes.gov",
+  ];
+  const labels = { email: "Email", phone: "Phone" };
+  for (const email of invalid) {
+    assert.equal(usableLeadEmail(email), null, email);
+    const item = { email, phone: "+1 555" };
+    assert.equal(createSalesLeadCustomerDraft(item, labels).contactDetails, "Phone: +1 555");
+    assert.equal(item.email, email);
+  }
+  const addresses = ["Team+info@vendor.test", "support@sentry.io", "contact@ca.gov", "logo@2x.png.org", "info@notexample.com"];
+  for (const email of addresses) {
+    assert.equal(usableLeadEmail("  " + email + " "), email);
+    assert.equal(createSalesLeadCustomerDraft({ email }, labels).contactDetails, "Email: " + email);
+  }
+  const replies = matchPendingReplies([...invalid, ...addresses].map((email) => ({ ...base, email })), (email) => email);
+  assert.deepEqual([...replies.keys()], addresses.map((email) => email.toLowerCase()));
 });
 test("claim period conversion displays zero and missing denominators distinctly", () => {
   assert.equal(briefRate(1, 3), "33.3%");

@@ -51,7 +51,7 @@
 | [components/dashboard/dashboard-centered-loading-state.tsx](../../../components/dashboard/dashboard-centered-loading-state.tsx) | 已审保留：居中加载说明展示 |
 | [components/dashboard/dashboard-collection-section.tsx](../../../components/dashboard/dashboard-collection-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/dashboard-confirm-provider.tsx](../../../components/dashboard/dashboard-confirm-provider.tsx) | 已审保留：确认请求交接；确认框渲染 |
-| [components/dashboard/dashboard-dialog-focus.ts](../../../components/dashboard/dashboard-dialog-focus.ts) | 已审拆分：弹窗层级与滚动锁；键盘焦点管理 |
+| [components/dashboard/dashboard-dialog-focus.ts](../../../components/dashboard/dashboard-dialog-focus.ts) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/dashboard-dialog.tsx](../../../components/dashboard/dashboard-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/dashboard-feedback.tsx](../../../components/dashboard/dashboard-feedback.tsx) | 已审保留：加载与空状态视觉结构 |
 | [components/dashboard/dashboard-form-dialog.tsx](../../../components/dashboard/dashboard-form-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
@@ -77,6 +77,7 @@
 | [components/ui/date-picker-calendar.tsx](../../../components/ui/date-picker-calendar.tsx) | 已审保留：日网格；月年导航；日期边界展示 |
 | [components/ui/date-picker-panels.tsx](../../../components/ui/date-picker-panels.tsx) | 已审保留：单日底栏；月份网格；日期时间面板 |
 | [components/ui/date-picker-popup.tsx](../../../components/ui/date-picker-popup.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/ui/date-picker-validation.ts](../../../components/ui/date-picker-validation.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/ui/date-picker-values.ts](../../../components/ui/date-picker-values.ts) | 已审保留：日期规范与本地化；无时区日历转换；上海时间与初值 |
 | [components/ui/date-picker.tsx](../../../components/ui/date-picker.tsx) | 已审拆分：日期输入渲染；浮层交互；隐藏值提交 |
 | [components/ui/feedback-notice.tsx](../../../components/ui/feedback-notice.tsx) | 已审保留：状态条外观与读屏反馈 |
@@ -88,5 +89,5 @@
 | [components/ui/select.tsx](../../../components/ui/select.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/ui/status-badge.tsx](../../../components/ui/status-badge.tsx) | 已审保留：状态标签的语义样式 |
 | [components/ui/surface.tsx](../../../components/ui/surface.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/ui/use-date-picker-field.ts](../../../components/ui/use-date-picker-field.ts) | 已审拆分：可见草稿同步；规范值校验和提交；原生表单重置 |
+| [components/ui/use-date-picker-field.ts](../../../components/ui/use-date-picker-field.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [lib/motion-tokens.ts](../../../lib/motion-tokens.ts) | 已审保留：动效令牌；列表延迟上限 |

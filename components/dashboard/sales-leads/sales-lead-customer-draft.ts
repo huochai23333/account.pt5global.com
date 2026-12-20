@@ -1,9 +1,10 @@
+import { usableLeadEmail } from "../../../lib/sales-lead-email.ts";
 import type { SalesLead } from "@/lib/sales-leads-types";
 
-/** 全部联系方式按原文合并，保留渠道名称，避免只复制第一项后丢失客户其他联系方式。 */
+/** 保留各渠道原文，避免将误抓的资源地址作为邮箱带入客户档案。 */
 export function createSalesLeadCustomerDraft(lead: SalesLead, labels: Record<string, string>) {
   const contacts = (["email", "phone", "whatsapp", "website_url", "public_contact", "community_url"] as const)
-    .filter((key) => lead[key]?.trim())
+    .filter((key) => key === "email" ? usableLeadEmail(lead.email) : lead[key]?.trim())
     .map((key) => `${labels[key]}: ${lead[key]!.trim()}`);
   return {
     uniqueName: lead.name, contactDetails: contacts.join("\n"), otherNames: "", notes: "",

@@ -48,6 +48,7 @@
     "../PT5-dropshipping-supabase/docs/onboarding/settlement-release-sql.md",
     "../PT5-dropshipping-supabase/docs/onboarding/storage-object-receipts.md",
     "../PT5-dropshipping-supabase/docs/onboarding/template-parameter-history.md",
+    "../PT5-dropshipping-supabase/docs/onboarding/tourism-daily-rates.md",
     "../PT5-dropshipping-supabase/docs/onboarding/wholesale-foundation-history.md",
     "../PT5-dropshipping-supabase/docs/onboarding/wholesale-scope-history.md",
     "../PT5-dropshipping-supabase/docs/onboarding/worker-monthly-quotation-history.md",
@@ -793,6 +794,7 @@
           "components/ui/date-picker-calendar.tsx",
           "components/ui/date-picker-panels.tsx",
           "components/ui/date-picker-popup.tsx",
+          "components/ui/date-picker-validation.ts",
           "components/ui/date-picker-values.ts",
           "components/ui/date-picker.tsx",
           "components/ui/feedback-notice.tsx",
@@ -952,6 +954,9 @@
       },
       "tests": {
         "web": [
+          "scripts/business-outcomes.test.mjs",
+          "scripts/company-expense-dates.test.mjs",
+          "scripts/dashboard-save-validation.test.mjs",
           "scripts/document-archive-paths.test.mjs",
           "scripts/document-upload-recovery.test.mjs",
           "scripts/e2e-fixture-policy.test.mjs",
@@ -994,6 +999,7 @@
           "tests/contracts/home-editor-geometry.spec.ts",
           "tests/e2e/admin-person-account-bundle.spec.ts",
           "tests/e2e/api-request-limits.spec.ts",
+          "tests/e2e/dashboard-dialog-close.spec.ts",
           "tests/e2e/dashboard-framework.spec.ts",
           "tests/e2e/dashboard-my-password-reset.spec.ts",
           "tests/e2e/dashboard-numbered-pages.spec.ts",
@@ -1208,7 +1214,9 @@
           "supabase/functions/exchange-rate-sync/settlement-repair-sync.ts",
           "supabase/functions/exchange-rate-sync/shared.ts",
           "supabase/functions/exchange-rate-sync/storage.ts",
-          "supabase/functions/exchange-rate-sync/types.ts"
+          "supabase/functions/exchange-rate-sync/types.ts",
+          "supabase/functions/tourism-daily-rates/feed.ts",
+          "supabase/functions/tourism-daily-rates/index.ts"
         ]
       },
       "tests": {
@@ -1249,6 +1257,10 @@
         {
           "repo": "supabase",
           "file": "supabase/functions/exchange-rate-sync/index.ts"
+        },
+        {
+          "repo": "supabase",
+          "file": "supabase/functions/tourism-daily-rates/index.ts"
         }
       ],
       "backendObjects": {
@@ -1311,6 +1323,7 @@
           "components/dashboard/sales-leads/use-sales-leads-list.ts",
           "components/dashboard/sales-leads/use-sales-leads-page.ts",
           "lib/sales-lead-customer.ts",
+          "lib/sales-lead-email.ts",
           "lib/sales-lead-followup.ts",
           "lib/sales-lead-write.ts",
           "lib/sales-leads-types.ts",
@@ -1803,6 +1816,7 @@
         "web": [
           "scripts/learning/logistics-assignment-case.test.mjs",
           "scripts/learning/logistics-source-fixture.test.mjs",
+          "scripts/logistics-display.test.mjs",
           "tests/contracts/logistics-paging-oracle.spec.ts",
           "tests/e2e/helpers/logistics-assignment-case.ts",
           "tests/e2e/helpers/logistics-fixture-time.ts",
@@ -1904,6 +1918,7 @@
         "web": [
           "tests/e2e/ai-assistant-settlement-release.spec.ts",
           "tests/e2e/wholesale-settlement-releases.spec.ts",
+          "tests/learning/wholesale-settlement-release-append.spec.ts",
           "tests/learning/wholesale-settlement-release-clear-recovery.spec.ts",
           "tests/learning/wholesale-settlement-release-publication-recovery.spec.ts"
         ],
@@ -2542,6 +2557,7 @@
           "app/api/mail/feishu-connect/route.ts",
           "app/api/mail/health/route.ts",
           "app/api/mail/intake-rules/route.ts",
+          "app/api/mail/lead-links/route.ts",
           "app/api/mail/mailbox-connect/route.ts",
           "app/api/mail/metrics/route.ts",
           "app/api/mail/oauth/feishu/callback/route.ts",
@@ -2574,6 +2590,7 @@
           "components/dashboard/mail/mail-feishu-status.tsx",
           "components/dashboard/mail/mail-health-panel.tsx",
           "components/dashboard/mail/mail-intake-rules-panel.tsx",
+          "components/dashboard/mail/mail-lead-links.tsx",
           "components/dashboard/mail/mail-own-settings-panel.tsx",
           "components/dashboard/mail/mail-quarantine-panel.tsx",
           "components/dashboard/mail/mail-send-flow.ts",
@@ -2587,6 +2604,7 @@
           "components/dashboard/mail/use-mail-draft-guard.ts",
           "components/dashboard/mail/use-mail-intake-rules.ts",
           "components/dashboard/mail/use-mail-intake.ts",
+          "components/dashboard/mail/use-mail-lead-links.ts",
           "components/dashboard/mail/use-mail-secondary-data.ts",
           "components/dashboard/mail/use-mail-thread-access.ts",
           "components/dashboard/mail/use-mail-thread-mutations.ts",
@@ -2595,6 +2613,7 @@
           "components/dashboard/mail/use-mail-workspace-services.ts",
           "components/dashboard/mail/use-mail-workspace.ts",
           "lib/email-code-settings.ts",
+          "lib/mail/lead-link-types.ts",
           "lib/mail/mail-admin-deletion.ts",
           "lib/mail/mail-admin-reporting.ts",
           "lib/mail/mail-agent-directory.ts",
@@ -2602,6 +2621,7 @@
           "lib/mail/mail-agent-profile-service.ts",
           "lib/mail/mail-agent-provisioning.ts",
           "lib/mail/mail-ai-stream.ts",
+          "lib/mail/mail-attachment-policy.ts",
           "lib/mail/mail-attachment-service.ts",
           "lib/mail/mail-confirmed-rejection.ts",
           "lib/mail/mail-connection-feedback.ts",
@@ -2627,6 +2647,7 @@
           "lib/mail/mail-inbound-worker.ts",
           "lib/mail/mail-intake-rules-service.ts",
           "lib/mail/mail-intake.ts",
+          "lib/mail/mail-lead-contacts.ts",
           "lib/mail/mail-maintenance.ts",
           "lib/mail/mail-notification-worker.ts",
           "lib/mail/mail-oauth-provider-urls.ts",
@@ -2663,6 +2684,7 @@
           "scripts/learning/mail-boundary.test.mjs",
           "scripts/learning/mail-fixture-data.test.mjs",
           "scripts/learning/mail-fixture-records.test.mjs",
+          "scripts/mail-display.test.mjs",
           "scripts/mail-google-push.test.cjs",
           "scripts/mail-inbound-recovery.test.cjs",
           "scripts/mail-intake.test.mjs",
@@ -2711,6 +2733,7 @@
           "tests/test-support/mail-fixture-store.mjs"
         ],
         "supabase": [
+          "scripts/mail-lead-review.test.mjs",
           "supabase/tests/mail_inbound_atomic_recovery.sql",
           "supabase/tests/mail_inbound_event_settlement.sql",
           "supabase/tests/mail_thread_pagination_and_report_metrics.sql",
@@ -2729,6 +2752,7 @@
       ],
       "backendObjects": {
         "functions": [
+          "apply_mail_lead_contacts",
           "assign_mail_thread",
           "begin_mail_recovery",
           "claim_mail_inbound_events",
@@ -2743,6 +2767,8 @@
           "get_mail_average_first_reply_minutes",
           "get_mail_report_metrics",
           "get_mail_unread_thread_ids",
+          "list_mail_lead_links",
+          "mail_lead_contact_batch",
           "mark_mail_thread_read",
           "quarantine_mail_threads",
           "query_mail_thread_page",
@@ -2750,6 +2776,7 @@
           "record_mail_intake_rule_hit",
           "record_mail_rejected_inbound",
           "restore_mail_thread",
+          "review_mail_lead_link",
           "save_mail_shared_mailbox",
           "settle_mail_inbound_event",
           "update_mail_intake_rule",
@@ -3167,6 +3194,8 @@
           "scripts/assistant-event-stream.test.mjs",
           "scripts/audit-real-e2e-prerequisites.mjs",
           "scripts/auth-operation-receipts.test.mjs",
+          "scripts/business-outcomes.mjs",
+          "scripts/business-outcomes.test.mjs",
           "scripts/check-dashboard-structure.mjs",
           "scripts/check-edge-functions.mjs",
           "scripts/check-i18n.mjs",
@@ -3174,6 +3203,8 @@
           "scripts/check-operation-contracts.mjs",
           "scripts/clean-local-artifacts.mjs",
           "scripts/company-exchange-rate.test.mjs",
+          "scripts/company-expense-dates.test.mjs",
+          "scripts/dashboard-save-validation.test.mjs",
           "scripts/dashboard-structure/dashboard-source-rules.mjs",
           "scripts/dashboard-structure/information-hierarchy.mjs",
           "scripts/dashboard-structure/source-facts.mjs",
@@ -3266,6 +3297,8 @@
           "scripts/learning/windows-port-exclusions.mjs",
           "scripts/learning/write-learning-indexes.mjs",
           "scripts/login-recovery.test.cjs",
+          "scripts/logistics-display.test.mjs",
+          "scripts/mail-display.test.mjs",
           "scripts/mail-google-push.test.cjs",
           "scripts/mail-inbound-recovery.test.cjs",
           "scripts/mail-intake.test.mjs",
@@ -3334,6 +3367,7 @@
           "tests/e2e/company-template-raw-quotation.spec.ts",
           "tests/e2e/company-templates.spec.ts",
           "tests/e2e/customer-inventory-orders.spec.ts",
+          "tests/e2e/dashboard-dialog-close.spec.ts",
           "tests/e2e/dashboard-framework.spec.ts",
           "tests/e2e/dashboard-home-customization.spec.ts",
           "tests/e2e/dashboard-home-invite-controls.spec.ts",
@@ -3623,6 +3657,7 @@
           "tests/learning/wholesale-order-full-table.spec.ts",
           "tests/learning/wholesale-order-settlement-recovery.spec.ts",
           "tests/learning/wholesale-people-directory.spec.ts",
+          "tests/learning/wholesale-settlement-release-append.spec.ts",
           "tests/learning/wholesale-settlement-release-clear-recovery.spec.ts",
           "tests/learning/wholesale-settlement-release-publication-recovery.spec.ts",
           "tests/learning/wholesale-vip-access-fixture.ts",
@@ -3791,6 +3826,7 @@
           "scripts/logistics-worker-scenario.mjs",
           "scripts/logistics-worker-session.mjs",
           "scripts/logistics-worker-source.mjs",
+          "scripts/mail-lead-review.test.mjs",
           "scripts/measure-logistics-undated-index.mjs",
           "scripts/migrate-local-docker.mjs",
           "scripts/nowapi-quotes.test.mjs",
@@ -3810,6 +3846,7 @@
           "scripts/test-sales-lead-sync-local.mjs",
           "scripts/test-signup-referral-write-boundary.mjs",
           "scripts/test-task-review-decision-round.mjs",
+          "scripts/test-tourism-daily-rates.mjs",
           "scripts/verify-logistics-migrations.mjs",
           "scripts/verify-logistics-page-docker.mjs",
           "scripts/verify-logistics-page-independent-rollback.mjs",
@@ -4175,6 +4212,9 @@
           "supabase/migrations/20261215065116_wholesale_commission_guard.sql",
           "supabase/migrations/20261215065119_mail_inbound_recovery.sql",
           "supabase/migrations/20261215074610_sales_lead_followup_dashboard.sql",
+          "supabase/migrations/20261219112211_mail_attachment_scan_not_required.sql",
+          "supabase/migrations/20261220123247_sync_mail_lead_contacts.sql",
+          "supabase/migrations/20261220163631_review_mail_lead_links.sql",
           "supabase/rollbacks/logistics-page-date-range.sql",
           "supabase/rollbacks/logistics-sync.sql",
           "supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql",

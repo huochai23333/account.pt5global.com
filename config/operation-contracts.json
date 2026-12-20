@@ -657,6 +657,20 @@
     ]
   },
   {
+    "operationId": "mail-lead-link-review",
+    "trigger": "业务员提交发件关联，管理员核实历史发件、批准或驳回申请",
+    "completionEvidence": "重新读取关联状态，核实后独立比对收件凭证、审核事件、原始发信时间、领取期和联系业绩",
+    "timeoutSeconds": 30,
+    "retryDelaysSeconds": [],
+    "idempotency": "收件凭证和审核版本在事务内复查。同封邮件对同一领取期仅计一次，响应丢失先读回。",
+    "failureMessage": "关联结果暂时无法确认，请刷新后核对。",
+    "ownerRole": "本人当前领取的业务员提交，管理员核实、批准或驳回",
+    "sources": [
+      "app/api/mail/lead-links/route.ts",
+      "components/dashboard/mail/use-mail-lead-links.ts"
+    ]
+  },
+  {
     "operationId": "company-template-cloud-draft",
     "trigger": "内部员工直接打开模板、草稿自动保存、首次另存为及删除草稿",
     "completionEvidence": "草稿编号、本人归属、固定模板版本、修订号与内容哈希独立读回一致；转正一次插入正式文档、保留编号及最新内容并移除草稿，删除后草稿不存在",

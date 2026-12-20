@@ -33,6 +33,19 @@ function field(container: Locator, label: string) {
     .locator("dd");
 }
 
+function fieldText(key: string, value: string | null) {
+  const text = value?.trim();
+  if (key === "email" && text) {
+    if (/^(joblink@maine\.gov|labor\.vjl@vermont\.gov|dershelpdesk@azdes\.gov)$/i.test(text)) {
+      return "门户服务邮箱，请核实承办方联系人 · " + text;
+    }
+    if (/@(?:[\w-]+\.)?example\.(?:com|net|org)$|@[^@]+\.(?:png|css|jpg|webp|gif)$/i.test(text)) {
+      return "联系方式无效 · " + text;
+    }
+  }
+  return text || "未提供";
+}
+
 async function openFirstDetail(page: Page) {
   // 先监听再点击，避免快速响应已经返回后才开始等待；这里只比较页面请求返回值。
   const response = page.waitForResponse((item) =>
@@ -92,7 +105,7 @@ test.describe("sales lead complete details", () => {
       // 逐字段与本次页面请求的响应比较；这不能替代独立数据库核对，空值也须明确提示。
       for (const [key, label] of Object.entries(publicFields)) {
         const value = detail.lead[key as keyof typeof publicFields];
-        await expect(field(dialog, label)).toHaveText(value?.trim() || "未提供");
+        await expect(field(dialog, label)).toHaveText(fieldText(key, value));
       }
       await expect(field(dialog, "联系优先级")).toContainText(detail.lead.priority);
       await expect(field(dialog, "今日联系建议")).toHaveText(detail.lead.contact_today ? "建议今天联系" : "按计划联系");
@@ -111,12 +124,39 @@ test.describe("sales lead complete details", () => {
       await expect(dialog).toHaveCount(0);
       const card = page.getByTestId("sales-lead-list").locator("article").first();
       for (const key of ["email", "phone", "whatsapp", "website_url", "public_contact", "community_url"] as const) {
-        await expect(field(card, publicFields[key])).toHaveText(detail.lead[key]?.trim() || "未提供");
+        await expect(field(card, publicFields[key])).toHaveText(fieldText(key, detail.lead[key]));
       }
       await checkLayout(page, card);
       await page.screenshot({ path: testInfo.outputPath(`lead-list-${role}-375.png`), fullPage: true });
     });
   }
+
+  test("scraped filenames and portal addresses stay visible without a send link", async ({ page }) => {
+    await loginAs(page, "administrator");
+    let address = "logo@2x.png";
+    await page.route("**/rpc/get_sales_lead_detail", async (route) => {
+      const response = await route.fetch();
+      expect(response.ok()).toBe(true);
+      const data = await response.json() as SalesLeadDetail;
+      data.lead.email = address;
+      await route.fulfill({ response, json: data });
+    });
+    for (const locale of ["zh", "en"] as const) {
+      await setTestLocale(page, locale);
+      for (const [sample, zh, en] of [
+        ["logo@2x.png", "联系方式无效", "Invalid contact"],
+        ["labor.vjl@vermont.gov", "门户服务邮箱，请核实承办方联系人", "Portal support address. Verify the provider's contact."],
+      ]) {
+        address = sample;
+        await page.goto("/admin/wholesale/leads");
+        await openFirstDetail(page);
+        const email = field(page.getByRole("dialog"), locale === "zh" ? "邮箱" : "Email");
+        await expect(email).toHaveText((locale === "zh" ? zh : en) + " · " + sample);
+        await expect(email.locator("a")).toHaveCount(0);
+        await page.keyboard.press("Escape");
+      }
+    }
+  });
 
   test("long mixed contacts remain readable in both languages and unsafe addresses are plain text", async ({ page }, testInfo) => {
     await loginAs(page, "administrator");

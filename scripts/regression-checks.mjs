@@ -7,6 +7,7 @@ const checks = [
   "check:i18n",
   "check:dashboard-ui",
   "check:operation-contracts",
+  "scripts/business-outcomes.test.mjs",
   "check:learning",
   "test:learning",
   "test:recording",
@@ -36,7 +37,8 @@ const cli = process.env.npm_execpath;
 if (!cli) throw new Error("请通过 npm run test:checks 调用");
 const failed = [];
 async function run(name) {
-  const child = spawn(process.execPath, [cli, "run", name], {
+  const args = name.endsWith(".test.mjs") ? ["--test", name] : [cli, "run", name];
+  const child = spawn(process.execPath, args, {
     stdio: "inherit",
     windowsHide: true,
   });
