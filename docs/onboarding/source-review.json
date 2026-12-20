@@ -5285,9 +5285,9 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-formatters.ts",
       "module": "shared-utilities",
-      "sha256": "03e7b967c0cb523b41656e4deb2cbdfd04f1de9c70cb4eea987592084d04c197",
-      "lines": 26,
-      "longestLine": 71,
+      "sha256": "206145c635944ba646050d4f899eb899aa2c3ac13287ac09206e0b22daba00f4",
+      "lines": 27,
+      "longestLine": 84,
       "parseErrors": 0,
       "declarations": [
         "formatDateTime",

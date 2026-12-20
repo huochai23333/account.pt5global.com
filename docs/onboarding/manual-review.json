@@ -7210,21 +7210,36 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-shared-formatters.ts",
       "module": "shared-utilities",
-      "status": "retained",
-      "sha256": "03e7b967c0cb523b41656e4deb2cbdfd04f1de9c70cb4eea987592084d04c197",
-      "responsibilities": [
-        "日期和文件大小展示"
-      ],
-      "reason": "集中维持原有时区和精度",
-      "dataFlow": "共享入口向资料、媒体和运营页提供日期与大小格式",
-      "permissionBoundary": "只接收上游给出的值",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- profile-maintenance dashboard-home-todo"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/dashboard-shared-formatters.ts",
+        "module": "shared-utilities",
+        "status": "retained",
+        "sha256": "03e7b967c0cb523b41656e4deb2cbdfd04f1de9c70cb4eea987592084d04c197",
+        "responsibilities": [
+          "日期和文件大小展示"
+        ],
+        "reason": "集中维持原有时区和精度",
+        "dataFlow": "共享入口向资料、媒体和运营页提供日期与大小格式",
+        "permissionBoundary": "只接收上游给出的值",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- profile-maintenance dashboard-home-todo"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -25793,22 +25808,37 @@
       "repo": "web",
       "file": "scripts/learning/shanghai-calendar.test.mjs",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "27551e889e0dd18eea348f55199690bbdddf3cd0bfcb26029be393c0a756b2b8",
-      "responsibilities": [
-        "跨宿主时区日历回归"
-      ],
-      "reason": "针对已复现的原月份断言错误，用三个独立TZ子进程核对月界、跨年、闰日与次日，不加载原认证代码。",
-      "dataFlow": "固定瞬间与TZ → 纯日历模块 → 独立预期字符串矩阵。",
-      "permissionBoundary": "子进程只继承本机环境而不打印环境内容，只导入获准的纯源码。",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning",
-        "docs/onboarding/reference/verification-2026-11-06-parameter-expense-test-review.md"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "scripts/learning/shanghai-calendar.test.mjs",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "27551e889e0dd18eea348f55199690bbdddf3cd0bfcb26029be393c0a756b2b8",
+        "responsibilities": [
+          "跨宿主时区日历回归"
+        ],
+        "reason": "针对已复现的原月份断言错误，用三个独立TZ子进程核对月界、跨年、闰日与次日，不加载原认证代码。",
+        "dataFlow": "固定瞬间与TZ → 纯日历模块 → 独立预期字符串矩阵。",
+        "permissionBoundary": "子进程只继承本机环境而不打印环境内容，只导入获准的纯源码。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning",
+          "docs/onboarding/reference/verification-2026-11-06-parameter-expense-test-review.md"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",

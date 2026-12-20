@@ -11,7 +11,7 @@
 | [共享控件、主题与动效](../modules/design-system.md) | 36 | 16 | 0 | 52 |
 | [中英文文案](../modules/localization.md) | 7 | 3 | 0 | 10 |
 | [帮助与公开内容](../modules/public-content.md) | 7 | 2 | 0 | 9 |
-| [共享读取、恢复与格式工具](../modules/shared-utilities.md) | 23 | 2 | 0 | 25 |
+| [共享读取、恢复与格式工具](../modules/shared-utilities.md) | 22 | 3 | 0 | 25 |
 | [汇率与金额换算](../modules/exchange-rates.md) | 41 | 8 | 0 | 49 |
 | [线索大厅](../modules/sales-leads.md) | 16 | 20 | 0 | 36 |
 | [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 21 | 4 | 0 | 25 |
@@ -32,9 +32,9 @@
 | [账号、人员档案与私有备注](../modules/accounts.md) | 29 | 2 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 666 | 79 | 2 | 747 |
+| [测试、合同与维护脚本](../modules/verification.md) | 665 | 80 | 2 | 747 |
 | [数据库迁移与回滚资料](../modules/database-history.md) | 245 | 16 | 0 | 261 |
-| **总计** | 1643 | 336 | 2 | 1981 |
+| **总计** | 1641 | 338 | 2 | 1981 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 

@@ -229,7 +229,7 @@
 | [components/dashboard/dashboard-shared-copy.ts](../../../components/dashboard/dashboard-shared-copy.ts) | 已审保留：资料状态与错误文案适配 |
 | [components/dashboard/dashboard-shared-display.ts](../../../components/dashboard/dashboard-shared-display.ts) | 已审拆分：媒体审核状态显示；账号状态显示 |
 | [components/dashboard/dashboard-shared-errors.ts](../../../components/dashboard/dashboard-shared-errors.ts) | 已审保留：原始错误映射为页面提示 |
-| [components/dashboard/dashboard-shared-formatters.ts](../../../components/dashboard/dashboard-shared-formatters.ts) | 已审保留：日期和文件大小展示 |
+| [components/dashboard/dashboard-shared-formatters.ts](../../../components/dashboard/dashboard-shared-formatters.ts) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/dashboard-shared-ui.tsx](../../../components/dashboard/dashboard-shared-ui.tsx) | 已审拆分：共享导出入口 |
 | [lib/api-request-quota.ts](../../../lib/api-request-quota.ts) | 已审保留：AI 配额租约适配 |
 | [lib/async-collection.ts](../../../lib/async-collection.ts) | 已审保留：限制并发并按输入顺序组装 |

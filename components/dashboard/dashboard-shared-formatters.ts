@@ -1,6 +1,6 @@
-import { DEFAULT_LOCALE, type Locale } from "@/lib/locale";
+import { defaultLocale as DEFAULT_LOCALE, type Locale } from "../../i18n/config.ts";
 
-// 供页面展示。日期沿用当前运行环境时区，文件大小沿用现有的显示精度。
+// 服务端和浏览器必须以同一时区展示账号登录时间。
 export function formatDateTime(
   value: string | null | undefined,
   locale: Locale = DEFAULT_LOCALE,
@@ -10,6 +10,7 @@ export function formatDateTime(
   if (Number.isNaN(date.getTime())) return "—";
 
   return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-US", {
+    timeZone: "Asia/Shanghai",
     day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",

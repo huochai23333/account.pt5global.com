@@ -126,7 +126,7 @@
 | [scripts/learning/scan-module-sources.mjs](../../../scripts/learning/scan-module-sources.mjs) | 已审保留：模块源码与测试路径收集；运行源码结构扫描；迁移历史声明提取 |
 | [scripts/learning/settlement-fixture-cleanup.test.mjs](../../../scripts/learning/settlement-fixture-cleanup.test.mjs) | 已审拆分：专属准入与进程反例；真实SDK内存正文合同；抽取真实声明的失败收尾 |
 | [scripts/learning/settlement-repair-receipts.test.mjs](../../../scripts/learning/settlement-repair-receipts.test.mjs) | 已审保留：显式模拟快照；正常与错误凭证回归 |
-| [scripts/learning/shanghai-calendar.test.mjs](../../../scripts/learning/shanghai-calendar.test.mjs) | 已审拆分：跨宿主时区日历回归 |
+| [scripts/learning/shanghai-calendar.test.mjs](../../../scripts/learning/shanghai-calendar.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/source-validation.mjs](../../../scripts/learning/source-validation.mjs) | 已审保留：运行源码摘要验证；迁移快照绑定验证 |
 | [scripts/learning/template-document-fixture-cleanup.test.mjs](../../../scripts/learning/template-document-fixture-cleanup.test.mjs) | 已审保留：归属内存表；失败及分批反例；真实 SDK 模拟响应契约 |
 | [scripts/learning/template-draft-fixtures.test.mjs](../../../scripts/learning/template-draft-fixtures.test.mjs) | 已审拆分：故障安装/移除控制流；清理身份/快照/影响数边界；SQL字面量/去重/未知结果与OID回归 |
