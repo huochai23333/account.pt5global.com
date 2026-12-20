@@ -4243,9 +4243,9 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx",
       "module": "inventory",
-      "sha256": "d012687fb13f65257667550b1b0a9f3a1da9f6e62f0366256df1f3588c8cfe18",
-      "lines": 312,
-      "longestLine": 93,
+      "sha256": "fee446e1b9a068ea868b9c3a3909a9b02cfb21b5e7c998aaaab064596084b562",
+      "lines": 319,
+      "longestLine": 103,
       "parseErrors": 0,
       "declarations": [
         "CustomerInventoryOrderDialogs",

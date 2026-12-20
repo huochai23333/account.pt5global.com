@@ -47,6 +47,7 @@ export function CustomerInventoryOrderDialogs({
 }) {
   const t = useTranslations("CustomerInventory");
   // 父级按订单和操作类型重新挂载弹窗，保留本次操作的明确选择。
+  const [pickedCustomerId, setPickedCustomerId] = useState<string>();
   const [pickedSalesId, setPickedSalesId] = useState<string>();
 
   if (!dialog) return null;
@@ -59,7 +60,9 @@ export function CustomerInventoryOrderDialogs({
     label: customer.unique_name,
     value: customer.id,
   }));
-  const requiresSales = dialog.kind === "create" || dialog.kind === "edit";
+  // 显式传 null，避免 Select 在新增或原客户已不可选时自行选中首项。
+  const requestedCustomerId = pickedCustomerId ?? order?.customer_id;
+  const customerId = customerOptions.find(({ value }) => value === requestedCustomerId)?.value ?? null;
   const sales = inventorySalesSelection(
     data.profiles,
     order ? order.sales_user_id : data.currentUserId,
@@ -68,10 +71,12 @@ export function CustomerInventoryOrderDialogs({
   const oldSeller = order && !sales.preferredAvailable
     ? data.profiles.find((profile) => profile.user_id === order.sales_user_id)
     : null;
+  const missingAssignment =
+    (dialog.kind === "create" || dialog.kind === "edit") && (!customerId || !sales.value);
 
   async function handleSubmit(formData: FormData) {
     const currentDialog = activeDialog;
-    if (requiresSales && !sales.value) return;
+    if (missingAssignment) return;
     const success = await runAction(
       actionKey,
       getSuccessMessage(currentDialog.kind, t),
@@ -80,7 +85,7 @@ export function CustomerInventoryOrderDialogs({
           await callRpc(
             supabase.rpc("create_customer_inventory_order", {
               p_currency: requiredValue(formData, "currency"),
-              p_customer_id: requiredValue(formData, "customerId"),
+              p_customer_id: customerId,
               p_items: parseInventoryItems(formData),
               p_notes: optionalValue(formData, "notes"),
               p_paid_in_full: formData.get("paidInFull") === "on",
@@ -95,7 +100,7 @@ export function CustomerInventoryOrderDialogs({
           await callRpc(
             supabase.rpc("update_customer_inventory_order", {
               p_currency: requiredValue(formData, "currency"),
-              p_customer_id: requiredValue(formData, "customerId"),
+              p_customer_id: customerId,
               p_expected_revision: currentDialog.order.revision,
               p_items: parseInventoryItems(formData),
               p_notes: optionalValue(formData, "notes"),
@@ -151,7 +156,7 @@ export function CustomerInventoryOrderDialogs({
             {t("common.cancel")}
           </Button>
           <Button
-            disabled={pendingKey === actionKey || (requiresSales && !sales.value)}
+            disabled={pendingKey === actionKey || missingAssignment}
             loading={pendingKey === actionKey}
             form={formId}
             type="submit"
@@ -188,11 +193,13 @@ export function CustomerInventoryOrderDialogs({
           <>
             <FormControls.Field label={t("fields.customer")} required>
               <Select
-                defaultValue={order?.customer_id ?? customerOptions[0]?.value}
+                disabled={!customerOptions.length || pendingKey === actionKey}
                 name="customerId"
+                onValueChange={setPickedCustomerId}
                 options={customerOptions}
                 placeholder={t("placeholders.customer")}
                 required
+                value={customerId}
               />
             </FormControls.Field>
             <FormControls.Field
