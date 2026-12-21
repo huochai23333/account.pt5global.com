@@ -1,8 +1,9 @@
 import { installQuotationImages } from "./quotation-images";
+import { installQuotationPrint } from "./quotation-print";
 
 // 与原模板同一沙箱执行。不能改动原输入框数量、排序或旧文档记录的 DOM 路径。
 export function quotationMediaScript(readOnly: boolean) {
-  return `(${installQuotationMedia.toString()})(${readOnly},${installQuotationImages.toString()});`;
+  return `(${installQuotationMedia.toString()})(${readOnly},${installQuotationImages.toString()});(${installQuotationPrint.toString()})();`;
 }
 
 function installQuotationMedia(readOnly: boolean, installImages: typeof installQuotationImages) {

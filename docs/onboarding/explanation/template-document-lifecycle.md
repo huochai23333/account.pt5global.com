@@ -38,3 +38,27 @@
 草稿所有权和正式目录权限是两条链路：管理员也不能读取他人的草稿；转正的原编号和旧回执仍要检查当前目标目录权限。固定版本、名称冲突、模板停用和策略合并的阅读顺序见[草稿与读取优化历史](../../../../PT5-dropshipping-supabase/docs/onboarding/template-parameter-history.md#草稿公共文档与读取优化)。历史SQL验证和当前真实页面验收分别记录。
 
 使用 `npm run test:learning:browser -- company-template-draft-promotion` 走专属本地夹具。用例同时核对中断、错误回执、数据库、刷新与手机页面。窗口安全边界可运行 `npm run test:template-content-sandbox`。数据库定义见[后端数据库手册](../../../../PT5-dropshipping-supabase/docs/onboarding/database.md)。
+
+## 旧报价单怎样恢复和打印
+
+旧报价单继续使用保存时绑定的模板版本。打开时，[报价工具](../../../lib/company-templates/documents/quotation-tools.ts)先还原目的地和行数，包括空页、空行，再恢复商品、图片、备注和勾选状态。打开或打印不会自动换版或另存文档。历史点击记录原样保留，重放时跳过打印和跳转到缺项的动作。[窗口桥](../../../lib/company-templates/documents/frame-bridge.ts)在导入前记录原始快照，导入后重新导出并比较，一致后才报告就绪。
+
+有些浏览器扩展会在 `body` 首位插入 Chrome 商店安装标志，导致后续字段的序号整体偏移。[通用适配器](../../../lib/company-templates/documents/generic-adapter.ts)逐次比较历史操作或最终快照中的标志与当前页面的标志，校正字段路径。旧存档保留原标志数据，新文档跳过符合特征的扩展字段。适配器不会把旧标志写回当前扩展，相似的普通输入框仍要保存。
+
+[打印逻辑](../../../lib/company-templates/documents/quotation-print.ts)按整个目的地页判断商品是否为空。一页只有默认包装费 `0.50` 时仍算空页。输入数字 `0`、只填商品名或只加图片也要接受原模板的必填校验。整单全空或有实填页缺少必填项时，先补齐报价。校验通过后，全空目的地仅在打印时隐藏。
+
+| 打印入口 | 输出范围 |
+| --- | --- |
+| Print all | 全部实填商品页，包括未勾选的页。 |
+| Print selected | 仅勾选的实填商品页。只选了空页或没有选择时提示重新选择。 |
+| Ctrl+P 或只读预览打印 | 有勾选的实填商品页时按勾选输出。没有勾选任何实填页时回退到全部实填页。 |
+
+打印时按实际输出的商品页重新编号，结束后恢复编辑器页码，原选择保持不变。
+
+### 怎样验证旧报价兼容性
+
+```powershell
+npm run test:contracts -- quotation-field-paths.spec.ts quotation-restore.spec.ts
+```
+
+[字段路径测试](../../../tests/contracts/quotation-field-paths.spec.ts)交叉检查存档和当前浏览器有无扩展标志的四种组合，核对图片、备注、复制行、编辑后重新打开及快照一致性。[恢复与打印测试](../../../tests/contracts/quotation-restore.spec.ts)用合成报价检查空页保留、半填拦截、两种按钮的打印范围、Ctrl+P 有无有效勾选时的输出，以及打印结束后的页码和选择。测试模拟打印事件和打印样式，实际验收还应打开浏览器打印预览核对商品、图片和页数。

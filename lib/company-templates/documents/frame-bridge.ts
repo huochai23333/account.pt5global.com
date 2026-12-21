@@ -56,10 +56,12 @@ export function documentBridge(
             }
           }
           var expected=restoring?state:await snapshot();
+          var original=canonical(expected);
           await api.importState(expected);
-          if(canonical(await snapshot())!==canonical(expected))throw Error('roundtrip');
+          var verified=await snapshot();
+          if(canonical(verified)!==original)throw Error('roundtrip');
           api.subscribe(function(){if(!initialized||config.readOnly)return;send('dirty');clearTimeout(timer);timer=setTimeout(async function(){try{send('state',{state:await snapshot()});}catch(e){send('error');}},100);});
-          initialized=true;if(config.readOnly)document.body.inert=true;send('ready',{state:await snapshot()});
+          initialized=true;if(config.readOnly)document.body.inert=true;send('ready',{state:verified});
         }
         if(event.data.type==='pt5.document.export'&&initialized)send('state',{state:await snapshot(),requestId:event.data.requestId});
         if(event.data.type==='pt5.document.print'&&initialized&&config.readOnly)window.print();

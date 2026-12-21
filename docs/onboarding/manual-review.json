@@ -18718,6 +18718,21 @@
     },
     {
       "repo": "web",
+      "file": "lib/company-templates/documents/quotation-print.ts",
+      "module": "templates",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
       "file": "lib/company-templates/documents/quotation-tools.ts",
       "module": "templates",
       "status": "pending",
@@ -27887,6 +27902,36 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/quotation-field-paths.spec.ts",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/quotation-restore.spec.ts",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",

@@ -24,7 +24,7 @@
 | [批发 VIP](../modules/vip.md) | 8 | 10 | 0 | 18 |
 | [公司费用与员工报销](../modules/expenses.md) | 2 | 14 | 0 | 16 |
 | [我的文档与资料文件夹](../modules/documents.md) | 61 | 0 | 0 | 61 |
-| [公司模板与云端草稿](../modules/templates.md) | 71 | 9 | 0 | 80 |
+| [公司模板与云端草稿](../modules/templates.md) | 71 | 10 | 0 | 81 |
 | [系统邮件与外部连接](../modules/mail.md) | 95 | 35 | 0 | 130 |
 | [工作台 AI 助手](../modules/assistant.md) | 16 | 3 | 0 | 19 |
 | [审核中心](../modules/reviews.md) | 7 | 4 | 0 | 11 |
@@ -32,9 +32,9 @@
 | [账号、人员档案与私有备注](../modules/accounts.md) | 28 | 3 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 652 | 108 | 2 | 762 |
+| [测试、合同与维护脚本](../modules/verification.md) | 652 | 110 | 2 | 764 |
 | [数据库迁移与回滚资料](../modules/database-history.md) | 245 | 21 | 0 | 266 |
-| **总计** | 1603 | 411 | 2 | 2016 |
+| **总计** | 1603 | 414 | 2 | 2019 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 

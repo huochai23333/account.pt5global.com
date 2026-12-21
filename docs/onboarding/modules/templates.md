@@ -32,6 +32,8 @@
 
 - [web: scripts/learning/company-template-hash-fault.test.mjs](../../../scripts/learning/company-template-hash-fault.test.mjs)
 - [web: scripts/learning/company-template-records.test.mjs](../../../scripts/learning/company-template-records.test.mjs)
+- [web: tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts)
+- [web: tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts)
 - [web: tests/e2e/company-template-document-evidence.spec.ts](../../../tests/e2e/company-template-document-evidence.spec.ts)
 - [web: tests/e2e/company-template-document-failures.spec.ts](../../../tests/e2e/company-template-document-failures.spec.ts)
 - [web: tests/e2e/company-template-document-printing.spec.ts](../../../tests/e2e/company-template-document-printing.spec.ts)
@@ -142,6 +144,7 @@
 | [lib/company-templates/documents/publish-preflight.ts](../../../lib/company-templates/documents/publish-preflight.ts) | 已审保留：隔离预检；窗口清理 |
 | [lib/company-templates/documents/quotation-images.ts](../../../lib/company-templates/documents/quotation-images.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/company-templates/documents/quotation-media.ts](../../../lib/company-templates/documents/quotation-media.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/company-templates/documents/quotation-print.ts](../../../lib/company-templates/documents/quotation-print.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/company-templates/documents/quotation-tools.ts](../../../lib/company-templates/documents/quotation-tools.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/company-templates/documents/repository.ts](../../../lib/company-templates/documents/repository.ts) | 已审保留：文档摘要与位置读取；正式写入与确认；固定版本正文读取 |
 | [lib/company-templates/documents/restore-budget.ts](../../../lib/company-templates/documents/restore-budget.ts) | 已审保留：按动态行操作数量计算恢复等待预算 |

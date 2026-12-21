@@ -27,6 +27,7 @@ const frameDocument = load('lib/company-templates/frame-document.ts', {
   './documents/quotation-tools': load('lib/company-templates/documents/quotation-tools.ts', {}),
   './documents/quotation-media': load('lib/company-templates/documents/quotation-media.ts', {
     './quotation-images': load('lib/company-templates/documents/quotation-images.ts', {}),
+    './quotation-print': load('lib/company-templates/documents/quotation-print.ts', {}),
   }),
 });
 const route = load('app/api/company-templates/[templateId]/content/route.ts', {

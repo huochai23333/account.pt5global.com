@@ -6,20 +6,13 @@ import type { installQuotationTools, QuotationShape } from "./quotation-tools";
  */
 export function installGenericTemplateAdapter(installQuotation?: typeof installQuotationTools, readOnly = false) {
   type Field = {
-    path: string;
-    value: string;
-    checked?: boolean;
-    selected?: number[];
-    edited: boolean;
-    data: Record<string, string>;
+    path: string; value: string; checked?: boolean; selected?: number[];
+    edited: boolean; data: Record<string, string>;
   };
   type Image = { path: string; src: string; style: string; className: string; parentClass: string };
   type Values = { fields: Field[]; editable: { path: string; text: string }[]; images: Image[] };
   type Action = {
-    path: string;
-    kind: string;
-    before: Values;
-    shape?: QuotationShape;
+    path: string; kind: string; before: Values; shape?: QuotationShape;
     answers: (string | boolean | null)[];
     files?: { name: string; type: string; url: string }[];
   };
@@ -55,8 +48,25 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
   }, readOnly);
   const edited = new WeakSet<Element>();
   const pending = new Set<Promise<unknown>>();
+  // 部分浏览器扩展在 body 开头注入安装标记。旧档只保留原始数据和编号，绝不写回扩展节点。
+  let savedMarker: Field | undefined;
+  function isMarker(value: string, data: DOMStringMap) {
+    return value === "installed" && data?.package === "chrome-store" && /^[a-p]{32}$/.test(data.id ?? "") &&
+      data.contentScriptMessageHostWebAppChannelId === data.id + "-content-script-message-with-host-web-app";
+  }
+  function liveMarker() {
+    const first = document.body.firstElementChild;
+    return first instanceof HTMLInputElement && isMarker(first.value, first.dataset) ? first : null;
+  }
+  function bodyOffset(parent: Element) {
+    return parent === document.body ? Number(!!savedMarker) - Number(!!liveMarker()) : 0;
+  }
   const initialImages = new Map<Element, string>();
-  for (const image of document.images) initialImages.set(image, JSON.stringify(imageValue(image)));
+  // 初始图片按不含扩展的路径登记。只有旧档的 body 索引需要减一，其他路径变化仍要保留。
+  const appearance = (image: Image) => JSON.stringify(savedMarker ? {
+    ...image, path: image.path.replace(/^1\/(\d+)/, (_, index) => "1/" + (Number(index) - 1)),
+  } : image);
+  for (const image of document.images) initialImages.set(image, appearance(imageValue(image)));
   const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 30));
   // 使用元素在树中的位置，不依赖模板可能随机生成的编号；恢复必须锁定同一模板版本。
   function pathOf(element: Element): string {
@@ -64,7 +74,7 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
     for (let node = element; node !== document.documentElement;) {
       const parent = node.parentElement;
       if (!parent) throw Error("detached");
-      parts.unshift(Array.prototype.indexOf.call(parent.children, node));
+      parts.unshift(Array.prototype.indexOf.call(parent.children, node) + bodyOffset(parent));
       node = parent;
     }
     return parts.join("/");
@@ -72,8 +82,8 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
   function locate(path: string): Element {
     let node: Element = document.documentElement;
     for (const part of path.split("/")) {
-      node = node.children[Number(part)];
-      if (!node) throw Error("restore_target");
+      node = node.children[Number(part) - bodyOffset(node)];
+      if (!node || (node.parentElement === document.body && node === liveMarker())) throw Error("restore_target");
     }
     return node;
   }
@@ -97,27 +107,30 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
     };
   }
   function values(): Values {
+    const marker = liveMarker();
+    const fields = Array.from(
+      document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        "input:not([type=file]):not([type=password]),select,textarea",
+      ),
+    ).filter((element) => element !== marker).map((element) => ({
+      path: pathOf(element),
+      value: element.value,
+      edited: edited.has(element),
+      ...(element instanceof HTMLInputElement ? { checked: element.checked } : {}),
+      ...(element instanceof HTMLSelectElement && element.multiple
+        ? { selected: Array.from(element.selectedOptions, (option) => option.index) }
+        : {}),
+      data: { ...element.dataset } as Record<string, string>,
+    }));
+    if (savedMarker) fields.unshift(savedMarker);
     return {
-      fields: Array.from(
-        document.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-          "input:not([type=file]):not([type=password]),select,textarea",
-        ),
-      ).map((element) => ({
-        path: pathOf(element),
-        value: element.value,
-        edited: edited.has(element),
-        ...(element instanceof HTMLInputElement ? { checked: element.checked } : {}),
-        ...(element instanceof HTMLSelectElement && element.multiple
-          ? { selected: Array.from(element.selectedOptions, (option) => option.index) }
-          : {}),
-        data: { ...element.dataset } as Record<string, string>,
-      })),
+      fields,
       editable: Array.from(document.querySelectorAll<HTMLElement>('[contenteditable="true"]')).map(
         (element) => ({ path: pathOf(element), text: element.innerText }),
       ),
       images: Array.from(document.images)
         .map(imageValue)
-        .filter((item) => initialImages.get(locate(item.path)) !== JSON.stringify(item)),
+        .filter((item) => initialImages.get(locate(item.path)) !== appearance(item)),
     };
   }
   function pack(state: State) {
@@ -156,8 +169,12 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
     });
   }
   function apply(state: Values) {
+    // 扩展可能在编辑过程中才注入，因此每次重放都以当前快照为准。
+    const first = state.fields[0];
+    savedMarker = first?.path === "1/0" && isMarker(first.value, first.data) ? first : undefined;
     const changed: Element[] = [];
     for (const field of state.fields) {
+      if (field === savedMarker) continue;
       const element = locate(field.path) as
         HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
       if (!element.matches("input:not([type=file]):not([type=password]),select,textarea"))
@@ -248,15 +265,13 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
     if (!replaying) nativePrint();
   };
   window.open = (...args) => (replaying ? null : nativeOpen(...args));
+  const printControl = 'button[onclick^="printScope"],#needBadge';
   function record(event: Event) {
-    if (
-      replaying ||
-      !(event.target instanceof Element) ||
-      (["click", "dblclick"].includes(event.type) && !event.isTrusted)
-    )
-      return;
+    if (replaying || !(event.target instanceof Element)) return;
     const target = event.target;
-    if (target.matches("[data-pt5-quotation-controls]")) return;
+    if (target === liveMarker() || target.matches("[data-pt5-quotation-controls]")) return;
+    const click = event.type === "click" || event.type === "dblclick";
+    if (click && (!event.isTrusted || target.closest(printControl))) return;
     // 新版图片操作直接保存字段，避免把删除前的原图反复留在点击历史里。旧操作仍照常重放。
     if (quotationTools && event.type === "click" && target.closest(".prow .photo, .prow .clrphoto, .prow .pt5-remove-2")) return;
     if (event.type === "input" || event.type === "change") {
@@ -267,22 +282,9 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
     const special =
       event.type === "change" &&
       target.matches("select,input[type=checkbox],input[type=radio],input[type=file]");
-    if (
-      !(
-        ["click", "dblclick"].includes(event.type) &&
-        clickable &&
-        !target.matches("input,select,textarea")
-      ) &&
-      !special
-    )
-      return;
+    if (!special && (!click || !clickable || target.matches("input,select,textarea"))) return;
     const element = special ? target : clickable!;
-    const action: Action = {
-      path: pathOf(element),
-      kind: event.type,
-      before: values(),
-      answers: [],
-    };
+    const action: Action = { path: pathOf(element), kind: event.type, before: values(), answers: [] };
     journal.push(action);
     active = action;
     notifyChange();
@@ -312,18 +314,10 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
   }
   for (const name of ["click", "dblclick", "input", "change"])
     document.addEventListener(name, record, true);
-  document.addEventListener(
-    "click",
-    (event) => {
-      if (
-        replaying &&
-        event.target instanceof Element &&
-        event.target.closest("a,input[type=file]")
-      )
-        event.preventDefault();
-    },
-    true,
-  );
+  document.addEventListener("click", (event) => {
+    if (replaying && event.target instanceof Element && event.target.closest("a,input[type=file]"))
+      event.preventDefault();
+  }, true);
   host.PT5Template = {
     version: 1,
     async exportState() {
@@ -344,8 +338,10 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
             continue;
           }
           apply(action.before);
-          answers = [...action.answers];
           const element = locate(action.path);
+          // 历史打印、定位缺项只保留快照和原日志，不执行打印或滚动副作用。
+          if (element.closest(printControl)) continue;
+          answers = [...action.answers];
           if (action.files) {
             if (!(element instanceof HTMLInputElement) || element.type !== "file")
               throw Error("restore_file");

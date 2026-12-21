@@ -132,6 +132,8 @@ export function suggestModule(repo, file) {
     // 测试扫描用文件基本名模拟 lib 路径。这个用例验证资料登记和对象，由资料库指南收录。
     if (file === "lib/wholesale-customer-document-upload-race.spec.ts")
       return "documents";
+    if (/^lib\/quotation-(field-paths|restore)\.spec\.ts$/.test(file))
+      return "templates";
     if (
       /dashboard-profile-cards|dashboard-shared-photo-stack-preview/.test(file)
     )

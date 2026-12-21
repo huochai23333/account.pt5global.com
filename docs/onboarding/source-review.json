@@ -10457,8 +10457,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/frame-bridge.ts",
       "module": "templates",
-      "sha256": "d989ecfdb874eb1611a23ec47dafb0b6937173463876364980991a7485854068",
-      "lines": 73,
+      "sha256": "cc0e1764f91c3d0addb01016a0036cfabeb6d48926dd752d58a6401f8ac0c2e6",
+      "lines": 75,
       "longestLine": 251,
       "parseErrors": 0,
       "declarations": [
@@ -10472,15 +10472,15 @@
       "repo": "web",
       "file": "lib/company-templates/documents/generic-adapter.ts",
       "module": "templates",
-      "sha256": "824998f27f553326dca62438a2dbbe6b1661c51af8380c2df71ae94b6d349d59",
-      "lines": 403,
+      "sha256": "40d223cc77282d3a3c19f915758424b42dfc2f121a93e8dcc6d2e7874a9eb856",
+      "lines": 399,
       "longestLine": 147,
       "parseErrors": 0,
       "declarations": [
         "installGenericTemplateAdapter"
       ],
       "reviewKind": "static_structure_scan",
-      "finding": "超过 400 行，需检查职责并拆分"
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
     {
       "repo": "web",
@@ -10543,8 +10543,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/quotation-media.ts",
       "module": "templates",
-      "sha256": "c62ba43de8620107697298f956613ecf2b61177c67ded28bedaa994ce4f5009e",
-      "lines": 254,
+      "sha256": "066a9d246e04bf59d90968adc7ba9c21ed886ebd6500e08ed9dcd0a33f731bfd",
+      "lines": 255,
       "longestLine": 153,
       "parseErrors": 0,
       "declarations": [
@@ -10556,17 +10556,31 @@
     },
     {
       "repo": "web",
+      "file": "lib/company-templates/documents/quotation-print.ts",
+      "module": "templates",
+      "sha256": "3589482bac95f2b0d6f181cc9f48da1219ffa731dbd6b97c8b1af49b00f0a23d",
+      "lines": 130,
+      "longestLine": 108,
+      "parseErrors": 0,
+      "declarations": [
+        "installQuotationPrint"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/company-templates/documents/quotation-tools.ts",
       "module": "templates",
-      "sha256": "1f320fb053b9fd5c987031012b7eba93ab4e0f8f7a24e407ce37dd680a2fae13",
-      "lines": 458,
+      "sha256": "b120bbe80263d696e09637227e57fbc5876213f292ca8cf7fe1d58be4544e61b",
+      "lines": 393,
       "longestLine": 384,
       "parseErrors": 0,
       "declarations": [
         "installQuotationTools"
       ],
       "reviewKind": "static_structure_scan",
-      "finding": "超过 400 行，需检查职责并拆分"
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },
     {
       "repo": "web",

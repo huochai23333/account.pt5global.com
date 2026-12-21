@@ -29,6 +29,7 @@ for (const production of [true, false]) {
       './generic-adapter': adapter, './quotation-tools': load('../lib/company-templates/documents/quotation-tools.ts', {}),
       './quotation-media': load('../lib/company-templates/documents/quotation-media.ts', {
         './quotation-images': load('../lib/company-templates/documents/quotation-images.ts', {}),
+        './quotation-print': load('../lib/company-templates/documents/quotation-print.ts', {}),
       }),
     });
     const route = load('../app/api/company-template-documents/[documentId]/content/route.ts', {

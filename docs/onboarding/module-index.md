@@ -24,7 +24,7 @@
 | [批发 VIP](modules/vip.md) | 启用 | 18 | 0 |
 | [公司费用与员工报销](modules/expenses.md) | 共享 | 16 | 0 |
 | [我的文档与资料文件夹](modules/documents.md) | 共享 | 60 | 1 |
-| [公司模板与云端草稿](modules/templates.md) | 共享 | 78 | 2 |
+| [公司模板与云端草稿](modules/templates.md) | 共享 | 79 | 2 |
 | [系统邮件与外部连接](modules/mail.md) | 共享 | 130 | 0 |
 | [工作台 AI 助手](modules/assistant.md) | 共享 | 19 | 0 |
 | [审核中心](modules/reviews.md) | 共享 | 11 | 0 |
@@ -32,7 +32,7 @@
 | [账号、人员档案与私有备注](modules/accounts.md) | 共享 | 31 | 0 |
 | [业务操作凭证与共享后台运行](modules/operations.md) | 共享 | 17 | 3 |
 | [开发配置与本地启动](modules/tooling.md) | 开发 | 6 | 5 |
-| [测试、合同与维护脚本](modules/verification.md) | 开发 | 532 | 230 |
+| [测试、合同与维护脚本](modules/verification.md) | 开发 | 534 | 230 |
 | [数据库迁移与回滚资料](modules/database-history.md) | 历史源文件 | 0 | 266 |
 
 机器清单：[module-map.json](module-map.json)。静态结构扫描：[source-review.json](source-review.json)。[逐文件审查覆盖](reference/manual-review-coverage.md)。

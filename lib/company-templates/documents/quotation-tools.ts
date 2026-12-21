@@ -1,10 +1,7 @@
 export type QuotationShape = { page: number; rows: number; create: boolean };
 
 // 该函数序列化到模板的独立窗口，所有运行时依赖均来自当前报价模板。
-export function installQuotationTools(
-  record: (shape: QuotationShape) => void,
-  readOnly: boolean,
-) {
+export function installQuotationTools(record: (shape: QuotationShape) => void, readOnly: boolean) {
   const q = window as typeof window & {
     addDest(): void;
     rowTemplate(): string;
@@ -15,49 +12,24 @@ export function installQuotationTools(
     normUrl(value: string): string;
     syncPhotoLinks?(): void;
   };
-  const add = document.querySelector<HTMLButtonElement>(
-    'button[onclick="addDest()"]',
-  );
-  if (
-    !add ||
-    !document.querySelector("#sheet .prow .f-cny") ||
-    !q.rowTemplate ||
-    !q.renderPhoto
-  )
-    return;
-  const pages = () =>
-    Array.from(document.querySelectorAll<HTMLElement>("#sheet .page"));
-  const rows = (page: Element) =>
-    Array.from(page.querySelectorAll<HTMLTableRowElement>("tr.prow"));
-  const fields = (cell: Element) =>
-    Array.from(
-      cell.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
-        "input,select",
-      ),
-    );
+  const add = document.querySelector<HTMLButtonElement>('button[onclick="addDest()"]');
+  if (!add || !document.querySelector("#sheet .prow .f-cny") || !q.rowTemplate || !q.renderPhoto) return;
+  const pages = () => Array.from(document.querySelectorAll<HTMLElement>("#sheet .page"));
+  const rows = (page: Element) => Array.from(page.querySelectorAll<HTMLTableRowElement>("tr.prow"));
+  const fields = (cell: Element) => Array.from(cell.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"));
   function reshape(shape: QuotationShape) {
     if (shape.create) q.addDest();
     const page = pages()[shape.page];
     const count = rows(page).length;
     if (shape.rows > count) {
-      page
-        .querySelector("tbody")!
-        .insertAdjacentHTML(
-          "beforeend",
-          q.rowTemplate().repeat(shape.rows - count),
-        );
+      page.querySelector("tbody")!.insertAdjacentHTML("beforeend", q.rowTemplate().repeat(shape.rows - count));
       q.calc(); // 模板会在输入框旁生成打印节点，定位快照字段之前必须完成。
     }
     return page;
   }
   function refreshPhoto(cell: Element) {
     const url = cell.querySelector<HTMLInputElement>(".f-imgurl");
-    if (url)
-      q.renderPhoto(
-        cell,
-        cell.querySelector<HTMLInputElement>(".f-imgdata")?.value ||
-          q.normUrl(url.value),
-      );
+    if (url) q.renderPhoto(cell, cell.querySelector<HTMLInputElement>(".f-imgdata")?.value || q.normUrl(url.value));
   }
   const restore = { reshape, refreshPhoto, calculate: () => q.calc(), syncPhotos: () => q.syncPhotoLinks?.() };
   if (readOnly) return restore;
@@ -111,9 +83,7 @@ export function installQuotationTools(
     name?.setSelectionRange(name.value.length, name.value.length);
   }
   function addCopyButtons() {
-    for (const cell of document.querySelectorAll(
-      '#sheet tr.prow td[data-label="Product name"]:not(:has(.pt5-copy-row))',
-    )) {
+    for (const cell of document.querySelectorAll('#sheet tr.prow td[data-label="Product name"]:not(:has(.pt5-copy-row))')) {
       const copy = document.createElement("button");
       copy.type = "button";
       copy.className = "mini noprint pt5-copy-row";
@@ -157,9 +127,7 @@ export function installQuotationTools(
   window.addEventListener(
     "click",
     (event) => {
-      const addProduct =
-        event.target instanceof Element &&
-        event.target.closest('button[onclick="addRow(this)"]');
+      const addProduct = event.target instanceof Element && event.target.closest('button[onclick="addRow(this)"]');
       if (event.isTrusted && addProduct) {
         const page = addProduct.closest<HTMLElement>(".page")!;
         const shape = {
@@ -174,25 +142,14 @@ export function installQuotationTools(
         return;
       }
       // 历史文档的程序化点击仍运行原 addDest，恢复时不弹选择框。
-      if (
-        !event.isTrusted ||
-        !(event.target instanceof Element) ||
-        !add.contains(event.target)
-      )
-        return;
+      if (!event.isTrusted || !(event.target instanceof Element) || !add.contains(event.target)) return;
       event.stopImmediatePropagation();
       event.preventDefault();
       source.replaceChildren(
         ...pages().map(
           (page, i) =>
             new Option(
-              i +
-                1 +
-                " · " +
-                page.querySelector<HTMLInputElement>(".f-dest")!.value +
-                " (" +
-                rows(page).length +
-                " products)",
+              i + 1 + " · " + page.querySelector<HTMLInputElement>(".f-dest")!.value + " (" + rows(page).length + " products)",
               String(i),
             ),
         ),
@@ -228,16 +185,11 @@ export function installQuotationTools(
     };
     record(shape);
     const page = reshape(shape);
-    page.querySelector<HTMLInputElement>(".f-dest")!.value =
-      country.value.trim();
+    page.querySelector<HTMLInputElement>(".f-dest")!.value = country.value.trim();
     if (from) {
       for (const selector of [".f-org", ".f-div", ".f-packcur"]) {
-        const original = from.querySelector<
-          HTMLInputElement | HTMLSelectElement
-        >(selector);
-        const target = page.querySelector<HTMLInputElement | HTMLSelectElement>(
-          selector,
-        );
+        const original = from.querySelector<HTMLInputElement | HTMLSelectElement>(selector);
+        const target = page.querySelector<HTMLInputElement | HTMLSelectElement>(selector);
         if (original && target) {
           target.value = original.value;
           if (target.matches(".f-packcur")) target.dataset.touched = "1";
@@ -246,9 +198,7 @@ export function installQuotationTools(
     }
     const targets = rows(page);
     originals.forEach((row, i) => {
-      Array.from(row.cells).forEach((cell, j) =>
-        writeCell(targets[i].cells[j], readCell(cell)),
-      );
+      Array.from(row.cells).forEach((cell, j) => writeCell(targets[i].cells[j], readCell(cell)));
       refreshPhoto(targets[i].cells[1]);
     });
     q.calc();
@@ -273,8 +223,7 @@ export function installQuotationTools(
   document.head.append(style);
   const bar = ui.querySelector("aside")!;
   const status = ui.querySelector('[role="status"]')!;
-  let anchor: HTMLTableCellElement | undefined,
-    end: HTMLTableCellElement | undefined;
+  let anchor: HTMLTableCellElement | undefined, end: HTMLTableCellElement | undefined;
   let dragging = false;
   let selected: HTMLTableCellElement[][] = [];
   let clip:
@@ -298,12 +247,9 @@ export function installQuotationTools(
       b = all.indexOf(cell.closest("tr")!);
     const left = Math.min(anchor.cellIndex, cell.cellIndex),
       right = Math.max(anchor.cellIndex, cell.cellIndex);
-    selected = all
-      .slice(Math.min(a, b), Math.max(a, b) + 1)
-      .map((row) => Array.from(row.cells).slice(left, right + 1));
+    selected = all.slice(Math.min(a, b), Math.max(a, b) + 1).map((row) => Array.from(row.cells).slice(left, right + 1));
     selected.flat().forEach((td) => td.classList.add("pt5-range"));
-    status.textContent =
-      selected.length + " rows × " + (right - left + 1) + " columns";
+    status.textContent = selected.length + " rows × " + (right - left + 1) + " columns";
   }
   function toggle(on: boolean) {
     clear();
@@ -311,31 +257,25 @@ export function installQuotationTools(
     dragging = false;
     document.body.classList.toggle("pt5-select", on);
     bar.hidden = !on;
-    status.textContent =
-      "Drag across cells or click a column header. Shift-click to extend.";
+    status.textContent = "Drag across cells or click a column header. Shift-click to extend.";
     if (!on) clip = undefined;
   }
   button("mode").onclick = () => toggle(bar.hidden);
   button("done").onclick = () => toggle(false);
   function productCell(target: EventTarget | null) {
-    return target instanceof Element
-      ? target.closest<HTMLTableCellElement>("#sheet .prow > td")
-      : null;
+    return target instanceof Element ? target.closest<HTMLTableCellElement>("#sheet .prow > td") : null;
   }
   window.addEventListener(
     "pointerdown",
     (e) => {
       if (bar.hidden || e.pointerType !== "mouse") return;
-      const header =
-        e.target instanceof Element &&
-        e.target.closest<HTMLTableCellElement>("#sheet thead th");
+      const header = e.target instanceof Element && e.target.closest<HTMLTableCellElement>("#sheet thead th");
       if (header && e.button === 0) {
         e.preventDefault();
         const table = header.closest("table")!;
         const products = rows(table);
         if (!products.length) return;
-        if (!e.shiftKey || anchor?.closest("table") !== table)
-          anchor = products[0].cells[header.cellIndex];
+        if (!e.shiftKey || anchor?.closest("table") !== table) anchor = products[0].cells[header.cellIndex];
         else anchor = products[0].cells[anchor.cellIndex];
         highlight(products[products.length - 1].cells[header.cellIndex]);
         button("done").focus({ preventScroll: true });
@@ -345,8 +285,7 @@ export function installQuotationTools(
       if (e.button !== 0 || !cell) return;
       e.preventDefault();
       button("done").focus({ preventScroll: true });
-      if (!e.shiftKey || anchor?.closest("table") !== cell.closest("table"))
-        anchor = cell;
+      if (!e.shiftKey || anchor?.closest("table") !== cell.closest("table")) anchor = cell;
       dragging = true;
       highlight(cell);
     },
@@ -390,11 +329,7 @@ export function installQuotationTools(
     if (
       clip.cut &&
       clip.cells.some((row, i) =>
-        row.some(
-          (cell, j) =>
-            !cell.isConnected ||
-            JSON.stringify(readCell(cell)) !== JSON.stringify(clip!.data[i][j]),
-        ),
+        row.some((cell, j) => !cell.isConnected || JSON.stringify(readCell(cell)) !== JSON.stringify(clip!.data[i][j])),
       )
     ) {
       status.textContent = "The source changed. Select and cut it again.";
