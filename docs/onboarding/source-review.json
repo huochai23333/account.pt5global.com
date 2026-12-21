@@ -10558,8 +10558,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/quotation-print.ts",
       "module": "templates",
-      "sha256": "3589482bac95f2b0d6f181cc9f48da1219ffa731dbd6b97c8b1af49b00f0a23d",
-      "lines": 130,
+      "sha256": "7137e0972c70239573272d7da42608fa9dde9c17487657462ce52038a84f64a6",
+      "lines": 135,
       "longestLine": 108,
       "parseErrors": 0,
       "declarations": [
@@ -10572,8 +10572,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/quotation-tools.ts",
       "module": "templates",
-      "sha256": "b120bbe80263d696e09637227e57fbc5876213f292ca8cf7fe1d58be4544e61b",
-      "lines": 393,
+      "sha256": "34a4286c24495a9d317148b007f50c9aa3412e2f78cf54d9aa3275f268631c8c",
+      "lines": 394,
       "longestLine": 384,
       "parseErrors": 0,
       "declarations": [

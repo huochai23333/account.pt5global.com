@@ -27,7 +27,11 @@ const html = `<!DOCTYPE html><html><head><style>
   <button onclick="addDest()">Add destination</button><span id="needBadge"></span></div>
 <main id="sheet">${destination("US", 1)}${destination("DE", 2)}</main>
 <script>
-  function addDest(){} function rowTemplate(){} function renderPhoto(){}
+  function addDest(){
+    document.querySelector("#sheet").insertAdjacentHTML("beforeend",${JSON.stringify(destination("FR", 3))});
+    calc();
+  }
+  function rowTemplate(){} function renderPhoto(){}
   function syncPhotoLinks(){} function setPhotoData(){} function normUrl(url){return url}
   function fieldOf(row){
     return [row.querySelector(".wide"), row.querySelector(".f-cny")].map(el=>({el}));
@@ -45,9 +49,8 @@ const html = `<!DOCTYPE html><html><head><style>
     document.querySelectorAll("tr.prow").forEach(row=>{
       row.querySelector(".print-value").textContent=fieldOf(row).map(item=>item.el.value).join(" ");
     });
-    validate();
   }
-  document.addEventListener("input",calc);
+  document.addEventListener("input",()=>{calc(); validate()});
   function guardPrint(){return !validate().length}
   function printScope(mode){
     document.body.dataset.attempted="yes";
@@ -186,4 +189,16 @@ test("浏览器直接打印在没有勾选有效页时回退，有有效勾选�
     await expect(root).not.toHaveClass(/pt5-explicit-print/);
     expect(await snapshot(page)).toEqual(before);
   }
+});
+
+test("追加空白目的地后立即显示排除数量，不需要再输入或打印", async ({ page }) => {
+  await openLegacy(page);
+  const badge = page.locator("#needBadge");
+  await expect(badge).toContainText("1 empty destination excluded");
+  await page.getByRole("button", { name: "Add destination", exact: true }).click();
+  await page.getByRole("textbox", { name: "New destination" }).fill("FR");
+  await page.getByRole("button", { name: "Create destination" }).click();
+  await expect(page.locator("#sheet .page")).toHaveCount(3);
+  await expect(badge).toContainText("2 empty destinations excluded");
+  await expect(page.locator("body")).not.toHaveAttribute("data-printed", "yes");
 });

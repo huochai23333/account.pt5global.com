@@ -364,6 +364,7 @@ export function installQuotationTools(record: (shape: QuotationShape) => void, r
     }
     photos.forEach(refreshPhoto);
     q.calc();
+    q.validate?.();
     if (clip.cut) clip = undefined;
     status.textContent = "Pasted.";
   }

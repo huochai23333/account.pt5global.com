@@ -53,6 +53,11 @@ export function installQuotationPrint() {
       (count === 1 ? "" : "s") + " excluded from print";
     return missing;
   };
+  // 旧版增删目的地和商品行只重算金额，不触发 input。等到本次插入及复制字段全部结束再更新提示。
+  const sheet = document.getElementById("sheet")!;
+  new MutationObserver(changes => {
+    if (changes.some(change => change.target === sheet || change.target.nodeName === "TBODY")) q.validate();
+  }).observe(sheet, { childList: true, subtree: true });
 
   // 历史 addDest 的滚动和旧打印动作的隐藏标记不能影响打开时的视口。
   const api = q.PT5Template;
