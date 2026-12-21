@@ -29,6 +29,7 @@ import {
 } from "./wholesale-display";
 import { WholesaleOrderListAttachments } from "./wholesale-order-list-attachments";
 import { WholesaleOrderSettlementRecordsCell } from "./wholesale-order-settlement-records-cell";
+import { OrderWarning } from "./wholesale-duplicate-panel";
 import {
   WholesaleTable,
   WholesaleTd,
@@ -210,6 +211,7 @@ export function WholesaleOrdersTable({
                     <div className="font-semibold [overflow-wrap:anywhere]">
                       {order.order_number}
                     </div>
+                    {canViewInternalFields ? <OrderWarning orderId={order.id} /> : null}
                     <div className="flex flex-wrap gap-2">
                       {editAction ? (
                         <Button

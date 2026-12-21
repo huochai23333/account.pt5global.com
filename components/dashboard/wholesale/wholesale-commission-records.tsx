@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { DashboardTableFrame } from "@/components/dashboard/dashboard-section-panel";
 import { CommissionActionDialog } from "./commission-action-dialog";
+import { OrderWarning } from "./wholesale-duplicate-panel";
 import { commissionState } from "@/lib/wholesale-commission-state";
 import type {
   WholesaleCommission,
@@ -100,6 +101,7 @@ export function WholesaleCommissionRecords({
                       <tr key={commission.id}>
                         <WholesaleTd className="whitespace-normal">
                           <p className="font-semibold">{order?.order_number ?? "未找到订单"}</p>
+                          <OrderWarning orderId={commission.order_id} commission />
                           <p className="mt-1 text-xs text-content-muted">
                             {formatDateTime(commission.calculated_at)}
                           </p>
@@ -172,6 +174,7 @@ export function WholesaleCommissionRecords({
                       <p className="break-words font-semibold text-content-strong">
                         {order?.order_number ?? "未找到订单"}
                       </p>
+                      <OrderWarning orderId={commission.order_id} commission />
                       <p className="mt-1 break-words text-sm text-content-muted">
                         {getCustomerName(customersById, commission.customer_id)}
                       </p>

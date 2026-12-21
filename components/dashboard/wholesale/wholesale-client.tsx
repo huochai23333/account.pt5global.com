@@ -1,4 +1,5 @@
 "use client";
+import { useMemo } from "react";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import { FeedbackNotice } from "@/components/dashboard/dashboard-shared-ui";
@@ -17,6 +18,7 @@ import { WholesalePeopleSection } from "./wholesale-people-section";
 import { WholesaleReferralsSection } from "./wholesale-referrals-section";
 import { WholesaleActionFeedbackNotice } from "./wholesale-action-feedback";
 import { useWholesaleActions } from "./use-wholesale-actions";
+import { DuplicateProvider } from "./use-duplicate-checks";
 export function WholesaleClient({
   initialData,
 }: {
@@ -40,6 +42,11 @@ export function WholesaleClient({
   const canAdmin = initialData.currentRole === "administrator";
   const capabilities = getWholesaleRoleCapabilities(initialData.currentRole);
   const canEdit = capabilities.canManageEveryOrder;
+  const commissionChecks = useMemo(() =>
+    initialData.section === "commission" && initialData.commissionBoards.includes("salesman") ? {
+      orders: initialData.orders, customers: initialData.customers, commissions: initialData.commissions,
+      releases: [], orderSettlements: [],
+    } : null, [initialData]);
   return (
     <div className="space-y-6">
       <WholesaleActionFeedbackNotice feedback={actions.feedback} />
@@ -144,11 +151,17 @@ export function WholesaleClient({
       ) : null}
 
       {initialData.section === "commission" ? (
-        <WholesaleCommissionPage
-          initialData={initialData}
-          onSettleCommission={actions.settleCommission}
-          pendingKey={actions.pendingKey}
-        />
+        <DuplicateProvider
+          data={commissionChecks}
+          live={capabilities.canSettleCommission && commissionChecks ? "commission" : undefined}
+          profiles={initialData.profiles}
+        >
+          <WholesaleCommissionPage
+            initialData={initialData}
+            onSettleCommission={actions.settleCommission}
+            pendingKey={actions.pendingKey}
+          />
+        </DuplicateProvider>
       ) : null}
     </div>
   );

@@ -6,6 +6,7 @@ import { getWholesaleRoleCapabilities } from "@/lib/wholesale-role-permissions";
 import { WholesaleActionFeedbackNotice } from "./wholesale-action-feedback";
 import { WholesaleSettlementReleaseSection } from "./wholesale-settlement-release-section";
 import { useWholesaleSettlementReleaseActions } from "./use-wholesale-settlement-release-actions";
+import { DuplicateProvider } from "./use-duplicate-checks";
 
 export function WholesaleSettlementReleaseClient({
   initialData,
@@ -19,6 +20,7 @@ export function WholesaleSettlementReleaseClient({
     <div className="space-y-6">
       <WholesaleActionFeedbackNotice feedback={actions.feedback} />
 
+      <DuplicateProvider data={initialData} live={capabilities.canAllocateSettlementRelease ? "receipts" : undefined}>
       <WholesaleSettlementReleaseSection
         allocations={initialData.allocations}
         canAllocate={capabilities.canAllocateSettlementRelease}
@@ -36,6 +38,7 @@ export function WholesaleSettlementReleaseClient({
         profiles={initialData.profiles}
         releases={initialData.releases}
       />
+      </DuplicateProvider>
     </div>
   );
 }

@@ -22,7 +22,18 @@ import { WholesaleOrdersListSection } from "./wholesale-orders-list-section";
 import type { WholesaleOrderEditAction } from "./wholesale-orders-table";
 import type { WholesaleOrdersSectionProps } from "./wholesale-orders-section-types";
 import { WholesalePageShell } from "./wholesale-ui";
-export function WholesaleOrdersSection({
+import { OrderCheckProvider, useDuplicateChecks } from "./use-duplicate-checks";
+import { DuplicatePanel } from "./wholesale-duplicate-panel";
+
+export function WholesaleOrdersSection(props: WholesaleOrdersSectionProps) {
+  const section = <OrderContent {...props} />;
+  if (!props.currentUserId || !props.initialPage.canViewInternalFields || !props.canManageEveryOrder) {
+    return section;
+  }
+  return <OrderCheckProvider key={props.currentUserId}>{section}</OrderCheckProvider>;
+}
+
+function OrderContent({
   canEdit,
   canManageEveryOrder,
   canReassignOrder,
@@ -51,11 +62,17 @@ export function WholesaleOrdersSection({
   const [selectedSettlementOrder, setSelectedSettlementOrder] =
     useState<WholesaleOrderListItem | null>(null);
   const filterState = useWholesaleOrderFilters();
+  const checks = useDuplicateChecks();
   const pageState = useWholesaleOrderPage({
     filters: filterState.queryFilters,
     initialPage,
   });
   const page = pageState.page;
+  const refreshOrderAndChecks = async () => {
+    // 已保存的订单仍按原流程确认回执。预警读取失败单独提示，不把成功误报为失败。
+    void checks.refresh();
+    await pageState.refreshAfterWrite();
+  };
   const viewData = useWholesaleOrderViewData(page);
   // 编辑与结汇使用相同的订单管理权限，再分别检查内部字段和结汇状态。
   const canManageOrder = useCallback(
@@ -121,6 +138,7 @@ export function WholesaleOrdersSection({
       }
       title={uiText("attribute003")}
     >
+      <DuplicatePanel mode="orders" onInspect={filterState.inspectOrder} />
       <WholesaleOrderFiltersPanel
         customers={customers}
         filters={filterState.filters}
@@ -187,7 +205,7 @@ export function WholesaleOrdersSection({
         customers={customers}
         exchangeRates={exchangeRates}
         onCreateOrder={(formData) =>
-          onCreateOrder(formData, pageState.refreshAfterWrite)
+          onCreateOrder(formData, refreshOrderAndChecks)
         }
         onOpenChange={setCreateDialogOpen}
         open={createDialogOpen}
@@ -206,7 +224,7 @@ export function WholesaleOrdersSection({
             if (!open) setSelectedEditOrder(null);
           }}
           onUpdateOrder={(formData) =>
-            onUpdateOrder(formData, pageState.refreshAfterWrite)
+            onUpdateOrder(formData, refreshOrderAndChecks)
           }
           open
           order={selectedEditOrder}
@@ -222,7 +240,7 @@ export function WholesaleOrdersSection({
             if (!open) setSelectedSettlementOrder(null);
           }}
           onSettleOrder={(formData) =>
-            onMarkOrderSettled(formData, pageState.refreshAfterWrite)
+            onMarkOrderSettled(formData, refreshOrderAndChecks)
           }
           order={selectedSettlementOrder}
           settlements={

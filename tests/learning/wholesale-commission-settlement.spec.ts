@@ -9,6 +9,7 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
   const text = (locale === "zh" ? zh : en).UiText;
   const filters = text.components_dashboard_wholesale_wholesale_commission_section;
   const feedback = (locale === "zh" ? zh : en).WholesaleBusiness.commissionBoards;
+  const recheck = (locale === "zh" ? zh : en).DuplicateChecks.commissionForm;
   test(`批发提成重复提交与结算回执 ${locale}/${width}`, async ({ page, learningUser }, testInfo) => {
     const id = randomUUID();
     const orderId = randomUUID();
@@ -66,7 +67,18 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
         await route.continue();
       });
       await settle.click();
-      const confirm=page.getByRole("dialog").getByRole("button",{name:feedback.confirm,exact:true});
+      const dialog = page.getByRole("dialog");
+      const confirm = dialog.getByRole("button", { name: feedback.confirm, exact: true });
+      if (locale === "en") {
+        // 提交前核对失败时不允许写入，保持原弹窗供操作者重试。
+        const lookup = /\/wholesale_commissions\?.*commission_basis_amount_rmb/;
+        await page.route(lookup, (route) => route.fulfill({ status: 403, json: { message: "fixture" } }));
+        await confirm.click();
+        await expect(dialog.getByText(recheck.unavailable, { exact: true })).toBeVisible();
+        expect(writes).toBe(0);
+        expect(read()).toEqual(before);
+        await page.unroute(lookup);
+      }
       await confirm.evaluate((button: HTMLButtonElement) => {
         button.click();
         button.click();
@@ -80,13 +92,14 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
         await expect(page.getByText(feedback.settlementUnconfirmed, { exact: true })).toBeVisible({ timeout: 25_000 });
         await expect(settle).toBeEnabled();
         await page.unroute(target);
-        const retry = page.waitForResponse((response) => target.test(response.url()) && response.request().method() === "POST");
         await settle.click();
         await confirm.click();
-        await retry;
-        expect(read(), "重试不能改写已结算时间或版本").toEqual(committed);
-        await expect(page.getByText(feedback.settlementChanged, { exact: true })).toBeVisible();
+        await expect(dialog.getByText(recheck.changed, { exact: true })).toBeVisible();
+        await expect(confirm).toBeDisabled();
+        expect(writes, "首次提交已落账，重读后必须在第二次写入前停止").toBe(1);
+        expect(read(), "复核不能改写已结算时间或版本").toEqual(committed);
         await expect(page.getByText(feedback.settlementSaved, { exact: true })).toHaveCount(0);
+        await dialog.getByRole("button", { name: feedback.back, exact: true }).click();
       } else {
         await expect(page.getByText(feedback.settlementSaved, { exact: true })).toBeVisible();
         await expect(settle).toHaveCount(0);

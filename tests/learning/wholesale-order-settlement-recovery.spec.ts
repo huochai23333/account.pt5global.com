@@ -27,9 +27,10 @@ for (const [language, width] of [["zh", 1440], ["en", 390]] as const) {
     executeLearningSql(`begin;
       insert into public.wholesale_customers (id, unique_name, created_by_user_id, salesman_commission_cohort)
         values ('${customerId}','${number}','${owner}','new');
-      insert into public.wholesale_orders (id, order_number, customer_id, created_by_user_id,
+      insert into public.wholesale_orders (id, order_number, customer_id, created_by_user_id, sales_user_id,
         order_month,customer_payment_amount,customer_payment_currency)
-        values ('${orderId}','${number}','${customerId}','${owner}',date_trunc('month',now())::date,100,'CNY');
+        select '${orderId}','${number}','${customerId}','${owner}',user_id,date_trunc('month',now())::date,100,'CNY'
+        from public.user_profiles where status='active' and public.has_salesman_business_access(user_id,'wholesale') limit 1;
       commit;`);
 
     try {

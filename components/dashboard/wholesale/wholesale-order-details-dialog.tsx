@@ -15,6 +15,7 @@ import {
   formatRate,
 } from "./wholesale-display";
 import { WholesaleDetailGrid } from "./wholesale-detail-grid";
+import { OrderWarning } from "./wholesale-duplicate-panel";
 import { buildWholesaleOrderBasicRows, buildWholesaleOrderCostRows } from "./wholesale-order-detail-rows";
 import type { WholesaleOrderEditAction } from "./wholesale-orders-table";
 import { WholesaleOrderListAttachments } from "./wholesale-order-list-attachments";
@@ -108,6 +109,7 @@ export function WholesaleOrderDetailsDialog({
       title={t("detailFields.title", { number: order.order_number })}
     >
       <div className="space-y-6">
+        {canViewInternalFields ? <OrderWarning orderId={order.id} detail /> : null}
         <DetailGroup title={uiText("attribute002")}>
           <WholesaleDetailGrid rows={buildWholesaleOrderBasicRows({
             canViewInternalFields, customerName, order, salesName, t,

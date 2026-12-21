@@ -13,6 +13,7 @@ import type {
 } from "@/lib/wholesale";
 import { getCustomerName, getProfileName } from "./wholesale-display";
 import { formatWholesaleOrderCommissionDescription } from "./wholesale-commission-settings";
+import { useDuplicateChecks } from "./use-duplicate-checks";
 
 const ALL = "all";
 /** 筛选和金额汇总只使用已经过服务端权限裁剪的数据，标签切换时持续保留此 hook。 */
@@ -32,6 +33,13 @@ export function useWholesaleIncentiveViewModel({
   const [incentiveSearch, setIncentiveSearch] = useState("");
   const [incentiveStatusFilter, setIncentiveStatusFilter] = useState(ALL);
   const [incentiveSalesFilter, setIncentiveSalesFilter] = useState(ALL);
+  const [duplicatesOnly, setDuplicatesOnly] = useState(false);
+  const { report } = useDuplicateChecks();
+  // 先按有权查看的完整提成识别，再与页面筛选取交集。另一笔在其他页或状态时仍保留提示。
+  const duplicateIds = useMemo(
+    () => new Set(report.commissions.flatMap(({ items }) => items.map(({ commission }) => commission.id))),
+    [report.commissions],
+  );
   const { locale } = useLocale();
   const orderById = useMemo(() => new Map(orders.map((order) => [order.id, order])), [orders]);
   const commissionDescription = useMemo(
@@ -41,6 +49,7 @@ export function useWholesaleIncentiveViewModel({
   const filteredCommissions = useMemo(() => {
     const searchValue = normalizeSearchText(incentiveSearch);
     return commissions.filter((commission) => {
+      if (duplicatesOnly && !duplicateIds.has(commission.id)) return false;
       const order = orderById.get(commission.order_id);
       if (
         incentiveStatusFilter !== ALL &&
@@ -68,6 +77,8 @@ export function useWholesaleIncentiveViewModel({
   }, [
     commissions,
     customersById,
+    duplicateIds,
+    duplicatesOnly,
     incentiveSalesFilter,
     incentiveSearch,
     incentiveStatusFilter,
@@ -91,8 +102,11 @@ export function useWholesaleIncentiveViewModel({
     }));
   }, [commissions, profilesById]);
   const hasActiveFilters =
-    incentiveSearch || incentiveStatusFilter !== ALL || incentiveSalesFilter !== ALL;
+    incentiveSearch || incentiveStatusFilter !== ALL || incentiveSalesFilter !== ALL || duplicatesOnly;
   return {
+    hasDuplicates: duplicateIds.size > 0,
+    duplicatesOnly,
+    setDuplicatesOnly,
     incentiveSearch,
     setIncentiveSearch,
     incentiveStatusFilter,

@@ -32,6 +32,7 @@ import { formatCurrency } from "./wholesale-display";
 import { WholesaleEmptyState, WholesaleStatGrid } from "./wholesale-ui";
 import { useWholesaleIncentiveViewModel } from "./use-wholesale-incentive-view-model";
 import { WholesaleCommissionRecords } from "./wholesale-commission-records";
+import { DuplicatePanel } from "./wholesale-duplicate-panel";
 type WholesaleCommissionSectionProps = {
   canAdmin: boolean;
   commissionRuleSettings: CommissionRuleSetting[];
@@ -54,10 +55,14 @@ export function WholesaleCommissionSection({
   profilesById,
 }: WholesaleCommissionSectionProps) {
   const boardText = useTranslations("WholesaleBusiness.commissionBoards");
+  const duplicateText = useTranslations("DuplicateChecks.commissionForm");
   const uiText = useTranslations(
     "UiText.components_dashboard_wholesale_wholesale_commission_section",
   );
   const {
+    hasDuplicates,
+    duplicatesOnly,
+    setDuplicatesOnly,
     incentiveSearch,
     setIncentiveSearch,
     incentiveStatusFilter,
@@ -81,8 +86,11 @@ export function WholesaleCommissionSection({
   });
   return (
     <div className="space-y-6">
+      <DuplicatePanel mode="commission" />
       <p className="text-sm text-content-muted">{commissionDescription}</p>
-      <p className="text-sm text-content-muted">{boardText("filtered")}</p>
+      <p className="text-sm text-content-muted">
+        {boardText("filtered")} {hasDuplicates && duplicateText("totalsNote")}
+      </p>
       <WholesaleStatGrid
         stats={[
           {
@@ -114,20 +122,34 @@ export function WholesaleCommissionSection({
 
       <DashboardListSection
         actions={
-          <Button
-            size="default"
-            disabled={!hasActiveFilters}
-            onClick={() => {
-              setIncentiveSearch("");
-              setIncentiveStatusFilter(ALL);
-              setIncentiveSalesFilter(ALL);
-            }}
-            type="button"
-            variant="outline"
-          >
-            <RefreshCcw className="size-4" />
-            <UiMessage id="components_dashboard_wholesale_wholesale_commission_section.text001" />
-          </Button>
+          <>
+            {(hasDuplicates || duplicatesOnly) && (
+              <Button
+                type="button"
+                variant={duplicatesOnly ? "primary" : "outline"}
+                aria-pressed={duplicatesOnly}
+                onClick={() => setDuplicatesOnly((value) => !value)}
+              >
+                <ListFilter className="size-4" />
+                {duplicateText("duplicatesOnly")}
+              </Button>
+            )}
+            <Button
+              size="default"
+              disabled={!hasActiveFilters}
+              onClick={() => {
+                setIncentiveSearch("");
+                setIncentiveStatusFilter(ALL);
+                setIncentiveSalesFilter(ALL);
+                setDuplicatesOnly(false);
+              }}
+              type="button"
+              variant="outline"
+            >
+              <RefreshCcw className="size-4" />
+              <UiMessage id="components_dashboard_wholesale_wholesale_commission_section.text001" />
+            </Button>
+          </>
         }
         ariaLabel={uiText("attribute003")}
       >
@@ -212,6 +234,7 @@ export function WholesaleCommissionSection({
               incentiveSearch,
               incentiveStatusFilter,
               incentiveSalesFilter,
+              duplicatesOnly,
             ])}
           >
             {(pageRows) => (

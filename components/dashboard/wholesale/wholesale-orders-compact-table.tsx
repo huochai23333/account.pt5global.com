@@ -7,6 +7,7 @@ import type { WholesaleOrderListItem } from "@/lib/wholesale";
 
 import { formatCurrency, formatDateTime, getCustomerName, getProfileName } from "./wholesale-display";
 import { WholesaleOrderDetailsDialog } from "./wholesale-order-details-dialog";
+import { OrderWarning } from "./wholesale-duplicate-panel";
 import type { WholesaleOrdersTableProps } from "./wholesale-orders-table";
 import { WholesaleTable, WholesaleTd, WholesaleTh } from "./wholesale-ui";
 
@@ -31,7 +32,10 @@ export function WholesaleOrdersCompactTable(props: WholesaleOrdersTableProps) {
         <tbody>
           {props.orders.map((order) => (
             <tr data-testid={`wholesale-order-row-${order.id}`} key={order.id}>
-              <WholesaleTd className="font-semibold">{order.order_number}</WholesaleTd>
+              <WholesaleTd className="font-semibold">
+                <div>{order.order_number}</div>
+                {props.canViewInternalFields ? <OrderWarning orderId={order.id} /> : null}
+              </WholesaleTd>
               <WholesaleTd className="max-w-[160px] truncate">
                 {getCustomerName(props.customersById, order.customer_id)}
               </WholesaleTd>

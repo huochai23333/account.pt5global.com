@@ -26,11 +26,12 @@
 
 源码中直接调用的数据库函数：`add_wholesale_order_settlement`、`create_wholesale_order`、`get_wholesale_order_client_contacts`、`get_wholesale_order_page`、`register_wholesale_order_list_attachments`、`update_wholesale_order`。
 
-源码中直接引用的数据表/存储桶：`wholesale_customers`、`wholesale_order_change_logs`、`wholesale_order_list_attachments`、`wholesale_order_settlements`、`wholesale_orders`、`wholesale_referrals`。
+源码中直接引用的数据表/存储桶：`wholesale_commissions`、`wholesale_customers`、`wholesale_order_change_logs`、`wholesale_order_list_attachments`、`wholesale_order_settlements`、`wholesale_orders`、`wholesale_referrals`、`wholesale_settlement_releases`。
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
 - [web: scripts/learning/wholesale-direct-usd-settlement.test.mjs](../../../scripts/learning/wholesale-direct-usd-settlement.test.mjs)
+- [web: scripts/learning/wholesale-duplicate-checks.test.mjs](../../../scripts/learning/wholesale-duplicate-checks.test.mjs)
 - [web: scripts/learning/wholesale-fee-customer-fixture.test.mjs](../../../scripts/learning/wholesale-fee-customer-fixture.test.mjs)
 - [web: scripts/learning/wholesale-fee-order-fixture.test.mjs](../../../scripts/learning/wholesale-fee-order-fixture.test.mjs)
 - [web: scripts/learning/wholesale-fee-page-route.test.mjs](../../../scripts/learning/wholesale-fee-page-route.test.mjs)
@@ -90,6 +91,7 @@
 - [web: tests/learning/wholesale-customer-link-recovery.spec.ts](../../../tests/learning/wholesale-customer-link-recovery.spec.ts)
 - [web: tests/learning/wholesale-customer-record.spec.ts](../../../tests/learning/wholesale-customer-record.spec.ts)
 - [web: tests/learning/wholesale-customer-role-matrix.spec.ts](../../../tests/learning/wholesale-customer-role-matrix.spec.ts)
+- [web: tests/learning/wholesale-duplicate-checks.spec.ts](../../../tests/learning/wholesale-duplicate-checks.spec.ts)
 - [web: tests/learning/wholesale-order-assessment.spec.ts](../../../tests/learning/wholesale-order-assessment.spec.ts)
 - [web: tests/learning/wholesale-order-attachment-interruption.spec.ts](../../../tests/learning/wholesale-order-attachment-interruption.spec.ts)
 - [web: tests/learning/wholesale-order-attachments.spec.ts](../../../tests/learning/wholesale-order-attachments.spec.ts)
@@ -134,13 +136,15 @@
 | [app/(workspace)/[workspace]/wholesale/[section]/workspace-section-renderer.ts](../../../app/%28workspace%29/%5Bworkspace%5D/wholesale/%5Bsection%5D/workspace-section-renderer.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/wholesale/order-assessment/route.ts](../../../app/api/wholesale/order-assessment/route.ts) | 已审拆分：验证会话、请求与业务入口；将服务结果转换为 HTTP 响应 |
 | [components/dashboard/wholesale/client-wholesale-orders-table.tsx](../../../components/dashboard/wholesale/client-wholesale-orders-table.tsx) | 已审保留：客户订单桌面投影 |
+| [components/dashboard/wholesale/use-duplicate-checks.tsx](../../../components/dashboard/wholesale/use-duplicate-checks.tsx) | 待审候选：交互状态、请求调度或恢复 Hook |
+| [components/dashboard/wholesale/use-order-duplicate-guard.tsx](../../../components/dashboard/wholesale/use-order-duplicate-guard.tsx) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-wholesale-action-runner.ts](../../../components/dashboard/wholesale/use-wholesale-action-runner.ts) | 已审拆分：批发写入互斥；写入和重读结果提示 |
 | [components/dashboard/wholesale/use-wholesale-actions.ts](../../../components/dashboard/wholesale/use-wholesale-actions.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-wholesale-order-assessment.ts](../../../components/dashboard/wholesale/use-wholesale-order-assessment.ts) | 已审保留：管理评估请求及同页互斥；维护流式结果、失败和筛选变更状态 |
 | [components/dashboard/wholesale/use-wholesale-order-create-submission.ts](../../../components/dashboard/wholesale/use-wholesale-order-create-submission.ts) | 已审保留：创建请求编号；创建提交与关闭 |
 | [components/dashboard/wholesale/use-wholesale-order-draft.ts](../../../components/dashboard/wholesale/use-wholesale-order-draft.ts) | 已审拆分：创建和编辑草稿离开保护 |
 | [components/dashboard/wholesale/use-wholesale-order-fees.ts](../../../components/dashboard/wholesale/use-wholesale-order-fees.ts) | 已审保留：表单费用预览 |
-| [components/dashboard/wholesale/use-wholesale-order-filters.ts](../../../components/dashboard/wholesale/use-wholesale-order-filters.ts) | 已审保留：查询筛选状态；日期范围与精确查找切换 |
+| [components/dashboard/wholesale/use-wholesale-order-filters.ts](../../../components/dashboard/wholesale/use-wholesale-order-filters.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-wholesale-order-list-handlers.ts](../../../components/dashboard/wholesale/use-wholesale-order-list-handlers.ts) | 已审保留：附件操作入口能力；组装上传；删除后局部更新 |
 | [components/dashboard/wholesale/use-wholesale-order-page.ts](../../../components/dashboard/wholesale/use-wholesale-order-page.ts) | 已审拆分：接入分页读取；写入后重读和附件局部更新 |
 | [components/dashboard/wholesale/use-wholesale-settlement-draft.ts](../../../components/dashboard/wholesale/use-wholesale-settlement-draft.ts) | 已审拆分：登记输入和请求编号；同标签页的草稿恢复；提交互斥 |
@@ -148,15 +152,16 @@
 | [components/dashboard/wholesale/wholesale-action-utils.ts](../../../components/dashboard/wholesale/wholesale-action-utils.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-business-actions.ts](../../../components/dashboard/wholesale/wholesale-business-actions.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-client-contact.ts](../../../components/dashboard/wholesale/wholesale-client-contact.ts) | 已审保留：客户订单负责人名称映射 |
-| [components/dashboard/wholesale/wholesale-client.tsx](../../../components/dashboard/wholesale/wholesale-client.tsx) | 已审保留：批发板块组装；首屏资料索引；操作回调分发 |
+| [components/dashboard/wholesale/wholesale-client.tsx](../../../components/dashboard/wholesale/wholesale-client.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/wholesale/wholesale-detail-grid.tsx](../../../components/dashboard/wholesale/wholesale-detail-grid.tsx) | 已审保留：详情字段网格 |
 | [components/dashboard/wholesale/wholesale-display.ts](../../../components/dashboard/wholesale/wholesale-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/wholesale/wholesale-duplicate-panel.tsx](../../../components/dashboard/wholesale/wholesale-duplicate-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-order-actions.ts](../../../components/dashboard/wholesale/wholesale-order-actions.ts) | 已审拆分：订单写入调用；检查写入编号；调度局部重读 |
 | [components/dashboard/wholesale/wholesale-order-assessment-panel.tsx](../../../components/dashboard/wholesale/wholesale-order-assessment-panel.tsx) | 已审保留：触发生成；展示空数据、进行中、失败和旧结果 |
 | [components/dashboard/wholesale/wholesale-order-change-sections.tsx](../../../components/dashboard/wholesale/wholesale-order-change-sections.tsx) | 已审保留：订单变更历史分组展示 |
 | [components/dashboard/wholesale/wholesale-order-currency.ts](../../../components/dashboard/wholesale/wholesale-order-currency.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-order-detail-rows.ts](../../../components/dashboard/wholesale/wholesale-order-detail-rows.ts) | 已审拆分：基本信息投影；已保存费用投影 |
-| [components/dashboard/wholesale/wholesale-order-details-dialog.tsx](../../../components/dashboard/wholesale/wholesale-order-details-dialog.tsx) | 已审拆分：详情弹窗与操作编排；结汇信息展示；附件区组装 |
+| [components/dashboard/wholesale/wholesale-order-details-dialog.tsx](../../../components/dashboard/wholesale/wholesale-order-details-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-order-edit-dialog.tsx](../../../components/dashboard/wholesale/wholesale-order-edit-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-order-edit-form-utils.ts](../../../components/dashboard/wholesale/wholesale-order-edit-form-utils.ts) | 已审保留：编辑表单初始值与变化比较；编辑字段名称映射 |
 | [components/dashboard/wholesale/wholesale-order-fee-fields.tsx](../../../components/dashboard/wholesale/wholesale-order-fee-fields.tsx) | 已审保留：费用预览字段展示 |
@@ -172,13 +177,15 @@
 | [components/dashboard/wholesale/wholesale-order-settlement-records-cell.tsx](../../../components/dashboard/wholesale/wholesale-order-settlement-records-cell.tsx) | 已审保留：结汇记录单元格 |
 | [components/dashboard/wholesale/wholesale-order-summary.tsx](../../../components/dashboard/wholesale/wholesale-order-summary.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-order-view-data.ts](../../../components/dashboard/wholesale/wholesale-order-view-data.ts) | 已审保留：当前页数据索引 |
-| [components/dashboard/wholesale/wholesale-orders-compact-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-compact-table.tsx) | 已审拆分：紧凑表格；详情入口状态 |
+| [components/dashboard/wholesale/wholesale-orders-compact-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-compact-table.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/wholesale/wholesale-orders-list-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-list-section.tsx) | 已审保留：组装分页订单列表及读取状态；选择桌面列视图与手机卡片；安放共享评估面板 |
-| [components/dashboard/wholesale/wholesale-orders-mobile-list.tsx](../../../components/dashboard/wholesale/wholesale-orders-mobile-list.tsx) | 已审拆分：移动订单卡片；详情选择和操作转发 |
+| [components/dashboard/wholesale/wholesale-orders-mobile-list.tsx](../../../components/dashboard/wholesale/wholesale-orders-mobile-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/wholesale/wholesale-orders-section-types.ts](../../../components/dashboard/wholesale/wholesale-orders-section-types.ts) | 已审保留：定义 WholesaleOrdersSectionProps 等1项同模块类型合同 |
-| [components/dashboard/wholesale/wholesale-orders-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-section.tsx) | 已审拆分：组合查询与筛选 Hook；按已授权记录调度编辑、结汇和附件入口；挂载订单列表、评估和弹窗 |
-| [components/dashboard/wholesale/wholesale-orders-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-table.tsx) | 已审拆分：生成完整表格的表头与订单单元格；按订单转发编辑、结汇与附件回调；展示结汇进度与费用字段 |
+| [components/dashboard/wholesale/wholesale-orders-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/wholesale/wholesale-orders-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-table.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [lib/order-date-range.ts](../../../lib/order-date-range.ts) | 已审保留：上海日期快捷范围；日历日期与区间边界 |
+| [lib/wholesale-duplicate-checks.ts](../../../lib/wholesale-duplicate-checks.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/wholesale-duplicate-rows.ts](../../../lib/wholesale-duplicate-rows.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-order-assessment-filters.ts](../../../lib/wholesale-order-assessment-filters.ts) | 已审拆分：把未知请求值规范为批发列表筛选 |
 | [lib/wholesale-order-assessment-messages.ts](../../../lib/wholesale-order-assessment-messages.ts) | 已审保留：按汇总、客户样例与订单样例构造供应商输入 |
 | [lib/wholesale-order-assessment-run.ts](../../../lib/wholesale-order-assessment-run.ts) | 已审拆分：管理评估额度与超时；确认订单范围及权限；协调供应商流与运行凭证 |

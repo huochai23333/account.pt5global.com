@@ -1507,6 +1507,8 @@
           "app/(workspace)/[workspace]/wholesale/[section]/workspace-section-renderer.ts",
           "app/api/wholesale/order-assessment/route.ts",
           "components/dashboard/wholesale/client-wholesale-orders-table.tsx",
+          "components/dashboard/wholesale/use-duplicate-checks.tsx",
+          "components/dashboard/wholesale/use-order-duplicate-guard.tsx",
           "components/dashboard/wholesale/use-wholesale-action-runner.ts",
           "components/dashboard/wholesale/use-wholesale-actions.ts",
           "components/dashboard/wholesale/use-wholesale-order-assessment.ts",
@@ -1524,6 +1526,7 @@
           "components/dashboard/wholesale/wholesale-client.tsx",
           "components/dashboard/wholesale/wholesale-detail-grid.tsx",
           "components/dashboard/wholesale/wholesale-display.ts",
+          "components/dashboard/wholesale/wholesale-duplicate-panel.tsx",
           "components/dashboard/wholesale/wholesale-order-actions.ts",
           "components/dashboard/wholesale/wholesale-order-assessment-panel.tsx",
           "components/dashboard/wholesale/wholesale-order-change-sections.tsx",
@@ -1552,6 +1555,8 @@
           "components/dashboard/wholesale/wholesale-orders-section.tsx",
           "components/dashboard/wholesale/wholesale-orders-table.tsx",
           "lib/order-date-range.ts",
+          "lib/wholesale-duplicate-checks.ts",
+          "lib/wholesale-duplicate-rows.ts",
           "lib/wholesale-order-assessment-filters.ts",
           "lib/wholesale-order-assessment-messages.ts",
           "lib/wholesale-order-assessment-run.ts",
@@ -1579,6 +1584,7 @@
       "tests": {
         "web": [
           "scripts/learning/wholesale-direct-usd-settlement.test.mjs",
+          "scripts/learning/wholesale-duplicate-checks.test.mjs",
           "scripts/learning/wholesale-fee-customer-fixture.test.mjs",
           "scripts/learning/wholesale-fee-order-fixture.test.mjs",
           "scripts/learning/wholesale-fee-page-route.test.mjs",
@@ -1638,6 +1644,7 @@
           "tests/learning/wholesale-customer-link-recovery.spec.ts",
           "tests/learning/wholesale-customer-record.spec.ts",
           "tests/learning/wholesale-customer-role-matrix.spec.ts",
+          "tests/learning/wholesale-duplicate-checks.spec.ts",
           "tests/learning/wholesale-order-assessment.spec.ts",
           "tests/learning/wholesale-order-attachment-interruption.spec.ts",
           "tests/learning/wholesale-order-attachments.spec.ts",
@@ -1694,12 +1701,14 @@
           "update_wholesale_order"
         ],
         "tables": [
+          "wholesale_commissions",
           "wholesale_customers",
           "wholesale_order_change_logs",
           "wholesale_order_list_attachments",
           "wholesale_order_settlements",
           "wholesale_orders",
-          "wholesale_referrals"
+          "wholesale_referrals",
+          "wholesale_settlement_releases"
         ]
       }
     },
@@ -1917,6 +1926,7 @@
           "components/dashboard/wholesale/use-wholesale-settlement-release-actions.ts",
           "components/dashboard/wholesale/use-wholesale-settlement-release-allocation-form.ts",
           "components/dashboard/wholesale/use-wholesale-settlement-release-publication.ts",
+          "components/dashboard/wholesale/use-wholesale-settlement-release-review.tsx",
           "components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx",
           "components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx",
           "components/dashboard/wholesale/wholesale-settlement-release-client.tsx",
@@ -2462,6 +2472,8 @@
           "lib/company-templates/documents/model.ts",
           "lib/company-templates/documents/navigation.ts",
           "lib/company-templates/documents/publish-preflight.ts",
+          "lib/company-templates/documents/quotation-images.ts",
+          "lib/company-templates/documents/quotation-media.ts",
           "lib/company-templates/documents/quotation-tools.ts",
           "lib/company-templates/documents/repository.ts",
           "lib/company-templates/documents/restore-budget.ts",
@@ -3049,6 +3061,7 @@
       },
       "tests": {
         "web": [
+          "scripts/learning/admin-people-rows.test.mjs",
           "tests/learning/admin-account-receipts.spec.ts",
           "tests/learning/person-private-note.spec.ts"
         ],
@@ -3240,6 +3253,7 @@
           "scripts/document-upload-recovery.test.mjs",
           "scripts/e2e-fixture-policy.test.mjs",
           "scripts/exchange-rate-sync-results.test.mjs",
+          "scripts/learning/admin-people-rows.test.mjs",
           "scripts/learning/assistant-settlement-fixture.test.mjs",
           "scripts/learning/auth-sync-test-completion.test.mjs",
           "scripts/learning/boc-manual-rate-case.test.mjs",
@@ -3308,6 +3322,7 @@
           "scripts/learning/user-media-operation-verifier.test.mjs",
           "scripts/learning/user-media-owned-case.test.mjs",
           "scripts/learning/wholesale-direct-usd-settlement.test.mjs",
+          "scripts/learning/wholesale-duplicate-checks.test.mjs",
           "scripts/learning/wholesale-fee-commission-fault.test.mjs",
           "scripts/learning/wholesale-fee-customer-fixture.test.mjs",
           "scripts/learning/wholesale-fee-order-fixture.test.mjs",
@@ -3675,6 +3690,7 @@
           "tests/learning/wholesale-customer-record.spec.ts",
           "tests/learning/wholesale-customer-referrals.spec.ts",
           "tests/learning/wholesale-customer-role-matrix.spec.ts",
+          "tests/learning/wholesale-duplicate-checks.spec.ts",
           "tests/learning/wholesale-logistics-assignment-split.spec.ts",
           "tests/learning/wholesale-order-assessment.spec.ts",
           "tests/learning/wholesale-order-attachment-interruption.spec.ts",

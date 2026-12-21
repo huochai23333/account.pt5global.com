@@ -34,9 +34,7 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       });
       try {
         await page.setViewportSize({ width, height: 900 });
-        await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
-          await page.keyboard.press("Escape");
-        });
+        // 登录夹具统一确认公告，另一个按 Esc 的处理器会抢先关窗，使确认按钮永远不可见。
         await loginLearningUser(page, learningUser);
         await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
         await page.goto(`/${locale === "zh" ? "admin" : "finance"}/wholesale/settlement-releases`);

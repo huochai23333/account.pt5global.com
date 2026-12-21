@@ -78,6 +78,11 @@ export function useWholesaleOrderFilters() {
   };
 
   return {
+    inspectOrder: (number: string) => setFilters({
+      ...createDefaultWholesaleOrderFilters(),
+      searchMode: "exact_all_time",
+      searchText: number,
+    }),
     activateExactSearch: () => {
       if (!filters.searchText.trim()) return;
       setFilters((current) => ({

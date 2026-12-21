@@ -22,6 +22,7 @@ import { formatCurrency } from "./wholesale-display";
 import { formatSettlementReleaseSummary } from "./wholesale-settlement-release-display";
 import type { SettlementReleaseAllocationSubmission } from "./use-wholesale-settlement-release-actions";
 import { useWholesaleSettlementReleaseAllocationForm } from "./use-wholesale-settlement-release-allocation-form";
+import { useSettlementReleaseReview } from "./use-wholesale-settlement-release-review";
 import { WholesaleSettlementReleaseAllocationOrderList } from "./wholesale-settlement-release-allocation-order-list";
 
 type AllocationDialogProps = {
@@ -75,13 +76,26 @@ export function WholesaleSettlementReleaseAllocationDialog({
   });
   const [clearAllocationIds] = useState(() => form.activeAllocationIds);
   const hasFixedCustomer = Boolean(release.customer_id);
-  const isPending = pendingAction !== null || refreshing;
+  const busy = pendingAction !== null || refreshing;
   const blocked = stale || form.incomplete;
-  const canSave = form.canSubmit && !blocked && !isPending && !confirmingClear;
+  const review = useSettlementReleaseReview({
+    ...release, customer_id: form.customerId || null,
+  }, busy || blocked, {
+    amounts: form.submissionAllocations,
+    originalCustomer: release.allocation_customer_id ?? release.customer_id,
+    releaseId: release.id,
+    revision: release.allocation_revision,
+  });
+  const isPending = busy || review.checking;
+  const canSave = form.canSubmit && !blocked && !isPending && !confirmingClear && !review.needsReview;
   const money = (amount: number) => formatCurrency(amount, release.release_currency);
+  function changeOpen(open: boolean) {
+    if (!open) review.reset();
+    onOpenChange(open);
+  }
 
   async function save() {
-    if (!canSave) return;
+    if (!canSave || !await review.verify()) return;
     const succeeded = await onSaveAllocations({
       allocations: form.submissionAllocations,
       customerId: form.customerId,
@@ -94,7 +108,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
 
   if (reviewing) {
     return (
-      <DashboardDialog open onOpenChange={onOpenChange} title={uiText("confirmTitle")}
+      <DashboardDialog open onOpenChange={changeOpen} title={uiText("confirmTitle")}
         description={uiText("confirmHint")}>
         <div className="grid gap-4">
           {form.changes.map(({ order, amount, next }) => (
@@ -104,11 +118,12 @@ export function WholesaleSettlementReleaseAllocationDialog({
             </div>
           ))}
           {blocked ? <InlineWarning text={uiText("stale")} /> : null}
+          {!blocked && review.warning}
           <div className="flex flex-wrap justify-end gap-2">
             <Button type="button" variant="outline" disabled={isPending}
               onClick={() => setReviewing(false)}>{uiText("back")}</Button>
             <Button type="button" variant="danger" disabled={!canSave}
-              onClick={() => void save()}>{uiText("confirmChanges")}</Button>
+              onClick={save}>{uiText("confirmChanges")}</Button>
           </div>
         </div>
       </DashboardDialog>
@@ -118,7 +133,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
   return (
     <DashboardDialog
       description={uiText("description")}
-      onOpenChange={onOpenChange}
+      onOpenChange={changeOpen}
       open
       title={adjust ? uiText("adjustTitle") : getDialogTitle(release.status, uiText)}
     >
@@ -129,7 +144,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
           event.preventDefault();
           if (!canSave) return;
           if (form.changes.length > 0) setReviewing(true);
-          else void save();
+          else return save();
         }}
       >
         <div className="rounded-record-card border border-border-subtle bg-surface-panel p-4 sm:p-5">
@@ -153,7 +168,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
           <Select
             aria-label={uiText("customerLabel")}
             disabled={hasFixedCustomer || form.continuing}
-            onValueChange={form.setCustomerId}
+            onValueChange={(id) => { review.reset(); form.setCustomerId(id); }}
             options={[
               { label: uiText("selectCustomer"), value: "" },
               ...customers.map((customer) => ({
@@ -216,7 +231,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
           </div>
           <Button
             disabled={!form.customerId || isPending}
-            onClick={form.fillSuggestion}
+            onClick={() => { review.reset(); form.fillSuggestion(); }}
             type="button"
             variant="outline"
             wrap
@@ -236,7 +251,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
         {form.customerId ? (
           <WholesaleSettlementReleaseAllocationOrderList
             currency={release.release_currency}
-            onAmountChange={form.setAllocationAmount}
+            onAmountChange={(id, value) => { review.reset(); form.setAllocationAmount(id, value); }}
             onSearchTextChange={form.setSearchText}
             searchText={form.searchText}
             visibleCandidates={form.visibleCandidates}
@@ -251,6 +266,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
           <InlineWarning text={uiText(form.continuing ? "appendExceeded" : "releaseExceeded")} />
         ) : null}
 
+        {!confirmingClear && !blocked && review.warning}
         {confirmingClear && !blocked ? (
           <div className="rounded-record-card border border-status-danger-border bg-status-danger-soft p-4">
             <div className="flex items-start gap-3">
@@ -324,7 +340,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
             variant="primary"
             wrap
           >
-            {pendingAction === "save" ? (
+            {review.checking || pendingAction === "save" ? (
               <LoaderCircle className="size-4 animate-spin" />
             ) : null}
             {uiText(form.continuing ? "appendSave" : "saveAllocations")}

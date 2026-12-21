@@ -15,16 +15,16 @@
 | [汇率与金额换算](modules/exchange-rates.md) | 共享 | 33 | 16 |
 | [线索大厅](modules/sales-leads.md) | 启用 | 33 | 8 |
 | [批发客户、人员与推荐关系](modules/wholesale-people.md) | 启用 | 26 | 0 |
-| [批发订单与费用](modules/wholesale-orders.md) | 启用 | 73 | 0 |
+| [批发订单与费用](modules/wholesale-orders.md) | 启用 | 78 | 0 |
 | [库存订单与专属信贷](modules/inventory.md) | 启用 | 30 | 0 |
 | [物流同步与档案](modules/logistics.md) | 启用 | 10 | 10 |
-| [结汇收款发布与分配](modules/settlements.md) | 启用 | 19 | 0 |
+| [结汇收款发布与分配](modules/settlements.md) | 启用 | 20 | 0 |
 | [批发提成与推荐佣金](modules/wholesale-commission.md) | 启用 | 14 | 0 |
 | [批发业务参数](modules/business-settings.md) | 启用 | 11 | 0 |
 | [批发 VIP](modules/vip.md) | 启用 | 18 | 0 |
 | [公司费用与员工报销](modules/expenses.md) | 共享 | 16 | 0 |
 | [我的文档与资料文件夹](modules/documents.md) | 共享 | 60 | 1 |
-| [公司模板与云端草稿](modules/templates.md) | 共享 | 76 | 2 |
+| [公司模板与云端草稿](modules/templates.md) | 共享 | 78 | 2 |
 | [系统邮件与外部连接](modules/mail.md) | 共享 | 130 | 0 |
 | [工作台 AI 助手](modules/assistant.md) | 共享 | 19 | 0 |
 | [审核中心](modules/reviews.md) | 共享 | 11 | 0 |
@@ -32,7 +32,7 @@
 | [账号、人员档案与私有备注](modules/accounts.md) | 共享 | 31 | 0 |
 | [业务操作凭证与共享后台运行](modules/operations.md) | 共享 | 17 | 3 |
 | [开发配置与本地启动](modules/tooling.md) | 开发 | 6 | 5 |
-| [测试、合同与维护脚本](modules/verification.md) | 开发 | 529 | 230 |
+| [测试、合同与维护脚本](modules/verification.md) | 开发 | 532 | 230 |
 | [数据库迁移与回滚资料](modules/database-history.md) | 历史源文件 | 0 | 266 |
 
 机器清单：[module-map.json](module-map.json)。静态结构扫描：[source-review.json](source-review.json)。[逐文件审查覆盖](reference/manual-review-coverage.md)。

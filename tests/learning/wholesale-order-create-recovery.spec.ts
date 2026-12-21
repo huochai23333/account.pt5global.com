@@ -24,9 +24,12 @@ for (const [language, width] of [["zh", 1440], ["en", 390]] as const) {
         international_shipping_fee,service_fee,cn_tax_fee,payment_processing_fee,customer_payment_amount,
         customer_payment_currency from public.wholesale_orders where customer_id='${id}') t;
     `));
+    const sales = JSON.parse(executeLearningSql(`select json_build_object('id',user_id,'name',coalesce(nullif(name,''),email))
+      from public.user_profiles where status='active' and public.has_salesman_business_access(user_id,'wholesale')
+      order by user_id limit 1;`));
     executeLearningSql(`insert into public.wholesale_customers
-      (id,unique_name,created_by_user_id,salesman_commission_cohort)
-      values ('${id}','${name}','${learningUser.id}','new');`);
+      (id,unique_name,created_by_user_id,salesman_commission_cohort,assigned_sales_user_id)
+      values ('${id}','${name}','${learningUser.id}','new','${sales.id}');`);
 
     try {
       // 先在中文工作台关闭夹具的公告，再设置验收语言和宽度。
@@ -46,6 +49,7 @@ for (const [language, width] of [["zh", 1440], ["en", 390]] as const) {
       };
       const save = dialog.getByRole("button", { name: formCopy.text005.trim(), exact: true });
       await select(formCopy.attribute003, name);
+      await expect(dialog.getByRole("combobox", { name: formCopy.attribute004 })).toContainText(sales.name);
       await select(formCopy.attribute011, "CNY");
       for (const [field, value] of Object.entries({
         small_order_count: "2",
@@ -98,6 +102,14 @@ for (const [language, width] of [["zh", 1440], ["en", 390]] as const) {
         status: 503, json: { message: "learning list unavailable" },
       }), { times: 1 });
       await save.click();
+      const copy = messages.DuplicateChecks.ordersForm;
+      const duplicate = page.getByRole("dialog", { name: copy.orderTitle });
+      await expect(duplicate).toContainText(committed[0].order_number);
+      await duplicate.getByRole("button", { name: copy.back, exact: true }).click();
+      expect(requestIds).toHaveLength(1);
+      expect(readOrders()).toEqual(committed);
+      await save.click();
+      await duplicate.getByRole("button", { name: copy.proceed, exact: true }).click();
       await expect(dialog).toHaveCount(0);
       await expect(page.getByText(orderCopy.writeFeedback.refreshPending, { exact: true })).toBeVisible();
       await expect(page.getByText(orderCopy.loadError, { exact: true })).toBeVisible();
@@ -137,7 +149,7 @@ for (const [language, width] of [["zh", 1440], ["en", 390]] as const) {
             (rect) => rect.left >= bounds.left && rect.right <= bounds.right,
           );
         })).toBe(true);
-        await expect(detail.getByText(orderCopy.fallbacks.unassigned, { exact: true })).toBeVisible();
+        await expect(detail.getByText(sales.name, { exact: true })).toBeVisible();
       };
       const edit = page.getByRole("dialog", { name: editCopy.title });
       const startEdit = () => detail.getByRole("button", { name: orderCopy.actions.edit, exact: true }).click();

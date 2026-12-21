@@ -28,6 +28,8 @@ function normalizeAdminPersonRow(value: unknown): AdminPersonRow | null {
   const userId = normalizeOptionalString(value.user_id);
   const status = normalizeUserStatus(value.status);
   const createdAt = normalizeOptionalString(value.created_at);
+  const email = normalizeOptionalString(value.email);
+  const phone = normalizeOptionalString(value.phone);
 
   if (!userId || !status || !createdAt) {
     return null;
@@ -36,8 +38,9 @@ function normalizeAdminPersonRow(value: unknown): AdminPersonRow | null {
   return {
     user_id: userId,
     name: normalizeOptionalString(value.name),
-    email: normalizeOptionalString(value.email),
-    phone: normalizeOptionalString(value.phone),
+    email,
+    // 部分旧档案把邮箱填在电话栏。目录、搜索和详情统一视为未填电话，保留源记录。
+    phone: phone && phone !== email && !/[@＠]/.test(phone) ? phone : null,
     city: normalizeOptionalString(value.city),
     status,
     role: normalizeAppRole(value.role),

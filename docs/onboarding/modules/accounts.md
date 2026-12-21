@@ -30,6 +30,7 @@
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
+- [web: scripts/learning/admin-people-rows.test.mjs](../../../scripts/learning/admin-people-rows.test.mjs)
 - [web: tests/learning/admin-account-receipts.spec.ts](../../../tests/learning/admin-account-receipts.spec.ts)
 - [web: tests/learning/person-private-note.spec.ts](../../../tests/learning/person-private-note.spec.ts)
 
@@ -67,7 +68,7 @@
 | [lib/admin-people-mutation-errors.ts](../../../lib/admin-people-mutation-errors.ts) | 已审保留：归一账号变更业务错误 |
 | [lib/admin-people-mutation-input.ts](../../../lib/admin-people-mutation-input.ts) | 待审候选：写入或请求处理；核验权限与最终凭证 |
 | [lib/admin-people-mutations.ts](../../../lib/admin-people-mutations.ts) | 已审保留：校验管理员和账号快照；提交事务并读回核对；协同 Auth 补偿结果 |
-| [lib/admin-people-rows.ts](../../../lib/admin-people-rows.ts) | 已审拆分：归一账号目录行；归一账号变更日志 |
+| [lib/admin-people-rows.ts](../../../lib/admin-people-rows.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/admin-people.ts](../../../lib/admin-people.ts) | 已审拆分：核对账号页管理员身份；读取人员目录；读取近期和完整账号审计 |
 | [lib/person-private-note-constants.ts](../../../lib/person-private-note-constants.ts) | 已审保留：定义备注长度上限 |
 | [lib/person-private-note-contract.ts](../../../lib/person-private-note-contract.ts) | 已审拆分：校验并归一请求；确认原目标、正文与数据库时间 |

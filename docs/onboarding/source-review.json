@@ -499,8 +499,8 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/wholesale/[section]/wholesale-section-page.tsx",
       "module": "wholesale-orders",
-      "sha256": "19681aceebed96996102318911b9bf6996db91931bd4f72ee776cdc824d86737",
-      "lines": 170,
+      "sha256": "e7653ea047d044ed30c3c339ae45f19207f5e9d33e3b537c83f5e90ee6b5b54d",
+      "lines": 171,
       "longestLine": 141,
       "parseErrors": 0,
       "declarations": [
@@ -7314,12 +7314,44 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/commission-action-dialog.tsx",
       "module": "wholesale-commission",
-      "sha256": "8345c049a80e7a3750c7798b59c036a4a025eba1792c86092dd5e8e0438ae56a",
-      "lines": 119,
-      "longestLine": 98,
+      "sha256": "aed59ac62eb7128fffde9ccc00e9e089c065924532df6f60cec0b1ba5be8cab9",
+      "lines": 220,
+      "longestLine": 117,
       "parseErrors": 0,
       "declarations": [
+        "entryKey",
+        "groupKey",
         "CommissionActionDialog"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/wholesale/use-duplicate-checks.tsx",
+      "module": "wholesale-orders",
+      "sha256": "74a21c72d8de5a2aaf00ca3880f5b620ef7d80e92cd3b19f14c09ea65f6ded42",
+      "lines": 74,
+      "longestLine": 117,
+      "parseErrors": 0,
+      "declarations": [
+        "DuplicateProvider",
+        "OrderCheckProvider"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/wholesale/use-order-duplicate-guard.tsx",
+      "module": "wholesale-orders",
+      "sha256": "47d40480d374024255e435507b4bcabc94f1ceb66eea6f3f6370eec08edfff54",
+      "lines": 157,
+      "longestLine": 193,
+      "parseErrors": 0,
+      "declarations": [
+        "readCandidate",
+        "useOrderDuplicateGuard"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -7370,9 +7402,9 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/use-wholesale-incentive-view-model.ts",
       "module": "wholesale-commission",
-      "sha256": "e1e1c56a613de3ff562431a040e1be7743771380d349465b40ac44da94759146",
-      "lines": 111,
-      "longestLine": 99,
+      "sha256": "fd91b224a69584c949fcbf9b000f7def3829c5b6760dd6efc7ebf8a280101d38",
+      "lines": 125,
+      "longestLine": 107,
       "parseErrors": 0,
       "declarations": [
         "useWholesaleIncentiveViewModel"
@@ -7459,8 +7491,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/use-wholesale-order-filters.ts",
       "module": "wholesale-orders",
-      "sha256": "479940a4359b30442febf0be11b98a4a7a9e3caa4638b4a57c6cc6fb626e51e2",
-      "lines": 110,
+      "sha256": "b7061f8c65aa0cf64d520bb74cff26bed49a9573c132e695c52338aa906c7d99",
+      "lines": 115,
       "longestLine": 91,
       "parseErrors": 0,
       "declarations": [
@@ -7584,6 +7616,21 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/wholesale/use-wholesale-settlement-release-review.tsx",
+      "module": "settlements",
+      "sha256": "5c8212ab64736b2f7ec87d53b3835cc708ff8f99e14555a71257d06eed619e9c",
+      "lines": 116,
+      "longestLine": 161,
+      "parseErrors": 0,
+      "declarations": [
+        "matchKey",
+        "useSettlementReleaseReview"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-account-dialog.tsx",
       "module": "wholesale-people",
       "sha256": "08120fee79bd8dc58304e93efb406b4c97dcbd2ade67f560c1479cbd9ad99400",
@@ -7667,8 +7714,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-client.tsx",
       "module": "wholesale-orders",
-      "sha256": "f90e9031f81dbaa4611f171d897a43defc015c29fafc87979a61c1c9c88565bf",
-      "lines": 155,
+      "sha256": "c5edff3ff2d21bc1eb564e72160f1a8522e9735003542fd0bba8a34ff908d927",
+      "lines": 168,
       "longestLine": 105,
       "parseErrors": 0,
       "declarations": [
@@ -7696,8 +7743,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-commission-records.tsx",
       "module": "wholesale-commission",
-      "sha256": "79e885fb60eaf62b30b61f66bef34d3af78088ddabc5f310ca3e2184373c1c0c",
-      "lines": 234,
+      "sha256": "14b4ce150b784618b495e282cfb26b47f11a2c26c74b1b21a2fc7a75203fbf75",
+      "lines": 237,
       "longestLine": 110,
       "parseErrors": 0,
       "declarations": [
@@ -7711,8 +7758,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-commission-section.tsx",
       "module": "wholesale-commission",
-      "sha256": "138c9d2f33fd68e581028c12ab5d7cbc2dae4c0f4768adbec933ee935c352235",
-      "lines": 235,
+      "sha256": "327b3cec9da4bd418c56a78bed8f72fa8dd1269d7c2de4ec74d74750ba4deb85",
+      "lines": 258,
       "longestLine": 106,
       "parseErrors": 0,
       "declarations": [
@@ -7933,6 +7980,25 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/wholesale/wholesale-duplicate-panel.tsx",
+      "module": "wholesale-orders",
+      "sha256": "ad53218c8b4692f65637779f1cb2329ec34fd36a232f65658c393293339b67eb",
+      "lines": 175,
+      "longestLine": 144,
+      "parseErrors": 0,
+      "declarations": [
+        "OrderNumber",
+        "Evidence",
+        "DuplicatePanel",
+        "Warning",
+        "OrderWarning",
+        "ReleaseWarning"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-logistics-assignment-dialog.tsx",
       "module": "logistics",
       "sha256": "6046c28371347b696e191737de2e33313f5cde2988764539bbc85b955ccc05a4",
@@ -8139,8 +8205,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-details-dialog.tsx",
       "module": "wholesale-orders",
-      "sha256": "2e7583d39e1bc4c8d58503bf204fced3cfe860ce6bfd9a6ea1bd2d8a8be49d51",
-      "lines": 197,
+      "sha256": "61d2b4e4e28b20bd3023c338fa7b45c027d2adb17147cbcfb6243ecb9a77d22f",
+      "lines": 199,
       "longestLine": 108,
       "parseErrors": 0,
       "declarations": [
@@ -8154,9 +8220,9 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-edit-dialog.tsx",
       "module": "wholesale-orders",
-      "sha256": "aae48723941e6fa315b060cc4e4942ad00bf4b70a80878a53a49b53d949793b1",
-      "lines": 299,
-      "longestLine": 103,
+      "sha256": "e3f4a8d68bea2e50c4db8b45489a6ec44940f763ecddb660acd3443a1b3a5e56",
+      "lines": 314,
+      "longestLine": 116,
       "parseErrors": 0,
       "declarations": [
         "WholesaleOrderEditDialog",
@@ -8215,8 +8281,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-form-dialog.tsx",
       "module": "wholesale-orders",
-      "sha256": "b83f56ead8700e8223d5a1ab62cbb30123ef9b6c0cfd940b260c2c1b6f951f7b",
-      "lines": 231,
+      "sha256": "832b2496b230bef65e5a4e1133319216cf5d850220412aef4992a70a5681d134",
+      "lines": 244,
       "longestLine": 103,
       "parseErrors": 0,
       "declarations": [
@@ -8318,8 +8384,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-rate-dialogs.tsx",
       "module": "wholesale-orders",
-      "sha256": "89c73dd7693078fd32d2318ac89b46f3ff8cd3fdd65d949fa2fae0e6dfa78359",
-      "lines": 227,
+      "sha256": "d6957d41f5b252259b1b31e309587c919584fc14decbb6c30dab053bc010e349",
+      "lines": 232,
       "longestLine": 180,
       "parseErrors": 0,
       "declarations": [
@@ -8377,8 +8443,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-compact-table.tsx",
       "module": "wholesale-orders",
-      "sha256": "181d6072f2572641fbcc5c421a2eadafd0d71fbbf998807a15c75dad10628851",
-      "lines": 103,
+      "sha256": "0283dbb768cd85e10cb724104a922249c3b076460fdadb95f41657d2400d9526",
+      "lines": 107,
       "longestLine": 120,
       "parseErrors": 0,
       "declarations": [
@@ -8405,8 +8471,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-mobile-list.tsx",
       "module": "wholesale-orders",
-      "sha256": "9ec8efc038923f78a3fe1b633dba7e72d9af84c4d115166b56ca9a6484dbe6e8",
-      "lines": 194,
+      "sha256": "4ccc15d8fef4a3b892e78492ea4f27f461f5a1c28570006b6251c3cb8bea9897",
+      "lines": 196,
       "longestLine": 177,
       "parseErrors": 0,
       "declarations": [
@@ -8432,12 +8498,13 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-section.tsx",
       "module": "wholesale-orders",
-      "sha256": "364ce50e806ae0c172c5478a3b8d8299fae289fdb49a0616bc825d7597645b15",
-      "lines": 239,
+      "sha256": "be8e308fa88dc98a06a94e1761cc33c53b6e10b3dcf2db843d173cfe3eecd94b",
+      "lines": 257,
       "longestLine": 163,
       "parseErrors": 0,
       "declarations": [
-        "WholesaleOrdersSection"
+        "WholesaleOrdersSection",
+        "OrderContent"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -8446,8 +8513,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-table.tsx",
       "module": "wholesale-orders",
-      "sha256": "0f12a38958502c9959071fd89d93d00b6f58d39f0f1d628c43f94cf65fe0b509",
-      "lines": 356,
+      "sha256": "8ea93e053f1af5fbfd45ac6340fbf0d29b45b6c12923bd1ba18922a27bccbf94",
+      "lines": 358,
       "longestLine": 121,
       "parseErrors": 0,
       "declarations": [
@@ -8583,8 +8650,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx",
       "module": "settlements",
-      "sha256": "2ae2d540958f68f541a1fb7ec837edca0d3d430a6035c8ee6f17ac71ae93f0be",
-      "lines": 383,
+      "sha256": "f57225eebea77ded3ee9d2de40d22d885fe6ac44910ca1f7de1b3cb5dcb1f6dd",
+      "lines": 399,
       "longestLine": 169,
       "parseErrors": 0,
       "declarations": [
@@ -8615,9 +8682,9 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-client.tsx",
       "module": "settlements",
-      "sha256": "4f3bde36123c5ab6185ba45b9eb87825fbd9dbc24ed1c889ac0a104f8670f7b4",
-      "lines": 41,
-      "longestLine": 98,
+      "sha256": "47ba4e55e7850bc38065e1eecefdd65ee63b3b41d537687609b4a8cf9fae5d07",
+      "lines": 44,
+      "longestLine": 118,
       "parseErrors": 0,
       "declarations": [
         "WholesaleSettlementReleaseClient"
@@ -8629,8 +8696,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx",
       "module": "settlements",
-      "sha256": "ca1883c2c3f2223c96a44d8b9334d120e4c3285566acf1a8cd4f0e855a1069cf",
-      "lines": 195,
+      "sha256": "e9f9a1062897bce7c57fe9691b7207f9f77fb0c51ad65c2f4a048fcfc4adca53",
+      "lines": 226,
       "longestLine": 116,
       "parseErrors": 0,
       "declarations": [
@@ -8667,9 +8734,9 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-section.tsx",
       "module": "settlements",
-      "sha256": "3687912066e581083fd476f159afe17da566b1710ef9104a5153d50c81eb370c",
-      "lines": 314,
-      "longestLine": 114,
+      "sha256": "a1ab757776cd02a7ae54d386bf6f503de1872deef6e2ef231c42b5c038876b7c",
+      "lines": 340,
+      "longestLine": 122,
       "parseErrors": 0,
       "declarations": [
         "WholesaleSettlementReleaseSection"
@@ -8696,8 +8763,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-table.tsx",
       "module": "settlements",
-      "sha256": "0c0e6180900924291ffd96293959d2b77d137793f1919c9086b5f5c7926ccb97",
-      "lines": 307,
+      "sha256": "559eb3de28d1c0a913cc13a9f217b7753a0eda142883c5b34881a409e71b51df",
+      "lines": 309,
       "longestLine": 114,
       "parseErrors": 0,
       "declarations": [
@@ -9541,8 +9608,8 @@
       "repo": "web",
       "file": "lib/admin-people-rows.ts",
       "module": "accounts",
-      "sha256": "408e8a2762c4f353c098a89f5a3518e4606f3a1ae2248fb847fafc5e888041a0",
-      "lines": 126,
+      "sha256": "95e77f8541b35f080312502a83f83f07f134d0c5e327eaa13527380e8b4db7c4",
+      "lines": 129,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -10390,8 +10457,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/frame-bridge.ts",
       "module": "templates",
-      "sha256": "9f7103d052ac4a65d6b88a32285828ed15705cf18a19f92c1347805738644885",
-      "lines": 71,
+      "sha256": "d989ecfdb874eb1611a23ec47dafb0b6937173463876364980991a7485854068",
+      "lines": 73,
       "longestLine": 251,
       "parseErrors": 0,
       "declarations": [
@@ -10405,15 +10472,15 @@
       "repo": "web",
       "file": "lib/company-templates/documents/generic-adapter.ts",
       "module": "templates",
-      "sha256": "4cc6f000965beef10509a4b5439507574c8e168f0933b7c92badca78c22d491d",
-      "lines": 396,
+      "sha256": "824998f27f553326dca62438a2dbbe6b1661c51af8380c2df71ae94b6d349d59",
+      "lines": 403,
       "longestLine": 147,
       "parseErrors": 0,
       "declarations": [
         "installGenericTemplateAdapter"
       ],
       "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+      "finding": "超过 400 行，需检查职责并拆分"
     },
     {
       "repo": "web",
@@ -10460,17 +10527,46 @@
     },
     {
       "repo": "web",
+      "file": "lib/company-templates/documents/quotation-images.ts",
+      "module": "templates",
+      "sha256": "cd1ec92e622f0654309c35d0d208298383b8df0612354ca9fd4ba4694e44c300",
+      "lines": 116,
+      "longestLine": 120,
+      "parseErrors": 0,
+      "declarations": [
+        "installQuotationImages"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/company-templates/documents/quotation-media.ts",
+      "module": "templates",
+      "sha256": "c62ba43de8620107697298f956613ecf2b61177c67ded28bedaa994ce4f5009e",
+      "lines": 254,
+      "longestLine": 153,
+      "parseErrors": 0,
+      "declarations": [
+        "quotationMediaScript",
+        "installQuotationMedia"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/company-templates/documents/quotation-tools.ts",
       "module": "templates",
-      "sha256": "dd09dd907fe46e108660f110245c35019f4a96c0d987a85e042506179487ee8b",
-      "lines": 400,
-      "longestLine": 294,
+      "sha256": "1f320fb053b9fd5c987031012b7eba93ab4e0f8f7a24e407ce37dd680a2fae13",
+      "lines": 458,
+      "longestLine": 384,
       "parseErrors": 0,
       "declarations": [
         "installQuotationTools"
       ],
       "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+      "finding": "超过 400 行，需检查职责并拆分"
     },
     {
       "repo": "web",
@@ -10508,8 +10604,8 @@
       "repo": "web",
       "file": "lib/company-templates/frame-document.ts",
       "module": "templates",
-      "sha256": "4ff019e13a660411abe602ef1958b139787db564edb4473708bb8cc3fafa7869",
-      "lines": 17,
+      "sha256": "ee22a4bf196663a1268a203b764e2505f23a2ad962d76f6297caabf2d93870ee",
+      "lines": 18,
       "longestLine": 148,
       "parseErrors": 0,
       "declarations": [
@@ -13448,6 +13544,49 @@
       "declarations": [
         "commissionState",
         "commissionTotals"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/wholesale-duplicate-checks.ts",
+      "module": "wholesale-orders",
+      "sha256": "c035972dc0df61ed44bc2e23b5a4dda8f8883b9b80d279358dddb38f8e17df0b",
+      "lines": 197,
+      "longestLine": 112,
+      "parseErrors": 0,
+      "declarations": [
+        "cents",
+        "paymentKey",
+        "orderKey",
+        "findOrderMatches",
+        "indexCustomerNames",
+        "releaseKey",
+        "unlinkedReleaseCount",
+        "publishedByPayment",
+        "append",
+        "findReleaseMatches",
+        "settlementIndex",
+        "findDirectMatches",
+        "receiptMatches",
+        "checkDuplicates"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/wholesale-duplicate-rows.ts",
+      "module": "wholesale-orders",
+      "sha256": "841b44cb6d92b3bc7d6371b08a34e1c173fccf795402e03708a152b251995278",
+      "lines": 48,
+      "longestLine": 242,
+      "parseErrors": 0,
+      "declarations": [
+        "readOrders",
+        "readCommissionChecks",
+        "readDuplicateRows"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"

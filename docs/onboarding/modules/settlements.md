@@ -50,9 +50,10 @@
 | [components/dashboard/wholesale/use-wholesale-settlement-release-actions.ts](../../../components/dashboard/wholesale/use-wholesale-settlement-release-actions.ts) | 已审拆分：调度取消、分配及清空；处理缺汇率补齐与分配重试 |
 | [components/dashboard/wholesale/use-wholesale-settlement-release-allocation-form.ts](../../../components/dashboard/wholesale/use-wholesale-settlement-release-allocation-form.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-wholesale-settlement-release-publication.ts](../../../components/dashboard/wholesale/use-wholesale-settlement-release-publication.ts) | 已审拆分：按账号和标签页管理待确认编号；调度发布、只读核对与双语失败反馈 |
+| [components/dashboard/wholesale/use-wholesale-settlement-release-review.tsx](../../../components/dashboard/wholesale/use-wholesale-settlement-release-review.tsx) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
-| [components/dashboard/wholesale/wholesale-settlement-release-client.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-client.tsx) | 已审保留：组装收款页面并传递岗位能力 |
+| [components/dashboard/wholesale/wholesale-settlement-release-client.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-client.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-settlement-release-display.ts](../../../components/dashboard/wholesale/wholesale-settlement-release-display.ts) | 已审保留：派生分配余额、展示状态和最近处理；构造搜索文本及简要描述 |
 | [components/dashboard/wholesale/wholesale-settlement-release-section.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

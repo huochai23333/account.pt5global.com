@@ -31,6 +31,8 @@ import type {
 } from "@/lib/wholesale-settlement-release-summary";
 import type { SettlementReleaseClearSubmission } from "@/lib/wholesale-settlement-release-clear";
 import { normalizeSearchText } from "@/lib/value-normalizers";
+import { useDuplicateChecks } from "./use-duplicate-checks";
+import { DuplicatePanel } from "./wholesale-duplicate-panel";
 import { WholesaleSettlementReleaseAllocationDialog } from "./wholesale-settlement-release-allocation-dialog";
 import { WholesaleSettlementReleaseCreateDialog } from "./wholesale-settlement-release-dialogs";
 import {
@@ -68,6 +70,7 @@ type WholesaleSettlementReleaseSectionProps = {
   releases: WholesaleSettlementRelease[];
 };
 const ALL = "all";
+const REVIEW = "direct_review";
 const FALLBACK_CURRENCIES = ["USD", "CNY", "EUR", "JPY", "AUD"];
 export function WholesaleSettlementReleaseSection({
   allocations,
@@ -92,6 +95,17 @@ export function WholesaleSettlementReleaseSection({
   const tableText = useTranslations(
     "UiText.components_dashboard_wholesale_wholesale_settlement_release_table",
   );
+  const t = useTranslations("DuplicateChecks.releaseForm");
+  const { report } = useDuplicateChecks();
+  const directNumbers = useMemo(() => {
+    const index = new Map<string, string[]>();
+    for (const { release, order } of report.receipts) {
+      const numbers = index.get(release.id) ?? [];
+      numbers.push(order.order_number);
+      index.set(release.id, numbers);
+    }
+    return index;
+  }, [report.receipts]);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const router = useRouter();
   const [refreshing, startRefresh] = useTransition();
@@ -137,8 +151,11 @@ export function WholesaleSettlementReleaseSection({
   const filteredReleases = useMemo(() => {
     const searchValue = normalizeSearchText(searchText);
     return releases.filter((release) => {
-      if (statusFilter !== ALL && release.status !== statusFilter) return false;
+      if (statusFilter === REVIEW) {
+        if (!directNumbers.has(release.id)) return false;
+      } else if (statusFilter !== ALL && release.status !== statusFilter) return false;
       if (!searchValue) return true;
+      if (directNumbers.get(release.id)?.some((number) => normalizeSearchText(number).includes(searchValue))) return true;
       return normalizeSearchText(
         getSettlementReleaseSearchText({
           allocationsByReleaseId,
@@ -151,6 +168,7 @@ export function WholesaleSettlementReleaseSection({
     });
   }, [
     allocationsByReleaseId,
+    directNumbers,
     ordersById,
     profilesById,
     releases,
@@ -166,7 +184,10 @@ export function WholesaleSettlementReleaseSection({
           <Button
             variant="primary"
             size="default"
-            onClick={() => setCreateDialogOpen(true)}
+            onClick={() => {
+              setCreateDialogOpen(true);
+              refreshOrders();
+            }}
             type="button"
           >
             <Plus className="size-4" />
@@ -177,6 +198,10 @@ export function WholesaleSettlementReleaseSection({
       meta={uiText("summaryScope")}
       title={uiText("attribute003")}
     >
+      <DuplicatePanel mode="receipts" onInspect={(number) => {
+        setStatusFilter(REVIEW);
+        setSearchText(number);
+      }} />
       <WholesaleSettlementReleaseSummary
         allocations={allocations}
         monthlyAllocatedUsd={monthlyAllocatedUsd}
@@ -228,6 +253,7 @@ export function WholesaleSettlementReleaseSection({
                   ),
                   value: ALL,
                 },
+                { label: t("filter"), value: REVIEW },
                 ...WHOLESALE_SETTLEMENT_RELEASE_STATUSES.map((status) => ({
                   label: tableText(`status.${status}`),
                   value: status,
@@ -277,7 +303,7 @@ export function WholesaleSettlementReleaseSection({
           customers={customers}
           publication={publication}
           onOpenChange={setCreateDialogOpen}
-          pending={pendingKey === "settlement-release:create"}
+          pending={refreshing || pendingKey === "settlement-release:create"}
         />
       ) : null}
 

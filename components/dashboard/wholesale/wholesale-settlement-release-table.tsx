@@ -15,6 +15,7 @@ import type {
   WholesaleSettlementReleaseAllocation,
 } from "@/lib/wholesale-settlement-releases";
 import { formatCurrency, formatDate, getProfileName } from "./wholesale-display";
+import { ReleaseWarning } from "./wholesale-duplicate-panel";
 import {
   formatSettlementReleaseHandledAt,
   getActiveSettlementReleaseAllocations,
@@ -133,6 +134,7 @@ export function WholesaleSettlementReleaseTable({
                   <p className="font-semibold [overflow-wrap:anywhere]">
                     {officialCustomer?.unique_name ?? release.customer_name}
                   </p>
+                  <ReleaseWarning releaseId={release.id} />
                   {officialCustomer &&
                   officialCustomer.unique_name !== release.customer_name ? (
                     <p className="text-xs text-content-muted [overflow-wrap:anywhere]">

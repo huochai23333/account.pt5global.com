@@ -1,7 +1,7 @@
 "use client";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { DashboardFilterField } from "@/components/dashboard/dashboard-section-panel";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -15,6 +15,7 @@ import {
   WHOLESALE_PAYMENT_PLATFORM_OPTIONS,
 } from "./wholesale-order-form-options";
 import { useWholesaleOrderCreateSubmission } from "./use-wholesale-order-create-submission";
+import { useOrderDuplicateGuard } from "./use-order-duplicate-guard";
 import { useWholesaleOrderDraft } from "./use-wholesale-order-draft";
 import { useWholesaleOrderFees } from "./use-wholesale-order-fees";
 import { WholesaleOrderFeeFields } from "./wholesale-order-fee-fields";
@@ -51,9 +52,11 @@ function OrderForm({
     open,
     pending,
   });
+  const review = useOrderDuplicateGuard();
+  const formRef = useRef<HTMLFormElement>(null);
   const draft = useWholesaleOrderDraft({
     open,
-    pending: submission.pending,
+    pending: submission.pending || review.checking,
     onOpenChange: submission.handleOpenChange,
     title: uiText("attribute002"),
     discardMessage: uiText("discardDraftConfirm"),
@@ -75,14 +78,17 @@ function OrderForm({
       title={uiText("attribute002")}
     >
       <form
+        ref={formRef}
         className="grid gap-4 md:grid-cols-2 xl:grid-cols-4"
         onChange={(event) => {
           draft.markDirty();
           feePreview.updateFromForm(event.currentTarget);
+          review.preview(event.currentTarget);
         }}
         onSubmit={async (event) => {
           event.preventDefault();
-          if (await submission.submit(event.currentTarget)) draft.clearDraft();
+          const form = event.currentTarget;
+          if (await review.run(form, () => submission.submit(form))) draft.clearDraft();
         }}
       >
         <DashboardFilterField label={uiText("attribute003")} required>
@@ -90,6 +96,8 @@ function OrderForm({
             aria-label={uiText("attribute003")}
             name="customer_id"
             onValueChange={(customerId) => {
+              draft.markDirty();
+              review.select(formRef.current, "customer_id", customerId);
               const owner = customers.find((c) => c.id === customerId)?.assigned_sales_user_id;
               setSalesId(activeSales.find((p) => p.user_id === owner)?.user_id ?? "");
             }}
@@ -173,6 +181,10 @@ function OrderForm({
             aria-label={uiText("attribute011")}
             defaultValue={defaultCurrency}
             name="customer_payment_currency"
+            onValueChange={(currency) => {
+              draft.markDirty();
+              review.select(formRef.current, "customer_payment_currency", currency);
+            }}
             options={[
               {
                 label: (
@@ -220,8 +232,9 @@ function OrderForm({
         <div className="md:col-span-2 xl:col-span-4">
           <WholesaleTextarea label={uiText("attribute015")} name="notes" />
         </div>
+        {review.notice}
         <div className="flex justify-end md:col-span-2 xl:col-span-4">
-          <WholesaleSubmitButton pending={submission.pending}>
+          <WholesaleSubmitButton pending={submission.pending || review.checking}>
             <UiMessage id="components_dashboard_wholesale_wholesale_order_form_dialog.text005" />
           </WholesaleSubmitButton>
         </div>

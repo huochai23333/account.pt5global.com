@@ -108,7 +108,7 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
     const initialData = await getWholesaleSettlementReleasePageData(supabase);
 
     return (
-      <ScopedIntlProvider namespaces={["DashboardShared", "WholesaleBusiness"]}>
+      <ScopedIntlProvider namespaces={["DashboardShared", "WholesaleBusiness", "DuplicateChecks"]}>
         <WholesaleSettlementReleaseClient initialData={initialData} />
       </ScopedIntlProvider>
     );
@@ -151,6 +151,7 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
         // 批发订单和物流页面共用同一套订单列表框架文案。
         "OrderListFramework",
         "WholesaleBusiness",
+        ...(wholesaleSection === "orders" || wholesaleSection === "commission" ? ["DuplicateChecks"] : []),
       ]}
     >
       <WholesaleClient initialData={initialData} />

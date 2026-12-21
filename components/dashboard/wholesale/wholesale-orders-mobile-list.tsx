@@ -20,6 +20,7 @@ import {
   getProfileName,
 } from "./wholesale-display";
 import { WholesaleOrderDetailsDialog } from "./wholesale-order-details-dialog";
+import { OrderWarning } from "./wholesale-duplicate-panel";
 import { getClientOrderContactName } from "./wholesale-client-contact";
 import type { WholesaleOrderEditAction } from "./wholesale-orders-table";
 type WholesaleOrdersMobileListProps = {
@@ -82,6 +83,7 @@ export function WholesaleOrdersMobileList({
                 <p className="break-words font-semibold text-content-muted [overflow-wrap:anywhere]">
                   {order.order_number}
                 </p>
+                {canViewInternalFields ? <OrderWarning orderId={order.id} /> : null}
                 <p className="mt-1 truncate text-sm text-content-muted">
                   {getCustomerName(customersById, order.customer_id)}
                 </p>

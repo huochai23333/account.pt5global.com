@@ -26,6 +26,7 @@ import type {
 } from "@/lib/wholesale";
 import { formatCurrency, formatDate, formatRate } from "./wholesale-display";
 import { useWholesaleSettlementDraft } from "./use-wholesale-settlement-draft";
+import { useOrderDuplicateGuard } from "./use-order-duplicate-guard";
 type WholesaleOrderSettlementDialogProps = {
   exchangeRates: ExchangeRateRow[];
   onOpenChange: (open: boolean) => void;
@@ -48,6 +49,7 @@ export function WholesaleOrderSettlementDialog({
     "UiText.components_dashboard_wholesale_wholesale_order_rate_dialogs",
   );
   const draft = useWholesaleSettlementDraft(order.id, viewerId, onSettleOrder);
+  const review = useOrderDuplicateGuard();
   const settledAmount = useMemo(
     () =>
       settlements.reduce(
@@ -81,7 +83,7 @@ export function WholesaleOrderSettlementDialog({
       description={uiText("dialogDescription")}
       onOpenChange={(nextOpen) => {
         // 登记执行时保留弹窗和本次输入，避免用户误把提交当作取消。
-        if (!nextOpen && draft.submitting) return;
+        if (!nextOpen && (draft.submitting || review.checking)) return;
         onOpenChange(nextOpen);
       }}
       open
@@ -90,9 +92,11 @@ export function WholesaleOrderSettlementDialog({
       <form
         // 窄屏网格允许列宽小于长文案的自然宽度，字段和提示可在栏内换行。
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
+        onChange={(event) => review.preview(event.currentTarget)}
         onSubmit={async (event) => {
           event.preventDefault();
-          if (await draft.submit(event.currentTarget)) onOpenChange(false);
+          const form = event.currentTarget;
+          if (await review.run(form, () => draft.submit(form))) onOpenChange(false);
         }}
       >
         <FormControls.Input name="order_id" type="hidden" value={order.id} />
@@ -160,12 +164,13 @@ export function WholesaleOrderSettlementDialog({
             settlements={settlements}
           />
         </div>
+        {review.notice}
         <div className="flex flex-wrap justify-end gap-3 md:col-span-2">
           <Button
             className="max-w-full"
             variant="primary"
             size="large"
-            loading={pending || draft.submitting}
+            loading={pending || draft.submitting || review.checking}
             type="submit"
             wrap
           >

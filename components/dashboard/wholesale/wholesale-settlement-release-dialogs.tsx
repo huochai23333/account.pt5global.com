@@ -16,6 +16,7 @@ import type { WholesaleCustomer } from "@/lib/wholesale";
 import { getBeijingDateString } from "@/lib/exchange-rates";
 import { WholesaleSubmitButton, WholesaleTextarea } from "./wholesale-ui";
 import type { SettlementReleasePublicationActions } from "./use-wholesale-settlement-release-publication";
+import { useSettlementReleaseReview } from "./use-wholesale-settlement-release-review";
 type CreateDialogProps = {
   currencyOptions: string[];
   customers: WholesaleCustomer[];
@@ -35,6 +36,8 @@ export function WholesaleSettlementReleaseCreateDialog({
   );
   const [selectedCustomerId, setSelectedCustomerId] = useState("");
   const [manualCustomerName, setManualCustomerName] = useState("");
+  const [amount, setAmount] = useState("");
+  const [currency, setCurrency] = useState<string | null>(null);
   const [needsCheck, setNeedsCheck] = useState(publication.hasPending);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
@@ -43,6 +46,13 @@ export function WholesaleSettlementReleaseCreateDialog({
       customers.find((customer) => customer.id === selectedCustomerId) ?? null,
     [customers, selectedCustomerId],
   );
+  const review = useSettlementReleaseReview({
+    customer_id: selectedCustomerId || null,
+    customer_name: selectedCustomer?.unique_name ?? manualCustomerName,
+    release_amount: Number(amount),
+    release_currency: currency ?? "",
+  }, pending);
+  const busy = pending || review.checking;
 
   useEffect(() => {
     // 手机提交时往往已滚到表单底部，把待核对提示和按钮一起带回视口。
@@ -54,6 +64,7 @@ export function WholesaleSettlementReleaseCreateDialog({
       description={uiText("attribute001")}
       onOpenChange={(nextOpen) => {
         if (!nextOpen) {
+          review.reset();
           setSelectedCustomerId("");
           setManualCustomerName("");
         }
@@ -64,13 +75,18 @@ export function WholesaleSettlementReleaseCreateDialog({
     >
       <form
         className="grid gap-4 md:grid-cols-2"
+        onInput={(event) => {
+          if (event.target instanceof HTMLTextAreaElement) review.reset();
+        }}
         onSubmit={async (event) => {
           event.preventDefault();
+          if (busy || review.needsReview) return;
+          const form = event.currentTarget;
+          const input = new FormData(form);
           setFeedback(null);
-          const succeeded = await publication.create(
-            new FormData(event.currentTarget),
-            setFeedback,
-          );
+          if (!await review.verify() || !form.isConnected) return;
+          // 回执不明时，发布仍由原请求编号和内容指纹保护。单独查回执无需通过写入前核对。
+          const succeeded = await publication.create(input, setFeedback);
           if (succeeded) onOpenChange(false);
           else setNeedsCheck(publication.hasPending());
         }}
@@ -85,7 +101,7 @@ export function WholesaleSettlementReleaseCreateDialog({
               <>
                 <p className="text-sm text-content-muted">{uiText("publicationRecoveryHint")}</p>
                 <Button
-                  disabled={pending}
+                  disabled={busy}
                   onClick={async () => {
                     setFeedback(null);
                     if (await publication.recover(setFeedback)) onOpenChange(false);
@@ -105,6 +121,7 @@ export function WholesaleSettlementReleaseCreateDialog({
             aria-label={uiText("attribute003")}
             name="customer_id"
             onValueChange={(value) => {
+              review.reset();
               setSelectedCustomerId(value);
               if (value) {
                 setManualCustomerName("");
@@ -131,7 +148,10 @@ export function WholesaleSettlementReleaseCreateDialog({
             className={dashboardFilterInputClassName}
             disabled={Boolean(selectedCustomer)}
             name="customer_name"
-            onChange={(event) => setManualCustomerName(event.target.value)}
+            onChange={(event) => {
+              review.reset();
+              setManualCustomerName(event.target.value);
+            }}
             placeholder={uiText("attribute005")}
             required={!selectedCustomer}
             value={selectedCustomer?.unique_name ?? manualCustomerName}
@@ -146,10 +166,15 @@ export function WholesaleSettlementReleaseCreateDialog({
             className={dashboardFilterInputClassName}
             min={0.01}
             name="release_amount"
+            onChange={(event) => {
+              review.reset();
+              setAmount(event.target.value);
+            }}
             placeholder={uiText("attribute007")}
             required
             step="0.01"
             type="number"
+            value={amount}
           />
         </DashboardFilterField>
 
@@ -157,14 +182,18 @@ export function WholesaleSettlementReleaseCreateDialog({
           <Select
             aria-label={uiText("attribute008")}
             // 发布结汇款需要操作者明确选币种，排序后的首项不代表实际收款币种。
-            defaultValue={null}
             name="release_currency"
+            onValueChange={(value) => {
+              review.reset();
+              setCurrency(value);
+            }}
             placeholder={uiText("selectCurrency")}
             options={currencyOptions.map((currency) => ({
               label: currency,
               value: currency,
             }))}
             required
+            value={currency}
           />
         </DashboardFilterField>
 
@@ -172,6 +201,7 @@ export function WholesaleSettlementReleaseCreateDialog({
           <DatePicker
             defaultValue={getBeijingDateString()}
             name="received_on"
+            onValueChange={review.reset}
             required
           />
         </DashboardFilterField>
@@ -184,8 +214,9 @@ export function WholesaleSettlementReleaseCreateDialog({
           />
         </div>
 
+        {review.warning}
         <div className="flex justify-end md:col-span-2">
-          <WholesaleSubmitButton pending={pending}>
+          <WholesaleSubmitButton disabled={review.needsReview} pending={busy}>
             <UiMessage id="components_dashboard_wholesale_wholesale_settlement_release_dialogs.text003" />
           </WholesaleSubmitButton>
         </div>

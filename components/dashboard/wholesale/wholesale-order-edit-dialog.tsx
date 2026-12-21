@@ -3,7 +3,7 @@
 import * as FormControls from "@/components/ui/form-controls";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
@@ -25,6 +25,7 @@ import {
 import { WholesaleField, WholesaleSubmitButton } from "./wholesale-ui";
 import { useWholesaleOrderFees } from "./use-wholesale-order-fees";
 import { useWholesaleOrderDraft } from "./use-wholesale-order-draft";
+import { useOrderDuplicateGuard } from "./use-order-duplicate-guard";
 import { WholesaleOrderFeeFields } from "./wholesale-order-fee-fields";
 type WholesaleOrderEditDialogProps = {
   canReassignOrder: boolean;
@@ -56,9 +57,11 @@ export function WholesaleOrderEditDialog({
   const uiText = useTranslations(
     "UiText.components_dashboard_wholesale_wholesale_order_edit_dialog",
   );
+  const review = useOrderDuplicateGuard();
+  const formRef = useRef<HTMLFormElement>(null);
   const draft = useWholesaleOrderDraft({
     open,
-    pending,
+    pending: pending || review.checking,
     onOpenChange,
     title: uiText("title"),
     discardMessage: uiText("discardDraftConfirm"),
@@ -80,17 +83,20 @@ export function WholesaleOrderEditDialog({
       title={uiText("title")}
     >
       <form
+        ref={formRef}
         className="grid gap-4 md:grid-cols-2 xl:grid-cols-4"
         key={order.id}
         onChange={(event) => {
           draft.markDirty();
           feePreview.updateFromForm(event.currentTarget);
+          review.preview(event.currentTarget);
         }}
         onSubmit={async (event) => {
           event.preventDefault();
-          const formData = new FormData(event.currentTarget);
+          const form = event.currentTarget;
+          const formData = new FormData(form);
           const hasOrderChanges = hasWholesaleOrderFieldChanges(formData, order);
-          if (hasOrderChanges && !(await onUpdateOrder(formData))) return;
+          if (hasOrderChanges && !(await review.run(form, () => onUpdateOrder(formData)))) return;
           // 没有修改时直接关闭；保存失败时保留输入，方便用户检查后重试。
           draft.clearDraft();
           onOpenChange(false);
@@ -114,6 +120,10 @@ export function WholesaleOrderEditDialog({
             defaultValue={order.customer_id}
             disabled={!canReassignOrder}
             name="customer_id"
+            onValueChange={(customerId) => {
+              draft.markDirty();
+              review.select(formRef.current, "customer_id", customerId);
+            }}
             options={[
               {
                 label: (
@@ -209,6 +219,10 @@ export function WholesaleOrderEditDialog({
             aria-label={uiText("attribute009")}
             defaultValue={defaultCurrency}
             name="customer_payment_currency"
+            onValueChange={(currency) => {
+              draft.markDirty();
+              review.select(formRef.current, "customer_payment_currency", currency);
+            }}
             options={[
               {
                 label: (
@@ -269,8 +283,9 @@ export function WholesaleOrderEditDialog({
             />
           </DashboardFilterField>
         </div>
+        {review.notice}
         <div className="flex justify-end md:col-span-2 xl:col-span-4">
-          <WholesaleSubmitButton pending={pending}>{uiText("saveAction")}</WholesaleSubmitButton>
+          <WholesaleSubmitButton pending={pending || review.checking}>{uiText("saveAction")}</WholesaleSubmitButton>
         </div>
       </form>
     </DashboardDialog>
