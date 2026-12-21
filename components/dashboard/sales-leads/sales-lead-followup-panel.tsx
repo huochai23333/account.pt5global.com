@@ -113,7 +113,8 @@ export function SalesLeadFollowupPanel({
         <div>
           <h2 className="font-bold text-content-strong">{t("heading")}</h2>
           <p className="mt-1 text-xs text-content-muted">
-            {board ? t("updated", { time: date.format(new Date(board.asOf)) }) : null}
+            {t("scope")}
+            {board ? ` · ${t("updated", { time: date.format(new Date(board.asOf)) })}` : null}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

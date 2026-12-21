@@ -1,5 +1,8 @@
 export type SalesLeadBoard = "hall" | "mine" | "converted" | "all_claimed" | "pending";
 export type SalesLeadStatus = "hall" | "claimed" | "converted" | "pending" | "deleted";
+export type SalesLeadSource = "partner" | "discord" | "legacy";
+export type SalesLeadChannel = "email" | "phone" | "whatsapp" | "website_url" | "public_contact" | "community_url" | "source_url";
+export type SalesLeadStage = "未分组" | "询盘客户" | "样单客户" | "成交客户" | "复购客户";
 
 export type SalesLead = {
   id: string;
@@ -7,6 +10,16 @@ export type SalesLead = {
   can_suggest?: boolean;
   review?: { id: string; submitted_at: string; submitted_by: string; reason: string; note: string | null } | null;
   primary_source_lead_id: string;
+  source_kind: SalesLeadSource;
+  customer_stage: string | null;
+  discord_info: {
+    language?: string;
+    members?: number;
+    online?: number;
+    entry_kind?: "invite" | "directory";
+  } | null;
+  contacts_visible: boolean;
+  contact_channels: SalesLeadChannel[];
   latest_source_date: string;
   name: string;
   category: string;
@@ -25,7 +38,7 @@ export type SalesLead = {
   email: string | null;
   whatsapp: string | null;
   community_url: string | null;
-  source_url: string;
+  source_url: string | null;
   source_notes: string | null;
   status: SalesLeadStatus;
   current_assignee_user_id: string | null;
@@ -75,6 +88,9 @@ export type SalesLeadDetail = {
 export type SalesLeadPerson = { user_id: string; name: string };
 
 export type SalesLeadPageData = {
+  viewerId: string | null;
+  sourceKind: SalesLeadSource;
+  customerStage: SalesLeadStage | null;
   board: SalesLeadBoard;
   boardCounts: { hall: number; mine: number; converted: number; allClaimed: number; pending?: number };
   items: SalesLead[];
@@ -95,6 +111,7 @@ export type SalesLeadPageData = {
     updated_count: number;
     conflict_count: number;
     started_at: string;
+    finished_at?: string | null;
   }>;
   canManage: boolean;
   hasPermission: boolean;

@@ -9,6 +9,7 @@ import type { SalesLeadViewMode } from "./use-sales-leads-display";
 // 搜索、人员筛选和展示切换共用可换行工具栏，窄屏不为隐藏的筛选预留空列。
 export function SalesLeadsToolbar({
   search,
+  limitedSearch,
   onSearch,
   showAssignee,
   assignee,
@@ -18,6 +19,7 @@ export function SalesLeadsToolbar({
   onMode,
 }: {
   search: string;
+  limitedSearch: boolean;
   onSearch: (value: string) => void;
   showAssignee: boolean;
   assignee: string | null;
@@ -33,7 +35,7 @@ export function SalesLeadsToolbar({
         <DashboardSearchInput
           ariaLabel={t("filters.searchLabel")}
           onChange={onSearch}
-          placeholder={t("filters.searchPlaceholder")}
+          placeholder={t(limitedSearch ? "filters.searchLimited" : "filters.searchPlaceholder")}
           value={search}
         />
       </div>

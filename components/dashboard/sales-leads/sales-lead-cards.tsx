@@ -12,6 +12,7 @@ import type { SalesLead } from "@/lib/sales-leads-types";
 import { canSuggestLeadReturn, formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
 
 import { SalesLeadContactInfo } from "./sales-lead-contact-info";
+import { SalesLeadSourceSummary } from "./sales-lead-source";
 import { SalesLeadValue } from "./sales-lead-value";
 
 export function SalesLeadCards({
@@ -42,9 +43,7 @@ export function SalesLeadCards({
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <StatusBadge
-                  tone={
-                    lead.priority === "A" ? "danger" : lead.priority === "B" ? "warning" : "neutral"
-                  }
+                  tone={lead.priority === "A" ? "danger" : lead.priority === "B" ? "warning" : "neutral"}
                 >
                   {t("priority", { priority: lead.priority })}
                 </StatusBadge>
@@ -63,18 +62,19 @@ export function SalesLeadCards({
               <h3 className="mt-3 break-words text-lg font-bold text-content-strong [overflow-wrap:anywhere]">
                 {lead.name}
               </h3>
-              <p className="mt-1 break-words text-sm text-content-muted [overflow-wrap:anywhere]">
-                {lead.category}
-              </p>
+              <SalesLeadSourceSummary lead={lead} />
+              {lead.source_kind !== "legacy" ? (
+                <p className="mt-1 break-words text-sm text-content-muted [overflow-wrap:anywhere]">
+                  {lead.category}
+                </p>
+              ) : null}
             </div>
             <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto sm:max-w-[52%] sm:justify-end">
-              {lead.status === "claimed" ? (
+              {lead.status === "claimed" && lead.contacts_visible ? (
                 <Button
                   data-testid={`convert-lead-${lead.id}`}
                   disabled={
-                    pending === lead.id ||
-                    !lead.expires_at ||
-                    new Date(lead.expires_at).getTime() <= now
+                    pending === lead.id || !lead.expires_at || new Date(lead.expires_at).getTime() <= now
                   }
                   onClick={() => onConvert(lead)}
                   size="compact"
@@ -101,7 +101,9 @@ export function SalesLeadCards({
                   disabled={pending !== null}
                   focusableWhenDisabled
                   onClick={() => onOpen(lead, true)}
-                  size="compact" variant="outline" wrap
+                  size="compact"
+                  variant="outline"
+                  wrap
                 >
                   {t("actions.suggest")}
                 </Button>
@@ -130,9 +132,11 @@ export function SalesLeadCards({
             <MetaItem label={t("fields.contactToday")}>
               {t(lead.contact_today ? "detail.recommendedToday" : "detail.normalSchedule")}
             </MetaItem>
-            <MetaItem label={t("fields.publicPricing")}>
-              <SalesLeadValue value={lead.public_pricing} />
-            </MetaItem>
+            {lead.contacts_visible && lead.source_kind === "partner" ? (
+              <MetaItem label={t("fields.publicPricing")}>
+                <SalesLeadValue value={lead.public_pricing} />
+              </MetaItem>
+            ) : null}
             {lead.status === "claimed" ? (
               <MetaItem label={t("fields.timeRemaining")}>
                 <Clock3 className="size-4 shrink-0" />
@@ -159,17 +163,23 @@ export function SalesLeadCards({
           <div className="mt-4 border-t border-border-subtle pt-4">
             <SalesLeadContactInfo lead={lead} />
           </div>
-          <MetaGrid className="mt-4 grid-cols-1 md:grid-cols-1 xl:grid-cols-1">
-            <MetaItem label={t("fields.customerProfile")}>
-              <SalesLeadValue value={lead.customer_profile} />
-            </MetaItem>
-            <MetaItem label={t("fields.targetCustomer")}>
-              <SalesLeadValue value={lead.target_customer} />
-            </MetaItem>
-            <MetaItem label={t("fields.recommendedApproach")}>
-              <SalesLeadValue value={lead.recommended_approach} />
-            </MetaItem>
-          </MetaGrid>
+          {lead.contacts_visible &&
+          (lead.source_kind === "partner" ||
+            lead.customer_profile ||
+            lead.target_customer ||
+            lead.recommended_approach) ? (
+            <MetaGrid className="mt-4 grid-cols-1 md:grid-cols-1 xl:grid-cols-1">
+              <MetaItem label={t("fields.customerProfile")}>
+                <SalesLeadValue value={lead.customer_profile} />
+              </MetaItem>
+              <MetaItem label={t("fields.targetCustomer")}>
+                <SalesLeadValue value={lead.target_customer} />
+              </MetaItem>
+              <MetaItem label={t("fields.recommendedApproach")}>
+                <SalesLeadValue value={lead.recommended_approach} />
+              </MetaItem>
+            </MetaGrid>
+          ) : null}
         </RecordCard>
       ))}
     </div>

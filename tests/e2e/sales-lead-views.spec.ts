@@ -33,6 +33,14 @@ async function expandedArea(page: Page, row: Locator, label: string) {
   return page.locator(`[id="${id}"]`);
 }
 
+async function expectMaskedPreview(area: Locator, locale: "zh" | "en" = "zh") {
+  await expect(area.getByText(locale === "zh" ? "认领后可查看联系方式" : "Claim this lead to see contact details", { exact: true })).toBeVisible();
+  await expect(area.locator("li").first()).toBeVisible();
+  await expect(area.locator("a[href]")).toHaveCount(0);
+  await expect(area.getByTestId("profile-summary")).toHaveCount(0);
+  await expect(area.locator("dt").filter({ hasText: /客户画像|资料来源|联系话术|客户帐号|邮箱|电话|WhatsApp|Customer profile|Information source|Email|Phone/ })).toHaveCount(0);
+}
+
 test.describe("sales lead display modes", () => {
   test.beforeEach(({ baseURL }) => {
     // 查询页也会释放过期认领；固定种子只能进入可重建的专属实例。
@@ -73,7 +81,23 @@ test.describe("sales lead display modes", () => {
       await expect(mode(page, "卡片")).toHaveAttribute("aria-pressed", "true");
       await page.getByRole("button", { name: "我的线索" }).click();
       await expect(mode(page, "卡片")).toHaveAttribute("aria-pressed", "true");
+      const pageResponse = page.waitForResponse((response) =>
+        response.url().endsWith("/rpc/get_sales_lead_page") && response.request().method() === "POST");
       await page.goto(path);
+      const response = await pageResponse;
+      expect(response.ok()).toBe(true);
+      const batch = await response.json() as SalesLeadPageData;
+      expect(batch.items.length).toBeGreaterThan(1);
+      for (const item of batch.items) {
+        expect(item.contacts_visible).toBe(role === "administrator");
+        if (role === "salesman") {
+          expect(item).toMatchObject({
+            email: null, phone: null, whatsapp: null, website_url: null, public_contact: null, community_url: null,
+            source_url: null, source_notes: null, customer_profile: null, target_customer: null, public_pricing: null,
+            recommended_approach: null, contact_talking_points: null,
+          });
+        }
+      }
       await mode(page, "列表").click();
 
       let historyRequests = 0;
@@ -82,15 +106,20 @@ test.describe("sales lead display modes", () => {
         if (request.url().includes("get_sales_lead_detail")) historyRequests++;
       });
       const first = rows(page).first();
-      const profile = await first.getByTestId("profile-summary").innerText();
+      const profile = role === "administrator" ? await first.getByTestId("profile-summary").innerText() : null;
+      if (role === "salesman") await expectMaskedPreview(first);
       const info = await expandedArea(page, first, "展开资料");
-      await expect(info.locator("dl > div").filter({ has: page.locator("dt").getByText("客户画像", { exact: true }) }).locator("dd")).toHaveText(profile);
+      if (profile !== null) {
+        await expect(info.locator("dl > div").filter({ has: page.locator("dt").getByText("客户画像", { exact: true }) }).locator("dd")).toHaveText(profile);
+      } else await expectMaskedPreview(info);
       await expandedArea(page, rows(page).nth(1), "展开资料");
       expect(historyRequests).toBe(0);
       const openDetails = first.getByRole("button", { name: "查看详情", exact: true });
       await openDetails.click();
       await expect(page.getByRole("dialog")).toBeVisible();
-      await expect(page.getByRole("dialog").locator("dl > div").filter({ has: page.locator("dt").getByText("客户画像", { exact: true }) }).locator("dd")).toHaveText(profile);
+      if (profile !== null) {
+        await expect(page.getByRole("dialog").locator("dl > div").filter({ has: page.locator("dt").getByText("客户画像", { exact: true }) }).locator("dd")).toHaveText(profile);
+      } else await expectMaskedPreview(page.getByRole("dialog"));
       expect(await page.locator("[id]").evaluateAll((nodes) => {
         const ids = nodes.map((node) => node.id); return ids.filter((id, index) => ids.indexOf(id) !== index);
       })).toEqual([]);
@@ -114,6 +143,7 @@ test.describe("sales lead display modes", () => {
         await setTestLocale(page, locale);
         await page.goto(path);
         const info = await expandedArea(page, rows(page).first(), locale === "zh" ? "展开资料" : "Show information");
+        if (role === "salesman") await expectMaskedPreview(info, locale);
         for (const width of [1440, 1024, 390, 375]) {
           await page.setViewportSize({ width, height: 900 });
           await rows(page).first().scrollIntoViewIfNeeded();

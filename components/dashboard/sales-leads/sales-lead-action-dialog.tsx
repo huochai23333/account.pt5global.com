@@ -39,6 +39,7 @@ export function SalesLeadActionDialog({
   onClose,
   onSubmit,
   pending,
+  suspended,
   salespeople,
 }: {
   action: LeadAction | null;
@@ -50,6 +51,7 @@ export function SalesLeadActionDialog({
   onClose: () => void;
   onSubmit: (input: LeadActionInput) => Promise<boolean>;
   pending: boolean;
+  suspended: boolean;
   salespeople: SalesLeadPerson[];
 }) {
   const t = useTranslations("SalesLeads");
@@ -74,7 +76,7 @@ export function SalesLeadActionDialog({
     () => salespeople.map((person) => ({ label: person.name, value: person.user_id })),
     [salespeople],
   );
-  if (!action || !leadId) return null;
+  if (!action || !leadId || suspended) return null;
 
   const isContact = action === "contact";
   const { min, max } = followUpMinutes(now, expiresAt);
@@ -91,7 +93,7 @@ export function SalesLeadActionDialog({
     <FormDialog
       cancelLabel={t("actions.cancel")}
       description={t(`dialogs.${action}.description`)}
-      feedback={errorCode ? { message: t(`errors.${errorCode}`), tone: "error" } : null}
+      feedback={errorCode ? { message: t(t.has(`errors.${errorCode}`) ? `errors.${errorCode}` : "errors.unknown"), tone: "error" } : null}
       onOpenChange={(open) => {
         if (!open) onClose();
       }}

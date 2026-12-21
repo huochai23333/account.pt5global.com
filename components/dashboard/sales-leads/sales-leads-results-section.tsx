@@ -23,12 +23,12 @@ export function SalesLeadsResultsSection({
 }) {
   const t = useTranslations("SalesLeads");
   const Presentation = display.mode === "card" ? SalesLeadCards : SalesLeadList;
+  const filteredEmpty = Boolean(view.search.trim() || view.customerStage ||
+    (view.board === "all_claimed" && view.assigneeUserId));
   const firstUse =
     view.board === "mine" &&
     view.data.totalCount === 0 &&
-    !view.search.trim() &&
-    !view.assigneeUserId;
-  const filteredEmpty = Boolean(view.search.trim() || view.assigneeUserId);
+    !filteredEmpty;
   // 线索原本按偏移量查询；显示层统一转换为每页二十条的页码和范围。
   const pagination = getDashboardPaginationState(
     view.data.totalCount,
@@ -40,6 +40,7 @@ export function SalesLeadsResultsSection({
       actions={
         <SalesLeadsToolbar
           search={view.search}
+          limitedSearch={!view.data.canManage && view.board === "hall"}
           onSearch={view.setSearch}
           showAssignee={view.data.canManage && view.board === "all_claimed"}
           assignee={view.assigneeUserId}
@@ -51,9 +52,14 @@ export function SalesLeadsResultsSection({
       }
     >
       {view.error && !view.action ? (
-        <p className="mb-4 rounded-record-card border border-status-danger-border bg-status-danger-soft px-4 py-3 text-sm text-status-danger">
-          {t(`errors.${view.error}`)}
-        </p>
+        <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 rounded-record-card border border-status-danger-border bg-status-danger-soft px-4 py-3 text-sm text-status-danger">
+          {t(t.has(`errors.${view.error}`) ? `errors.${view.error}` : "errors.unknown")}
+          {view.loadError ? (
+            <Button type="button" size="compact" variant="outline" onClick={() => void view.refresh()}>
+              {t("states.retry")}
+            </Button>
+          ) : null}
+        </div>
       ) : null}
       <div className="min-w-0" data-testid="sales-lead-list">
         {view.data.items.length ? (
@@ -66,6 +72,8 @@ export function SalesLeadsResultsSection({
             onOpen={(lead, suggest) => void view.openDetail(lead, suggest)}
             pending={view.actionPending}
           />
+        ) : view.loading ? (
+          <p className="py-6 text-center text-sm text-content-muted" role="status">{t("states.loading")}</p>
         ) : !view.error ? (
           <div className="flex min-h-48 flex-col items-center justify-center text-center">
             <UsersRound className="size-8 text-content-subtle" />
@@ -82,10 +90,7 @@ export function SalesLeadsResultsSection({
             ) : filteredEmpty ? (
               <Button
                 className="mt-4"
-                onClick={() => {
-                  view.setSearch("");
-                  view.setAssigneeUserId(null);
-                }}
+                onClick={view.clearFilters}
                 type="button"
                 variant="outline"
               >
@@ -98,8 +103,8 @@ export function SalesLeadsResultsSection({
       <DashboardPaginationFooter
         {...pagination}
         pending={view.loading || view.actionPending !== null || view.syncing}
-        onPreviousPage={() => void view.refresh(view.board, Math.max(0, view.data.offset - 20))}
-        onNextPage={() => void view.refresh(view.board, view.data.offset + 20)}
+        onPreviousPage={() => void view.refresh(Math.max(0, view.data.offset - 20))}
+        onNextPage={() => void view.refresh(view.data.offset + 20)}
       />
     </DashboardListSection>
   );

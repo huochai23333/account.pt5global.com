@@ -5,12 +5,14 @@ import type { SalesLeadDetail } from "../../lib/sales-leads-types";
 import { readDisposablePostgresTarget } from "../test-support/disposable-fixture";
 import { loginAs, setTestLocale } from "./helpers/auth";
 
-const publicFields = {
+const previewFields = {
   primary_source_lead_id: "线索编号",
   latest_source_date: "线索日期",
   category: "类型",
   country: "国家或地区",
   region_timezone: "所在地区与时区",
+} as const;
+const protectedFields = {
   email: "邮箱",
   phone: "电话",
   whatsapp: "WhatsApp",
@@ -25,6 +27,16 @@ const publicFields = {
   source_url: "资料来源",
   source_notes: "注意事项",
 } as const;
+const publicFields = { ...previewFields, ...protectedFields };
+
+async function expectChannelPreview(container: Locator, detail: SalesLeadDetail) {
+  const channels = detail.lead.contact_channels;
+  expect(channels.length).toBeGreaterThan(0);
+  await expect(container.locator("li")).toHaveText(channels.map((channel) => protectedFields[channel]));
+  await expect(container.getByText("认领后可查看联系方式", { exact: true })).toBeVisible();
+  await expect(container.locator("a[href]")).toHaveCount(0);
+  for (const label of Object.values(protectedFields)) await expect(field(container, label)).toHaveCount(0);
+}
 
 function field(container: Locator, label: string) {
   return container
@@ -94,7 +106,7 @@ test.describe("sales lead complete details", () => {
   // 截图按测试和重试分目录；整轮运行还须使用独立 --output 目录，保护历史证据。
   test.setTimeout(120_000);
   for (const role of ["administrator", "salesman"] as const) {
-    test(`${role} sees every public field from the actual local response`, async ({ page }, testInfo) => {
+    test(`${role} sees only permitted hall fields in the response, card and dialog`, async ({ page }, testInfo) => {
       await loginAs(page, role);
       await page.goto(`/${role === "administrator" ? "admin" : role}/wholesale/leads`);
       // 此用例继续专门验证完整卡片，列表和展开资料在双视图用例中验收。
@@ -103,7 +115,18 @@ test.describe("sales lead complete details", () => {
       const dialog = page.getByRole("dialog");
       await expect(dialog.getByRole("heading", { name: detail.lead.name, exact: true })).toBeVisible();
       // 逐字段与本次页面请求的响应比较；这不能替代独立数据库核对，空值也须明确提示。
-      for (const [key, label] of Object.entries(publicFields)) {
+      expect(detail.lead.status).toBe("hall");
+      expect(detail.lead.contacts_visible).toBe(role === "administrator");
+      if (role === "salesman") {
+        for (const key of Object.keys(protectedFields) as (keyof typeof protectedFields)[]) {
+          expect(detail.lead[key], key).toBeNull();
+        }
+        expect(detail.contacts).toEqual([]);
+        expect(detail.assignments).toEqual([]);
+        await expectChannelPreview(dialog, detail);
+        await expect(dialog.getByRole("heading", { name: /认领记录|联系记录|来源与提醒|合作建议/ })).toHaveCount(0);
+      }
+      for (const [key, label] of Object.entries(role === "administrator" ? publicFields : previewFields)) {
         const value = detail.lead[key as keyof typeof publicFields];
         await expect(field(dialog, label)).toHaveText(fieldText(key, value));
       }
@@ -114,17 +137,23 @@ test.describe("sales lead complete details", () => {
         await checkLayout(page, dialog);
         await dialog.getByRole("heading", { name: "基本资料" }).scrollIntoViewIfNeeded();
         await page.screenshot({ path: testInfo.outputPath(`lead-details-${role}-${width}-top.png`) });
-        await field(dialog, "注意事项").scrollIntoViewIfNeeded();
-        await expect(field(dialog, "注意事项")).toBeInViewport();
+        const source = role === "administrator" ? field(dialog, "注意事项") : dialog.getByText("认领后可查看联系方式", { exact: true });
+        await source.scrollIntoViewIfNeeded();
+        await expect(source).toBeInViewport();
         await page.screenshot({ path: testInfo.outputPath(`lead-details-${role}-${width}-source.png`) });
-        await dialog.getByRole("heading", { name: "认领记录" }).scrollIntoViewIfNeeded();
-        await expect(dialog.getByRole("heading", { name: "认领记录" })).toBeInViewport();
+        const bottom = dialog.getByRole("heading", { name: role === "administrator" ? "认领记录" : "跟进进度" });
+        await bottom.scrollIntoViewIfNeeded();
+        await expect(bottom).toBeInViewport();
       }
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
       const card = page.getByTestId("sales-lead-list").locator("article").first();
-      for (const key of ["email", "phone", "whatsapp", "website_url", "public_contact", "community_url"] as const) {
-        await expect(field(card, publicFields[key])).toHaveText(fieldText(key, detail.lead[key]));
+      if (role === "administrator") {
+        for (const key of ["email", "phone", "whatsapp", "website_url", "public_contact", "community_url"] as const) {
+          await expect(field(card, publicFields[key])).toHaveText(fieldText(key, detail.lead[key]));
+        }
+      } else {
+        await expectChannelPreview(card, detail);
       }
       await checkLayout(page, card);
       await page.screenshot({ path: testInfo.outputPath(`lead-list-${role}-375.png`), fullPage: true });

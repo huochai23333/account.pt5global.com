@@ -38,6 +38,7 @@ const sourceExtensions = new Set([
   ".html",
   ".json",
   ".sql",
+  ".py",
   ".ps1",
   ".toml",
 ]);
@@ -155,6 +156,8 @@ export function suggestModule(repo, file) {
     return "database-history";
   if (repo === "supabase" && file.startsWith("supabase/rollbacks/"))
     return "database-history";
+  if (repo === "supabase" && file === "scripts/import-legacy-leads.py")
+    return "sales-leads";
   if (repo === "web" && /^(scripts|tests|config)\//.test(file))
     return "verification";
   if (repo === "supabase" && /^(scripts\/|supabase\/tests\/)/.test(file))
@@ -178,7 +181,7 @@ export function suggestModule(repo, file) {
     )
   )
     return "exchange-rates";
-  if (/supabase\/functions\/sales-lead|sales-lead/.test(file))
+  if (/sales-lead|discord-lead-sync|import-legacy-leads|lead-sources-fixture/.test(file))
     return "sales-leads";
   if (/logistics/.test(file)) return "logistics";
   if (/settlement-release|settlement_releases/.test(file)) return "settlements";

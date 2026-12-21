@@ -41,7 +41,7 @@ export function SalesLeadDetailDialog({
             <Button onClick={() => onAction("keep")} wrap>{t("actions.keep")}</Button>
             <Button onClick={() => onAction("delete")} variant="outline" wrap>{t("actions.delete")}</Button>
           </>
-        ) : lead.status === "claimed" || lead.status === "hall" ? (
+        ) : (lead.status === "claimed" && lead.contacts_visible) || lead.status === "hall" ? (
           <>
             {lead.status === "claimed" ? (
               <Button onClick={() => onAction("contact")} wrap>
@@ -91,7 +91,7 @@ export function SalesLeadDetailDialog({
         ) : null}
         <SalesLeadPublicInfo lead={lead} />
         <SalesLeadProgressSection detail={detail} />
-        <SalesLeadHistorySection detail={detail} />
+        {lead.contacts_visible ? <SalesLeadHistorySection detail={detail} /> : null}
       </div>
     </DashboardDialog>
   );

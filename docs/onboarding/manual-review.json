@@ -8882,42 +8882,72 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-contact-info.tsx",
       "module": "sales-leads",
-      "status": "retained",
-      "sha256": "861ff0dbe887cdf31525cd5d7f47fef537c6f945d720d74fa993d98f6a095ef1",
-      "responsibilities": [
-        "联系方式字段组"
-      ],
-      "reason": "同一字段组集中维护避免视图差异",
-      "dataFlow": "公开详情和卡片共享邮箱、电话、WhatsApp 等字段，交 Value 格式化",
-      "permissionBoundary": "展示上游已返回字段",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/sales-leads/sales-lead-contact-info.tsx",
+        "module": "sales-leads",
+        "status": "retained",
+        "sha256": "861ff0dbe887cdf31525cd5d7f47fef537c6f945d720d74fa993d98f6a095ef1",
+        "responsibilities": [
+          "联系方式字段组"
+        ],
+        "reason": "同一字段组集中维护避免视图差异",
+        "dataFlow": "公开详情和卡片共享邮箱、电话、WhatsApp 等字段，交 Value 格式化",
+        "permissionBoundary": "展示上游已返回字段",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-customer-dialog.tsx",
       "module": "sales-leads",
-      "status": "retained",
-      "sha256": "27d6145c15a239702cfc7070c529863d49cb1768b06e465043f14771c4ae4655",
-      "responsibilities": [
-        "客户草稿",
-        "转化表单"
-      ],
-      "reason": "表单持有草稿，转化和读回在服务",
-      "dataFlow": "由详情与当前周期初始化客户资料，提交归一后的名称、联系方式和来源",
-      "permissionBoundary": "负责人由已授权详情展示，提交不含负责人字段",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/sales-leads/sales-lead-customer-dialog.tsx",
+        "module": "sales-leads",
+        "status": "retained",
+        "sha256": "27d6145c15a239702cfc7070c529863d49cb1768b06e465043f14771c4ae4655",
+        "responsibilities": [
+          "客户草稿",
+          "转化表单"
+        ],
+        "reason": "表单持有草稿，转化和读回在服务",
+        "dataFlow": "由详情与当前周期初始化客户资料，提交归一后的名称、联系方式和来源",
+        "permissionBoundary": "负责人由已授权详情展示，提交不含负责人字段",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -9136,21 +9166,36 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-public-info.tsx",
       "module": "sales-leads",
-      "status": "retained",
-      "sha256": "f03b12eafe7fb7328787ef48ff87cb0974195754acc916523f48770b1ddf6f48",
-      "responsibilities": [
-        "公开资料分区展示"
-      ],
-      "reason": "共享布局与长段落规则适合双入口",
-      "dataFlow": "展开行和详情共用基础、联系、建议及来源字段",
-      "permissionBoundary": "不展示联系或领取历史",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/sales-leads/sales-lead-public-info.tsx",
+        "module": "sales-leads",
+        "status": "retained",
+        "sha256": "f03b12eafe7fb7328787ef48ff87cb0974195754acc916523f48770b1ddf6f48",
+        "responsibilities": [
+          "公开资料分区展示"
+        ],
+        "reason": "共享布局与长段落规则适合双入口",
+        "dataFlow": "展开行和详情共用基础、联系、建议及来源字段",
+        "permissionBoundary": "不展示联系或领取历史",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -9171,6 +9216,21 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/sales-leads/sales-lead-source.tsx",
+      "module": "sales-leads",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -9320,41 +9380,86 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-sync-status.tsx",
       "module": "sales-leads",
-      "status": "retained",
-      "sha256": "458a055913fa91ceb0185ae515cc95707942bfab2f32d957aec6e40a0c79edf7",
-      "responsibilities": [
-        "导入反馈展示"
-      ],
-      "reason": "展示层不轮询或创建作业",
-      "dataFlow": "管理视图显示上次成功和导入运行，内错只提取固定缺失日期",
-      "permissionBoundary": "只有管理展示入口，后台另行授权",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/sales-leads/sales-leads-sync-status.tsx",
+        "module": "sales-leads",
+        "status": "retained",
+        "sha256": "458a055913fa91ceb0185ae515cc95707942bfab2f32d957aec6e40a0c79edf7",
+        "responsibilities": [
+          "导入反馈展示"
+        ],
+        "reason": "展示层不轮询或创建作业",
+        "dataFlow": "管理视图显示上次成功和导入运行，内错只提取固定缺失日期",
+        "permissionBoundary": "只有管理展示入口，后台另行授权",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-toolbar.tsx",
       "module": "sales-leads",
-      "status": "retained",
-      "sha256": "f93fd6ceb934b92474903f5e3ae3fdafd45608bdfd4d11611c74d7f3f829fb60",
-      "responsibilities": [
-        "筛选和视图切换控件"
-      ],
-      "reason": "同一工具栏适配两种展示",
-      "dataFlow": "输入框通知搜索，管理员的全认领页提供人员筛选，布局切换只改显示",
-      "permissionBoundary": "人员权限由数据库判定",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/sales-leads/sales-leads-toolbar.tsx",
+        "module": "sales-leads",
+        "status": "retained",
+        "sha256": "f93fd6ceb934b92474903f5e3ae3fdafd45608bdfd4d11611c74d7f3f829fb60",
+        "responsibilities": [
+          "筛选和视图切换控件"
+        ],
+        "reason": "同一工具栏适配两种展示",
+        "dataFlow": "输入框通知搜索，管理员的全认领页提供人员筛选，布局切换只改显示",
+        "permissionBoundary": "人员权限由数据库判定",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/sales-leads/use-sales-lead-access.ts",
+      "module": "sales-leads",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -9398,23 +9503,38 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-lead-customer.ts",
       "module": "sales-leads",
-      "status": "refactored",
-      "sha256": "5f16664a91fcf53a3bca00467a64a2435ffbdabec8a20500818d1ed7cfb147ee",
-      "responsibilities": [
-        "客户转化弹窗生命周期"
-      ],
-      "reason": "转化保留独立互斥和确认状态，复用错误码解析",
-      "dataFlow": "打开时校验原周期，提交后调用服务核对客户再刷新看板",
-      "permissionBoundary": "当前周期由数据库复核",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
-      "unresolved": [
-        "转化及竞争场景需要单独角色和夹具复测。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/sales-leads/use-sales-lead-customer.ts",
+        "module": "sales-leads",
+        "status": "refactored",
+        "sha256": "5f16664a91fcf53a3bca00467a64a2435ffbdabec8a20500818d1ed7cfb147ee",
+        "responsibilities": [
+          "客户转化弹窗生命周期"
+        ],
+        "reason": "转化保留独立互斥和确认状态，复用错误码解析",
+        "dataFlow": "打开时校验原周期，提交后调用服务核对客户再刷新看板",
+        "permissionBoundary": "当前周期由数据库复核",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [
+          "转化及竞争场景需要单独角色和夹具复测。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -9491,22 +9611,37 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-leads-page.ts",
       "module": "sales-leads",
-      "status": "refactored",
-      "sha256": "f98d3194871f16063fea7d572a0f35afc7e61194ad08bc6a33d6464610858e49",
-      "responsibilities": [
-        "组合页面状态",
-        "导入运行跟踪"
-      ],
-      "reason": "单个页面调度器委托详情和列表，保留独立同步进度",
-      "dataFlow": "组合列表和动作，管理同步请求及按编号轮询终态",
-      "permissionBoundary": "同步权限由数据库和 Edge 分别检查",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/sales-leads/use-sales-leads-page.ts",
+        "module": "sales-leads",
+        "status": "refactored",
+        "sha256": "f98d3194871f16063fea7d572a0f35afc7e61194ad08bc6a33d6464610858e49",
+        "responsibilities": [
+          "组合页面状态",
+          "导入运行跟踪"
+        ],
+        "reason": "单个页面调度器委托详情和列表，保留独立同步进度",
+        "dataFlow": "组合列表和动作，管理同步请求及按编号轮询终态",
+        "permissionBoundary": "同步权限由数据库和 Edge 分别检查",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -9638,69 +9773,144 @@
       "repo": "web",
       "file": "lib/sales-leads.ts",
       "module": "sales-leads",
-      "status": "refactored",
-      "sha256": "3f6648b6341d21a4001f44c2bfc562f24698eb22590afad9b50fddfd915294bc",
-      "responsibilities": [
-        "线索查询",
-        "业务错误码适配"
-      ],
-      "reason": "查询与写入分开，多个调用方共用安全错误映射",
-      "dataFlow": "首次服务端核验会话，列表和详情函数接受当前客户端；错误码供两种写入界面翻译",
-      "permissionBoundary": "仅在职管理员和业务员的页面准入，最终范围由数据库决定",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- sales-lead-receipts"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "lib/sales-leads.ts",
+        "module": "sales-leads",
+        "status": "refactored",
+        "sha256": "3f6648b6341d21a4001f44c2bfc562f24698eb22590afad9b50fddfd915294bc",
+        "responsibilities": [
+          "线索查询",
+          "业务错误码适配"
+        ],
+        "reason": "查询与写入分开，多个调用方共用安全错误映射",
+        "dataFlow": "首次服务端核验会话，列表和详情函数接受当前客户端；错误码供两种写入界面翻译",
+        "permissionBoundary": "仅在职管理员和业务员的页面准入，最终范围由数据库决定",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- sales-lead-receipts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "scripts/import-legacy-leads.py",
+      "module": "sales-leads",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/functions/sales-lead-sync/discord-source.ts",
+      "module": "sales-leads",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
       "file": "supabase/functions/sales-lead-sync/import-daily-files.ts",
       "module": "sales-leads",
-      "status": "retained",
-      "sha256": "de61fb37b80256744a9fb569ede44b789412cdf404f788994e25c70c9219b589",
-      "responsibilities": [
-        "逐文件导入",
-        "批次凭证和续租"
-      ],
-      "reason": "文件错误保持独立，空凭证进入失败计数",
-      "dataFlow": "目录结果按日期配对，校验正文后调用导入 RPC，按结果计数并续租",
-      "permissionBoundary": "入口先鉴权再提供服务客户端与租约",
-      "verification": [
-        "npm run check:edge",
-        "node --test supabase/tests/sales_lead_sync_source.test.mjs"
-      ],
-      "unresolved": [
-        "纯逻辑和编译通过；真实 GitHub 与运行中断/恢复未在本批实跑。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/functions/sales-lead-sync/import-daily-files.ts",
+        "module": "sales-leads",
+        "status": "retained",
+        "sha256": "de61fb37b80256744a9fb569ede44b789412cdf404f788994e25c70c9219b589",
+        "responsibilities": [
+          "逐文件导入",
+          "批次凭证和续租"
+        ],
+        "reason": "文件错误保持独立，空凭证进入失败计数",
+        "dataFlow": "目录结果按日期配对，校验正文后调用导入 RPC，按结果计数并续租",
+        "permissionBoundary": "入口先鉴权再提供服务客户端与租约",
+        "verification": [
+          "npm run check:edge",
+          "node --test supabase/tests/sales_lead_sync_source.test.mjs"
+        ],
+        "unresolved": [
+          "纯逻辑和编译通过；真实 GitHub 与运行中断/恢复未在本批实跑。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
       "file": "supabase/functions/sales-lead-sync/index.ts",
       "module": "sales-leads",
-      "status": "refactored",
-      "sha256": "e8edfc8a53190e707e915148eedcf52b3f53e48454ffc527d6967c3479326817",
-      "responsibilities": [
-        "HTTP 和配置入口",
-        "同步租约",
-        "运行终态"
-      ],
-      "reason": "移除来源下载和逐文件入库细节",
-      "dataFlow": "按触发类型核验身份，记录操作及领取锁，委托逐文件导入并记录终态",
-      "permissionBoundary": "管理员会话或计划任务令牌通过才可开始",
-      "verification": [
-        "npm run check:edge",
-        "node --test supabase/tests/sales_lead_sync_source.test.mjs"
-      ],
-      "unresolved": [
-        "生产签名令牌、Edge 终态和真实外部来源需单独集成验收。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/functions/sales-lead-sync/index.ts",
+        "module": "sales-leads",
+        "status": "refactored",
+        "sha256": "e8edfc8a53190e707e915148eedcf52b3f53e48454ffc527d6967c3479326817",
+        "responsibilities": [
+          "HTTP 和配置入口",
+          "同步租约",
+          "运行终态"
+        ],
+        "reason": "移除来源下载和逐文件入库细节",
+        "dataFlow": "按触发类型核验身份，记录操作及领取锁，委托逐文件导入并记录终态",
+        "permissionBoundary": "管理员会话或计划任务令牌通过才可开始",
+        "verification": [
+          "npm run check:edge",
+          "node --test supabase/tests/sales_lead_sync_source.test.mjs"
+        ],
+        "unresolved": [
+          "生产签名令牌、Edge 终态和真实外部来源需单独集成验收。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
@@ -9727,23 +9937,53 @@
       "repo": "supabase",
       "file": "supabase/functions/sales-lead-sync/source.ts",
       "module": "sales-leads",
-      "status": "retained",
-      "sha256": "872aa351b4610524e3909a75b9c983efae0b5b76b8e139d29654a93ede365a77",
-      "responsibilities": [
-        "每日目录与配对",
-        "文件获取",
-        "正文校验"
-      ],
-      "reason": "输入边界集中，文件入库与运行终态留在调用方",
-      "dataFlow": "日期和 SHA 来自目录；下载后校验数量、日期与字段，再交导入批次",
-      "permissionBoundary": "外部数据必须经过格式校验，数据库还会校验核心字段",
-      "verification": [
-        "npm run check:edge",
-        "node --test supabase/tests/sales_lead_sync_source.test.mjs"
-      ],
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/functions/sales-lead-sync/source.ts",
+        "module": "sales-leads",
+        "status": "retained",
+        "sha256": "872aa351b4610524e3909a75b9c983efae0b5b76b8e139d29654a93ede365a77",
+        "responsibilities": [
+          "每日目录与配对",
+          "文件获取",
+          "正文校验"
+        ],
+        "reason": "输入边界集中，文件入库与运行终态留在调用方",
+        "dataFlow": "日期和 SHA 来自目录；下载后校验数量、日期与字段，再交导入批次",
+        "permissionBoundary": "外部数据必须经过格式校验，数据库还会校验核心字段",
+        "verification": [
+          "npm run check:edge",
+          "node --test supabase/tests/sales_lead_sync_source.test.mjs"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/functions/sales-lead-sync/sync-sources.ts",
+      "module": "sales-leads",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
@@ -33380,27 +33620,42 @@
       "repo": "web",
       "file": "tests/e2e/sales-lead-conversion.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "97ea504cf91562f96ec7f7940cabc1e0fadc2b791c8193b74cd2d26613ade76e",
-      "responsibilities": [
-        "原转换表单/双语与客户页交互",
-        "原网络/权限/期限故障表现",
-        "独立凭证和刷新断言"
-      ],
-      "reason": "逐段审查240行，保留5声明/6场景标题与原关键页面提交；原准备/宽删除移到163行内聚夹具，页面保留业务与故障表现，修复正则及固定截图。",
-      "dataFlow": "原页面/Auth声明边界→独立专属身份和UUID/真实领取前提→页面前客户清单→页面转换/独立全凭证→已声明编辑/故障精确版本→等待拦截/关页/逆序客户与线索回收",
-      "permissionBoundary": "受限Auth/账号/管理员入口不加载；固定身份与故障仅可重建专属目标，管理员故障写仍经实际权限触发器。实际SQL身份/RPC/清理，API/Kong传输和页面端口明确替身，原六页面not_run。",
-      "verification": [
-        "Web output/learning-conversion-owned-review-20261110/static-proof.json：5声明/6展开标题、12合成准入、两限定类型根/三lint、受限触达0",
-        "Web output\\learning-conversion-owned-review-20261110\\native-pAXkXQ/result.json：203真实SQL十组，八正常组168表完整行/xmin恢复、两外来编辑组保留/拒绝，函数权限不变",
-        "Web 2026-11-10T07-49-04-858Z-003b9d52-b128-40c2-bc60-3813fcb2f0c6：33专项；07-49-41-479Z-854228f0-4b7c-4c38-b7ac-c57129438b62：253学习项",
-        "Web output/learning-conversion-owned-review-20261110/browser-resource-proof.json：真实Chrome当前夹具拦截等待后关页，合成身份/无SQL或Auth，不替代业务页面"
-      ],
-      "unresolved": [
-        "原六Auth页面/双语375/390/1440、真实完整API/Kong/客户端绑定、强制中断/撤权及全部业务回归/生产构建仍未执行。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_random_owned_fixture_predeclared_edit_real_sql_fault_version_protection_chrome_resource_wait_scoped_types"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/sales-lead-conversion.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "97ea504cf91562f96ec7f7940cabc1e0fadc2b791c8193b74cd2d26613ade76e",
+        "responsibilities": [
+          "原转换表单/双语与客户页交互",
+          "原网络/权限/期限故障表现",
+          "独立凭证和刷新断言"
+        ],
+        "reason": "逐段审查240行，保留5声明/6场景标题与原关键页面提交；原准备/宽删除移到163行内聚夹具，页面保留业务与故障表现，修复正则及固定截图。",
+        "dataFlow": "原页面/Auth声明边界→独立专属身份和UUID/真实领取前提→页面前客户清单→页面转换/独立全凭证→已声明编辑/故障精确版本→等待拦截/关页/逆序客户与线索回收",
+        "permissionBoundary": "受限Auth/账号/管理员入口不加载；固定身份与故障仅可重建专属目标，管理员故障写仍经实际权限触发器。实际SQL身份/RPC/清理，API/Kong传输和页面端口明确替身，原六页面not_run。",
+        "verification": [
+          "Web output/learning-conversion-owned-review-20261110/static-proof.json：5声明/6展开标题、12合成准入、两限定类型根/三lint、受限触达0",
+          "Web output\\learning-conversion-owned-review-20261110\\native-pAXkXQ/result.json：203真实SQL十组，八正常组168表完整行/xmin恢复、两外来编辑组保留/拒绝，函数权限不变",
+          "Web 2026-11-10T07-49-04-858Z-003b9d52-b128-40c2-bc60-3813fcb2f0c6：33专项；07-49-41-479Z-854228f0-4b7c-4c38-b7ac-c57129438b62：253学习项",
+          "Web output/learning-conversion-owned-review-20261110/browser-resource-proof.json：真实Chrome当前夹具拦截等待后关页，合成身份/无SQL或Auth，不替代业务页面"
+        ],
+        "unresolved": [
+          "原六Auth页面/双语375/390/1440、真实完整API/Kong/客户端绑定、强制中断/撤权及全部业务回归/生产构建仍未执行。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_random_owned_fixture_predeclared_edit_real_sql_fault_version_protection_chrome_resource_wait_scoped_types"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -33459,6 +33714,21 @@
         "reviewer": "Codex",
         "reviewMethod": "逐行读取原测试、直接组件/Hook/服务和当前数据库定义，核对读取副作用；原业务套件不加载。实际离线Chrome复现截图覆盖、原/现布局受控DOM对照，当前准入Hook合成检查及限定类型/lint，归一化编译词法序列核对其余正文。"
       },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "tests/e2e/sales-lead-sources.spec.ts",
+      "module": "verification",
       "status": "pending",
       "sha256": null,
       "responsibilities": [],
@@ -36718,6 +36988,21 @@
     },
     {
       "repo": "web",
+      "file": "tests/test-support/lead-sources-fixture.ts",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
       "file": "tests/test-support/logistics-assignment-case.ts",
       "module": "verification",
       "status": "retained",
@@ -37733,6 +38018,21 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read"
+    },
+    {
+      "repo": "supabase",
+      "file": "scripts/import-legacy-leads.test.py",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
@@ -41353,6 +41653,21 @@
     },
     {
       "repo": "supabase",
+      "file": "supabase/tests/discord_lead_sync.test.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
       "file": "supabase/tests/document_cleanup_retry.sql",
       "module": "verification",
       "status": "retained",
@@ -42106,22 +42421,37 @@
       "repo": "supabase",
       "file": "supabase/tests/sales_lead_conversion.sql",
       "module": "verification",
-      "status": "retained",
-      "sha256": "f421fb9303138bd99df293c68fa0ebaf8abc38ec4c0dcd98068d27ff6b262b78",
-      "responsibilities": [
-        "准备隔离线索和认领周期",
-        "验证转客户和档案关联",
-        "核对拒绝、回收及回滚"
-      ],
-      "reason": "同一事务验证转换生命周期，客户编辑的版本参数来自真实行，独立于测试固定的身份。",
-      "dataFlow": "合成线索 → 认领和转换 → 客户、联系记录和周期断言 → 负例及回滚。",
-      "permissionBoundary": "显式切换既有角色验证管理员、负责人、非负责人和停用身份；使用隔离库。",
-      "verification": [
-        "隔离 Docker 迁移链和 51 套事务回归"
-      ],
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/tests/sales_lead_conversion.sql",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "f421fb9303138bd99df293c68fa0ebaf8abc38ec4c0dcd98068d27ff6b262b78",
+        "responsibilities": [
+          "准备隔离线索和认领周期",
+          "验证转客户和档案关联",
+          "核对拒绝、回收及回滚"
+        ],
+        "reason": "同一事务验证转换生命周期，客户编辑的版本参数来自真实行，独立于测试固定的身份。",
+        "dataFlow": "合成线索 → 认领和转换 → 客户、联系记录和周期断言 → 负例及回滚。",
+        "permissionBoundary": "显式切换既有角色验证管理员、负责人、非负责人和停用身份；使用隔离库。",
+        "verification": [
+          "隔离 Docker 迁移链和 51 套事务回归"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
@@ -42207,25 +42537,40 @@
       "repo": "supabase",
       "file": "supabase/tests/sales_lead_daily_limit.sql",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "afb168880dc600c13fc00303d641c5fda4f81fd514da06ff46f5b40d348a5e57",
-      "responsibilities": [
-        "多入口共用额度",
-        "上海自然日及夏令时边界"
-      ],
-      "reason": "保留额度单领域事务；补临时授权、空白准入和春秋日期第六次拒绝/周期恰好5/失败线索仍在大厅的独立凭证。",
-      "dataFlow": "固定身份→自领/重领/安排/转派→上海日界与DST显式时间→真实记录及回滚",
-      "permissionBoundary": "不改系统时间，不调整现有账号额度或既有认领记录。",
-      "verification": [
-        "旧版本洛杉矶第六次误放行红例",
-        "候选三时区绿例",
-        "五SQL教程实跑"
-      ],
-      "unresolved": [
-        "测试内部时间参数不等于浏览器模拟日期；双连接竞争仍另验。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/tests/sales_lead_daily_limit.sql",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "afb168880dc600c13fc00303d641c5fda4f81fd514da06ff46f5b40d348a5e57",
+        "responsibilities": [
+          "多入口共用额度",
+          "上海自然日及夏令时边界"
+        ],
+        "reason": "保留额度单领域事务；补临时授权、空白准入和春秋日期第六次拒绝/周期恰好5/失败线索仍在大厅的独立凭证。",
+        "dataFlow": "固定身份→自领/重领/安排/转派→上海日界与DST显式时间→真实记录及回滚",
+        "permissionBoundary": "不改系统时间，不调整现有账号额度或既有认领记录。",
+        "verification": [
+          "旧版本洛杉矶第六次误放行红例",
+          "候选三时区绿例",
+          "五SQL教程实跑"
+        ],
+        "unresolved": [
+          "测试内部时间参数不等于浏览器模拟日期；双连接竞争仍另验。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
@@ -42272,29 +42617,59 @@
       "repo": "supabase",
       "file": "supabase/tests/sales_lead_hall.sql",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "e90096ff0d636cc665f28a2c4aec39576fb8bbe4217588e6dc5c5b6abdecfaf6",
-      "responsibilities": [
-        "来源导入与租约",
-        "认领周期及期限",
-        "岗位访问断言"
-      ],
-      "reason": "保留一个大厅集成事务，三组业务职责有明确阶段；修复临时助手执行权，拒绝非空/忙碌夹具，独立核对租约释放与198线索/200来源终态。",
-      "dataFlow": "专属空结构身份和空闲同步行→真实service_role导入及authenticated认领→底表/函数摘要完整回滚",
-      "permissionBoundary": "仅本会话临时函数按实际角色授权；不恢复PUBLIC或挪动共享认领日期。",
-      "verification": [
-        "三时区原生SQL矩阵六例",
-        "docs/onboarding/sales-lead-sql-tests.md五SQL实操"
-      ],
-      "unresolved": [
-        "完整GitHub/Edge导入和并发HTTP另验。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/tests/sales_lead_hall.sql",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "e90096ff0d636cc665f28a2c4aec39576fb8bbe4217588e6dc5c5b6abdecfaf6",
+        "responsibilities": [
+          "来源导入与租约",
+          "认领周期及期限",
+          "岗位访问断言"
+        ],
+        "reason": "保留一个大厅集成事务，三组业务职责有明确阶段；修复临时助手执行权，拒绝非空/忙碌夹具，独立核对租约释放与198线索/200来源终态。",
+        "dataFlow": "专属空结构身份和空闲同步行→真实service_role导入及authenticated认领→底表/函数摘要完整回滚",
+        "permissionBoundary": "仅本会话临时函数按实际角色授权；不恢复PUBLIC或挪动共享认领日期。",
+        "verification": [
+          "三时区原生SQL矩阵六例",
+          "docs/onboarding/sales-lead-sql-tests.md五SQL实操"
+        ],
+        "unresolved": [
+          "完整GitHub/Edge导入和并发HTTP另验。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
       "file": "supabase/tests/sales_lead_review.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/tests/sales_lead_source_imports.sql",
       "module": "verification",
       "status": "pending",
       "sha256": null,
@@ -42326,6 +42701,21 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/tests/sales_lead_visibility.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "file": "supabase/tests/settlement-release/allocation.sql",
@@ -48799,6 +49189,36 @@
     {
       "repo": "supabase",
       "file": "supabase/migrations/20261220173325_idempotent_wholesale_vip_receipts.sql",
+      "module": "database-history",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261221071936_sales_lead_source_imports.sql",
+      "module": "database-history",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261221071954_sales_lead_source_visibility.sql",
       "module": "database-history",
       "status": "pending",
       "sha256": null,

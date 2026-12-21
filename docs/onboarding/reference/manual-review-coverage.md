@@ -13,7 +13,7 @@
 | [帮助与公开内容](../modules/public-content.md) | 7 | 2 | 0 | 9 |
 | [共享读取、恢复与格式工具](../modules/shared-utilities.md) | 22 | 3 | 0 | 25 |
 | [汇率与金额换算](../modules/exchange-rates.md) | 41 | 8 | 0 | 49 |
-| [线索大厅](../modules/sales-leads.md) | 16 | 20 | 0 | 36 |
+| [线索大厅](../modules/sales-leads.md) | 5 | 36 | 0 | 41 |
 | [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 19 | 7 | 0 | 26 |
 | [批发订单与费用](../modules/wholesale-orders.md) | 57 | 16 | 0 | 73 |
 | [库存订单与专属信贷](../modules/inventory.md) | 23 | 7 | 0 | 30 |
@@ -32,9 +32,9 @@
 | [账号、人员档案与私有备注](../modules/accounts.md) | 29 | 2 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 659 | 92 | 2 | 753 |
-| [数据库迁移与回滚资料](../modules/database-history.md) | 245 | 19 | 0 | 264 |
-| **总计** | 1630 | 360 | 2 | 1992 |
+| [测试、合同与维护脚本](../modules/verification.md) | 655 | 102 | 2 | 759 |
+| [数据库迁移与回滚资料](../modules/database-history.md) | 245 | 21 | 0 | 266 |
+| **总计** | 1615 | 388 | 2 | 2005 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 

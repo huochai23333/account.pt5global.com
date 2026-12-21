@@ -293,6 +293,8 @@
 | [supabase/migrations/20261220172415_prevent_wholesale_referral_cycles.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261220172415_prevent_wholesale_referral_cycles.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/migrations/20261220172747_preserve_wholesale_commission_on_rate_repair.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261220172747_preserve_wholesale_commission_on_rate_repair.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/migrations/20261220173325_idempotent_wholesale_vip_receipts.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261220173325_idempotent_wholesale_vip_receipts.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261221071936_sales_lead_source_imports.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261221071936_sales_lead_source_imports.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
+| [supabase/migrations/20261221071954_sales_lead_source_visibility.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261221071954_sales_lead_source_visibility.sql) | 待审候选：按版本顺序应用的历史数据库变更 |
 | [supabase/rollbacks/logistics-page-date-range.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-page-date-range.sql) | 已审保留：规范化筛选并按当前权限读取；计算完整范围汇总及稳定编号分页；移除日期优化专属索引 |
 | [supabase/rollbacks/logistics-sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync.sql) | 已审保留：维护窗口停工检查及事务锁；回写观测并停止旧接口不能续办的队列；按包含文件恢复函数及显式授权 |
 | [supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql) | 已审保留：检查旧同步模式；原子领取或接管15分钟租约；返回令牌及三路游标 |

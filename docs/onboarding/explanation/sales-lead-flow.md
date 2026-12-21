@@ -2,6 +2,28 @@
 
 从管理员或业务员的批发工作台进入「线索大厅」。用一条练习线索走认领和刷新，可跟随[线索操作教程](../tutorials/sales-lead-flow.md)。
 
+### 三类线索与联系方式
+
+[来源筛选](../../../components/dashboard/sales-leads/sales-lead-source.tsx)作用于列表和卡片的服务端查询。`get_sales_lead_page` 接收 `p_source_kind` 和可选的 `p_customer_stage`。切换来源再分页，不能只在当前页过滤。
+
+| 来源 | 数据来源与可用筛选 |
+| --- | --- |
+| 合作伙伴 `partner` | 默认打开原有合作伙伴线索，继续读取[合作伙伴仓库](https://github.com/A00A12/pt5-global-daily-leads)的每日 JSON。 |
+| Discord 社群 `discord` | 单独读取 [Discord 仓库](https://github.com/A00A12/pt5-discord-leads)。可见语言及来源提供的成员数、在线人数。认领后区分邀请链接与社群目录。 |
+| 老客户 `legacy` | 本地导入 Excel，按未分组、询盘客户、样单客户、成交客户、复购客户筛选。原业务员只作历史记录，所有导入线索均开放认领。 |
+
+管理员始终可以查看完整联系方式。业务员在大厅只能看到安全摘要及可用联系渠道。`contacts_visible` 由数据库裁定，`contact_channels` 仅包含渠道名。邮箱、电话、账号、网站、社群和原始来源链接，以及可能夹带联系方式的画像、备注、历史均受保护。业务员在自己的有效认领期内及本人已转客户的线索中可见详情。退回、到期或转派后原负责人失去访问权限。
+
+三类共用上海自然日每人 5 条额度和每次认领 30 天期限。导入与认领只处理线索，不改已有客户负责人。认领后选「添加为客户」，核对预填资料并补齐真实名称、联系方式，按原建档流程保存。后端在同一事务中创建客户、关联线索和结束本次认领。刷新后核对客户编号、负责人和认领周期，保存结果不明时先查记录。
+
+### 三类线索验收
+
+在隔离实例用[三类线索页面测试](../../../tests/e2e/sales-lead-sources.spec.ts)和[合成数据](../../../tests/test-support/lead-sources-fixture.ts)，分别以管理员和两名业务员验证。
+
+1. 核对三种来源、老客户阶段及分页。用未认领的业务员身份检查列表、详情及网络响应。输入完整邮箱或账号搜索应无法定位对应线索。
+2. 认领后仅负责人和管理员可见完整联系方式。退回或转派再刷新，旧负责人读不到之前的内容。[访问权限复查](../../../components/dashboard/sales-leads/use-sales-lead-access.ts)负责处理页面切回、认领到期及详情归属变化。
+3. 转客户后核对 `sales_leads.customer_id` 对应的真实客户，以及 `current_assignment_id` 所指周期的 `ended_reason = 'converted'`。同周期重试应只关联一个客户。来源导入及补发核对见[后端函数指南](../../../../PT5-dropshipping-supabase/docs/onboarding/functions.md#线索同步示例)。
+
 ### 跟进工作台
 
 管理员可以按负责人筛选，业务员只看到自己的周期。四个队列仅纳入尚未到期的当前认领，队列可重叠。时间按上海时区显示。今日清单包括计划跟进已到期或今天截止、首次联系应在今天结束前完成、认领今天到期以及待处理回复的线索。满 48 小时未记录联系即提醒超时，剩余 72 小时内提醒即将到期。提醒不改变原有认领期限。
@@ -16,7 +38,7 @@
 
 管理员进入「待审核」，点「审核」查看提交人、时间、原因和联系记录。确认保留会将线索放回大厅，确认删除会隐藏线索，保留历史和去重键。再次同步时，匹配的来源不会重新开放这条线索。数据库回归测试见 [sales_lead_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_review.sql)。
 
-追踪后台来源时看后端`scripts/test-sales-lead-sync-local.mjs`及同层`sales-lead-sync-fixture.mjs`：入口核对专属环境、提供本地来源、调用并核对同一任务三次尝试；夹具负责随机归属、私有备份和原子回收。来源缺失不能当成功，补齐后须独立核对100条线索/300条来源/3次尝试及任务终态，清理后本次主键为零。准备、失败恢复与本地混合集成限制见[后端环境说明](../../../../PT5-dropshipping-supabase/docs/onboarding/environment.md#线索同步cli的来源与回收)。
+追踪合作伙伴来源时看后端 `scripts/test-sales-lead-sync-local.mjs` 及同层 `sales-lead-sync-fixture.mjs`。入口核对专属环境、提供本地来源、调用并核对同一任务三次尝试。夹具负责随机归属、私有备份和原子回收。来源缺失不能当成功，补齐后须独立核对 100 条线索、300 条来源、3 次尝试及任务终态，清理后本次主键为零。这组数量仅适用于合作伙伴测试夹具。准备、失败恢复与本地混合集成限制见[后端环境说明](../../../../PT5-dropshipping-supabase/docs/onboarding/environment.md#线索同步cli的来源与回收)。
 
 自动执行与原CLI主动重试分开验证。[真实调度链](../reference/verification-2026-11-11-auto-dispatch.md)已核对原小时任务、分钟派发、pg_net传输、实际Edge和数据库终态；暂停超过到期后仍沿用原编号继续。60／300秒是最早重试间隔，分钟调度可能稍晚处理；维护时不要为了立即看到结果而改业务到期时间或打开共享实例的任务。
 
@@ -26,7 +48,7 @@
 | --- | --- |
 | 看板、搜索、分页 | [use-sales-leads-list.ts](../../../components/dashboard/sales-leads/use-sales-leads-list.ts) 负责 300 毫秒搜索延迟及读取编号，调用 [sales-leads.ts](../../../lib/sales-leads.ts) 的 `get_sales_lead_page`。表格与卡片共用查询结果。 |
 | 认领、联系、退回、分配 | [use-sales-lead-actions.ts](../../../components/dashboard/sales-leads/use-sales-lead-actions.ts) 管理详情和单次操作锁。[sales-lead-write.ts](../../../lib/sales-lead-write.ts) 核对写入返回的编号、版本与预期状态，确认后才切换看板或关闭表单。 |
-| 展示规则、渠道和字段 | `SalesLeadListRow`、`SalesLeadCards`、`SalesLeadDetailDialog` 分别负责列表、卡片与详情。公开联系链接只接受可识别的协议，联系历史只展示授权详情已返回的记录。 |
+| 展示规则、渠道和字段 | `SalesLeadListRow`、`SalesLeadCards`、`SalesLeadDetailDialog` 分别负责列表、卡片与详情。[联系方式](../../../components/dashboard/sales-leads/sales-lead-contact-info.tsx)只展示数据库授权的字段，链接只接受可识别的协议。 |
 | 转化为客户 | [sales-lead-customer.ts](../../../lib/sales-lead-customer.ts) 绑定当前领取周期，核对已结束的周期、客户编号、负责人和建档人。草稿预填在 [sales-lead-customer-draft.ts](../../../components/dashboard/sales-leads/sales-lead-customer-draft.ts)。 |
 | 更新每天的来源文件 | 管理员发起请求后，页面按操作编号等待终态。后端先核验身份并领取租约，逐日校验和导入，按文件记录结果并续租，见[后端函数指南](../../../../PT5-dropshipping-supabase/docs/onboarding/functions.md)。 |
 

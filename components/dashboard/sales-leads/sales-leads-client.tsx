@@ -2,7 +2,8 @@
 
 import { BriefcaseBusiness, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   DashboardPageShell,
   DashboardAccessState,
@@ -11,6 +12,8 @@ import { DashboardSectionHeader } from "@/components/dashboard/dashboard-section
 import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segmented-tabs";
 import { Button } from "@/components/ui/button";
 import type { SalesLeadPageData } from "@/lib/sales-leads-types";
+import { getBrowserSupabaseClient } from "@/lib/supabase";
+import { useSupabaseAuthSync } from "@/lib/use-supabase-auth-sync";
 import { SalesLeadActionDialog } from "./sales-lead-action-dialog";
 import { SalesLeadDetailDialog } from "./sales-lead-detail-dialog";
 import { SalesLeadFollowupPanel } from "./sales-lead-followup-panel";
@@ -20,22 +23,24 @@ import { SalesLeadsSyncStatus } from "./sales-leads-sync-status";
 import { useSalesLeadsPage } from "./use-sales-leads-page";
 import { useSalesLeadsDisplay } from "./use-sales-leads-display";
 import { SalesLeadCustomerDialog } from "./sales-lead-customer-dialog";
-import { useSalesLeadCustomer } from "./use-sales-lead-customer";
+import { SalesLeadSourceFilters } from "./sales-lead-source";
 import { FeedbackNotice } from "@/components/ui/feedback-notice";
 
 // 页面只组装各区块；业务请求、展示状态与行内容分别由独立模块负责。
 export function SalesLeadsClient({ initialData }: { initialData: SalesLeadPageData }) {
   const t = useTranslations("SalesLeads");
-  const view = useSalesLeadsPage(initialData);
-  const display = useSalesLeadsDisplay(view.data);
-  const { setDetail, setBoard, refresh } = view;
-  const afterCustomerSaved = useCallback(async () => {
-    setDetail(null);
-    setBoard("converted");
-    await refresh("converted");
-  }, [setDetail, setBoard, refresh]);
-  const customer = useSalesLeadCustomer(afterCustomerSaved);
-  if (!initialData.hasPermission) {
+  const router = useRouter();
+  const [viewerId, setViewerId] = useState(initialData.viewerId);
+  useSupabaseAuthSync(getBrowserSupabaseClient(), {
+    includeInitialSessionEvent: true,
+    waitForVisibleOnAuthStateChange: false,
+    onAuthStateChange: ({ session }) => {
+      const nextId = session?.user.id ?? null;
+      setViewerId(nextId);
+      if (nextId && nextId !== initialData.viewerId && initialData.hasPermission) router.refresh();
+    },
+  });
+  if (!initialData.hasPermission || !viewerId || viewerId !== initialData.viewerId) {
     return (
       <DashboardPageShell>
         <DashboardAccessState
@@ -46,12 +51,20 @@ export function SalesLeadsClient({ initialData }: { initialData: SalesLeadPageDa
       </DashboardPageShell>
     );
   }
+  return <SalesLeadsWorkspace key={`${viewerId}-${initialData.canManage}`} initialData={initialData} />;
+}
+
+function SalesLeadsWorkspace({ initialData }: { initialData: SalesLeadPageData }) {
+  const t = useTranslations("SalesLeads");
+  const view = useSalesLeadsPage(initialData);
+  const display = useSalesLeadsDisplay(view.data);
+  const { customer } = view;
   return (
     <DashboardPageShell
       header={
         <DashboardSectionHeader
           actions={
-            view.data.canManage ? (
+            view.data.canManage && view.sourceKind !== "legacy" ? (
               <Button
                 disabled={view.syncing}
                 loading={view.syncing}
@@ -74,6 +87,12 @@ export function SalesLeadsClient({ initialData }: { initialData: SalesLeadPageDa
     >
       <SalesLeadFollowupPanel snapshot={view.data} open={view.openDetail} busy={Boolean(view.actionPending)} />
       <SalesLeadRules />
+      <SalesLeadSourceFilters
+        source={view.sourceKind}
+        onSource={view.setSource}
+        stage={view.customerStage}
+        onStage={view.setStage}
+      />
       <DashboardSegmentedTabs
         onChange={view.setBoard}
         options={display.boardOptions}
@@ -93,16 +112,17 @@ export function SalesLeadsClient({ initialData }: { initialData: SalesLeadPageDa
       />
       <SalesLeadDetailDialog
         canManage={view.data.canManage}
-        detail={view.action || customer.detail ? null : view.detail}
+        detail={view.suspended || view.action || customer.detail ? null : view.detail}
         now={display.now}
         onAction={view.setAction}
         onConvert={(lead) => void customer.open(lead)}
         onOpenChange={(open) => {
-          if (!open) view.setDetail(null);
+          if (!open) view.closeDetails();
         }}
       />
       <SalesLeadActionDialog
         action={view.action}
+        suspended={view.suspended}
         errorCode={view.actionError}
         expiresAt={view.detail?.lead.expires_at ?? null}
         now={display.now}
@@ -115,6 +135,7 @@ export function SalesLeadsClient({ initialData }: { initialData: SalesLeadPageDa
       />
       {customer.detail ? (
         <SalesLeadCustomerDialog
+          suspended={view.suspended}
           detail={customer.detail}
           errorCode={customer.errorCode}
           key={`${customer.detail.lead.id}-${customer.detail.lead.current_assignment_id}`}

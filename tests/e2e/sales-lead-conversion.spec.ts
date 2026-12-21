@@ -24,6 +24,14 @@ async function open(page: Page, lead: ConversionLead, fill = true) {
 function expectUnconverted(lead: ConversionLead) {
     expect(readSalesLeadCustomerProof(lead.id)).toMatchObject({ status: "claimed", customer_id: null, ended_at: null, fixture_name_count: 0 });
 }
+async function assertRevoked(page: Page, lead: ConversionLead, reason: string) {
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("alert").filter({ hasText: reason })).toBeVisible();
+    await expect(page.getByTestId("lead-customer-contacts")).toHaveCount(0);
+    await expect(page.getByTestId(`convert-lead-${lead.id}`)).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText(`${lead.id}@example.test`);
+    await expect(page.locator(`a[href*="${lead.id}"]`)).toHaveCount(0);
+}
 test.describe("lead conversion authoritative outcomes", () => {
     test.setTimeout(120000);
     test.use({ actionTimeout: 20000 });
@@ -146,16 +154,21 @@ test.describe("lead conversion authoritative outcomes", () => {
             expect(runLocalSupabaseSql(`update public.sales_leads set expires_at=now()-interval '1 second',hard_deadline_at=now()-interval '1 second' where id=${quote(lead.id)} and primary_source_lead_id=${quote(`PT5-LEARNING-${lead.id}`)} returning id;`)).toBe(lead.id);
             expect(readLocalPostgresRows(`select id,expires_at<now() and hard_deadline_at<now() as expired from public.sales_leads where id=${quote(lead.id)}`)).toEqual([{ id: lead.id, expired: true }]);
             await page.getByTestId("submit-lead-customer").click();
-            await expect(page.getByText("这条线索已过期或不再由当前账号处理。", { exact: true })).toBeVisible();
-            expectUnconverted(lead);
-            await page.getByRole("dialog").getByRole("button", { name: "取消", exact: true }).click();
+            await assertRevoked(page, lead, "这条线索已更新、过期或转交");
+            // 刷新列表会执行到期释放。独立核对线索回到大厅、原周期结束且未建客。
+            await expect.poll(() => readSalesLeadCustomerProof(lead.id)).toMatchObject({
+                status: "hall", lead_owner: null, assignment_id: null, customer_id: null, fixture_name_count: 0,
+            });
+            expect(readLocalPostgresRows(`select ended_reason,ended_at is not null as ended
+              from public.sales_lead_assignments where id=${quote(lead.manifest!.assignmentId)}
+              and lead_id=${quote(lead.id)}`)).toEqual([{ ended_reason: "hard_deadline", ended: true }]);
             const second = fixture.create();
             await open(page, second);
             const newOwner = fixture.otherSalesman();
             runLocalSupabaseSql(`begin;set local request.jwt.claim.sub=${quote(fixture.administrator())};set local role authenticated;
       select public.assign_sales_lead(${quote(second.id)},${quote(newOwner)},'旧弹窗验证');commit;`);
             await page.getByTestId("submit-lead-customer").click();
-            await expect(page.getByText("只能将自己当前认领的线索添加为客户。", { exact: true })).toBeVisible();
+            await assertRevoked(page, second, "只能将自己当前认领的线索添加为客户。");
             expectUnconverted(second);
             expect(readSalesLeadCustomerProof(second.id).lead_owner).toBe(newOwner);
         });

@@ -404,9 +404,10 @@
 | [tests/e2e/removed-admin-panels.spec.ts](../../../tests/e2e/removed-admin-panels.spec.ts) | 已审拆分：保留导航与助手入口检查；移除入口/读取及原地址合同；双语多宽度证据记录 |
 | [tests/e2e/review-center-entrypoint.spec.ts](../../../tests/e2e/review-center-entrypoint.spec.ts) | 已审保留：管理员全局导航和页面入口；桌面/手机布局断言 |
 | [tests/e2e/sales-lead-admin-claim.spec.ts](../../../tests/e2e/sales-lead-admin-claim.spec.ts) | 已审拆分：原规则和页面业务场景；专属自有数据与完整凭证；上下文及数据错误收尾 |
-| [tests/e2e/sales-lead-conversion.spec.ts](../../../tests/e2e/sales-lead-conversion.spec.ts) | 已审拆分：原转换表单/双语与客户页交互；原网络/权限/期限故障表现；独立凭证和刷新断言 |
+| [tests/e2e/sales-lead-conversion.spec.ts](../../../tests/e2e/sales-lead-conversion.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/sales-lead-daily-limit.spec.ts](../../../tests/e2e/sales-lead-daily-limit.spec.ts) | 已审拆分：原页面第5/6次及双语响应场景；随机六条准备与独立完整凭证；页面关闭及逆序回收错误保留 |
 | [tests/e2e/sales-lead-details.spec.ts](../../../tests/e2e/sales-lead-details.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/sales-lead-sources.spec.ts](../../../tests/e2e/sales-lead-sources.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/sales-lead-views.spec.ts](../../../tests/e2e/sales-lead-views.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/sales-leads.spec.ts](../../../tests/e2e/sales-leads.spec.ts) | 已审拆分：专属准入与本次线索生命周期；原页面场景与独立完整凭证；上下文和数据收尾错误保留 |
 | [tests/e2e/select-control.spec.ts](../../../tests/e2e/select-control.spec.ts) | 已审保留：键盘/弹窗分层焦点交互；手机选项触控和溢出；共用Select公开值合同 |
@@ -535,6 +536,7 @@
 | [tests/test-support/fixtures/wholesale-fee-transition-samples.json](../../../tests/test-support/fixtures/wholesale-fee-transition-samples.json) | 已审保留：分次结汇及改单的合成结果样本 |
 | [tests/test-support/inventory-order-fixture-sql.ts](../../../tests/test-support/inventory-order-fixture-sql.ts) | 已审保留：八表快照 SQL；事务锁与版本比对；UUID 删除及行数凭证 |
 | [tests/test-support/inventory-order-fixture.ts](../../../tests/test-support/inventory-order-fixture.ts) | 已审保留：隔离基线及订单范围；事务凭证认领；精确清理编排 |
+| [tests/test-support/lead-sources-fixture.ts](../../../tests/test-support/lead-sources-fixture.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/test-support/logistics-assignment-case.ts](../../../tests/test-support/logistics-assignment-case.ts) | 已审保留：唯一协作人及两表自有事务准备；完整行版本与真实归属变化确认；两表CAS清理及独立查零 |
 | [tests/test-support/logistics-fixture-sql.ts](../../../tests/test-support/logistics-fixture-sql.ts) | 已审拆分：库内私有备份及准确准备；锁后归属与精确原子恢复；指纹及零残留独立读回 |
 | [tests/test-support/logistics-fixture-store.ts](../../../tests/test-support/logistics-fixture-store.ts) | 已审拆分：API/DB/Edge实际准入；有界SQL与错误脱敏；准确回执及另一连接核对 |
@@ -580,6 +582,7 @@
 | [scripts/exchange-rate-sync-fixture.mjs](../../../../PT5-dropshipping-supabase/scripts/exchange-rate-sync-fixture.mjs) | 已审保留：预声明请求与完整行版本快照；原派发及已确认结果采集；锁内限定回收与独立查零 |
 | [scripts/exchange-rate-sync-source.mjs](../../../../PT5-dropshipping-supabase/scripts/exchange-rate-sync-source.mjs) | 已审保留：本次UUID合成凭据与来源校验；有限本机HTTP报价协议与回收；测试启动壳的外部fetch边界 |
 | [scripts/export-learning-schema.mjs](../../../../PT5-dropshipping-supabase/scripts/export-learning-schema.mjs) | 已审保留：本地迁移集合确认；生成系统目录结构索引 |
+| [scripts/import-legacy-leads.test.py](../../../../PT5-dropshipping-supabase/scripts/import-legacy-leads.test.py) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning-lead-fixture-sql.mjs](../../../../PT5-dropshipping-supabase/scripts/learning-lead-fixture-sql.mjs) | 已审拆分：严格参数及固定归属；创建/原子清理事务；独立读回及凭证校验 |
 | [scripts/learning-lead-fixture.mjs](../../../../PT5-dropshipping-supabase/scripts/learning-lead-fixture.mjs) | 已审拆分：参数和固定本项目准入；有界SQL执行与唯一写凭证；提交后独立读回与打印 |
 | [scripts/learning-rule/account-history-checkpoints.mjs](../../../../PT5-dropshipping-supabase/scripts/learning-rule/account-history-checkpoints.mjs) | 已审拆分：公告受众与已读唯一性；资料重提与审核终态；账号变更及完整审计目录 |
@@ -729,6 +732,7 @@
 | [supabase/tests/customer_inventory_orders_and_credit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/customer_inventory_orders_and_credit.sql) | 已审拆分：专属样本与会话前置核对；报价及SQL声明/断言帮助函数；四组顺序编排与最终回滚 |
 | [supabase/tests/dashboard_numbered_page_permissions.sql](../../../../PT5-dropshipping-supabase/supabase/tests/dashboard_numbered_page_permissions.sql) | 已审保留：完整管理员目录及客户端邮件分页ACL；普通客户直接调用管理员日志拒绝 |
 | [supabase/tests/database_governance.sql](../../../../PT5-dropshipping-supabase/supabase/tests/database_governance.sql) | 已审拆分：public/private外键的可用前导索引核对；现用函数存在/固定路径与已删除签名缺席；public同角色/动作宽松策略合并核对 |
+| [supabase/tests/discord_lead_sync.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/discord_lead_sync.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/document_cleanup_retry.sql](../../../../PT5-dropshipping-supabase/supabase/tests/document_cleanup_retry.sql) | 已审保留：专属夹具准备与事务回滚；断言重试、凭证、零影响和权限边界 |
 | [supabase/tests/document_explorer.sql](../../../../PT5-dropshipping-supabase/supabase/tests/document_explorer.sql) | 已审保留：目录移动与清单；批次保护与中断；撤权后的读取和后台续办拒绝 |
 | [supabase/tests/document_library_grants.sql](../../../../PT5-dropshipping-supabase/supabase/tests/document_library_grants.sql) | 已审保留：资料表角色授权核对；直接写入及清空拒绝 |
@@ -759,16 +763,18 @@
 | [supabase/tests/order_date_pages.sql](../../../../PT5-dropshipping-supabase/supabase/tests/order_date_pages.sql) | 已审拆分：独立日期边界订单夹具；默认最近30日与精确跨日期检索；非法或缺失筛选拒绝 |
 | [supabase/tests/pending_task_reviews_security.sql](../../../../PT5-dropshipping-supabase/supabase/tests/pending_task_reviews_security.sql) | 已审拆分：七岗位及完整待审历史的只读夹具准入；停用旅游下原角色视图和客户底表的读取断言；维护读取及原完整待审关联的保留核对 |
 | [supabase/tests/sales_lead_admin_claim.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_admin_claim.sql) | 已审拆分：空白线索及八身份/临时权限夹具；认领联系归还的真实周期与岗位拒绝；停用与固定30天期限边界 |
-| [supabase/tests/sales_lead_conversion.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion.sql) | 已审保留：准备隔离线索和认领周期；验证转客户和档案关联；核对拒绝、回收及回滚 |
+| [supabase/tests/sales_lead_conversion.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_conversion_concurrency.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_concurrency.mjs) | 已审拆分：专属SQL连接及实际阻塞观测；随机夹具归属与精确清理；四种转换/回收业务终态断言 |
 | [supabase/tests/sales_lead_conversion_migration_guard.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_migration_guard.mjs) | 已审拆分：隔离实例和合成身份核验；原迁移保护反例与回滚；原认领期限重算回归 |
 | [supabase/tests/sales_lead_customer_profile.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_customer_profile.sql) | 已审拆分：导入画像及跨日保留业务状态；转换回执/线索/客户一致凭证；身份冲突隔离与末行失败完整回滚 |
-| [supabase/tests/sales_lead_daily_limit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_daily_limit.sql) | 已审拆分：多入口共用额度；上海自然日及夏令时边界 |
+| [supabase/tests/sales_lead_daily_limit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_daily_limit.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_directory_identity.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_directory_identity.sql) | 已审拆分：旧来源误并的合成夹具；两次原迁移及来源/身份键完整关系；六网址精确规范化与幂等终态 |
 | [supabase/tests/sales_lead_followup.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_followup.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [supabase/tests/sales_lead_hall.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_hall.sql) | 已审拆分：来源导入与租约；认领周期及期限；岗位访问断言 |
+| [supabase/tests/sales_lead_hall.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_hall.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_review.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [supabase/tests/sales_lead_source_imports.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_source_imports.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_sync_source.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_sync_source.test.mjs) | 已审保留：来源及批次凭证测试 |
+| [supabase/tests/sales_lead_visibility.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_visibility.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/settlement-release/allocation.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/allocation.sql) | 已审拆分：验证多订单精确分配与订单收款状态；验证调整/冲销的金额/修订/操作人和历史；验证改选正式客户及旧修订拒绝 |
 | [supabase/tests/settlement-release/guards.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/guards.sql) | 已审拆分：验证金额/币种/客户失败及完整不变状态；验证财务真实分配正例；验证正金额已发提成原行不重写与禁止改金额 |
 | [supabase/tests/settlement-release/publication.sql](../../../../PT5-dropshipping-supabase/supabase/tests/settlement-release/publication.sql) | 已审拆分：验证名称/别名解析与歧义澄清；验证真实发布、防重复及取消凭证；验证业务员拒绝后同一财务可见范围保持 |

@@ -9,6 +9,7 @@ import {
 } from "@/components/dashboard/dashboard-form-dialog";
 import { Input } from "@/components/ui/form-controls";
 import type { SalesLeadCustomerInput, SalesLeadDetail } from "@/lib/sales-leads-types";
+import { leadChannelLabels } from "./sales-lead-contact-info";
 import {
   createSalesLeadCustomerDraft,
   splitSalesLeadCustomerNames,
@@ -19,28 +20,27 @@ export function SalesLeadCustomerDialog({
   detail,
   errorCode,
   pending,
+  suspended,
   onClose,
   onSubmit,
 }: {
   detail: SalesLeadDetail;
   errorCode: string | null;
   pending: boolean;
+  suspended: boolean;
   onClose: () => void;
   onSubmit: (input: SalesLeadCustomerInput) => Promise<void>;
 }) {
   const t = useTranslations("SalesLeads");
   const [draft, setDraft] = useState(() =>
     createSalesLeadCustomerDraft(detail.lead, {
-      email: t("fields.email"),
-      phone: t("fields.phone"),
-      whatsapp: t("fields.whatsapp"),
-      website_url: t("fields.website"),
-      public_contact: t("fields.publicContact"),
-      community_url: t("fields.community"),
+      ...leadChannelLabels(detail.lead, t),
+      sourceKind: t(`sources.${detail.lead.source_kind ?? "partner"}`),
       source: t("customer.sourcePrefix"),
     }),
   );
   const { lead } = detail;
+  if (suspended) return null;
   const owner =
     lead.assignee_name ??
     detail.assignments.find((item) => item.id === lead.current_assignment_id)?.assignee_name;
@@ -59,7 +59,7 @@ export function SalesLeadCustomerDialog({
       feedback={
         errorCode
           ? {
-              message: t(`errors.${errorCode}`),
+              message: t(t.has(`errors.${errorCode}`) ? `errors.${errorCode}` : "errors.unknown"),
               tone: errorCode === "sales_lead_save_unconfirmed" ? "info" : "error",
             }
           : null

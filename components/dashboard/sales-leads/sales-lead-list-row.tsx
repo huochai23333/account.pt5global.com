@@ -8,6 +8,8 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import type { SalesLead } from "@/lib/sales-leads-types";
 import { canSuggestLeadReturn, formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
 import { SalesLeadPublicInfo } from "./sales-lead-public-info";
+import { SalesLeadContactInfo } from "./sales-lead-contact-info";
+import { SalesLeadSourceSummary } from "./sales-lead-source";
 import { SalesLeadValue } from "./sales-lead-value";
 
 export type SalesLeadPresentationProps = {
@@ -44,12 +46,6 @@ export function SalesLeadListRow({
   const locale = useLocale();
   const [expanded, setExpanded] = useState(false);
   const id = useId();
-  const contacts = [
-    { label: t("fields.email"), value: lead.email, kind: "email" as const },
-    { label: t("fields.phone"), value: lead.phone, kind: "phone" as const },
-    { label: t("fields.whatsapp"), value: lead.whatsapp, kind: "whatsapp" as const },
-    { label: t("fields.website"), value: lead.website_url, kind: "web" as const },
-  ].filter(({ value }) => value?.trim());
   return (
     <>
       <tr
@@ -60,16 +56,23 @@ export function SalesLeadListRow({
           <h3 className="break-words font-bold text-content-strong [overflow-wrap:anywhere]">
             {lead.name}
           </h3>
-          <p className="mt-1 break-words text-sm text-content-muted [overflow-wrap:anywhere]">
-            {lead.category}
-          </p>
-          <p className="mt-2 text-xs text-content-muted">{t("fields.customerProfile")}</p>
-          <p
-            className="line-clamp-2 break-words text-sm leading-6 [overflow-wrap:anywhere]"
-            data-testid="profile-summary"
-          >
-            {lead.customer_profile?.trim() || t("detail.notProvided")}
-          </p>
+          <SalesLeadSourceSummary lead={lead} />
+          {lead.source_kind !== "legacy" ? (
+            <p className="mt-1 break-words text-sm text-content-muted [overflow-wrap:anywhere]">
+              {lead.category}
+            </p>
+          ) : null}
+          {lead.contacts_visible && (lead.source_kind === "partner" || lead.customer_profile) ? (
+            <>
+              <p className="mt-2 text-xs text-content-muted">{t("fields.customerProfile")}</p>
+              <p
+                className="line-clamp-2 break-words text-sm leading-6 [overflow-wrap:anywhere]"
+                data-testid="profile-summary"
+              >
+                {lead.customer_profile?.trim() || t("detail.notProvided")}
+              </p>
+            </>
+          ) : null}
         </Cell>
         <Cell label={t("list.location")}>
           <p className="break-words [overflow-wrap:anywhere]">{lead.country}</p>
@@ -98,20 +101,7 @@ export function SalesLeadListRow({
           </div>
         </Cell>
         <Cell label={t("list.contacts")}>
-          <dl className="space-y-2">
-            {contacts.map(({ label, value, kind }) => (
-              <div className="min-w-0" key={kind}>
-                <dt className="text-xs text-content-muted">{label}</dt>
-                <dd className="min-w-0">
-                  {/* 联系摘要限制行高；链接地址不变，展开资料中仍展示完整原文。 */}
-                  <div className="line-clamp-2">
-                    <SalesLeadValue kind={kind} value={value} />
-                  </div>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          {!contacts.length ? <span>{t("detail.notProvided")}</span> : null}
+          <SalesLeadContactInfo lead={lead} compact />
         </Cell>
         <Cell label={t("list.followUp")}>
           <dl className="space-y-2 break-words [overflow-wrap:anywhere]">
@@ -148,7 +138,7 @@ export function SalesLeadListRow({
         </Cell>
         <Cell label={t("list.actions")}>
           <div className="flex min-w-0 flex-wrap gap-2 xl:flex-col xl:items-stretch">
-            {lead.status === "claimed" ? (
+            {lead.status === "claimed" && lead.contacts_visible ? (
               <Button
                 data-testid={`convert-lead-${lead.id}`}
                 disabled={

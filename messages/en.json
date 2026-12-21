@@ -3143,7 +3143,26 @@
     }
   },
   "SalesLeads": {
+    "sources": {
+      "partner": "Partners",
+      "discord": "Discord communities",
+      "legacy": "Existing customers"
+    },
+    "stages": {
+      "ungrouped": "Ungrouped",
+      "inquiry": "Inquiry",
+      "sample": "Sample order",
+      "purchased": "Purchased",
+      "repeat": "Repeat purchase"
+    },
+    "discord": {
+      "members": "{count, plural, one {# member} other {# members}}",
+      "online": "{count, number} online",
+      "invite": "Discord invite",
+      "directory": "Discord directory listing"
+    },
     "followup": {
+      "scope": "All sources",
       "heading": "Follow-up desk",
       "updated": "Updated {time} · Shanghai time",
       "owner": "Filter by owner",
@@ -3194,7 +3213,7 @@
         "title": "Convert within 30 days",
         "description": "Leads return to the hall if not added as customers within 30 days of the current claim. Contact records do not extend this deadline."
       },
-      "shared": "Administrators and salespeople follow the same rules: up to 5 claims per person each day. Assignment, reassignment and reclaiming count towards the daily limit and start a new 30-day period. The owner can view previous contact records."
+      "shared": "Administrators and salespeople can claim up to 5 leads per person per day across all sources. Assignment, reassignment and reclaiming count towards the limit and start a new 30-day period. Salespeople can see contact details and previous contact records after claiming a lead."
     },
     "header": {
       "badge": "Customer leads",
@@ -3233,6 +3252,10 @@
     "filters": {
       "searchLabel": "Search leads",
       "searchPlaceholder": "Search name, country, email, or phone",
+      "searchLimited": "Search by name or country",
+      "source": "Lead source",
+      "customerStage": "Customer stage",
+      "allStages": "All customer stages",
       "assignee": "Filter by salesperson",
       "allSalespeople": "All salespeople"
     },
@@ -3243,6 +3266,7 @@
       "whatsapp": "WhatsApp",
       "website": "Website",
       "publicContact": "Public contact details",
+      "customerAccount": "Customer account",
       "recommendedApproach": "Suggested approach",
       "timeRemaining": "Time remaining to convert",
       "assignee": "Current owner",
@@ -3281,7 +3305,9 @@
       "hoursMinutes": "{hours}h {minutes}m"
     },
     "detail": {
-      "description": "Public details and the complete progress history for this lead.",
+      "description": "View lead information and follow-up progress.",
+      "claimForContacts": "Claim this lead to see contact details",
+      "noContactDetails": "No contact details provided",
       "contactHistory": "Contact history",
       "assignmentHistory": "Claim history",
       "recordedBy": "Recorded by {name}",
@@ -3290,7 +3316,7 @@
       "notProvided": "Not provided",
       "portalContact": "Portal support address. Verify the provider's contact.",
       "basicInfo": "Basic information",
-      "publicContacts": "Public contact details",
+      "publicContacts": "Contact details",
       "cooperation": "Working together",
       "sourceInfo": "Source and reminders",
       "progress": "Follow-up progress",
@@ -3372,6 +3398,8 @@
     },
     "states": {
       "emptyTitle": "No leads match these filters",
+      "loading": "Loading leads…",
+      "retry": "Reload",
       "emptyDescription": "Try another board or search.",
       "firstUseTitle": "You have not claimed a lead yet",
       "firstUseDescription": "Browse the lead hall for customers you can follow up with.",
@@ -3393,6 +3421,8 @@
       "missingSource": "Source information for {dates} is incomplete. Other complete batches will continue to sync.",
       "lastSuccess": "Last successful sync",
       "recentRuns": "Recent sync records",
+      "scope": "Partners and Discord communities",
+      "legacyImported": "Latest import of existing customers completed at {time} (Shanghai time)",
       "failed": "The last sync did not finish. The system will retry automatically.",
       "result": {
         "queued": "The sync is scheduled and waiting to start.",
@@ -3412,6 +3442,7 @@
     "errors": {
       "unknown": "The action could not be completed. Please try again.",
       "sales_lead_already_claimed": "Another salesperson just claimed this lead.",
+      "sales_lead_source_kind_invalid": "The lead source did not match the selected filters. Reload the list.",
       "sales_lead_daily_limit_reached": "You have already received 5 leads today. Please continue tomorrow.",
       "sales_lead_not_active": "This lead changed, expired or was reassigned. Reopen the details to check.",
       "sales_lead_contact_not_owned": "You can record contact only for your current leads.",
@@ -3423,7 +3454,7 @@
       "sales_lead_read_not_allowed": "This account cannot view the lead.",
       "sales_lead_convert_not_allowed": "Your account cannot add leads as customers.",
       "sales_lead_convert_not_owned": "You can only convert leads currently assigned to you.",
-      "sales_lead_assignment_changed": "The owner or claim period has changed. Close this dialog and refresh.",
+      "sales_lead_assignment_changed": "The owner or claim period has changed. Check the updated list.",
       "sales_lead_customer_name_required": "Enter a customer name of up to 200 characters.",
       "sales_lead_customer_contact_required": "Enter the customer contact details.",
       "sales_lead_customer_input_invalid": "The customer details are too long. Shorten them before saving.",

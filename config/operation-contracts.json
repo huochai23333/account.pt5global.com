@@ -59,14 +59,14 @@
   {
     "operationId": "sales-lead-sync",
     "trigger": "管理员或定时任务",
-    "completionEvidence": "同一运行编号保存终态、成功与失败文件数；按来源 SHA 核对导入记录和线索计数，空凭证计入失败",
+    "completionEvidence": "按运行编号核对合作伙伴与 Discord 各自的成功、待补发和失败文件数。按来源路径与 SHA 核对入库、更新及冲突计数。Discord 发布的空数组可成功，缺少回执不能算成功",
     "timeoutSeconds": 300,
     "retryDelaysSeconds": [
       60,
       300,
       900
     ],
-    "idempotency": "来源文件和导入批次",
+    "idempotency": "按来源区分文件路径和版本 SHA，复用成功批次。补发后重扫，身份冲突保留供复核",
     "failureMessage": "部分线索没有完成同步，系统会自动重试。",
     "ownerRole": "administrator",
     "sources": [
@@ -76,7 +76,7 @@
   {
     "operationId": "sales-lead-assignment-and-contact",
     "trigger": "管理员或获授权业务员从线索页面认领、联系、退回或分配",
-    "completionEvidence": "数据库返回与本次编号、状态和版本一致的线索行；验收按线索独立读回负责人、领取周期及联系或结束记录，并刷新核对",
+    "completionEvidence": "核对线索编号、状态和版本，独立读回负责人、认领周期及联系或结束记录。三类线索共用额度。刷新检查管理员始终可见，业务员只能读取自己有效认领或已转客户线索的完整联系方式",
     "timeoutSeconds": null,
     "retryDelaysSeconds": [],
     "idempotency": "当前页面提交互斥，数据库按线索行锁裁定认领竞争；联系记录校验认领编号和线索版本，连接中断先核对历史",
@@ -85,6 +85,20 @@
     "sources": [
       "lib/sales-lead-write.ts",
       "components/dashboard/sales-leads/use-sales-lead-actions.ts"
+    ]
+  },
+  {
+    "operationId": "sales-lead-customer-conversion",
+    "trigger": "管理员或业务员在已认领的合作伙伴、Discord 社群或老客户线索上提交添加为客户表单",
+    "completionEvidence": "提交后限时 10 秒独立读回客户编号、名称、联系方式、负责人和建档人。核对线索已关联同一客户，本次认领周期以 converted 结束",
+    "timeoutSeconds": 15,
+    "retryDelaysSeconds": [],
+    "idempotency": "按线索和本次认领编号在同一事务内创建并绑定客户。结果不明先读回，不自动重发，同一周期重试不重复创建",
+    "failureMessage": "保存结果待确认，请刷新页面查看真实记录。",
+    "ownerRole": "administrator / salesman",
+    "sources": [
+      "lib/sales-lead-customer.ts",
+      "components/dashboard/sales-leads/use-sales-lead-customer.ts"
     ]
   },
   {

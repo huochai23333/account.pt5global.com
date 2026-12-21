@@ -6865,9 +6865,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-action-dialog.tsx",
       "module": "sales-leads",
-      "sha256": "e989e2add4e7762e9b62f3669234a96751939e9669f067516b3e3d4e862e423f",
-      "lines": 191,
-      "longestLine": 114,
+      "sha256": "267eaa52ad32f52ad0992a36058c0d19820e7e1b86189689bed431b989469ca5",
+      "lines": 193,
+      "longestLine": 138,
       "parseErrors": 0,
       "declarations": [
         "SalesLeadActionDialog"
@@ -6879,8 +6879,8 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-cards.tsx",
       "module": "sales-leads",
-      "sha256": "dbfdbc5412681d20cd3b9eda5f94a7a9072bca298d3080ca58f60bf5f74ad35b",
-      "lines": 177,
+      "sha256": "63ab5bd709aa7fe80dcb30cda14997e566aa3fec20809a4bbe5f16de78b93a27",
+      "lines": 187,
       "longestLine": 110,
       "parseErrors": 0,
       "declarations": [
@@ -6893,11 +6893,12 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-contact-info.tsx",
       "module": "sales-leads",
-      "sha256": "861ff0dbe887cdf31525cd5d7f47fef537c6f945d720d74fa993d98f6a095ef1",
-      "lines": 19,
-      "longestLine": 116,
+      "sha256": "d9ba174636ddc317d4be846e9dc0bafd7e80fb13231645e3f9849a6a19c75a87",
+      "lines": 82,
+      "longestLine": 105,
       "parseErrors": 0,
       "declarations": [
+        "leadChannelLabels",
         "SalesLeadContactInfo"
       ],
       "reviewKind": "static_structure_scan",
@@ -6907,7 +6908,7 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-customer-dialog.tsx",
       "module": "sales-leads",
-      "sha256": "27d6145c15a239702cfc7070c529863d49cb1768b06e465043f14771c4ae4655",
+      "sha256": "00cd4929055fc63bdad84852d149564cf6556274843be2761f378f648a04f732",
       "lines": 147,
       "longestLine": 100,
       "parseErrors": 0,
@@ -6921,9 +6922,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-customer-draft.ts",
       "module": "sales-leads",
-      "sha256": "867dbd63e05e91d248e03b451dbcd7d12090b5e0d9d51a7d5128e2c1927ecaa5",
-      "lines": 17,
-      "longestLine": 110,
+      "sha256": "2c071e8da6a44f502d32b4956671a3bfe180e2048840de31048c4983d0c15ce6",
+      "lines": 40,
+      "longestLine": 99,
       "parseErrors": 0,
       "declarations": [
         "createSalesLeadCustomerDraft",
@@ -6936,7 +6937,7 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-detail-dialog.tsx",
       "module": "sales-leads",
-      "sha256": "014d5681b43d6967a66c7702d501b15336ab997638907938aa484ed4d58b5e66",
+      "sha256": "ee4126be187ebaf0b6aa39aa8770f5021412551e1c35d85ed2049c71c8f37fff",
       "lines": 98,
       "longestLine": 112,
       "parseErrors": 0,
@@ -6950,8 +6951,8 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-followup-panel.tsx",
       "module": "sales-leads",
-      "sha256": "3dfbeba40c97c58f45adac30343f7efd18266a4e0137d190afb79827fe796e9f",
-      "lines": 312,
+      "sha256": "e4b2c1b1c1a4a84287032bab2129672744a049bd9dc6c40d9ebf4002015c6797",
+      "lines": 313,
       "longestLine": 234,
       "parseErrors": 0,
       "declarations": [
@@ -6978,8 +6979,8 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-list-row.tsx",
       "module": "sales-leads",
-      "sha256": "4e1a249af159f0d81a620d177fa3764b691b4c7f7fe4acf55ee6953baa269500",
-      "lines": 229,
+      "sha256": "d8e3449406e4f432be7c3a6d72a8f407648a7314622100934775397d1ac6cba8",
+      "lines": 219,
       "longestLine": 132,
       "parseErrors": 0,
       "declarations": [
@@ -7021,9 +7022,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-public-info.tsx",
       "module": "sales-leads",
-      "sha256": "f03b12eafe7fb7328787ef48ff87cb0974195754acc916523f48770b1ddf6f48",
-      "lines": 50,
-      "longestLine": 139,
+      "sha256": "d99174f0af9f4b658c4ee737c04e761a8d52ae58fbe3d4783501bae693890ebc",
+      "lines": 102,
+      "longestLine": 104,
       "parseErrors": 0,
       "declarations": [
         "SalesLeadPublicInfo"
@@ -7047,6 +7048,21 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/sales-leads/sales-lead-source.tsx",
+      "module": "sales-leads",
+      "sha256": "2a4cd84e5a0f0ff221fcb92ce0e2551dac9b3fa74d1cea027f201b1669ccb4ab",
+      "lines": 84,
+      "longestLine": 132,
+      "parseErrors": 0,
+      "declarations": [
+        "SalesLeadSourceFilters",
+        "SalesLeadSourceSummary"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/sales-leads/sales-lead-value.tsx",
       "module": "sales-leads",
       "sha256": "9b9a5dba128a8367cf129c4d1cb8f6037fd483d0c2da15e9dd331c198ad70388",
@@ -7064,12 +7080,13 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-client.tsx",
       "module": "sales-leads",
-      "sha256": "6e1d3545c09b9474671837c1630e44a2474b939f054bff8f16cf4b71faa923ee",
-      "lines": 128,
+      "sha256": "50b8d1d75e033388c7e855ab84ddca891fddc6cf6ad848a72af703d84a873726",
+      "lines": 149,
       "longestLine": 111,
       "parseErrors": 0,
       "declarations": [
-        "SalesLeadsClient"
+        "SalesLeadsClient",
+        "SalesLeadsWorkspace"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -7097,9 +7114,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-results-section.tsx",
       "module": "sales-leads",
-      "sha256": "5dbf062b76ccaee25041314c5c6de37944d3926a34e9d5694760d84467ec0387",
-      "lines": 106,
-      "longestLine": 142,
+      "sha256": "a7f3325a28b5d2ff870badb3927ad3cc7ace025bfe25817ff038e1417a804c5b",
+      "lines": 111,
+      "longestLine": 191,
       "parseErrors": 0,
       "declarations": [
         "SalesLeadsResultsSection"
@@ -7111,8 +7128,8 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-sync-status.tsx",
       "module": "sales-leads",
-      "sha256": "458a055913fa91ceb0185ae515cc95707942bfab2f32d957aec6e40a0c79edf7",
-      "lines": 57,
+      "sha256": "3b9b1eaa495d919989421be024e678169fc1a773726c28f29b11f16f307a8a44",
+      "lines": 68,
       "longestLine": 175,
       "parseErrors": 0,
       "declarations": [
@@ -7125,9 +7142,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/sales-leads-toolbar.tsx",
       "module": "sales-leads",
-      "sha256": "f93fd6ceb934b92474903f5e3ae3fdafd45608bdfd4d11611c74d7f3f829fb60",
-      "lines": 73,
-      "longestLine": 89,
+      "sha256": "6338012289083bf754db23505bf0bd66084b2c4c90cc2412dc7553aeb39678a2",
+      "lines": 75,
+      "longestLine": 96,
       "parseErrors": 0,
       "declarations": [
         "SalesLeadsToolbar"
@@ -7137,10 +7154,25 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/sales-leads/use-sales-lead-access.ts",
+      "module": "sales-leads",
+      "sha256": "a4b2065e2d4aa3907e45eeb98b5da4d520194be841f1e07fed5209344143af54",
+      "lines": 137,
+      "longestLine": 98,
+      "parseErrors": 0,
+      "declarations": [
+        "expiresAt",
+        "useSalesLeadAccess"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-lead-actions.ts",
       "module": "sales-leads",
-      "sha256": "ad749576ae334d93c2739e8653b1cf6fa9064fed4075ea29f86a15768164e666",
-      "lines": 125,
+      "sha256": "da4522e3b34a43ec746a8dd7d123f33156f8b3d676fadb664f9a78a88842142f",
+      "lines": 127,
       "longestLine": 178,
       "parseErrors": 0,
       "declarations": [
@@ -7153,9 +7185,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-lead-customer.ts",
       "module": "sales-leads",
-      "sha256": "5f16664a91fcf53a3bca00467a64a2435ffbdabec8a20500818d1ed7cfb147ee",
-      "lines": 67,
-      "longestLine": 111,
+      "sha256": "0ae6d54d1ebcd3f69ce81686cbd7f1949a963ae7c3bbe40eaeecdcf2a6c99802",
+      "lines": 96,
+      "longestLine": 99,
       "parseErrors": 0,
       "declarations": [
         "useSalesLeadCustomer"
@@ -7183,9 +7215,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-leads-list.ts",
       "module": "sales-leads",
-      "sha256": "e1165db55f9afff211ec439db456941bf59436531c0e0081a73031a95cab96ef",
-      "lines": 54,
-      "longestLine": 114,
+      "sha256": "243d346972c4cf7ff0926309ed2ef6b5e64240f4f5f2bc3374f1cbe13e20471d",
+      "lines": 142,
+      "longestLine": 96,
       "parseErrors": 0,
       "declarations": [
         "useSalesLeadsList"
@@ -7197,9 +7229,9 @@
       "repo": "web",
       "file": "components/dashboard/sales-leads/use-sales-leads-page.ts",
       "module": "sales-leads",
-      "sha256": "f98d3194871f16063fea7d572a0f35afc7e61194ad08bc6a33d6464610858e49",
-      "lines": 56,
-      "longestLine": 92,
+      "sha256": "3a324a3104781ba2b13b67aad870c79f4c11046013a6df6a0d91ff72fe38309c",
+      "lines": 87,
+      "longestLine": 102,
       "parseErrors": 0,
       "declarations": [
         "useSalesLeadsPage"
@@ -12810,9 +12842,9 @@
       "repo": "web",
       "file": "lib/sales-leads-types.ts",
       "module": "sales-leads",
-      "sha256": "5237abfcc5e3e9320501df16331313b789c1dd3992a4806d97285ab07c4cc914",
-      "lines": 122,
-      "longestLine": 114,
+      "sha256": "bc0b508a238e2a99efea769f5b19dfecffb23063d6e1d9d06240e968605c26cd",
+      "lines": 139,
+      "longestLine": 130,
       "parseErrors": 0,
       "declarations": [],
       "reviewKind": "static_structure_scan",
@@ -12822,14 +12854,15 @@
       "repo": "web",
       "file": "lib/sales-leads.ts",
       "module": "sales-leads",
-      "sha256": "3f6648b6341d21a4001f44c2bfc562f24698eb22590afad9b50fddfd915294bc",
-      "lines": 95,
+      "sha256": "a4a9b1eb0fe04c7eceeda1c733c031be8fb100640348a84a5b6dab6d603a34f8",
+      "lines": 168,
       "longestLine": 104,
       "parseErrors": 0,
       "declarations": [
         "getSalesLeadPageData",
         "fetchSalesLeadPage",
         "fetchSalesLeadDetail",
+        "isLeadAccessError",
         "getSalesLeadErrorCode"
       ],
       "reviewKind": "static_structure_scan",
@@ -14422,14 +14455,35 @@
     },
     {
       "repo": "supabase",
+      "file": "supabase/functions/sales-lead-sync/discord-source.ts",
+      "module": "sales-leads",
+      "sha256": "91ca89b0112a61819d0ec0e56afcca0d01eb8fcfdb8131d4e6642a23c8ea608d",
+      "lines": 84,
+      "longestLine": 115,
+      "parseErrors": 0,
+      "declarations": [
+        "isRecord",
+        "validCount",
+        "validLink",
+        "parseDiscordLeads",
+        "discordPath",
+        "completedDiscordFiles"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "supabase",
       "file": "supabase/functions/sales-lead-sync/import-daily-files.ts",
       "module": "sales-leads",
-      "sha256": "de61fb37b80256744a9fb569ede44b789412cdf404f788994e25c70c9219b589",
-      "lines": 81,
+      "sha256": "58dfe3a48078ebcc7678836aa5b1652fbbd51f5c93ffe3fe15143e64ad8a2150",
+      "lines": 131,
       "longestLine": 108,
       "parseErrors": 0,
       "declarations": [
+        "emptyImport",
         "importDailyLeadFiles",
+        "safeErrorCode",
         "isCount"
       ],
       "reviewKind": "static_structure_scan",
@@ -14439,9 +14493,9 @@
       "repo": "supabase",
       "file": "supabase/functions/sales-lead-sync/index.ts",
       "module": "sales-leads",
-      "sha256": "e8edfc8a53190e707e915148eedcf52b3f53e48454ffc527d6967c3479326817",
-      "lines": 161,
-      "longestLine": 95,
+      "sha256": "88557985f49cbccf98a6a073f9cbea67a8042a81ff2875d7b75ab52761715741",
+      "lines": 162,
+      "longestLine": 98,
       "parseErrors": 0,
       "declarations": [
         "jsonResponse"
@@ -14470,8 +14524,8 @@
       "repo": "supabase",
       "file": "supabase/functions/sales-lead-sync/source.ts",
       "module": "sales-leads",
-      "sha256": "872aa351b4610524e3909a75b9c983efae0b5b76b8e139d29654a93ede365a77",
-      "lines": 151,
+      "sha256": "dab1f4757d920239d4ae7d2da4da080ab96a6f3233538796eb38586dcc3e2ad6",
+      "lines": 161,
       "longestLine": 127,
       "parseErrors": 0,
       "declarations": [
@@ -14482,7 +14536,23 @@
         "parseSalesLeadSourceDocument",
         "listGitHubDailyFiles",
         "partitionGitHubDailyFiles",
+        "fetchGitHubDailyJson",
         "fetchGitHubDailyDocument"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/functions/sales-lead-sync/sync-sources.ts",
+      "module": "sales-leads",
+      "sha256": "5382fe1966f184376e015e743e18ea8de68360182273db16f1fc29b3edbacc09",
+      "lines": 47,
+      "longestLine": 112,
+      "parseErrors": 0,
+      "declarations": [
+        "leadSources",
+        "importLeadSources"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
