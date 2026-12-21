@@ -11,6 +11,8 @@ export function installQuotationTools(record: (shape: QuotationShape) => void, r
     renderPhoto(cell: Element, src: string): void;
     normUrl(value: string): string;
     syncPhotoLinks?(): void;
+    ensurePhotoFile?(): HTMLInputElement;
+    setLastPhoto?(cell: Element): void;
   };
   const add = document.querySelector<HTMLButtonElement>('button[onclick="addDest()"]');
   if (!add || !document.querySelector("#sheet .prow .f-cny") || !q.rowTemplate || !q.renderPhoto) return;
@@ -31,7 +33,12 @@ export function installQuotationTools(record: (shape: QuotationShape) => void, r
     const url = cell.querySelector<HTMLInputElement>(".f-imgurl");
     if (url) q.renderPhoto(cell, cell.querySelector<HTMLInputElement>(".f-imgdata")?.value || q.normUrl(url.value));
   }
-  const restore = { reshape, refreshPhoto, calculate: () => q.calc(), syncPhotos: () => q.syncPhotoLinks?.() };
+  // 旧版的后续文件 change 依赖隐藏控件和目标单元格，恢复时不要调用 click 打开系统选图窗口。
+  function restorePicker(cell: Element) {
+    q.setLastPhoto?.(cell);
+    q.ensurePhotoFile?.();
+  }
+  const restore = { reshape, refreshPhoto, restorePicker, calculate: () => q.calc(), syncPhotos: () => q.syncPhotoLinks?.() };
   if (readOnly) return restore;
 
   const readCell = (cell: Element) =>
@@ -178,11 +185,7 @@ export function installQuotationTools(record: (shape: QuotationShape) => void, r
   button("cancel").onclick = () => dialog.close();
   function create(from?: Element) {
     const originals = from ? rows(from) : [];
-    const shape = {
-      page: pages().length,
-      create: true,
-      rows: originals.length || 1,
-    };
+    const shape = { page: pages().length, create: true, rows: originals.length || 1 };
     record(shape);
     const page = reshape(shape);
     page.querySelector<HTMLInputElement>(".f-dest")!.value = country.value.trim();

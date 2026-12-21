@@ -67,9 +67,14 @@ test("老板未加接口的原报价单保存多目的地、动态产品、文�
     await frame.locator(".photo").first().dblclick();
     await frame.locator("#photoFileInput").setInputFiles({ name: "test.png", mimeType: "image/png", buffer: templatePng });
     await expectDocumentContains(page, id, "Raw quotation restored");
-    await expect.poll(async () => (await readPersonalDocument(id)).state.actions.some((action: {
-      kind: string;
-    }) => action.kind === "dblclick")).toBe(true);
+    // 验证当前字段确实保存了所选图片。打开选择器只是交互，不能作为保存成功的依据。
+    await expect.poll(async () => {
+      const { state } = await readPersonalDocument(id);
+      return {
+        stored: state.fields.some((field: { value: unknown }) => field.value === templatePngUrl),
+        replaysPicker: state.actions.some((action: { kind: string }) => action.kind === "dblclick"),
+      };
+    }).toEqual({ stored: true, replaysPicker: false });
     const total = await frame.locator(".o-tot").first().innerText();
     expect(total).not.toBe("—");
     await page.reload();

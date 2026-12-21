@@ -272,8 +272,8 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
     if (target === liveMarker() || target.matches("[data-pt5-quotation-controls]")) return;
     const click = event.type === "click" || event.type === "dblclick";
     if (click && (!event.isTrusted || target.closest(printControl))) return;
-    // 新版图片操作直接保存字段，避免把删除前的原图反复留在点击历史里。旧操作仍照常重放。
-    if (quotationTools && event.type === "click" && target.closest(".prow .photo, .prow .clrphoto, .prow .pt5-remove-2")) return;
+    // 只在图片内容改变后保存。双击打开选择器再取消，不应产生新版本或复制整份历史字段。
+    if (quotationTools && click && target.closest(".prow .photo, .prow .clrphoto, .prow .pt5-remove-2")) return;
     if (event.type === "input" || event.type === "change") {
       edited.add(target);
       notifyChange();
@@ -341,6 +341,10 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
           const element = locate(action.path);
           // 历史打印、定位缺项只保留快照和原日志，不执行打印或滚动副作用。
           if (element.closest(printControl)) continue;
+          if (quotationTools && action.kind === "dblclick" && element.closest(".prow .photo")) {
+            quotationTools.restorePicker(element.closest("td")!);
+            continue;
+          }
           answers = [...action.answers];
           if (action.files) {
             if (!(element instanceof HTMLInputElement) || element.type !== "file")
@@ -357,11 +361,8 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
             }
             element.files = transfer.files;
           }
-          element.dispatchEvent(
-            action.kind !== "change"
-              ? new MouseEvent(action.kind, { bubbles: true, cancelable: true })
-              : new Event("change", { bubbles: true }),
-          );
+          const options = { bubbles: true, cancelable: true };
+          element.dispatchEvent(action.kind === "change" ? new Event("change", { bubbles: true }) : new MouseEvent(action.kind, options));
           await pause();
         }
         apply(state);

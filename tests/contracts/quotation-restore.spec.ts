@@ -7,7 +7,7 @@ const destination = (country: string, number: number) => `
     <span class="pnum">Page ${number} of 2</span>
     <input class="inc" type="checkbox" checked><input class="f-dest" value="${country}">
     <table><tbody><tr class="prow">
-      <td>1</td><td><div class="pwrap"><div class="photo"></div></div>
+      <td>1</td><td><div class="pwrap"><div class="photo" tabindex="0">Photo</div></div>
         <input class="f-imgurl"><input class="f-imgdata" type="hidden"><button class="clrphoto">×</button></td>
       <td data-label="Product name"><input class="wide" placeholder="Product name / SKU"><input class="wide"></td>
       <td><input class="f-cny" type="number"><input class="f-pack" type="number" value="0.50"></td>
@@ -33,6 +33,30 @@ const html = `<!DOCTYPE html><html><head><style>
   }
   function rowTemplate(){} function renderPhoto(){}
   function syncPhotoLinks(){} function setPhotoData(){} function normUrl(url){return url}
+  var lastPhotoTd;
+  function setLastPhoto(cell){lastPhotoTd=cell}
+  function ensurePhotoFile(){
+    const existing=document.getElementById("photoFileInput");
+    if(existing)return existing;
+    const input=document.createElement("input");
+    input.id="photoFileInput"; input.type="file"; input.hidden=true;
+    input.onclick=event=>{
+      event.preventDefault();
+      document.body.dataset.browsed="yes";
+    };
+    input.onchange=()=>{
+      const reader=new FileReader(), cell=lastPhotoTd;
+      reader.onload=()=>{cell.dataset.restoredPhoto=reader.result};
+      reader.readAsDataURL(input.files[0]);
+    };
+    document.body.append(input);
+    return input;
+  }
+  document.addEventListener("dblclick",event=>{
+    if(!event.target.closest(".photo"))return;
+    setLastPhoto(event.target.closest("td"));
+    ensurePhotoFile().click();
+  });
   function fieldOf(row){
     return [row.querySelector(".wide"), row.querySelector(".f-cny")].map(el=>({el}));
   }
@@ -72,7 +96,7 @@ const html = `<!DOCTYPE html><html><head><style>
 
 const snapshot = (page: Page) => page.evaluate(async () => {
   const api = (window as typeof window & { PT5Template: {
-    exportState(): Promise<{ fields: unknown[]; editable: unknown[]; images: unknown[] }>;
+    exportState(): Promise<{ fields: unknown[]; editable: unknown[]; images: unknown[]; actions: unknown[] }>;
   } }).PT5Template;
   return api.exportState();
 });
@@ -201,4 +225,39 @@ test("追加空白目的地后立即显示排除数量，不需要再输入或�
   await expect(page.locator("#sheet .page")).toHaveCount(3);
   await expect(badge).toContainText("2 empty destinations excluded");
   await expect(page.locator("body")).not.toHaveAttribute("data-printed", "yes");
+});
+
+test("双击后取消选图不触发保存，历史选图只恢复文件和目标商品", async ({ page }) => {
+  const { legacy, product, root } = await openLegacy(page);
+  const photo = product.locator(".prow .photo[tabindex]").first();
+  await photo.dblclick();
+  await expect(root).toHaveAttribute("data-browsed", "yes");
+  expect.soft(await root.getAttribute("data-dirty")).toBeNull();
+  expect.soft((await snapshot(page)).actions).toHaveLength(legacy.actions.length);
+
+  // 旧版双击时才追加 file 输入框，后续 change 依赖该节点和最后选中的商品格。
+  const [photoPath, filePath] = await photo.evaluate(element => {
+    function path(node: Element): string {
+      if (!node.parentElement) return "";
+      const parent = node.parentElement;
+      return path(parent) + "/" + Array.prototype.indexOf.call(parent.children, node);
+    }
+    return [path(element).slice(1), path(document.querySelector("#photoFileInput")!).slice(1)];
+  });
+  const { fields, editable, images } = legacy;
+  const before = { fields, editable, images };
+  const file = { name: "test.gif", type: "image/gif", url: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" };
+  const state = { ...legacy, actions: [
+    { kind: "dblclick", path: photoPath, before, answers: [] },
+    { kind: "change", path: filePath, before, answers: [], files: [file] },
+  ] };
+  await page.reload();
+  await expect(page.locator("#photoFileInput")).toHaveCount(0);
+  await page.evaluate(saved => window.postMessage({
+    type: "pt5.document.initialize", token: "fixture", state: saved,
+  }, "*"), state);
+  await expect(root).toHaveAttribute("data-ready", "yes");
+  await expect(product.locator("td:has(.photo)")).toHaveAttribute("data-restored-photo", file.url);
+  expect(await root.getAttribute("data-browsed")).toBeNull();
+  expect(await snapshot(page)).toEqual(state);
 });

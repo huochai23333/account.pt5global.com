@@ -10472,8 +10472,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/generic-adapter.ts",
       "module": "templates",
-      "sha256": "40d223cc77282d3a3c19f915758424b42dfc2f121a93e8dcc6d2e7874a9eb856",
-      "lines": 399,
+      "sha256": "a77fc2e14ec0dd758a5a20abc31a39221d1a2c688ea3ede594c5a02b8c96f03f",
+      "lines": 400,
       "longestLine": 147,
       "parseErrors": 0,
       "declarations": [
@@ -10572,8 +10572,8 @@
       "repo": "web",
       "file": "lib/company-templates/documents/quotation-tools.ts",
       "module": "templates",
-      "sha256": "34a4286c24495a9d317148b007f50c9aa3412e2f78cf54d9aa3275f268631c8c",
-      "lines": 394,
+      "sha256": "f690014d2fd7cc3b0995707e96b2cf001f55b4656ad71351f2193482cde8b6e2",
+      "lines": 397,
       "longestLine": 384,
       "parseErrors": 0,
       "declarations": [
