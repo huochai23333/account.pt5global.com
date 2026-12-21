@@ -63,6 +63,7 @@ test("老板未加接口的原报价单保存多目的地、动态产品、文�
     await frame.getByRole("button", { name: "Done", exact: true }).click();
     await expect(productPages.nth(1).locator(".f-pdp").first()).toHaveValue("");
     await expect(productPages.first().locator(".f-pdp").nth(1)).toHaveValue("Destination-specific ETA");
+    await frame.locator(".f-imgurl").first().fill("");
     await frame.locator(".photo").first().dblclick();
     await frame.locator("#photoFileInput").setInputFiles({ name: "test.png", mimeType: "image/png", buffer: templatePng });
     await expectDocumentContains(page, id, "Raw quotation restored");
@@ -81,10 +82,32 @@ test("老板未加接口的原报价单保存多目的地、动态产品、文�
     await expect(frame.locator(".o-tot").first()).toHaveText(total);
     await expect(frame.locator(".f-imgdata").first()).toHaveValue(templatePngUrl);
     await expectTemplatePng(frame.locator("tr.prow").first().locator(".photo img"));
+    const products = productPages.first().locator("tr.prow");
+    const first = products.first();
+    const link2 = "https://example.test/second-view";
+    await first.getByLabel("Product link 2").fill(link2);
+    const secondImage = await first.locator(".pt5-photo-2").evaluate(async (element) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 40;
+      canvas.height = 30;
+      const context = canvas.getContext("2d")!;
+      context.fillStyle = "#1554ad";
+      context.fillRect(0, 0, 40, 30);
+      const transfer = new DataTransfer();
+      const image = await new Promise<Blob>((resolve) => canvas.toBlob(blob => resolve(blob!)));
+      transfer.items.add(new File([image], "second.png", {type: "image/png"}));
+      element.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, clipboardData: transfer }));
+      return canvas.toDataURL();
+    });
+    await expect(first.locator(".pt5-photo-2 img")).toHaveAttribute("src", secondImage);
+    await first.getByRole("button", {name:"Copy row"}).click();
+    await expect(products).toHaveCount(3);
+    await products.nth(1).locator(".f-cny").fill("175");
+    await expect(first.locator(".f-cny")).toHaveValue("100");
     await frame.locator(".f-cny").first().fill("200");
     await expect(frame.locator(".o-tot").first()).not.toHaveText(total);
     await clickStableTemplateButton(page, frame, "+ Add product");
-    await expect(frame.locator("tr.prow")).toHaveCount(5);
+    await expect(frame.locator("tr.prow")).toHaveCount(6);
     await page.getByRole("button", { name: "保存", exact: true }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expectDocumentSaved(page);
@@ -92,7 +115,19 @@ test("老板未加接口的原报价单保存多目的地、动态产品、文�
     await page.reload();
     await expectDocumentSaved(page);
     await expect(frame.locator(".f-cny").first()).toHaveValue("200");
-    await expect(frame.locator("tr.prow")).toHaveCount(5);
+    await expect(frame.locator("tr.prow")).toHaveCount(6);
+    await expect(products.nth(1).locator(".f-cny")).toHaveValue("175");
+    await expect(products.nth(2).locator(".f-pdp")).toHaveValue("Destination-specific ETA");
+    for (const row of [first, products.nth(1)]) {
+      await expect(row.getByLabel("Product link 2")).toHaveValue(link2);
+      const images = row.locator(".pwrap img");
+      await expect(images).toHaveCount(2);
+      await expectTemplatePng(images.first());
+      await expect(images.last()).toHaveAttribute("src", secondImage);
+      expect(await images.evaluateAll(nodes => nodes.map(node => node.closest("a")?.href)))
+        .toEqual(["https://example.com/product-1", link2]);
+      await expect.poll(() => images.last().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(40);
+    }
     const { data: version } = await admin.from("company_template_versions").select("html_content,html_sha256").eq("id", template.current_version_id).single();
     expect(version?.html_content).toBe(html);
     expect(version?.html_sha256).toBe(sha256(html));

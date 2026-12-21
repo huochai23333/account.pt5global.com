@@ -1,5 +1,6 @@
 import { installGenericTemplateAdapter } from "./generic-adapter";
 import { installQuotationTools } from "./quotation-tools";
+import { quotationMediaScript } from "./quotation-media";
 
 // 已发布的两种模板通过 UTC 初始化当天日期。只识别原初始化语句，避免影响其他日期字段。
 function draftDate(content: string, createdAt: string) {
@@ -32,6 +33,7 @@ export function documentBridge(
     `<script>(function(){
     var config=${config}, initialized=false,initializing=false,timer;
     (${installGenericTemplateAdapter.toString()})(${installQuotationTools.toString()},config.readOnly);
+    ${quotationMediaScript(readOnly)}
     function send(type,extra){parent.postMessage(Object.assign({type:'pt5.document.'+type,token:config.token},extra||{}),config.parentOrigin);}
     function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canonical(v[k]);}).join(',')+'}';return JSON.stringify(v);}
     async function snapshot(){var value=JSON.parse(JSON.stringify(await window.PT5Template.exportState()));if(!value||typeof value!=='object'||Array.isArray(value))throw Error('state');return value;}

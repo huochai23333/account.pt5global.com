@@ -9,8 +9,11 @@ export function installQuotationTools(
     addDest(): void;
     rowTemplate(): string;
     calc(): void;
+    validate?(): void;
+    pt5PendingPhotos?: () => Promise<void> | undefined;
     renderPhoto(cell: Element, src: string): void;
     normUrl(value: string): string;
+    syncPhotoLinks?(): void;
   };
   const add = document.querySelector<HTMLButtonElement>(
     'button[onclick="addDest()"]',
@@ -56,13 +59,15 @@ export function installQuotationTools(
           q.normUrl(url.value),
       );
   }
-  const restore = { reshape, refreshPhoto, calculate: () => q.calc() };
+  const restore = { reshape, refreshPhoto, calculate: () => q.calc(), syncPhotos: () => q.syncPhotoLinks?.() };
   if (readOnly) return restore;
 
   const readCell = (cell: Element) =>
     fields(cell).map((field) => ({
       value: field.value,
       touched: field.dataset.touched,
+      secondPhoto: field.dataset.secondPhoto,
+      secondLink: field.dataset.secondLink,
     }));
   type CellData = ReturnType<typeof readCell>;
   function writeCell(cell: Element, data?: CellData) {
@@ -71,9 +76,62 @@ export function installQuotationTools(
       const touched = data?.[i]?.touched;
       if (touched === undefined) delete field.dataset.touched;
       else field.dataset.touched = touched;
+      for (const key of ["secondPhoto", "secondLink"] as const) {
+        const value = data?.[i]?.[key];
+        if (value) field.dataset[key] = value;
+        else delete field.dataset[key];
+      }
     });
   }
-  // 所有临时控件都在 Shadow DOM，避免被原模板的打印镜像和字段快照采集。
+  function duplicateProduct(row: HTMLTableRowElement) {
+    if (!row.isConnected) return;
+    const pending = q.pt5PendingPhotos?.();
+    if (pending) {
+      void pending.then(() => duplicateProduct(row));
+      return;
+    }
+    const page = row.closest<HTMLElement>(".page")!;
+    const shape = {
+      page: pages().indexOf(page),
+      rows: rows(page).length + 1,
+      create: false,
+    };
+    // 原模板为每行另建一行打印说明，副本必须插在说明之后。快照按行序恢复字段。
+    const info = row.nextElementSibling;
+    const anchor = info?.matches(".pinfo") ? info : row;
+    anchor.insertAdjacentHTML("afterend", q.rowTemplate());
+    const target = anchor.nextElementSibling as HTMLTableRowElement;
+    writeCell(target, readCell(row));
+    refreshPhoto(target.cells[1]);
+    q.calc();
+    q.validate?.();
+    record(shape);
+    const name = target.cells[2].querySelector<HTMLInputElement>("input");
+    name?.focus();
+    name?.setSelectionRange(name.value.length, name.value.length);
+  }
+  function addCopyButtons() {
+    for (const cell of document.querySelectorAll(
+      '#sheet tr.prow td[data-label="Product name"]:not(:has(.pt5-copy-row))',
+    )) {
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "mini noprint pt5-copy-row";
+      copy.dataset.pt5QuotationControls = "";
+      copy.textContent = "Copy row";
+      copy.title = "复制本行到下方 / Copy this product to the next row";
+      copy.onclick = () => duplicateProduct(cell.closest("tr")!);
+      cell.append(copy);
+    }
+  }
+  // 原模板加行、加目的地、恢复旧文档都会在创建完字段后调用 calc。
+  const calculate = q.calc;
+  q.calc = () => {
+    calculate();
+    addCopyButtons();
+  };
+  addCopyButtons();
+  // 工具栏控件放在 Shadow DOM，避免被原模板的打印镜像和字段快照采集。
   const host = document.createElement("span");
   host.dataset.pt5QuotationControls = "";
   add.parentElement!.append(host);
@@ -211,7 +269,7 @@ export function installQuotationTools(
 
   const style = document.createElement("style");
   style.textContent =
-    "@media screen{.pt5-select .bar{position:static}.pt5-select thead th{cursor:crosshair;user-select:none}.pt5-range{outline:2px solid #2675ad;outline-offset:-2px;background:#e3f2ff!important}.pt5-select .prow td{cursor:crosshair;user-select:none}.pt5-select .prow td>*{pointer-events:none}}";
+    "@media screen{.pt5-copy-row{display:block;margin:6px auto 0}.pt5-select .pt5-copy-row{visibility:hidden}.pt5-select .bar{position:static}.pt5-select thead th{cursor:crosshair;user-select:none}.pt5-range{outline:2px solid #2675ad;outline-offset:-2px;background:#e3f2ff!important}.pt5-select .prow td{cursor:crosshair;user-select:none}.pt5-select .prow td>*{pointer-events:none}}";
   document.head.append(style);
   const bar = ui.querySelector("aside")!;
   const status = ui.querySelector('[role="status"]')!;

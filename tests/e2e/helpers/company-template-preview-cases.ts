@@ -186,6 +186,7 @@ export function registerCompanyTemplatePreviewCases(
     }
 
     // 第一行额外走真实文件选择流程，确认 v33 的本地图片读取仍可用。
+    await frame.locator(".f-imgurl").first().fill("");
     await frame.locator(".photo").first().click();
     await frame.locator("body").evaluate(() => {
       (window as unknown as { ensurePhotoFile: () => void }).ensurePhotoFile();

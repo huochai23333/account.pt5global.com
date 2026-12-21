@@ -25,6 +25,7 @@ function load(file, dependencies) {
 const bridge = load("lib/company-templates/documents/frame-bridge.ts", {
   "./generic-adapter": { installGenericTemplateAdapter: function () {} },
   "./quotation-tools": { installQuotationTools: function () {} },
+  "./quotation-media": { quotationMediaScript: () => "" },
 });
 const origin = "https://workspace.test";
 const token = "12345678-0000-4000-8000-000000000001";

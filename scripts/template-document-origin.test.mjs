@@ -27,6 +27,9 @@ for (const production of [true, false]) {
     const adapter = load('../lib/company-templates/documents/generic-adapter.ts', {});
     const bridge = load('../lib/company-templates/documents/frame-bridge.ts', {
       './generic-adapter': adapter, './quotation-tools': load('../lib/company-templates/documents/quotation-tools.ts', {}),
+      './quotation-media': load('../lib/company-templates/documents/quotation-media.ts', {
+        './quotation-images': load('../lib/company-templates/documents/quotation-images.ts', {}),
+      }),
     });
     const route = load('../app/api/company-template-documents/[documentId]/content/route.ts', {
       '@/lib/public-site-origin': publicOrigin,

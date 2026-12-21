@@ -78,9 +78,10 @@ test("个人报价文档完整保存、恢复、管理和隔离", async ({ page,
       /^data:image\/png;base64,/,
     );
     // 浏览器中派发包含文件的粘贴事件，验证实际模板的粘贴处理与异步文件读取；不调用模板的图片写入函数。
+    await frame.locator(".f-imgurl").nth(1).fill("");
     await frame
-      .locator(".photo")
-      .nth(1)
+      .locator("tr.prow").nth(1)
+      .locator(".photo").first()
       .evaluate((element, base64) => {
         const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
         const transfer = new DataTransfer();

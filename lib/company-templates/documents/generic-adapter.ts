@@ -178,6 +178,8 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
         edited.add(element);
         if (valueChanged && !(restoringQuotation && element.closest(".prow")) && !element.matches("select,input[type=checkbox],input[type=radio]"))
           changed.push(element);
+      } else if (restoringQuotation && element.closest(".prow")) {
+        edited.delete(element);
       }
     }
     for (const item of state.editable) {
@@ -204,9 +206,12 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
     } else if (typeof quotation.renderPhoto === "function") {
       for (const input of document.querySelectorAll<HTMLInputElement>('input.f-imgdata[type="hidden"]')) {
         const cell = input.closest("td");
-        if (cell && /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/.test(input.value))
+        if (cell && quotationTools && cell.querySelector(".pt5-photo-2"))
+          quotationTools.refreshPhoto(cell);
+        else if (cell && /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/.test(input.value))
           quotation.renderPhoto(cell, input.value);
       }
+      quotationTools?.syncPhotos();
     }
     for (const item of state.images) {
       const element = locate(item.path);
@@ -252,6 +257,8 @@ export function installGenericTemplateAdapter(installQuotation?: typeof installQ
       return;
     const target = event.target;
     if (target.matches("[data-pt5-quotation-controls]")) return;
+    // 新版图片操作直接保存字段，避免把删除前的原图反复留在点击历史里。旧操作仍照常重放。
+    if (quotationTools && event.type === "click" && target.closest(".prow .photo, .prow .clrphoto, .prow .pt5-remove-2")) return;
     if (event.type === "input" || event.type === "change") {
       edited.add(target);
       notifyChange();
