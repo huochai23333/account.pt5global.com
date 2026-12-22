@@ -248,9 +248,18 @@ test.describe("店小秘物流永久档案", () => {
     // 两个自建角色上下文由命名夹具收尾；中途失败同样回收。
   });
 
+  test("业务组长可跨业务员查看物流并设置店铺归属", async ({ page }) => {
+    await loginAs(page, "manager");
+    await page.goto("/manager/wholesale/logistics");
+    await expectNotForbiddenPage(page);
+    await expect(page.getByRole("button", { name: "店铺归属设置" })).toBeVisible();
+    await chooseSelectOption(page.getByLabel("业务员"), { value: "all" });
+    await chooseSelectOption(page.getByLabel("店小秘店铺"), { label: "Local Shop Peer" });
+    await expect(page.getByText("LOCAL-PKG-004").filter({ visible: true })).toBeVisible();
+  });
+
   for (const [role, path] of [
     ["client", "/client/wholesale/logistics"],
-    ["manager", "/manager/wholesale/logistics"],
     ["operator", "/operator/wholesale/logistics"],
     ["promoter", "/promoter/wholesale/logistics"],
   ] as const) {
@@ -258,9 +267,9 @@ test.describe("店小秘物流永久档案", () => {
       await loginAs(page, role);
       await page.goto(path);
 
-      // 经理和推广当前没有启用业务，路由守卫会先把账号带回业务停用说明；
+      // 地推当前没有启用业务，路由守卫会先把账号带回业务停用说明；
       // 客户和运营仍有可用工作区，因此访问物流页面时应进入权限提示页。
-      if (role === "manager" || role === "promoter") {
+      if (role === "promoter") {
         await expect(page).toHaveURL(/\/business-unavailable(?:[?#].*)?$/);
         await expect(
           page.getByRole("heading", { name: "当前没有可使用的业务" }),

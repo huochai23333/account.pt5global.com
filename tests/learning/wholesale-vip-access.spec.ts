@@ -13,7 +13,7 @@ const roles = [
   { role: "administrator", page: true, read: "all" },
   { role: "finance", page: true, read: "all" },
   { role: "salesman", page: true, read: "all" },
-  { role: "manager", page: false, read: "all" },
+  { role: "manager", page: true, read: "all" },
   { role: "operator", page: false, read: "all" },
   { role: "recruiter", page: false, read: "all" },
   { role: "client", page: false, read: "own" },

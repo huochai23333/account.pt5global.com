@@ -60,6 +60,7 @@ function fixture() {
     };
     vm.runInNewContext(compiled, { exports, Map, require(dependency) {
       if (dependency === "./mail-agent-directory") return load("mail-agent-directory");
+      if (dependency === "@/lib/sales-staff-roles") return load("../sales-staff-roles");
       assert(Object.hasOwn(boundaries, dependency), "未声明的名单模块依赖");
       return boundaries[dependency];
     } }, { timeout: 2000 });
@@ -81,6 +82,22 @@ test("岗位撤回后旧发件配置不能继续接收分配", async () => {
   const f = fixture();
   f.tables.user_roles_data.find(row => row.user_id === "salesman").role_id = "admin-role";
   assert.equal((await f.routing.loadMailRoutingAgents()).length, 0);
+});
+test("业务员晋升组长后保留原发件身份与入站分配，停用后从两处移除", async () => {
+  const { tables, routing, directory } = fixture();
+  tables.user_roles.push({ id: "lead-role", role: "manager" });
+  tables.user_roles_data.find(row => row.user_id === "salesman").role_id = "lead-role";
+  const senders = await directory.listActiveMailSenders();
+  assert.equal(senders.find(sender => sender.userId === "salesman").role, "manager");
+  const [candidate] = await routing.loadMailRoutingAgents();
+  assert.equal(candidate.memberId, "salesman");
+  assert.equal(candidate.refPrefix, "SALES");
+  assert.equal(candidate.aliasLocalPart, "sales");
+  const agents = async () => (await directory.listAssignableMailAgents({ userId: "local-admin" })).agents;
+  assert.ok((await agents()).some(agent => agent.memberId === "salesman"));
+  tables.user_profiles.find(row => row.user_id === "salesman").status = "suspended";
+  assert.equal((await routing.loadMailRoutingAgents()).length, 0);
+  assert.equal((await agents()).some(agent => agent.memberId === "salesman"), false);
 });
 test("名单查询失败必须拒绝，不能退回已缓存的发件配置", async () => {
   const f = fixture();

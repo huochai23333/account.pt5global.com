@@ -1,5 +1,40 @@
 [
   {
+    "operationId": "wholesale-team-management",
+    "trigger": "管理员建组、编辑、调组、交接、停用或解散，业务组长修改本组资料或申请成员变更",
+    "completionEvidence": "按请求号核对数据库回执，重新读取在任组长、成员、申请或归档后的可见范围。交接和解散同时写入账号审计，登录信息未同步时保留账号管理重试入口",
+    "timeoutSeconds": 60,
+    "retryDelaysSeconds": [],
+    "idempotency": "操作者与请求号唯一，同一载荷重试返回原回执。保存时再次核对当前岗位、原团队和负责人",
+    "failureMessage": "暂时无法确认保存结果，请刷新核对或重试本次操作。",
+    "ownerRole": "administrator / manager",
+    "sources": [
+      "components/dashboard/teams/use-team-board.ts",
+      "lib/wholesale-team-client.ts",
+      "app/api/wholesale/teams/route.ts",
+      "lib/wholesale-team-server.ts",
+      "lib/admin-people-auth-metadata.ts"
+    ]
+  },
+  {
+    "operationId": "wholesale-team-review",
+    "trigger": "管理员在审核中心通过或驳回入组、退组和调组申请",
+    "completionEvidence": "审核后独立读取团队申请，核对申请编号、审核人、成员、原组、目标组、结果和审核时间。获批变动在同一事务更新成员归属并使冲突申请失效",
+    "timeoutSeconds": 60,
+    "retryDelaysSeconds": [],
+    "idempotency": "审核操作使用唯一请求号，再次审批必须处于待处理状态且原归属仍有效",
+    "failureMessage": "审核结果尚未确认，请刷新申请列表核对。",
+    "ownerRole": "administrator",
+    "sources": [
+      "components/dashboard/teams/review-dialog.tsx",
+      "lib/admin-review-mutations.ts",
+      "lib/admin-reviews.ts",
+      "lib/wholesale-team-client.ts",
+      "app/api/wholesale/teams/route.ts",
+      "lib/wholesale-team-server.ts"
+    ]
+  },
+  {
     "operationId": "company-mailbox-google-connection",
     "trigger": "管理员从邮件设置页连接公司邮箱并完成 Google 授权",
     "completionEvidence": "邮箱、加密离线凭据和有效 Gmail Watch 原子保存；返回邮箱编号与通知游标，服务端再次读取核对；签名结果凭证绑定当前管理员和本次授权，刷新重新核对真实状态",
@@ -75,13 +110,13 @@
   },
   {
     "operationId": "sales-lead-assignment-and-contact",
-    "trigger": "管理员或获授权业务员从线索页面认领、联系、退回或分配",
+    "trigger": "管理员、业务员或业务组长在原有权限范围内认领、联系、退回或分配线索",
     "completionEvidence": "核对线索编号、状态和版本，独立读回负责人、认领周期及联系或结束记录。三类线索共用额度。刷新检查管理员始终可见，业务员只能读取自己有效认领或已转客户线索的完整联系方式",
     "timeoutSeconds": null,
     "retryDelaysSeconds": [],
     "idempotency": "当前页面提交互斥，数据库按线索行锁裁定认领竞争；联系记录校验认领编号和线索版本，连接中断先核对历史",
     "failureMessage": "保存结果待确认，请刷新页面查看真实记录。",
-    "ownerRole": "administrator / salesman",
+    "ownerRole": "administrator / salesman / manager",
     "sources": [
       "lib/sales-lead-write.ts",
       "components/dashboard/sales-leads/use-sales-lead-actions.ts"
@@ -89,13 +124,13 @@
   },
   {
     "operationId": "sales-lead-customer-conversion",
-    "trigger": "管理员或业务员在已认领的合作伙伴、Discord 社群或老客户线索上提交添加为客户表单",
+    "trigger": "管理员、业务员或业务组长在已认领的合作伙伴、Discord 社群或国际站线索上提交添加为客户表单",
     "completionEvidence": "提交后限时 10 秒独立读回客户编号、名称、联系方式、负责人和建档人。核对线索已关联同一客户，本次认领周期以 converted 结束",
     "timeoutSeconds": 15,
     "retryDelaysSeconds": [],
     "idempotency": "按线索和本次认领编号在同一事务内创建并绑定客户。结果不明先读回，不自动重发，同一周期重试不重复创建",
     "failureMessage": "保存结果待确认，请刷新页面查看真实记录。",
-    "ownerRole": "administrator / salesman",
+    "ownerRole": "administrator / salesman / manager",
     "sources": [
       "lib/sales-lead-customer.ts",
       "components/dashboard/sales-leads/use-sales-lead-customer.ts"

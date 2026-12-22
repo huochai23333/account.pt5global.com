@@ -24,7 +24,7 @@
 
 ## 数据库调用与关联测试
 
-源码中直接调用的数据库函数：`approve_user_media_asset`、`approve_user_privacy_request`、`deny_user_media_asset`、`deny_user_privacy_request`。
+源码中直接调用的数据库函数：`approve_user_media_asset`、`approve_user_privacy_request`、`deny_user_media_asset`、`deny_user_privacy_request`、`get_wholesale_team_requests`。
 
 源码中直接引用的数据表/存储桶：`pending_user_media_assets`、`pending_user_privacy_requests`、`user_media_assets`、`user_privacy_requests`。
 
@@ -43,12 +43,12 @@
 | --- | --- |
 | [app/(workspace)/[workspace]/reviews/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/reviews/page.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [components/dashboard/admin-reviews/admin-review-media-preview.tsx](../../../components/dashboard/admin-reviews/admin-review-media-preview.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/admin-reviews/admin-reviews-client.tsx](../../../components/dashboard/admin-reviews/admin-reviews-client.tsx) | 已审拆分：组装访问状态、页头和三类分页列表；挂载媒体预览弹窗 |
+| [components/dashboard/admin-reviews/admin-reviews-client.tsx](../../../components/dashboard/admin-reviews/admin-reviews-client.tsx) | 已审保留：组装审核中心的准入提示、页签和四类申请列表；连接媒体列表的预览选择与预览弹窗 |
 | [components/dashboard/admin-reviews/admin-reviews-shared-ui.tsx](../../../components/dashboard/admin-reviews/admin-reviews-shared-ui.tsx) | 已审保留：提供审核字段展示及姓名回退；呈现同一行的批准和拒绝动作 |
 | [components/dashboard/admin-reviews/admin-reviews-ui.tsx](../../../components/dashboard/admin-reviews/admin-reviews-ui.tsx) | 已审拆分：展示隐私待审卡片、列头及空状态；把选中的行和操作交给调用方 |
 | [components/dashboard/admin-reviews/media-review-list.tsx](../../../components/dashboard/admin-reviews/media-review-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
-| [components/dashboard/admin-reviews/types.ts](../../../components/dashboard/admin-reviews/types.ts) | 已审保留：定义 ReviewTab、BusyAction 等2项同模块类型合同 |
+| [components/dashboard/admin-reviews/types.ts](../../../components/dashboard/admin-reviews/types.ts) | 已审保留：限定审核中心可选页签、原有审核动作的适用范围和行内处理中状态 |
 | [components/dashboard/admin-reviews/use-admin-review-actions.ts](../../../components/dashboard/admin-reviews/use-admin-review-actions.ts) | 已审拆分：管理每条记录的确认与同步锁；分派三类审核及最终反馈 |
-| [components/dashboard/admin-reviews/use-admin-reviews-page.ts](../../../components/dashboard/admin-reviews/use-admin-reviews-page.ts) | 已审拆分：管理当前标签和媒体预览选择；应用读取结果并忽略过期刷新；从列表移除已确认终态的原记录 |
-| [lib/admin-review-mutations.ts](../../../lib/admin-review-mutations.ts) | 已审拆分：提交媒体或隐私审核决定；按原编号独立核对申请人、审核人、决定和时间 |
+| [components/dashboard/admin-reviews/use-admin-reviews-page.ts](../../../components/dashboard/admin-reviews/use-admin-reviews-page.ts) | 已审保留：维护审核中心页签、预览选择和各类待审数量；在工作台刷新与审批读回之间同步页面状态 |
+| [lib/admin-review-mutations.ts](../../../lib/admin-review-mutations.ts) | 已审保留：按当前审核人提交媒体、隐私和团队成员申请的决定；将写入回执与独立读取的审批终态逐项比对 |
 | [lib/admin-reviews.ts](../../../lib/admin-reviews.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

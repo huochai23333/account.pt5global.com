@@ -83,5 +83,5 @@
 | [lib/workspace-config.ts](../../../lib/workspace-config.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/workspace-route-segments.ts](../../../lib/workspace-route-segments.ts) | 已审保留：工作台路由段合同 |
 | [lib/workspace-sections.ts](../../../lib/workspace-sections.ts) | 已审保留：栏目键规范化 |
-| [lib/workspace-wholesale-module.ts](../../../lib/workspace-wholesale-module.ts) | 已审保留：批发岗位菜单与能力声明 |
+| [lib/workspace-wholesale-module.ts](../../../lib/workspace-wholesale-module.ts) | 已审保留：配置各角色的批发侧栏顺序和可用页面；登记批发设置页的提成与推荐奖励规则 |
 | [proxy.ts](../../../proxy.ts) | 已审保留：代理入口委托会话刷新 |

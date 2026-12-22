@@ -9,13 +9,13 @@ import {
   type WorkspaceRouteConfig,
 } from "@/lib/workspace-config";
 import { getWorkspaceBusinessModule } from "@/lib/workspace-business-modules";
-import { isSalesStaffRole } from "@/lib/sales-staff-roles";
+import { isSalesStaffRole, isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 
 const ROLE_LABELS = {
   administrator: "管理员",
   client: "客户",
   finance: "财务",
-  manager: "经理",
+  manager: "业务组长",
   operator: "运营",
   promoter: "地推",
   recruiter: "招聘员",
@@ -47,7 +47,7 @@ const NAV_LABELS = {
   settlementReleases: "结汇发布",
   settings: "系统设置",
   tasks: "任务",
-  team: "团队",
+  team: "团队管理",
   vip: "VIP管理",
   wholesaleOrders: "批发订单",
 } as const satisfies Record<WorkspaceNavLabelKey, string>;
@@ -74,11 +74,11 @@ const NAV_ENTRY_DESCRIPTIONS = {
   people: "按当前业务查看业务人员或承接账号资料",
   records: "查看重要处理动作的留痕",
   referrals: "按当前可见业务板块查看推荐关系和邀请码线索",
-  reviews: "处理资料和媒体审核",
+  reviews: "处理资料、媒体和团队成员变动申请",
   settlementReleases: "发布和认领批发客户结汇收款，并匹配到对应订单",
   settings: "查看汇率；管理员还可以维护汇率和获取设置",
   tasks: "查看、领取、提交或管理任务",
-  team: "查看当前账号可见的团队范围",
+  team: "查看批发业务团队、业务组长和成员",
   vip: "在对应业务内处理VIP申请、收款确认、充值记录和有效期调整",
   wholesaleOrders: "管理批发客户订单、费用、毛利和订单月份",
 } as const satisfies Record<WorkspaceNavLabelKey, string>;
@@ -89,7 +89,7 @@ const BUSINESS_LABELS = {
 
 const SYSTEM_UPDATE_GUIDES = [
   "当前工作台开放批发业务，使用独立的客户、订单、物流、提成和推荐功能。",
-  "任务支持按目标角色发放、多人分别领取、分别提交审核；管理员可以设置提交任务时是否必须上传文件。",
+  "业务组长能和业务员一样办理个人销售业务，并在团队管理中查看负责的团队。个人提成仅展示本人收益。",
   "管理员可以通过操作记录核对账号调整和资料审核等重要处理动作。",
   "个人照片上传后的图片初审只是辅助检查，是否通过以审核结果和页面提示为准。",
   "注册或邀请码遇到问题时，引导用户确认推荐人发送的完整邀请码、返回登录，或联系管理员查看，不要把它说成系统故障。",
@@ -157,6 +157,16 @@ function getNavEntryDescription(
   config: WorkspaceRouteConfig,
   item: WorkspaceNavItem,
 ) {
+  if (item.segment === "team") {
+    return config.authRole === "administrator"
+      ? "管理团队和组长，查看成员业务明细并调整归属。组长提交的成员变动申请在审核中心处理"
+      : "查看本人负责的团队和成员业务明细，申请添加、移除或调动成员，待管理员审核后生效";
+  }
+
+  if (isWholesaleSalesRole(config.authRole) && item.segment === "commission") {
+    return "核对本人业务员提成和可见的客户推荐佣金，提成结算由管理员处理";
+  }
+
   if (isSalesStaffRole(config.authRole) && item.segment === "orders") {
     return isWholesaleBusinessNavItem(item)
       ? NAV_ENTRY_DESCRIPTIONS.wholesaleOrders
@@ -262,7 +272,7 @@ function buildPageVariantGuide(pageVariants: WorkspacePageVariants) {
       ? "管理员和财务在公司费用中为自己或其他员工登记报销，按员工和周期核对后确认。"
       : null,
     pageVariants.records ? "操作记录只用于管理员核对重要处理动作。" : null,
-    pageVariants.reviews ? "审核中心由管理员处理资料和媒体审核。" : null,
+    pageVariants.reviews ? "审核中心由管理员处理资料、媒体和团队成员变动申请。" : null,
   ].filter(Boolean);
 
   if (roleNotes.length === 0) {

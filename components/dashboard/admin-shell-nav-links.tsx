@@ -15,6 +15,7 @@ import {
   LoaderCircle,
   Mail,
   Megaphone,
+  Network,
   ReceiptText,
   ShieldCheck,
   ShoppingCart,
@@ -56,7 +57,7 @@ export const ADMIN_NAV_ICONS: Record<WorkspaceNavSegment, LucideIcon> = {
   settings: ArrowLeftRight,
   "settlement-releases": BadgeDollarSign,
   tasks: ClipboardList,
-  team: UsersRound,
+  team: Network,
   vip: BadgeCheck,
 };
 

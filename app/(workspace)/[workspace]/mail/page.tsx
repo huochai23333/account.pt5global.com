@@ -8,6 +8,7 @@ import { getMailPageData } from "@/lib/mail/mail-page-data";
 import { getMailConnectionFeedback } from "@/lib/mail/mail-connection-page-data";
 import { getFeishuConnectionFeedback } from "@/lib/mail/mail-feishu-feedback";
 import { getWorkspaceConfigByRouteSegment } from "@/lib/workspace-config";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 
 export default async function WorkspaceMailPage({ params, searchParams }: {
   params: Promise<{ workspace: string }>;
@@ -15,7 +16,7 @@ export default async function WorkspaceMailPage({ params, searchParams }: {
 }) {
   const { workspace } = await params;
   const config = getWorkspaceConfigByRouteSegment(workspace);
-  if (!config || !["administrator", "salesman"].includes(config.authRole)) notFound();
+  if (!config || (config.authRole !== "administrator" && !isWholesaleSalesRole(config.authRole))) notFound();
   const identity = await requireMailIdentity(workspace);
   const paramsForFeedback = await searchParams;
   // 页面只调度两个独立读取模块，授权凭证核对留在服务端专用模块。

@@ -15,6 +15,7 @@ import {
 const workspaceRoles: readonly RegressionRole[] = [
   "administrator",
   "salesman",
+  "manager",
   "operator",
   "client",
   "finance",
@@ -22,7 +23,6 @@ const workspaceRoles: readonly RegressionRole[] = [
 
 const rolesWithoutEnabledBusiness: readonly RegressionRole[] = [
   "promoter",
-  "manager",
   "recruiter",
 ];
 

@@ -4,7 +4,7 @@ import { getRegressionAccount } from "./helpers/accounts";
 import { loginAs, setTestLocale } from "./helpers/auth";
 
 test.describe("legacy tourism business shutdown", () => {
-  for (const role of ["manager", "recruiter", "promoter"] as const) {
+  for (const role of ["recruiter", "promoter"] as const) {
     test(`${role} 停留说明页后保持登录，主动退出才清除会话`, async ({ page }) => {
       await loginAs(page, role);
       await expect(page.getByRole("button", { name: "退出登录" })).toBeVisible();
@@ -92,6 +92,7 @@ test.describe("legacy tourism business shutdown", () => {
     "finance",
     "operator",
     "salesman",
+    "manager",
     "client",
   ] as const) {
     test(`${role} keeps access to the wholesale workspace`, async ({ page }) => {

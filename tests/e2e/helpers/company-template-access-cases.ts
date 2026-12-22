@@ -15,9 +15,9 @@ export function registerCompanyTemplateAccessCases(
   test("没有业务工作区的岗位在手机服务说明页不显示模板入口", async ({
     page,
   }) => {
-    await loginAs(page, "manager");
+    await loginAs(page, "recruiter");
     await page.goto("/business-unavailable");
-    const templateLink = page.locator('a[href="/manager/company-templates"]');
+    const templateLink = page.locator('a[href="/recruiter/company-templates"]');
     await expect(templateLink).toHaveCount(1);
     await expect(templateLink).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });

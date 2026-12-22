@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { AppRole } from "./auth-routing";
+import { isWholesaleSalesRole } from "./sales-staff-roles";
 import { getSupabaseServiceRoleClient } from "./supabase-admin-server";
 
 export type HomeRoleTaskCountKey = "creditOrders" | "mail" | "settlements";
@@ -16,12 +17,12 @@ export async function getDashboardHomeRoleTaskCounts(
 ): Promise<HomeRoleTaskCounts> {
   if (input.status !== "active") return {};
   const tasks: Array<Promise<[HomeRoleTaskCountKey, number]>> = [];
-  if (input.role === "administrator" || input.role === "salesman") {
+  if (input.role === "administrator" || isWholesaleSalesRole(input.role)) {
     tasks.push((async () => {
       let query = getSupabaseServiceRoleClient().from("mail_threads")
         .select("id", { count: "exact", head: true })
         .eq("intake_status", "active").eq("state", "waiting_pt5").is("deleted_at", null);
-      if (input.role === "salesman") query = query.eq("assigned_user_id", input.userId);
+      if (input.role !== "administrator") query = query.eq("assigned_user_id", input.userId);
       const { count, error } = await query;
       if (error || count === null) throw error ?? new Error("mail_count_missing");
       return ["mail", count];

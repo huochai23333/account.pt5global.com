@@ -111,6 +111,13 @@ export function suggestModule(repo, file) {
     if (file === "lib/user-todos.ts" || file === "components/dashboard/dashboard-home/dashboard-home-announcements-widget.tsx")
       return "home";
     if (file.startsWith("app/api/assistant/")) return "assistant";
+    // 团队详情和审核使用同一套成员归属与申请。测试索引也会将文件名映射成 lib 路径。
+    if (
+      file.startsWith("app/api/wholesale/teams/") ||
+      file.startsWith("components/dashboard/teams/") ||
+      /^lib\/wholesale-(teams?|leader-sales-parity)[.-]/.test(file)
+    )
+      return "wholesale-teams";
     if (/^app\/api\/(admin\/people|salesman\/people|people\/note)\//.test(file))
       return "accounts";
     if (/\/reviews\/page\.tsx$/.test(file)) return "reviews";

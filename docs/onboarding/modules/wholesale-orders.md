@@ -12,7 +12,7 @@
 
 ## 权限与完成凭证
 
-工作台入口与订单操作能力分别判断；数据库分页函数返回 canViewInternalFields，关联数据按行授权读取。
+管理员、业务组长、业务员和财务可协作处理批发订单。数据库分页函数返回 canViewInternalFields，关联数据按行授权读取。
 
 完成依据：独立核对订单编号、影响行数、版本、费用和变更记录，刷新后仍一致。创建重试复用同一请求编号。
 
@@ -201,9 +201,9 @@
 | [lib/wholesale-order-page-decoders.ts](../../../lib/wholesale-order-page-decoders.ts) | 已审保留：分页结果形状归一；关联查询警告归并 |
 | [lib/wholesale-order-page.ts](../../../lib/wholesale-order-page.ts) | 已审保留：读取订单核心页；按页读取关联结果 |
 | [lib/wholesale-related-query.ts](../../../lib/wholesale-related-query.ts) | 已审保留：跳过关联读取的同形空结果 |
-| [lib/wholesale-role-permissions.ts](../../../lib/wholesale-role-permissions.ts) | 已审拆分：提供批发岗位能力；为读取和订单协作提供能力入口 |
+| [lib/wholesale-role-permissions.ts](../../../lib/wholesale-role-permissions.ts) | 已审保留：将批发岗位映射为页面操作能力与读取范围 |
 | [lib/wholesale-row-queries.ts](../../../lib/wholesale-row-queries.ts) | 已审保留：完整分页读取；客户来源线索映射；提成页批量订单读取 |
-| [lib/wholesale-scope-related.ts](../../../lib/wholesale-scope-related.ts) | 已审拆分：裁剪提成明细；裁剪订单修改历史；裁剪订单结汇记录 |
+| [lib/wholesale-scope-related.ts](../../../lib/wholesale-scope-related.ts) | 已审保留：按受益人和角色筛选个人提成；按可见订单或经办人筛选变更日志与结汇记录 |
 | [lib/wholesale-scope.ts](../../../lib/wholesale-scope.ts) | 已审保留：客户与订单集合裁剪；已裁剪关联集合编排 |
 | [lib/wholesale-types.ts](../../../lib/wholesale-types.ts) | 已审保留：批发记录与页面数据类型；内部订单形状守卫 |
 | [lib/wholesale.ts](../../../lib/wholesale.ts) | 已审保留：首屏读取调度；查询分支选择；页面数据形状初始化 |

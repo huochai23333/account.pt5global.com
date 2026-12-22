@@ -226,6 +226,7 @@ export function WholesaleSalesAccountPeopleTab({
                 ),
                 value: "salesman",
               },
+              { label: t("roles.manager"), value: "manager" },
             ]}
             value={accountRoleFilter}
           />

@@ -158,6 +158,7 @@ test("中英文桌面和手机只有一个入口，切换保留筛选和分页�
 for (const role of [
   "administrator",
   "salesman",
+  "manager",
   "finance",
   "client",
 ] as const) {
@@ -293,18 +294,15 @@ test("管理员从合并页结算提成，刷新及重复访问保持同一最�
   console.log("commission settlement receipt", receipt);
 });
 
-for (const role of ["manager", "promoter"] as const) {
-  test(`${role} 保持现有批发访问边界`, async ({ page }) => {
-    await loginAs(page, role);
-    await page.goto(`/${role}/wholesale/commission`);
-    // 这些本地种子账号没有启用批发业务，合并页面不能替它们新增业务资格。
-    await expect(page).toHaveURL(/\/business-unavailable$/);
-    await expect(
-      page.getByRole("heading", { name: "当前没有可使用的业务", exact: true }),
-    ).toBeVisible();
-    await expect(page.locator("[data-commission-board]")).toHaveCount(0);
-  });
-}
+test("promoter 保持现有批发访问边界", async ({ page }) => {
+  await loginAs(page, "promoter");
+  await page.goto("/promoter/wholesale/commission");
+  await expect(page).toHaveURL(/\/business-unavailable$/);
+  await expect(
+    page.getByRole("heading", { name: "当前没有可使用的业务", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("[data-commission-board]")).toHaveCount(0);
+});
 
 test("独立提成地址已移除，未知标签使用当前身份的默认标签", async ({ page }) => {
   await loginAs(page, "administrator");

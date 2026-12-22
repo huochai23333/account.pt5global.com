@@ -3,6 +3,7 @@ import { cache } from "react";
 import { measureServerStage } from "./server-performance";
 
 import { getCurrentSessionContext } from "./current-session-context";
+import { isWholesaleSalesRole } from "./sales-staff-roles";
 import {
   enabledWorkspaceBusinessKeys,
   isEnabledWorkspaceBusinessKey,
@@ -66,7 +67,7 @@ export function workspaceBusinessAccessIncludes(
 export function getDefaultWorkspaceBusinessAccessForRole(
   role: string | null | undefined,
 ): EnabledWorkspaceBusinessKey[] {
-  return role === "administrator" || role === "finance" || role === "salesman"
+  return role === "administrator" || role === "finance" || isWholesaleSalesRole(role)
     ? ["wholesale"]
     : [];
 }

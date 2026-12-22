@@ -1,0 +1,199 @@
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import type { Team, TeamPerson } from "@/lib/wholesale-teams";
+import { ChoiceField, Input } from "@/components/ui/form-controls";
+import { DashboardFormField, DashboardFormTextarea } from "../dashboard-form-dialog";
+import { TeamCandidatePicker } from "./team-candidate-picker";
+import { TeamDialogFrame, type EditorProps, type TeamDraft } from "./team-dialog-frame";
+import { TeamMoveDialog } from "./team-move-dialog";
+
+export function TeamEditorDialog(props: EditorProps) {
+  const { editor } = props;
+  if (editor.kind === "create" || editor.kind === "edit") {
+    return (
+      <TeamProfileDialog
+        {...props}
+        team={editor.kind === "edit" ? editor.team : undefined}
+        leader={editor.kind === "create" ? editor.leader : undefined}
+      />
+    );
+  }
+  if (editor.kind === "handover" || editor.kind === "dissolve") {
+    return <TeamLeadershipDialog {...props} team={editor.team} dissolve={editor.kind === "dissolve"} />;
+  }
+  return <TeamMoveDialog {...props} />;
+}
+
+function TeamProfileDialog({
+  board,
+  team,
+  leader,
+  ...props
+}: EditorProps & { team?: Team; leader?: TeamPerson }) {
+  const t = useTranslations("Teams.ui");
+  const [name, setName] = useState(team?.name ?? "");
+  const [description, setDescription] = useState(team?.description ?? "");
+  const [leaderId, setLeaderId] = useState<string | null>(leader?.user_id ?? null);
+  const options = board.people
+    .filter((person) => person.role === "manager" && person.status === "active" && !person.team_id)
+    .map((person) => ({ id: person.user_id, name: person.name, description: person.email ?? undefined }));
+  const changes = { name: name.trim(), description: description.trim() };
+  const draft: TeamDraft | null = team
+    ? { action: "edit", ...changes, team_id: team.id, version: team.updated_at }
+    : leaderId && options.some((item) => item.id === leaderId)
+      ? { action: "create", ...changes, leader_id: leaderId }
+      : null;
+  return (
+    <TeamDialogFrame
+      {...props}
+      draft={changes.name ? draft : null}
+      title={t(team ? "edit" : "create")}
+      submit={t(team ? "save" : "create")}
+    >
+      <DashboardFormField label={t("teamName")} required>
+        <Input
+          data-testid="team-name"
+          disabled={props.busy}
+          maxLength={60}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
+      </DashboardFormField>
+      <DashboardFormField label={t("description")}>
+        <DashboardFormTextarea
+          disabled={props.busy}
+          maxLength={500}
+          rows={2}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
+      </DashboardFormField>
+      {!team && (
+        <TeamCandidatePicker
+          disabled={props.busy}
+          options={options}
+          empty={t("noLeaders")}
+          label={t("chooseLeader")}
+          onSelect={setLeaderId}
+          selectedId={leaderId}
+        />
+      )}
+    </TeamDialogFrame>
+  );
+}
+
+function TeamLeadershipDialog({
+  board,
+  team,
+  dissolve,
+  ...props
+}: EditorProps & { team: Team; dissolve: boolean }) {
+  const t = useTranslations("Teams.ui");
+  const [successorId, setSuccessorId] = useState<string | null>(null);
+  const [suspend, setSuspend] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+  const leader = board.people.find((person) => person.user_id === team.leader_id);
+  const names = new Map(board.destinations.map((item) => [item.id, item.name]));
+  // 交接可以从任意团队直接提拔业务员。新建团队才要求选择已经任命的业务组长。
+  const options = board.people
+    .filter((person) => person.role === "salesman" && person.status === "active")
+    .map((person) => ({
+      id: person.user_id,
+      name: person.name,
+      description: [person.team_id ? names.get(person.team_id) : t("unassigned"), person.email]
+        .filter(Boolean)
+        .join(" · "),
+    }));
+  const target = { team_id: team.id, leader_id: team.leader_id, version: team.updated_at };
+  const successor = board.people.find((person) => person.user_id === successorId);
+  const members = board.people.filter((person) => person.team_id === team.id);
+  const pending = board.requests.filter(
+    (row) =>
+      row.status === "pending" &&
+      (row.from_team_id === team.id ||
+        row.to_team_id === team.id ||
+        (!dissolve && row.member_id === successorId)),
+  );
+  const draft: TeamDraft | null = dissolve
+    ? confirmed
+      ? { action: "dissolve", ...target }
+      : null
+    : successor && options.some((item) => item.id === successor.user_id)
+      ? {
+          action: "handover",
+          ...target,
+          successor_id: successor.user_id,
+          successor_team_id: successor.team_id,
+          suspend,
+        }
+      : null;
+
+  return (
+    <TeamDialogFrame
+      {...props}
+      draft={draft}
+      danger={dissolve || suspend}
+      title={t(dissolve ? "dissolve" : "handover")}
+      submit={t(dissolve ? "dissolve" : suspend ? "handoverAndSuspend" : "confirmHandover")}
+    >
+      <p className="font-semibold text-content-strong">
+        {t("leadOf", { name: leader?.name ?? team.leader_id, team: team.name })}
+      </p>
+      {pending.length > 0 && (
+        <div className="rounded-control-default bg-surface-inset p-3">
+          <p className="font-semibold text-content-strong">{t("invalidates", { count: pending.length })}</p>
+          <ul className="mt-1 max-h-32 overflow-y-auto">
+            {pending.map((row) => (
+              <li key={row.id}>
+                {row.member_name} · {row.from_team_name ?? t("unassigned")} →{" "}
+                {row.to_team_name ?? t("unassigned")}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {dissolve ? (
+        <>
+          <p>{t("dissolveWarning")}</p>
+          <div className="rounded-control-default bg-surface-inset p-3">
+            <p className="font-semibold text-content-strong">
+              {t("affectedMembers", { count: members.length })}
+            </p>
+            <ul className="mt-1 max-h-40 overflow-y-auto">
+              {members.map((member) => (
+                <li key={member.user_id}>{member.name}</li>
+              ))}
+            </ul>
+          </div>
+          <ChoiceField
+            checked={confirmed}
+            data-testid="team-confirm"
+            disabled={props.busy}
+            label={t("confirmDissolve", { team: team.name })}
+            onChange={(event) => setConfirmed(event.target.checked)}
+          />
+        </>
+      ) : (
+        <>
+          <p>{t("handoverHint")}</p>
+          <TeamCandidatePicker
+            disabled={props.busy}
+            empty={t("noSuccessors")}
+            options={options}
+            label={t("chooseSuccessor")}
+            onSelect={setSuccessorId}
+            selectedId={successorId}
+          />
+          <ChoiceField
+            checked={suspend}
+            data-testid="team-suspend"
+            disabled={props.busy}
+            label={t("suspend", { name: leader?.name ?? team.leader_id })}
+            description={t(suspend ? "suspendHint" : "demoteHint")}
+            onChange={(event) => setSuspend(event.target.checked)}
+          />
+        </>
+      )}
+    </TeamDialogFrame>
+  );
+}

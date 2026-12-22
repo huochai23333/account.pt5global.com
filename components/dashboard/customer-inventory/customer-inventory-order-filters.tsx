@@ -11,6 +11,7 @@ import { DashboardResourceFilterSection } from "@/components/dashboard/dashboard
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
 import type { CustomerInventoryPageData } from "@/lib/customer-inventory-types";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import type { OrderDatePreset } from "@/lib/order-date-range";
 
 import type { InventoryOrderFilters } from "./use-customer-inventory-order-filters";
@@ -101,9 +102,7 @@ export function CustomerInventoryOrderFilters({
                   { label: t("filters.allSalesmen"), value: "all" },
                   ...data.profiles
                     .filter((profile) =>
-                      ["administrator", "salesman"].includes(
-                        profile.role ?? "",
-                      ),
+                      profile.role === "administrator" || isWholesaleSalesRole(profile.role),
                     )
                     .map((profile) => ({
                       label: profile.name ?? profile.email ?? profile.user_id,

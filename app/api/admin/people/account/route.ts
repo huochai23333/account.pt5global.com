@@ -18,6 +18,7 @@ const STATUS_BY_ERROR_CODE = {
   forbidden: 403,
   invalidInput: 400,
   lastAdmin: 409,
+  handoverRequired: 409,
   noChange: 409,
   conflict: 409,
   notFound: 404,

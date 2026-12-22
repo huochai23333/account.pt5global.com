@@ -61,7 +61,7 @@ test("生产告警去重且不包含配置值", () => {
 });
 
 test("授权返回只允许当前角色邮件页，并清除伪造结果", () => {
-  for (const role of ["administrator", "salesman"]) for (const provider of ["google", "feishu"]) {
+  for (const role of ["administrator", "salesman", "manager"]) for (const provider of ["google", "feishu"]) {
     const expected = DEFAULT + getMailReturnPath(provider, role);
     for (const value of [null, "https://0.0.0.0:3000/admin/mail", "http://localhost:3000/salesman/mail", "//outside.example/mail", "/\\outside.example/mail", "/admin/home", "/admin/mail", "/salesman/mail", expected + "?mailConnection=success#forged"]) {
       assert.equal(getSafeMailReturnUrl(value, DEFAULT, provider, role), expected);
@@ -77,12 +77,13 @@ test("飞书提示只接受失败与固定原因，不信任成功参数或任�
 });
 
 // README:154-156,470: Google company-mail authorization is administrator-only;
-// Feishu returns to the actual administrator or salesman mailbox. Expected paths are literals.
+// Feishu returns to the actual administrator, salesperson or team lead mailbox.
 test("documented mail role entrypoints have independent fixed destinations", () => {
   for (const item of [
     { provider: "google", role: "administrator", expected: "https://account.pt5global.com/admin/mail", path: "/admin/mail" },
     { provider: "feishu", role: "administrator", expected: "https://account.pt5global.com/admin/mail", path: "/admin/mail" },
     { provider: "feishu", role: "salesman", expected: "https://account.pt5global.com/salesman/mail", path: "/salesman/mail" },
+    { provider: "feishu", role: "manager", expected: "https://account.pt5global.com/manager/mail", path: "/manager/mail" },
   ]) {
     assert.equal(getMailReturnPath(item.provider, item.role), item.path);
     for (const value of [null, "/admin/home", "//outside.example/mail", item.expected + "?mailConnection=success#forged"]) {

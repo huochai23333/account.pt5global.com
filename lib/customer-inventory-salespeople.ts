@@ -1,4 +1,5 @@
 import type { WholesaleProfile } from "./wholesale-types";
+import { isWholesaleSalesRole } from "./sales-staff-roles.ts";
 
 type Profile = Pick<WholesaleProfile, "user_id" | "role" | "status" | "name" | "email">;
 
@@ -10,7 +11,7 @@ export function inventorySalesSelection(
   picked?: string,
 ) {
   const options = profiles
-    .filter((profile) => profile.role === "salesman" && profile.status === "active")
+    .filter((profile) => isWholesaleSalesRole(profile.role) && profile.status === "active")
     .map((profile) => ({
       label: profile.name?.trim() || profile.email?.trim() || profile.user_id,
       value: profile.user_id,

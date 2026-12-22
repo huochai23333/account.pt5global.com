@@ -1,14 +1,14 @@
-import type { AppRole } from "@/lib/auth-routing";
+import type { WholesaleSalesRole } from "@/lib/sales-staff-roles";
 import type { UserStatus } from "@/lib/auth-metadata";
 
 export type MailIdentity = {
   userId: string;
   displayName: string;
-  role: AppRole;
+  role: MailSenderRole;
   status: UserStatus;
 };
 
-export type MailSenderRole = Extract<AppRole, "administrator" | "salesman">;
+export type MailSenderRole = "administrator" | WholesaleSalesRole;
 
 export type MailThreadState = "waiting_pt5" | "waiting_customer" | "closed";
 export type MailIntakeStatus = "active" | "quarantined";

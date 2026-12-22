@@ -37,6 +37,14 @@ test("editing preserves the original choice and never silently replaces a former
   assert.deepEqual(profiles, before);
 });
 
+test("a salesperson promoted to team lead remains selectable until suspended", () => {
+  const lead = account("lead", "manager");
+  const selection = inventorySalesSelection([...profiles, lead], lead.user_id);
+  assert.equal(selection.value, lead.user_id);
+  assert.equal(selection.preferredAvailable, true);
+  assert.equal(inventorySalesSelection([{ ...lead, status: "suspended" }], lead.user_id).value, null);
+});
+
 test("an empty directory or stale selection cannot supply an invalid id", () => {
   assert.deepEqual(inventorySalesSelection([], "admin"), {
     options: [], value: null, preferredAvailable: false,

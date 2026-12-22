@@ -19,7 +19,7 @@ import {
   workspaceBusinessAccessIncludes,
   type WorkspaceBusinessKey,
 } from "./workspace-business-access";
-import { isSalesStaffRole } from "./sales-staff-roles";
+import { isWholesaleSalesRole } from "./sales-staff-roles";
 import {
   getUserHomeWidgetLayout,
   type DashboardHomeWidgetLayoutItem,
@@ -66,8 +66,8 @@ export async function getDashboardHomePageData(
 
   const layoutScope = `${role ?? "workspace"}:${user.id}`;
   const businessBoardsPromise: Promise<SalesmanBusinessBoard[]> =
-    isSalesStaffRole(role) && status === "active"
-      ? getVisibleHomeBusinessBoards(supabase, role)
+    isWholesaleSalesRole(role) && status === "active"
+      ? getVisibleHomeBusinessBoards(supabase)
       : Promise.resolve([]);
   const [profile, announcements, todos, homeLayout, businessBoards, workspaceBusinessAccess, roleTaskCounts] =
     await Promise.all([
@@ -149,32 +149,15 @@ async function getHomeProfile(supabase: SupabaseClient, userId: string) {
 
 async function getVisibleHomeBusinessBoards(
   supabase: SupabaseClient,
-  role: AppRole | null,
-) {
-  const roleBoard = getFixedSalesStaffBusinessBoard(role);
-
-  if (!roleBoard) {
-    return [];
-  }
-
+): Promise<SalesmanBusinessBoard[]> {
   const [businessBoards, workspaceAccess] = await Promise.all([
     getCurrentSalesmanBusinessBoards(supabase),
     getCurrentWorkspaceBusinessAccess(supabase),
   ]);
 
-  if (!workspaceBusinessAccessIncludes(workspaceAccess, roleBoard)) {
+  if (!workspaceBusinessAccessIncludes(workspaceAccess, "wholesale")) {
     return [];
   }
 
-  return businessBoards.includes(roleBoard) ? [roleBoard] : [];
-}
-
-function getFixedSalesStaffBusinessBoard(
-  role: AppRole | null,
-): SalesmanBusinessBoard | null {
-  if (role === "salesman") {
-    return "wholesale";
-  }
-
-  return null;
+  return businessBoards.includes("wholesale") ? ["wholesale"] : [];
 }

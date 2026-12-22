@@ -50,14 +50,15 @@ function getRoleTasks(
         { key: "companyExpenses", path: "/finance/company-expenses" },
       ];
     case "salesman":
+    case "manager":
       return [
         ...(wholesale
           ? [
-              { key: "leads" as const, path: "/salesman/wholesale/leads" },
-              { key: "orders" as const, path: "/salesman/wholesale/orders" },
+              { key: "leads" as const, path: `/${role}/wholesale/leads` },
+              { key: "orders" as const, path: `/${role}/wholesale/orders` },
             ]
           : []),
-        { key: "mail", path: "/salesman/mail" },
+        { key: "mail", path: `/${role}/mail` },
       ];
     case "client":
       return wholesale
@@ -71,19 +72,6 @@ function getRoleTasks(
       return [
         ...(wholesale ? [{ key: "orders" as const, path: "/operator/wholesale/orders" }] : []),
         { key: "exchangeRates", path: "/operator/settings" },
-      ];
-    case "manager":
-      return [
-        ...(wholesale
-          ? [
-              { key: "orders" as const, path: "/manager/wholesale/orders" },
-              {
-                key: "referrals" as const,
-                path: "/manager/wholesale/referrals",
-              },
-            ]
-          : []),
-        { key: "my", path: "/manager/my" },
       ];
     case "recruiter":
       return [

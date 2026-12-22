@@ -15,7 +15,7 @@ export function SalesLeadsSyncStatus({
   const t = useTranslations("SalesLeads");
   const locale = useLocale();
   if (!data.canManage) return null;
-  // 老客户只通过内部批次导入，不使用每日同步任务的成功时间、错误或重试状态。
+  // 国际站线索只通过内部批次导入，不使用每日同步任务的成功时间、错误或重试状态。
   if (data.sourceKind === "legacy") {
     const latest = data.recentImportRuns.find((run) =>
       run.source_file_path.startsWith("legacy/") && run.status === "success");

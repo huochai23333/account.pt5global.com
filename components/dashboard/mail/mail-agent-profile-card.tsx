@@ -27,7 +27,7 @@ export function MailAgentProfileCard(props: {
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <h3 className="break-words font-bold text-content-strong">{profile.displayName}</h3>
           <span className="rounded-full border border-border-subtle bg-surface px-2 py-0.5 text-xs text-content-muted">
-            {t(profile.role === "administrator" ? "administratorRole" : "salespersonRole")}
+            {t(profile.role === "salesman" ? "salespersonRole" : `${profile.role}Role`)}
           </span>
         </div>
         {props.canToggle ? (

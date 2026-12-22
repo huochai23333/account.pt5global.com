@@ -48,7 +48,7 @@ export function suggestIdentifiersFromProfiles(
   return { aliasLocalPart, refPrefix };
 }
 
-/** 管理员或业务员首次进入邮件工作台时自动建立可用的发件身份。 */
+/** 管理员、业务组长或业务员首次进入邮件工作台时自动建立可用的发件身份。 */
 export async function ensureMailAgentProfile(sender: ActiveMailSender) {
   const supabase = getSupabaseServiceRoleClient();
   const existing = await supabase

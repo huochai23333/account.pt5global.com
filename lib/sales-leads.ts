@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getCurrentSessionContext } from "./current-session-context";
+import { isWholesaleSalesRole } from "./sales-staff-roles";
 import type {
   SalesLeadBoard,
   SalesLeadDetail,
@@ -18,7 +19,7 @@ export async function getSalesLeadPageData(
 ): Promise<SalesLeadPageData> {
   const session = await getCurrentSessionContext(supabase);
   const hasPermission =
-    session.status === "active" && (session.role === "administrator" || session.role === "salesman");
+    session.status === "active" && (session.role === "administrator" || isWholesaleSalesRole(session.role));
 
   if (!hasPermission || !session.user) {
     return {

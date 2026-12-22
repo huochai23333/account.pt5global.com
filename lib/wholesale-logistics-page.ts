@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { AppRole } from "./auth-routing";
+import { isWholesaleSalesRole } from "./sales-staff-roles";
 import { getOperationRun, requireSucceededOperationRun } from "./operation-runs";
 import {
   getDefaultOrderDateRange,
@@ -93,7 +94,7 @@ export function getDefaultWholesaleLogisticsFilters(
   return {
     costState: "all",
     fromDate: range.fromDate,
-    salesUserId: role === "salesman" && currentUserId ? currentUserId : "all",
+    salesUserId: isWholesaleSalesRole(role) && currentUserId ? currentUserId : "all",
     searchText: "",
     searchMode: "date_range",
     storeName: "",

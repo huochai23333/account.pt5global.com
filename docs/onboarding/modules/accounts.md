@@ -44,17 +44,17 @@
 | --- | --- |
 | [app/(workspace)/[workspace]/accounts/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/accounts/page.tsx) | 已审保留：导出账号页面和元数据入口 |
 | [app/api/admin/people/account/retry/route.ts](../../../app/api/admin/people/account/retry/route.ts) | 已审保留：校验重试人和目标编号；调度 Auth 待同步重试 |
-| [app/api/admin/people/account/route.ts](../../../app/api/admin/people/account/route.ts) | 已审保留：校验账号变更请求；调度变更及近期审计读取；映射业务错误 |
-| [app/api/admin/people/customer-type/route.ts](../../../app/api/admin/people/customer-type/route.ts) | 已审保留：校验客户标记请求；调度写入并返回读回结果 |
+| [app/api/admin/people/account/route.ts](../../../app/api/admin/people/account/route.ts) | 已审保留：管理员账号修改的输入适配；人员变更状态码映射 |
+| [app/api/admin/people/customer-type/route.ts](../../../app/api/admin/people/customer-type/route.ts) | 已审保留：客户类型标记请求适配 |
 | [app/api/people/note/route.ts](../../../app/api/people/note/route.ts) | 已审拆分：读取 JSON 并调度备注服务；映射业务错误与回执 |
 | [components/dashboard/admin-people/admin-people-account-details.tsx](../../../components/dashboard/admin-people/admin-people-account-details.tsx) | 已审保留：展示账号与推荐详情；连接默认资料夹入口；展示当前查看者的备注 |
-| [components/dashboard/admin-people/admin-people-account-dialog.tsx](../../../components/dashboard/admin-people/admin-people-account-dialog.tsx) | 已审保留：展示账号详情；呈现待同步重试；编辑账号表单及保存控件 |
+| [components/dashboard/admin-people/admin-people-account-dialog.tsx](../../../components/dashboard/admin-people/admin-people-account-dialog.tsx) | 已审保留：账号调整表单；提示调整对团队的影响；提供交接与登录同步入口 |
 | [components/dashboard/admin-people/admin-people-client.tsx](../../../components/dashboard/admin-people/admin-people-client.tsx) | 已审保留：组装账号目录和编辑器；挂载账号变更记录 |
 | [components/dashboard/admin-people/admin-people-display.ts](../../../components/dashboard/admin-people/admin-people-display.ts) | 已审保留：人员显示和标签；本地目录搜索；格式化时间 |
 | [components/dashboard/admin-people/admin-people-recent-changes.tsx](../../../components/dashboard/admin-people/admin-people-recent-changes.tsx) | 已审拆分：渲染最近账号变更；格式化同一条变更的摘要 |
 | [components/dashboard/admin-people/admin-people-sections.tsx](../../../components/dashboard/admin-people/admin-people-sections.tsx) | 已审拆分：展示目录汇总；展示无权状态；筛选与分页目录 |
 | [components/dashboard/admin-people/admin-people-table.tsx](../../../components/dashboard/admin-people/admin-people-table.tsx) | 已审保留：桌面和手机呈现同一目录；打开详情或备注 |
-| [components/dashboard/admin-people/admin-people-view-model-utils.ts](../../../components/dashboard/admin-people/admin-people-view-model-utils.ts) | 已审保留：解析账号写入响应；归一用户错误码 |
+| [components/dashboard/admin-people/admin-people-view-model-utils.ts](../../../components/dashboard/admin-people/admin-people-view-model-utils.ts) | 已审保留：校验账号变更响应；筛选可本地化的错误码 |
 | [components/dashboard/admin-people/use-admin-account-editor.ts](../../../components/dashboard/admin-people/use-admin-account-editor.ts) | 已审拆分：管理账号草稿与原始快照；提交并校验目标与字段；管理 Auth 待同步与重试 |
 | [components/dashboard/admin-people/use-admin-customer-type-mark.ts](../../../components/dashboard/admin-people/use-admin-customer-type-mark.ts) | 已审保留：维护历史客户标记草稿；提交标记并回填人员行 |
 | [components/dashboard/admin-people/use-admin-people-view-model.ts](../../../components/dashboard/admin-people/use-admin-people-view-model.ts) | 已审拆分：维护目录及最近变更；计算搜索筛选和汇总；协调两个编辑器回填 |
@@ -65,7 +65,7 @@
 | [lib/admin-people-contract.ts](../../../lib/admin-people-contract.ts) | 已审拆分：维护页面行和写入合同；提供账号字段选项及验证 |
 | [lib/admin-people-customer-type-mutations.ts](../../../lib/admin-people-customer-type-mutations.ts) | 已审保留：校验管理员与目标输入；写客户标记并读回目标和类型 |
 | [lib/admin-people-mutation-database.ts](../../../lib/admin-people-mutation-database.ts) | 已审保留：适配账号修改事务参数和回执 |
-| [lib/admin-people-mutation-errors.ts](../../../lib/admin-people-mutation-errors.ts) | 已审保留：归一账号变更业务错误 |
+| [lib/admin-people-mutation-errors.ts](../../../lib/admin-people-mutation-errors.ts) | 已审保留：把账号事务异常转换为公开错误码 |
 | [lib/admin-people-mutation-input.ts](../../../lib/admin-people-mutation-input.ts) | 待审候选：写入或请求处理；核验权限与最终凭证 |
 | [lib/admin-people-mutations.ts](../../../lib/admin-people-mutations.ts) | 已审保留：校验管理员和账号快照；提交事务并读回核对；协同 Auth 补偿结果 |
 | [lib/admin-people-rows.ts](../../../lib/admin-people-rows.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

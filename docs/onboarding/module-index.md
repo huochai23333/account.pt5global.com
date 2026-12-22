@@ -15,6 +15,7 @@
 | [汇率与金额换算](modules/exchange-rates.md) | 共享 | 33 | 16 |
 | [线索大厅](modules/sales-leads.md) | 启用 | 33 | 8 |
 | [批发客户、人员与推荐关系](modules/wholesale-people.md) | 启用 | 26 | 0 |
+| [批发团队管理](modules/wholesale-teams.md) | 启用 | 22 | 0 |
 | [批发订单与费用](modules/wholesale-orders.md) | 启用 | 78 | 0 |
 | [库存订单与专属信贷](modules/inventory.md) | 启用 | 30 | 0 |
 | [物流同步与档案](modules/logistics.md) | 启用 | 10 | 10 |
@@ -32,8 +33,8 @@
 | [账号、人员档案与私有备注](modules/accounts.md) | 共享 | 31 | 0 |
 | [业务操作凭证与共享后台运行](modules/operations.md) | 共享 | 17 | 3 |
 | [开发配置与本地启动](modules/tooling.md) | 开发 | 6 | 5 |
-| [测试、合同与维护脚本](modules/verification.md) | 开发 | 534 | 230 |
-| [数据库迁移与回滚资料](modules/database-history.md) | 历史源文件 | 0 | 266 |
+| [测试、合同与维护脚本](modules/verification.md) | 开发 | 536 | 233 |
+| [数据库迁移与回滚资料](modules/database-history.md) | 历史源文件 | 0 | 269 |
 
 机器清单：[module-map.json](module-map.json)。静态结构扫描：[source-review.json](source-review.json)。[逐文件审查覆盖](reference/manual-review-coverage.md)。
 

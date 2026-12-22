@@ -12,7 +12,7 @@
 
 ## 权限与完成凭证
 
-管理员、业务员和财务通过批发授权访问物流。后台另核验内部任务令牌，来源接口使用独立令牌。
+管理员、业务组长、业务员和财务通过批发授权访问物流。后台另核验内部任务令牌，来源接口使用独立令牌。
 
 完成依据：同步核对运行编号、持久检查点、提交页数和归档包裹。调整店铺归属核对实际区间，拆分还核对新旧编号及相邻边界。
 
@@ -74,7 +74,7 @@
 | [components/dashboard/wholesale/wholesale-logistics-records.tsx](../../../components/dashboard/wholesale/wholesale-logistics-records.tsx) | 已审保留：呈现桌面表格、手机卡片和空状态；复用单条运费状态展示 |
 | [components/dashboard/wholesale/wholesale-logistics-section.tsx](../../../components/dashboard/wholesale/wholesale-logistics-section.tsx) | 已审保留：物流页面组装；设置弹窗开关与交互调度 |
 | [components/dashboard/wholesale/wholesale-logistics-summary.tsx](../../../components/dashboard/wholesale/wholesale-logistics-summary.tsx) | 已审保留：展示按币种汇总和更新时间 |
-| [lib/wholesale-logistics-page.ts](../../../lib/wholesale-logistics-page.ts) | 已审保留：加载主库归档、归属及汇总；发起同步并核对运行终态；提供物流记录和筛选类型 |
+| [lib/wholesale-logistics-page.ts](../../../lib/wholesale-logistics-page.ts) | 已审保留：读取物流归档分页、店铺归属及相关运单统计；请求增量同步并核实运行结果 |
 
 ### Supabase
 

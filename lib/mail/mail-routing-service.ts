@@ -5,14 +5,14 @@ import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 import type { RoutingAgent } from "./mail-routing";
 import { listActiveSalesmen } from "./mail-agent-directory";
 
-/** 只把启用且仍在职的业务员交给路由器，避免邮件落到停用账号。 */
+/** 只把启用且仍在职的业务员和业务组长交给路由器，避免邮件落到停用账号。 */
 export async function loadMailRoutingAgents(): Promise<RoutingAgent[]> {
   const supabase = getSupabaseServiceRoleClient();
   const { data: mailProfiles, error } = await supabase.from("mail_agent_profiles")
     .select("user_id,alias_local_part,ref_prefix").eq("enabled", true);
   if (error) throw new Error("邮件路由人员暂时无法读取。", { cause: error });
   if (!mailProfiles?.length) return [];
-  // 发件设置同时包含管理员；入站分配复用负责人选择器的在职业务员名单。
+  // 发件设置同时包含管理员，入站分配复用负责人选择器的在职销售名单。
   const salesmen = await listActiveSalesmen();
   const names = new Map(salesmen.map((profile) => [
     profile.userId,

@@ -13,6 +13,7 @@ const INTERNAL_RATE_VIEWERS = [
   { role: "administrator", workspace: "/admin" },
   { role: "operator", workspace: "/operator" },
   { role: "salesman", workspace: "/salesman" },
+  { role: "manager", workspace: "/manager" },
   { role: "finance", workspace: "/finance" },
 ] as const satisfies readonly {
   role: RegressionRole;
@@ -21,7 +22,6 @@ const INTERNAL_RATE_VIEWERS = [
 
 // 这些内部岗位也可能具备汇率只读能力；本组验证的是种子账号没有已启用业务时的工作台拦截。
 const NO_BUSINESS_RATE_VIEWERS = [
-  { role: "manager", workspace: "/manager" },
   { role: "promoter", workspace: "/promoter" },
   { role: "recruiter", workspace: "/recruiter" },
 ] as const satisfies readonly {

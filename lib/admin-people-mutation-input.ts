@@ -7,6 +7,7 @@ import {
 } from "./admin-people-contract";
 import { AdminPeopleMutationError } from "./admin-people-mutation-errors";
 import type { SalesmanBusinessBoard } from "./salesman-business-access";
+import { isWholesaleSalesRole } from "./sales-staff-roles";
 import {
   getDefaultWorkspaceBusinessAccessForRole,
   isWorkspaceBusinessAccessKey,
@@ -79,9 +80,7 @@ export function resolveWorkspaceBusinessAccessForUpdate(
 export function getSalesmanBusinessBoardsForRole(
   nextRole: AdminPersonAccountUpdatePayload["nextRole"],
 ): SalesmanBusinessBoard[] {
-  if (nextRole === "salesman") return ["wholesale"];
-  if (nextRole === "promoter") return [];
-  return [];
+  return isWholesaleSalesRole(nextRole) ? ["wholesale"] : [];
 }
 
 export function normalizeAccountCity(value: unknown) {
@@ -101,5 +100,5 @@ function normalizeInputWorkspaceBusinessAccess(
 
 function isFixedWorkspaceBusinessAccessRole(role: string) {
   // 这些角色的业务范围由产品规则固定，不能用表单提交的数组绕过。
-  return role === "administrator" || role === "salesman" || role === "promoter";
+  return role === "administrator" || isWholesaleSalesRole(role) || role === "promoter";
 }

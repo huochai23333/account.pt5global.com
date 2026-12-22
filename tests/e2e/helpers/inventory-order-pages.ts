@@ -271,10 +271,11 @@ export async function reuseCreditAsSalesmanAndCheckManager(
     const managerPage = await managerContext.newPage();
     await loginAs(managerPage, "manager");
     await managerPage.goto("/manager/wholesale/inventory-orders");
-    await expect(managerPage).toHaveURL(/\/business-unavailable(?:[?#].*)?$/);
+    await expect(managerPage).toHaveURL(/\/manager\/wholesale\/inventory-orders$/);
     await expect(
-      managerPage.getByRole("heading", { name: "当前没有可使用的业务" }),
+      managerPage.getByRole("button", { name: "创建库存订单" }),
     ).toBeVisible();
+    await expect(managerPage.getByRole("button", { name: "维护备注" }).first()).toBeEnabled();
   } finally {
     await managerContext.close();
   }

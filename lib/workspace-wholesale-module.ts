@@ -15,6 +15,7 @@ const adminNavItems = createNavItems([
   ["settlement-releases", "settlementReleases"],
   ["logistics", "logistics"],
   ["people", "people"],
+  ["team", "team"],
   ["vip", "vip"],
   ["referrals", "referrals"],
   ["commission", "wholesaleCommission"],
@@ -45,11 +46,8 @@ const clientNavItems = createNavItems([
   ["referrals", "referrals"],
   ["commission", "wholesaleCommission"],
 ]);
-const managerNavItems = createNavItems([
-  ["orders", "wholesaleOrders"],
-  ["referrals", "referrals"],
-  ["commission", "wholesaleCommission"],
-]);
+// 业务组长继承所有业务员入口，团队管理只在组长和管理员的菜单中追加。
+const managerNavItems = [...salesmanNavItems, ...createNavItems([["team", "team"]])];
 const operatorNavItems = createNavItems([["orders", "wholesaleOrders"]]);
 const recruiterNavItems = createNavItems([["referrals", "referrals"]]);
 

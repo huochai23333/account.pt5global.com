@@ -1,0 +1,68 @@
+# 批发团队管理
+
+当前范围：启用。
+
+## 业务与阅读顺序
+
+管理员建立团队、指定组长、调整归属及办理交接或解散。业务组长在本组查看成员的线索、客户、订单和提成，跟踪联系进度并提交成员变动申请。
+
+数据流：/admin/wholesale/team 或 /manager/wholesale/team → TeamsClient → /api/wholesale/teams → get_wholesale_team_board、get_wholesale_team_member、get_wholesale_team_lead 读取，change_wholesale_team 写入。审核中心通过 get_wholesale_team_requests 单独读取申请。
+
+先阅读本模块的入口或服务导出，再沿 import 追到状态、读取、写入和展示。动态工作台的角色/业务/栏目不是三套重复页面。
+
+## 权限与完成凭证
+
+一人同时只能加入一个团队，组长本人也在名单中。管理员可直接调组或审批。组长可以编辑本组信息，涉及本组的成员变动须申请并获批。团队管理页仅向组长开放本组成员的业务明细。组长保留 manager 身份，个人业务权限与业务员相同。
+
+完成依据：按请求号核对回执、申请状态、成员归属和变动记录。交接还要核对双方岗位、账号状态与 Auth 同步。刷新原组和新组，确认成员明细随现任名单切换，客户负责人、订单业务员和提成受益人保持原值。
+
+## 常见维护
+
+先查 wholesale-team-server.ts 与 wholesale-team-client.ts。日期范围按上海时区的订单下单日筛选订单与对应提成，历史不按入组日截断。当前客户和有效认领另按负责人统计。断线重试沿用原请求号，审批前重新核对成员、组长及来源团队。
+
+验证入口：npm run test:followup 核对个人提成范围。隔离环境运行 npm run test:learning:browser -- wholesale-teams 和后端 supabase/tests/wholesale_teams.sql，验证跨组申请冲突、驳回、交接、停用、解散及越权拒绝。具体测试路径见下方源码表或[测试手册](../how-to/verification.md)。
+
+## 数据库调用与关联测试
+
+源码中直接调用的数据库函数：`change_wholesale_team`。
+
+源码中直接引用的数据表/存储桶：本模块未发现字面量 from 调用。
+
+这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
+
+- [web: tests/learning/wholesale-teams-fixture.ts](../../../tests/learning/wholesale-teams-fixture.ts)
+- [web: tests/learning/wholesale-teams.spec.ts](../../../tests/learning/wholesale-teams.spec.ts)
+- [supabase: supabase/tests/wholesale_leader_sales_parity.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_leader_sales_parity.sql)
+- [supabase: supabase/tests/wholesale_team_views.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_team_views.sql)
+- [supabase: supabase/tests/wholesale_teams.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_teams.sql)
+
+## 源码定位
+
+已审职责来自当前有效台账；待审候选只是文件类型提示，不代表已完成职责判断。完整理由、调用链及限制见[审查台账](../manual-review.json)。
+
+### Web
+
+| 文件 | 阅读重点 |
+| --- | --- |
+| [app/api/wholesale/teams/route.ts](../../../app/api/wholesale/teams/route.ts) | 已审保留：团队查询与变更的 HTTP 入口；错误状态与私有缓存策略 |
+| [components/dashboard/teams/member-dialog.tsx](../../../components/dashboard/teams/member-dialog.tsx) | 已审保留：在共享工作台弹窗内显示所选成员身份和只读范围；将同一次成员查询的四类记录交给相应明细视图 |
+| [components/dashboard/teams/member-leads.tsx](../../../components/dashboard/teams/member-leads.tsx) | 已审保留：按来源和跟进状态筛选成员线索并展示联系历史；展示成员负责的客户档案和获准查看的关联线索 |
+| [components/dashboard/teams/member-orders.tsx](../../../components/dashboard/teams/member-orders.tsx) | 已审保留：展示成员订单的结汇、成本、费用和毛利明细；展示个人提成凭证并按现有提成状态筛选 |
+| [components/dashboard/teams/member-read.tsx](../../../components/dashboard/teams/member-read.tsx) | 已审保留：管理成员和线索明细的异步读取、加载提示及失败重试；在嵌套读取被拒后隐藏父级旧数据并阻止旧响应覆盖 |
+| [components/dashboard/teams/member-records.tsx](../../../components/dashboard/teams/member-records.tsx) | 已审保留：对当前分类的记录执行本地搜索、条件筛选和分页；控制单条明细的展开、收起与键盘焦点恢复 |
+| [components/dashboard/teams/review-dialog.tsx](../../../components/dashboard/teams/review-dialog.tsx) | 已审保留：展示待决定的成员、来源组、目标组及审批影响并收集审核备注；控制同一决定的提交、重试与错误反馈 |
+| [components/dashboard/teams/review-list.tsx](../../../components/dashboard/teams/review-list.tsx) | 已审保留：按待审核和审核历史筛选、搜索并分页显示成员变更申请；协调申请选择、确认弹窗与审批结果回传 |
+| [components/dashboard/teams/review-row.tsx](../../../components/dashboard/teams/review-row.tsx) | 已审保留：在团队页和审核中心统一显示成员变更路径、申请说明和处理结果；将管理员对待审行的决定交给列表处理 |
+| [components/dashboard/teams/team-candidate-picker.tsx](../../../components/dashboard/teams/team-candidate-picker.tsx) | 已审保留：对给定人员或团队候选项做搜索、分页和单选，允许清除后重选。 |
+| [components/dashboard/teams/team-dialog-frame.tsx](../../../components/dashboard/teams/team-dialog-frame.tsx) | 已审保留：定义团队弹窗的编辑上下文与草稿类型，统一提交、取消、等待和错误反馈。 |
+| [components/dashboard/teams/team-dialog.tsx](../../../components/dashboard/teams/team-dialog.tsx) | 已审保留：生成建组和修改团队资料的草稿。；展示组长交接、停用、解散的影响范围并收集确认。 |
+| [components/dashboard/teams/team-directory.tsx](../../../components/dashboard/teams/team-directory.tsx) | 已审保留：展示当前团队目录、成员名单和对应业绩摘要。；按成员状态展示详情与人事操作入口。 |
+| [components/dashboard/teams/team-display.ts](../../../components/dashboard/teams/team-display.ts) | 已审保留：把已裁剪的人员数据按当前团队分组并汇总指标。；为团队目录、申请和审核列表提供一致的文本匹配及本地化格式。 |
+| [components/dashboard/teams/team-filters.tsx](../../../components/dashboard/teams/team-filters.tsx) | 已审保留：管理团队页搜索条件和业绩日期草稿的校验、应用与重置。 |
+| [components/dashboard/teams/team-history.tsx](../../../components/dashboard/teams/team-history.tsx) | 已审保留：提供人员申请的只读检索、按状态筛选和审批入口。；按团队展示可见的历史变更及归档团队名称。 |
+| [components/dashboard/teams/team-move-dialog.tsx](../../../components/dashboard/teams/team-move-dialog.tsx) | 已审保留：从添加、调入、调出、分配和移出入口生成带原归属与目标归属的变动草稿。 |
+| [components/dashboard/teams/teams-client.tsx](../../../components/dashboard/teams/teams-client.tsx) | 已审保留：按登录会话和看板身份组织团队页面、当前团队及页签。；协调筛选、编辑、成员详情和操作完成后的页面导航。 |
+| [components/dashboard/teams/use-team-board.ts](../../../components/dashboard/teams/use-team-board.ts) | 已审保留：协调看板重新读取、编辑期间的焦点刷新和读写互斥。；管理操作请求号、结果回查和失败反馈。 |
+| [lib/wholesale-team-client.ts](../../../lib/wholesale-team-client.ts) | 已审保留：团队读取请求；团队变更提交和失败分类 |
+| [lib/wholesale-team-server.ts](../../../lib/wholesale-team-server.ts) | 已审保留：检查日期范围和动作字段；按当前会话查询团队数据；核对写入回执并补偿账号同步 |
+| [lib/wholesale-teams.ts](../../../lib/wholesale-teams.ts) | 已审保留：团队数据合同；可提交动作和公开错误码 |

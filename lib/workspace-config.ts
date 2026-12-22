@@ -80,6 +80,13 @@ const internalGlobalNavItems = [
   { segment: "settings", labelKey: "exchangeRates" },
 ] as const satisfies readonly WorkspaceNavItem[];
 
+const salesGlobalNavItems = [
+  { segment: "home", labelKey: "home" },
+  { segment: "mail", labelKey: "mail" },
+  { segment: "company-templates", labelKey: "companyTemplates" },
+  { segment: "settings", labelKey: "exchangeRates" },
+] as const satisfies readonly WorkspaceNavItem[];
+
 const adminGlobalNavItems = [
   { segment: "home", labelKey: "home" },
   { segment: "mail", labelKey: "mail" },
@@ -178,11 +185,11 @@ const WORKSPACE_ROUTE_CONFIG_BY_SEGMENT = {
   manager: createWorkspaceRouteConfig({
     authRole: "manager",
     basePath: "/manager",
-    globalNavItems: internalGlobalNavItems,
+    globalNavItems: salesGlobalNavItems,
     globalPageVariants: {
       settings: true,
     },
-    initials: "MG",
+    initials: "ZZ",
     routeSegment: "manager",
   }),
   operator: createWorkspaceRouteConfig({
@@ -208,12 +215,7 @@ const WORKSPACE_ROUTE_CONFIG_BY_SEGMENT = {
   salesman: createWorkspaceRouteConfig({
     authRole: "salesman",
     basePath: "/salesman",
-    globalNavItems: [
-      { segment: "home", labelKey: "home" },
-      { segment: "mail", labelKey: "mail" },
-      { segment: "company-templates", labelKey: "companyTemplates" },
-      { segment: "settings", labelKey: "exchangeRates" },
-    ],
+    globalNavItems: salesGlobalNavItems,
     globalPageVariants: {
       settings: true,
     },

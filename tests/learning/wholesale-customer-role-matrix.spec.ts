@@ -13,7 +13,7 @@ const scenarios = [
   { role: "salesman", access: "record", locale: "en", width: 390 },
   { role: "finance", access: "link", locale: "zh", width: 1440 },
   { role: "finance", access: "link", locale: "en", width: 390 },
-  { role: "manager", access: "section-denied", locale: "zh", width: 1440 },
+  { role: "manager", access: "record", locale: "zh", width: 1440 },
   { role: "operator", access: "section-denied", locale: "en", width: 390 },
   { role: "recruiter", access: "section-denied", locale: "zh", width: 1440 },
   { role: "client", access: "section-denied", locale: "en", width: 390 },
@@ -98,10 +98,11 @@ for (const { role, access, locale, width } of scenarios) {
         }
 
         await page.setViewportSize({ width, height: 900 });
+        await loginLearningUser(page, learningUser, access === "business-denied" ? /\/business-unavailable$/ : undefined);
+        // 登录夹具会确认首次公告。注册后续页面的遮挡处理时，避免抢先关闭同一个弹窗。
         await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
           await page.keyboard.press("Escape");
         });
-        await loginLearningUser(page, learningUser, access === "business-denied" ? /\/business-unavailable$/ : undefined);
         await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
         const path = `/${role === "administrator" ? "admin" : role}/wholesale/customers`;
         if (access === "link") {

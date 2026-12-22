@@ -1,4 +1,5 @@
 import type { AppRole } from "./auth-routing";
+import { isWholesaleSalesRole } from "./sales-staff-roles.ts";
 
 /**
  * 批发业务的角色能力必须集中维护。
@@ -28,15 +29,15 @@ export function getWholesaleRoleCapabilities(
   role: AppRole | null,
 ): WholesaleRoleCapabilities {
   const isAdministrator = role === "administrator";
-  const isWholesaleCollaborator =
-    role === "salesman" || role === "finance";
+  const isSales = isWholesaleSalesRole(role);
+  const isWholesaleCollaborator = isSales || role === "finance";
 
   return {
     canAllocateSettlementRelease:
       isAdministrator || isWholesaleCollaborator,
     canAssignSalesUser: isAdministrator || isWholesaleCollaborator,
-    // 档案写入策略只允许管理员和业务员。账号关联走独立的数据库权限，财务也能操作。
-    canMaintainCustomerRecords: isAdministrator || role === "salesman",
+    // 档案写入仅限管理员和销售岗位。账号关联走独立的数据库权限，财务也能操作。
+    canMaintainCustomerRecords: isAdministrator || isSales,
     canLinkCustomerAccount: isAdministrator || isWholesaleCollaborator,
     canManageEveryOrder: isAdministrator || isWholesaleCollaborator,
     canManageInventoryCredit: isAdministrator || isWholesaleCollaborator,
@@ -44,22 +45,21 @@ export function getWholesaleRoleCapabilities(
     canManageLogistics: isAdministrator || isWholesaleCollaborator,
     canPublishSettlementRelease:
       isAdministrator || role === "finance",
-    canReadFullBackoffice:
-      isAdministrator || role === "manager" || role === "operator",
+    // 业务组长不继承旧经理的全员提成读取范围，个人收益只按受益人筛选。
+    canReadFullBackoffice: isAdministrator || role === "operator",
     canReadFullDirectory:
       isAdministrator ||
-      role === "manager" ||
       role === "operator" ||
       role === "recruiter" ||
       isWholesaleCollaborator,
     canSettleCommission: isAdministrator,
-    // 财务和业务员都能协作处理全部业务数据，但佣金仍只展示本人收益。
+    // 财务和销售岗位可跨账号协作，个人提成仍只展示本人收益。
     usesPersonalCommissionScope: isWholesaleCollaborator,
     usesWholesaleSalesScope: isWholesaleCollaborator,
   };
 }
 
-/** 财务与业务员共同承担批发日常协作，但不会获得管理员专属能力。 */
+/** 财务、业务员和业务组长共同承担批发日常协作，管理员专属能力单独判断。 */
 export function canCollaborateAcrossWholesale(role: AppRole | null) {
   return getWholesaleRoleCapabilities(role).usesWholesaleSalesScope;
 }
@@ -69,22 +69,22 @@ export function canReadFullWholesaleDirectory(role: AppRole | null) {
   return getWholesaleRoleCapabilities(role).canReadFullDirectory;
 }
 
-/** 批发后台统计的完整读取范围，不包含仍需保持个人范围的业务员佣金。 */
+/** 批发后台统计的完整读取范围，销售岗位的个人提成另行筛选。 */
 export function canReadFullWholesaleBackoffice(role: AppRole | null) {
   return getWholesaleRoleCapabilities(role).canReadFullBackoffice;
 }
 
-/** 财务与业务员都采用批发协作查询范围。 */
+/** 财务、业务员和业务组长都采用批发协作查询范围。 */
 export function canUseWholesaleSalesScope(role: AppRole | null) {
   return getWholesaleRoleCapabilities(role).usesWholesaleSalesScope;
 }
 
-/** 管理员、财务和业务员都能处理任意业务员名下的订单。 */
+/** 管理员、财务和销售岗位都能处理任意业务员名下的订单。 */
 export function canManageEveryWholesaleOrder(role: AppRole | null) {
   return getWholesaleRoleCapabilities(role).canManageEveryOrder;
 }
 
-/** 管理员、财务和业务员可以在全部批发业务员之间转派客户或订单。 */
+/** 管理员、财务和销售岗位可在具备批发权限的业务员与业务组长之间转派订单。 */
 export function canAssignWholesaleSalesUser(role: AppRole | null) {
   return getWholesaleRoleCapabilities(role).canAssignSalesUser;
 }

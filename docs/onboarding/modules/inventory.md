@@ -12,7 +12,7 @@
 
 ## 权限与完成凭证
 
-管理员、业务员和财务可维护。客户只能读取与自己账号关联的订单和附件，并可通过专用入口申请信贷或延期。数据库按会话和客户归属重新授权。
+管理员、业务组长、业务员和财务可维护。客户只能读取与自己账号关联的订单和附件，并可通过专用入口申请信贷或延期。数据库按会话和客户归属重新授权。
 
 完成依据：订单编号和 revision、余额及审核或还款记录共同证明写入。附件要核对同一订单和路径的登记及 Storage 对象。
 
@@ -61,7 +61,7 @@
 | [components/dashboard/customer-inventory/customer-inventory-items-dialog.tsx](../../../components/dashboard/customer-inventory/customer-inventory-items-dialog.tsx) | 已审保留：按维护能力组装商品列表或编辑表单；调度按修订号提交整组商品 |
 | [components/dashboard/customer-inventory/customer-inventory-order-card-parts.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-card-parts.tsx) | 已审保留：复用订单金额、字段和商品入口展示；按已确认条件调度订单动作 |
 | [components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
-| [components/dashboard/customer-inventory/customer-inventory-order-filters.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-filters.tsx) | 已审保留：渲染订单筛选条件和日期快捷入口 |
+| [components/dashboard/customer-inventory/customer-inventory-order-filters.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-filters.tsx) | 已审保留：渲染库存订单的筛选栏、可选项和结果数量 |
 | [components/dashboard/customer-inventory/customer-inventory-order-item-editor.tsx](../../../components/dashboard/customer-inventory/customer-inventory-order-item-editor.tsx) | 已审保留：维护商品行输入与稳定标识；序列化整组商品 |
 | [components/dashboard/customer-inventory/customer-inventory-orders-section.tsx](../../../components/dashboard/customer-inventory/customer-inventory-orders-section.tsx) | 已审保留：组装订单筛选、分页和空状态；呈现桌面表格和手机卡片 |
 | [components/dashboard/customer-inventory/use-customer-inventory-actions.ts](../../../components/dashboard/customer-inventory/use-customer-inventory-actions.ts) | 已审保留：调度浏览器写入并维护提交状态；转换失败提示并刷新页面数据 |

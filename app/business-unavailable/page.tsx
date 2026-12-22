@@ -11,6 +11,7 @@ import { getDefaultWorkspaceBasePath } from "@/lib/auth-routing";
 import { companyConfig } from "@/lib/company-config";
 import { normalizeLocale } from "@/lib/locale";
 import { getServerAuthContext } from "@/lib/server-auth";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import { cn } from "@/lib/utils";
 
 import styles from "./business-unavailable.module.css";
@@ -74,7 +75,7 @@ export default async function BusinessUnavailablePage() {
                       {copy.companyTemplates}
                     </Link>
                   </span>
-                  {role === "administrator" || role === "salesman" ? (
+                  {role === "administrator" || isWholesaleSalesRole(role) ? (
                     <Link
                       className={cn(
                         buttonVariants({ size: "default", variant: "primary" }),

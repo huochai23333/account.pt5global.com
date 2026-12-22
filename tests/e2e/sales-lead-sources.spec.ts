@@ -208,7 +208,7 @@ test("三类线索按权限显示，认领后通过客户表单绑定，退回�
     });
     const duplicate = await test.step("合作伙伴重新认领并创建客户", () => convert(peer, partner, second.id));
     await test.step("Discord 创建客户，验证重名不改变认领", () => convert(sale, discord, first.id, duplicate));
-    await test.step("老客户创建并绑定客户，刷新后核对编号", () => convert(sale, legacy, first.id));
+    await test.step("国际站线索创建并绑定客户，刷新后核对编号", () => convert(sale, legacy, first.id));
     await test.step("管理员转派后，原业务员已打开的详情和列表撤权", async () => {
       await sale.reload();
       await claim(sale, inquiry, first.id);

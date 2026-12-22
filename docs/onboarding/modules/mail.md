@@ -102,7 +102,7 @@
 | [app/api/mail/assignable-agents/route.ts](../../../app/api/mail/assignable-agents/route.ts) | 已审保留：可转交人员摘要 |
 | [app/api/mail/attachments/[attachmentId]/route.ts](../../../app/api/mail/attachments/%5BattachmentId%5D/route.ts) | 已审保留：授权附件下载响应 |
 | [app/api/mail/attachments/route.ts](../../../app/api/mail/attachments/route.ts) | 已审保留：邮件附件上传请求校验 |
-| [app/api/mail/feishu-connect/route.ts](../../../app/api/mail/feishu-connect/route.ts) | 已审保留：准备飞书授权入口 |
+| [app/api/mail/feishu-connect/route.ts](../../../app/api/mail/feishu-connect/route.ts) | 已审保留：响应邮件工作台发起的本人飞书连接请求，生成对应岗位的站内授权起点。 |
 | [app/api/mail/health/route.ts](../../../app/api/mail/health/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/mail/intake-rules/route.ts](../../../app/api/mail/intake-rules/route.ts) | 已审保留：把读取和维护请求分发给收件规则服务 |
 | [app/api/mail/lead-links/route.ts](../../../app/api/mail/lead-links/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
@@ -128,7 +128,7 @@
 | [app/auth/email-code/route.ts](../../../app/auth/email-code/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/auth/email-code-form.tsx](../../../components/auth/email-code-form.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/mail/mail-admin-panel.tsx](../../../components/dashboard/mail/mail-admin-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/mail/mail-agent-profile-card.tsx](../../../components/dashboard/mail/mail-agent-profile-card.tsx) | 已审保留：呈现发件资料字段和即时预览；将编辑和保存意图交给工作台 |
+| [components/dashboard/mail/mail-agent-profile-card.tsx](../../../components/dashboard/mail/mail-agent-profile-card.tsx) | 已审保留：展示单一发件人的岗位、飞书绑定和回复标识预览，收集资料修改、保存或恢复建议值的操作。 |
 | [components/dashboard/mail/mail-client-request.ts](../../../components/dashboard/mail/mail-client-request.ts) | 已审保留：隔离区 JSON 请求适配 |
 | [components/dashboard/mail/mail-composer.tsx](../../../components/dashboard/mail/mail-composer.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-connection-notice.tsx](../../../components/dashboard/mail/mail-connection-notice.tsx) | 已审保留：邮箱授权回跳提示 |
@@ -159,15 +159,15 @@
 | [components/dashboard/mail/use-mail-thread-opening.ts](../../../components/dashboard/mail/use-mail-thread-opening.ts) | 已审拆分：管理详情选择和取消；在同一会话记录已读并核对回执 |
 | [components/dashboard/mail/use-mail-workspace-composer.ts](../../../components/dashboard/mail/use-mail-workspace-composer.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/mail/use-mail-workspace-services.ts](../../../components/dashboard/mail/use-mail-workspace-services.ts) | 已审拆分：发件人设置；外部账号连接 |
-| [components/dashboard/mail/use-mail-workspace.ts](../../../components/dashboard/mail/use-mail-workspace.ts) | 已审拆分：组装工作台领域状态和 Hooks；协调摘要、列表和当前详情；发起管理员副本删除并刷新 |
+| [components/dashboard/mail/use-mail-workspace.ts](../../../components/dashboard/mail/use-mail-workspace.ts) | 已审保留：维护收件箱分页、摘要和当前会话的视图一致性。；协调选中会话与草稿、转交、移除及发件设置等子 Hook 的更新时机。 |
 | [lib/email-code-settings.ts](../../../lib/email-code-settings.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/lead-link-types.ts](../../../lib/mail/lead-link-types.ts) | 待审候选：数据形状与输入输出类型 |
 | [lib/mail/mail-admin-deletion.ts](../../../lib/mail/mail-admin-deletion.ts) | 已审保留：清理系统副本的附件；记录删除审计并核对会话删除 |
 | [lib/mail/mail-admin-reporting.ts](../../../lib/mail/mail-admin-reporting.ts) | 已审保留：管理员运行指标；日期报告上下文 |
-| [lib/mail/mail-agent-directory.ts](../../../lib/mail/mail-agent-directory.ts) | 已审拆分：读取在职管理员与业务员；提供可分配业务员名单 |
+| [lib/mail/mail-agent-directory.ts](../../../lib/mail/mail-agent-directory.ts) | 已审保留：按在职岗位编制发件人和可指派销售人员两种名单。；为手动转交接口裁剪负责人字段。 |
 | [lib/mail/mail-agent-identifiers.ts](../../../lib/mail/mail-agent-identifiers.ts) | 已审保留：构造稳定的发件别名和引用前缀；生成确定性的冲突后缀 |
 | [lib/mail/mail-agent-profile-service.ts](../../../lib/mail/mail-agent-profile-service.ts) | 已审拆分：读取管理员发件配置列表；读取指定成员或本人的配置；按预期版本保存并核对回执 |
-| [lib/mail/mail-agent-provisioning.ts](../../../lib/mail/mail-agent-provisioning.ts) | 已审拆分：为新成员生成不冲突的标识；确认首次发件资料建档 |
+| [lib/mail/mail-agent-provisioning.ts](../../../lib/mail/mail-agent-provisioning.ts) | 已审保留：计算排除本人占用记录后的发件别名和 Ref 前缀建议。；在缺少发件资料时首次建档并核实并发插入结果。 |
 | [lib/mail/mail-ai-stream.ts](../../../lib/mail/mail-ai-stream.ts) | 已审拆分：申请和释放生成额度；协调供应商流及终态账本 |
 | [lib/mail/mail-attachment-policy.ts](../../../lib/mail/mail-attachment-policy.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-attachment-service.ts](../../../lib/mail/mail-attachment-service.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
@@ -187,7 +187,7 @@
 | [lib/mail/mail-google-outbound.ts](../../../lib/mail/mail-google-outbound.ts) | 已审拆分：构造发件请求；按 RFC 编号对账并验证 SENT |
 | [lib/mail/mail-google-push.ts](../../../lib/mail/mail-google-push.ts) | 已审拆分：核对 Google 推送身份并解析通知；保存通知及验证重复事件 |
 | [lib/mail/mail-health.ts](../../../lib/mail/mail-health.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [lib/mail/mail-identity.ts](../../../lib/mail/mail-identity.ts) | 已审保留：邮件身份与管理员权限 |
+| [lib/mail/mail-identity.ts](../../../lib/mail/mail-identity.ts) | 已审保留：把经过验证的会话转换为当前工作台可用的邮件身份。；为管理员专属邮件操作提供统一岗位检查。 |
 | [lib/mail/mail-inbound-errors.ts](../../../lib/mail/mail-inbound-errors.ts) | 已审保留：不可重试的来信输入异常 |
 | [lib/mail/mail-inbound-message.ts](../../../lib/mail/mail-inbound-message.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-inbound-parser.ts](../../../lib/mail/mail-inbound-parser.ts) | 已审保留：信封与正文解析；附件读取及限制 |
@@ -214,13 +214,13 @@
 | [lib/mail/mail-recipient-service.ts](../../../lib/mail/mail-recipient-service.ts) | 已审保留：保存已验证出站收件人；读取发件人的已联系记录及当前负责人；保存陌生来信忽略凭证 |
 | [lib/mail/mail-recovery.ts](../../../lib/mail/mail-recovery.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-reply-context.ts](../../../lib/mail/mail-reply-context.ts) | 已审拆分：授权会话生成上下文 |
-| [lib/mail/mail-return-url.ts](../../../lib/mail/mail-return-url.ts) | 已审保留：确定授权完成后唯一角色入口 |
-| [lib/mail/mail-routing-service.ts](../../../lib/mail/mail-routing-service.ts) | 已审拆分：路由可用成员读取；新邮件引用编号生成 |
+| [lib/mail/mail-return-url.ts](../../../lib/mail/mail-return-url.ts) | 已审保留：按授权供应商和当前岗位确定邮件回程，并将外部输入收敛到固定站内地址。 |
+| [lib/mail/mail-routing-service.ts](../../../lib/mail/mail-routing-service.ts) | 已审保留：为来信归档和隔离恢复提供当前可自动分配的销售人员。；为缺失 Ref 的会话生成并查询未占用的编号。 |
 | [lib/mail/mail-routing.ts](../../../lib/mail/mail-routing.ts) | 已审保留：解释会话和历史联系人依据；提取别名、引用和姓名提示；决定分配结果及冲突证据 |
 | [lib/mail/mail-security.ts](../../../lib/mail/mail-security.ts) | 已审保留：生成随机数和摘要；加密并验证邮件密文；生成盲索引与展示脱敏 |
 | [lib/mail/mail-service.ts](../../../lib/mail/mail-service.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-storage.ts](../../../lib/mail/mail-storage.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-thread-access.ts](../../../lib/mail/mail-thread-access.ts) | 已审拆分：限定服务身份的会话访问范围；区分明确缺行与暂时失败 |
 | [lib/mail/mail-thread-mutations.ts](../../../lib/mail/mail-thread-mutations.ts) | 已审拆分：记录已读；事务转交与审计；修改会话状态 |
-| [lib/mail/mail-types.ts](../../../lib/mail/mail-types.ts) | 已审拆分：定义 MailIdentity、MailSenderRole 等18项同模块类型合同 |
+| [lib/mail/mail-types.ts](../../../lib/mail/mail-types.ts) | 已审保留：定义邮件工作台在服务端、路由和客户端间共享的身份、视图、请求与回执类型。 |
 | [lib/mail/mail-worker.ts](../../../lib/mail/mail-worker.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

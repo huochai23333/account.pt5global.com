@@ -1,6 +1,7 @@
 import { getServerSupabaseClient } from "@/lib/supabase-server";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 import { getCurrentSessionContext } from "@/lib/current-session-context";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import { createBlindIndex } from "@/lib/mail/mail-security";
 import {
   matchPendingReplies,
@@ -58,7 +59,7 @@ export async function GET() {
   try {
     const db = await getServerSupabaseClient();
     const { user, role, status } = await getCurrentSessionContext(db);
-    if (!user || status !== "active" || (role !== "administrator" && role !== "salesman"))
+    if (!user || status !== "active" || (role !== "administrator" && !isWholesaleSalesRole(role)))
       return new Response(null, { status: 403 });
     const { data, error } = await db.rpc("get_sales_lead_followup");
     if (error || !data) throw Error("followup_unavailable");

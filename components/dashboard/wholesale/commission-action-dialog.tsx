@@ -6,6 +6,7 @@ import { ChoiceField } from "@/components/ui/form-controls";
 import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { commissionState, type CommissionAction } from "@/lib/wholesale-commission-state";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import {
   checkDuplicates,
   type CheckCommission,
@@ -179,7 +180,7 @@ export function CommissionActionDialog({
                 options={[
                   { label: t("choose"), value: "" },
                   ...Array.from(profiles.values())
-                    .filter((p) => p.role === "salesman" && p.status === "active")
+                    .filter((p) => isWholesaleSalesRole(p.role) && p.status === "active")
                     .map((p) => ({
                       label: p.name || p.email || p.user_id,
                       value: p.user_id,

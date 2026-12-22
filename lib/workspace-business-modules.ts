@@ -21,6 +21,7 @@ export const workspaceWholesaleSectionKeys = [
   "logistics",
   "customers",
   "people",
+  "team",
   "referrals",
   "commission",
   "vip",

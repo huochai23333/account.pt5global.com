@@ -63,7 +63,7 @@ test.describe("库存订单与专属信贷", () => {
     await viewRepaidEligibilityAsClient(page);
   });
 
-  test("业务员直接复用固定资格并叠加三档，经理没有入口", async ({
+  test("业务员直接复用固定资格并叠加三档，业务组长也可维护库存订单", async ({
     browser,
   }) => {
     await reuseCreditAsSalesmanAndCheckManager(browser, requireFixture());

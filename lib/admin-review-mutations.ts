@@ -1,6 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getTeamReviewQueue } from "./admin-reviews";
 import { getCurrentUser } from "./current-session-auth";
 import { withRequestTimeout } from "./request-timeout";
+import { changeTeam } from "./wholesale-team-client";
+import type { TeamRequest } from "./wholesale-teams";
 
 export const adminReviewUnconfirmed = "admin_review_unconfirmed";
 
@@ -9,6 +12,40 @@ type ReviewAction = "approve" | "reject";
 type ReviewExpectation = ReviewTarget & { reviewerId: string; status: "pass" | "denied" };
 type ReviewResponse = { data: unknown; error: { message: string } | null; status: number };
 type ReviewReadback = { data: unknown; error: unknown };
+
+export async function reviewTeamRequest(
+  supabase: SupabaseClient,
+  input: { row: TeamRequest; reviewerId: string; approve: boolean; reason: string; requestId: string },
+) {
+  const { row, reviewerId, approve, requestId } = input;
+  const reason = input.reason.trim();
+  const actor = await getCurrentUser(supabase);
+  if (actor?.id !== reviewerId || row.status !== "pending") throw new Error(adminReviewUnconfirmed);
+
+  // 即使网络断开，审批也可能已提交。只独立读取同一份申请，不自动重试写入。
+  let failure: unknown;
+  const result = await changeTeam({
+    action: "review", id: row.id, approve, reason, request_id: requestId,
+  }).catch((error: unknown) => {
+    failure = error;
+    return null;
+  });
+  const queue = await getTeamReviewQueue(supabase, reviewerId);
+  const saved = queue?.requests.find((entry) => entry.id === row.id);
+  const status = approve ? "approved" : "rejected";
+  // 只有写入结果不明时允许读回补证；明确的权限或并发冲突不能解释为本次审批成功。
+  const matchesReceipt = result
+    ? result.id === row.id && result.status === status
+    : failure instanceof Error && failure.message === "team_unconfirmed";
+  const confirmed = Boolean(
+    matchesReceipt &&
+    saved && saved.member_id === row.member_id && saved.requested_by === row.requested_by &&
+    saved.kind === row.kind && saved.from_team_id === row.from_team_id && saved.to_team_id === row.to_team_id &&
+    saved.status === status && saved.reviewed_by === reviewerId &&
+    saved.review_note === reason && saved.reviewed_at && Number.isFinite(Date.parse(saved.reviewed_at)),
+  );
+  return { queue, confirmed, failure };
+}
 
 export async function reviewMediaAsset(supabase: SupabaseClient, target: ReviewTarget, action: ReviewAction) {
   const expected = await getReviewExpectation(supabase, target, action);

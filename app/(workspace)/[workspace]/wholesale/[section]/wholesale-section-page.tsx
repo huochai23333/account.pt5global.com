@@ -9,6 +9,7 @@ import { getSalesLeadPageData } from "@/lib/sales-leads";
 import { getServerSupabaseClient } from "@/lib/supabase-server";
 import { redirectToWorkspaceAccessLimited } from "@/lib/server-auth";
 import { getWholesalePageData } from "@/lib/wholesale";
+import { getTeamBoard } from "@/lib/wholesale-team-server";
 import { getWholesaleSettlementReleasePageData } from "@/lib/wholesale-settlement-releases";
 import { measureServerStage } from "@/lib/server-performance";
 import {
@@ -23,6 +24,10 @@ const WholesaleClient = dynamic(() =>
   import("@/components/dashboard/wholesale/wholesale-client").then(
     (mod) => mod.WholesaleClient,
   ),
+);
+
+const TeamsClient = dynamic(() =>
+  import("@/components/dashboard/teams/teams-client").then((mod) => mod.TeamsClient),
 );
 
 const BusinessVipClient = dynamic(() =>
@@ -70,6 +75,15 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
   }
 
   const supabase = await getServerSupabaseClient();
+
+  if (wholesaleSection === "team") {
+    const initialData = await measureServerStage("page.wholesale.team", () => getTeamBoard(supabase));
+    return (
+      <ScopedIntlProvider namespaces={["Teams", "DashboardShared", "SalesLeads", "WholesaleBusiness"]}>
+        <TeamsClient initialData={initialData} />
+      </ScopedIntlProvider>
+    );
+  }
 
   if (wholesaleSection === "vip") {
     const initialData = await getBusinessVipPageData(

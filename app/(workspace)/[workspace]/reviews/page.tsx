@@ -48,7 +48,7 @@ export default async function WorkspaceReviewsPage({
 
   return (
     <ScopedIntlProvider
-      namespaces={["Reviews", "ReviewsUI", "DashboardShared"]}
+      namespaces={["Reviews", "ReviewsUI", "DashboardShared", "Teams.review", "Teams.errors"]}
     >
       <AdminReviewsClient initialData={initialData} />
     </ScopedIntlProvider>

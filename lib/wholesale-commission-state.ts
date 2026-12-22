@@ -1,4 +1,5 @@
 import type { WholesaleCommission, WholesaleOrder, WholesaleProfile } from "./wholesale-types";
+import { isWholesaleSalesRole } from "./sales-staff-roles.ts";
 
 export type CommissionAction =
   | { kind: "assign"; order: WholesaleOrder; salesperson: string }
@@ -40,7 +41,7 @@ export function commissionState(
     c.beneficiary_user_id !== order.sales_user_id ||
     owner?.user_id !== c.beneficiary_user_id ||
     owner.status !== "active" ||
-    owner.role !== "salesman"
+    !isWholesaleSalesRole(owner.role)
   )
     return "review";
   return "pending";

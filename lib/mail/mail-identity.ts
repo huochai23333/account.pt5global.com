@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { getServerAuthContext, redirectToWorkspaceAccessLimited } from "@/lib/server-auth";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import { getServerSupabaseClient } from "@/lib/supabase-server";
 import { getWorkspaceConfigByRouteSegment } from "@/lib/workspace-config";
 
@@ -11,7 +12,7 @@ export async function requireMailIdentity(workspace?: string): Promise<MailIdent
   const routeConfig = workspace ? getWorkspaceConfigByRouteSegment(workspace) : null;
   const auth = await getServerAuthContext();
   if (!auth.userId) redirect("/login");
-  if (!auth.role || !["administrator", "salesman"].includes(auth.role)) {
+  if (auth.role !== "administrator" && !isWholesaleSalesRole(auth.role)) {
     redirectToWorkspaceAccessLimited();
   }
   if (workspace && (!routeConfig || routeConfig.authRole !== auth.role)) {

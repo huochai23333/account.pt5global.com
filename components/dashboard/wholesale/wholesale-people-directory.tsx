@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { UserCog } from "lucide-react";
 import { DashboardTableFrame } from "@/components/dashboard/dashboard-section-panel";
 import type { WholesaleProfile } from "@/lib/wholesale";
+import { isSalesStaffRole } from "@/lib/sales-staff-roles";
 import { WholesaleEmptyState, WholesaleTd, WholesaleTh } from "./wholesale-ui";
 
 export function WholesaleSalesAccountDirectory({
@@ -97,9 +98,7 @@ export function WholesaleSalesAccountDirectory({
                         {profile.city ?? t("fallbacks.notProvided")}
                       </WholesaleTd>
                       <WholesaleTd className="whitespace-normal">
-                        {profile.role === "promoter"
-                          ? t("roles.promoter")
-                          : t("roles.salesman")}
+                        {isSalesStaffRole(profile.role) ? t(`roles.${profile.role}`) : t("fallbacks.notProvided")}
                       </WholesaleTd>
                       <WholesaleTd className="whitespace-normal">
                         <StatusBadge
@@ -149,9 +148,7 @@ export function WholesaleSalesAccountDirectory({
                 </div>
                 <p className="mt-3 text-sm text-content-muted">
                   <UiMessage id="components_dashboard_wholesale_wholesale_people_directories.text013" />
-                  {profile.role === "promoter"
-                    ? t("roles.promoter")
-                    : t("roles.salesman")}
+                  {isSalesStaffRole(profile.role) ? t(`roles.${profile.role}`) : t("fallbacks.notProvided")}
                 </p>
                 <p className="mt-1 text-sm text-content-muted">
                   <UiMessage id="components_dashboard_wholesale_wholesale_people_directories.text014" />

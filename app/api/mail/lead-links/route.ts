@@ -5,6 +5,7 @@ import { getMailEnv } from "@/lib/mail/mail-env";
 import { requireMailIdentity } from "@/lib/mail/mail-identity";
 import { createBlindIndex, decryptMailValue } from "@/lib/mail/mail-security";
 import { usableLeadEmail } from "@/lib/sales-lead-email";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
 import { mailApiError, readAuthenticatedMailJson } from "../_shared";
@@ -69,7 +70,11 @@ export async function POST(request: Request) {
         !["submit", "approve", "reject"].includes(body.action)) {
       return NextResponse.json({ error: "请核对收件记录和线索。" }, { status: 400 });
     }
-    if ((identity.role === "salesman") !== (body.action === "submit")) {
+    // 业务组长与业务员仅能提交自己的关联申请，审批仍限管理员。
+    const allowed = body.action === "submit"
+      ? isWholesaleSalesRole(identity.role)
+      : identity.role === "administrator";
+    if (!allowed) {
       return NextResponse.json({ error: "当前账号不能执行此操作。" }, { status: 403 });
     }
     const { data, error } = await getSupabaseServiceRoleClient().rpc("review_mail_lead_link", {

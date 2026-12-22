@@ -2,6 +2,7 @@
 
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import type { WholesaleProfile } from "@/lib/wholesale";
+import { isSalesStaffRole } from "@/lib/sales-staff-roles";
 
 import { useTranslations } from "next-intl";
 import { WholesaleDetailGrid } from "./wholesale-detail-grid";
@@ -56,8 +57,7 @@ function WholesaleAccountDetails({
     },
     {
       label: t("details.role"),
-      value:
-        profile.role === "promoter" ? t("roles.promoter") : t("roles.salesman"),
+      value: isSalesStaffRole(profile.role) ? t(`roles.${profile.role}`) : t("fallbacks.notProvided"),
     },
     {
       label: t("details.status"),

@@ -2,7 +2,7 @@
 
 import { DashboardPagedRecords } from "../dashboard-paged-records";
 
-import { FileBadge2, ImageIcon, UserRound } from "lucide-react";
+import { FileBadge2, ImageIcon, UserRound, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { AdminReviewsPageData } from "@/lib/admin-reviews";
@@ -14,6 +14,7 @@ import {
   DashboardPageShell,
 } from "@/components/dashboard/dashboard-page-shell";
 import { DashboardListSection } from "@/components/dashboard/dashboard-section-panel";
+import { TeamReviewList } from "@/components/dashboard/teams/review-list";
 import { PrivacyReviewList } from "./admin-reviews-ui";
 import { MediaPreviewDialog } from "./admin-review-media-preview";
 import { MediaReviewList } from "./media-review-list";
@@ -24,6 +25,7 @@ const reviewTabIconMap = {
   media: ImageIcon,
   profile: UserRound,
   privacy: FileBadge2,
+  teams: UsersRound,
 } as const;
 
 export function AdminReviewsClient({
@@ -34,6 +36,7 @@ export function AdminReviewsClient({
   const t = useTranslations("Reviews");
   const {
     activeTab,
+    applyTeamReview,
     busyRows,
     closePreviewDialog,
     handleMediaReview,
@@ -48,6 +51,7 @@ export function AdminReviewsClient({
     reviewTabs,
     setActiveTab,
     setPreviewAsset,
+    teamQueue,
   } = useAdminReviewsPage(initialData);
 
   return (
@@ -84,6 +88,10 @@ export function AdminReviewsClient({
           />
 
           <div className="mt-6">
+            {activeTab === "teams" ? (
+              <TeamReviewList onReadback={applyTeamReview} queue={teamQueue} />
+            ) : null}
+
             {activeTab === "profile" ? (
               <DashboardPagedRecords items={profileRows} queryKey={activeTab}>
                 {(pageRows) => (

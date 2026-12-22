@@ -7,7 +7,7 @@ import type {
 import {
   canCollaborateAcrossWholesale,
   canReadFullWholesaleBackoffice,
-} from "./wholesale-role-permissions";
+} from "./wholesale-role-permissions.ts";
 
 // 提成与订单明细使用各自的可见范围，共用已经授权的客户和订单编号。
 export function scopeWholesaleCommissions({
@@ -27,7 +27,7 @@ export function scopeWholesaleCommissions({
   if (!currentUserId) return [];
 
   if (canCollaborateAcrossWholesale(currentRole)) {
-    // 财务和业务员可以协作处理日常订单，但佣金仍只展示给实际受益人本人。
+    // 财务、业务员与业务组长可以协作处理日常订单，个人提成仍只展示给受益人本人。
     return commissions.filter(
       (commission) => commission.beneficiary_user_id === currentUserId,
     );

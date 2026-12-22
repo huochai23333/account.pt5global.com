@@ -23,7 +23,7 @@ const roles: {
   { role: "administrator", scope: "all", manage: true },
   { role: "finance", scope: "all", manage: true },
   { role: "salesman", scope: "all", manage: true },
-  { role: "manager", scope: "all", manage: false },
+  { role: "manager", scope: "all", manage: true },
   { role: "operator", scope: "all", manage: false },
   { role: "client", scope: "own", manage: false },
   { role: "recruiter", scope: "none", manage: false },

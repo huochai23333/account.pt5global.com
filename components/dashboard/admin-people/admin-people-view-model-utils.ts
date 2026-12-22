@@ -44,6 +44,7 @@ export function normalizeAdminPeopleErrorCode(value: string | undefined) {
     case "forbidden":
     case "invalidInput":
     case "lastAdmin":
+    case "handoverRequired":
     case "noChange":
     case "conflict":
     case "notFound":

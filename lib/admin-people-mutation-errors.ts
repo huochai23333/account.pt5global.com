@@ -2,6 +2,7 @@ export type AdminPeopleUpdateErrorCode =
   | "forbidden"
   | "invalidInput"
   | "lastAdmin"
+  | "handoverRequired"
   | "noChange"
   | "conflict"
   | "notFound"
@@ -38,6 +39,7 @@ export function getAdminPeopleUpdateErrorCode(
   if (message.includes("admin_people_last_admin_not_allowed")) {
     return "lastAdmin";
   }
+  if (message.includes("team_handover_required")) return "handoverRequired";
   if (message.includes("admin_people_target_not_found")) return "notFound";
   if (message.includes("admin_people_no_change")) return "noChange";
   if (message.includes("admin_people_conflict")) return "conflict";

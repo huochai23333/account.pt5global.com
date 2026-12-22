@@ -1,6 +1,7 @@
 "use client";
 
 import { getDashboardPaginationState } from "@/lib/dashboard-pagination";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -229,9 +230,9 @@ export function useMailWorkspace(input: {
       setBusy(null);
     }
   }, [confirm, draftGuard, filters, loadThreads, selected, t]);
-  // 发件设置包含管理员，但客户会话仍只允许转交给启用的业务员。
+  // 发件设置包含管理员，但客户会话只允许转交给启用的业务员和业务组长。
   const enabledAgents = useMemo(
-    () => agents.filter((agent) => agent.enabled && agent.role === "salesman"),
+    () => agents.filter((agent) => agent.enabled && isWholesaleSalesRole(agent.role)),
     [agents],
   );
   return {

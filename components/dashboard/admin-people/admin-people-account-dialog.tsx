@@ -4,6 +4,7 @@ import * as FormControls from "@/components/ui/form-controls";
 import { Select } from "@/components/ui/select";
 
 import { LoaderCircle, Save } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
@@ -66,6 +67,7 @@ export function AdminPeopleAccountDialog({
   statusOptions: AdminPeopleViewModel["statusOptions"];
 }) {
   const t = useTranslations("AdminPeople");
+  const leadsTeam = person?.role === "manager" && Boolean(person.team_id);
 
   return (
     <DashboardDialog
@@ -136,6 +138,20 @@ export function AdminPeopleAccountDialog({
             </div>
 
             <div className="min-w-0 space-y-5">
+              {leadsTeam ? (
+                <div className="rounded-control-default bg-surface-inset p-3 text-sm text-content-muted">
+                  <p>{t("dialog.leadsTeam", { team: person.team_name ?? "" })}</p>
+                  <Link
+                    className="mt-2 inline-flex font-semibold text-content-strong underline underline-offset-4"
+                    href={"/admin/wholesale/team?handover=" + encodeURIComponent(person.user_id)}
+                    prefetch={false}
+                  >
+                    {t("dialog.handover")}
+                  </Link>
+                </div>
+              ) : person.role === "salesman" && draftRole === "manager" ? (
+                <p className="text-sm text-content-muted">{t("dialog.promote")}</p>
+              ) : null}
               <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                 <FormControls.Field
                   className="min-w-0"
@@ -143,7 +159,7 @@ export function AdminPeopleAccountDialog({
                   required
                 >
                   <Select
-                    disabled={selectedPersonIsCurrentViewer || saving}
+                    disabled={leadsTeam || selectedPersonIsCurrentViewer || saving}
                     onValueChange={onDraftRoleChange}
                     options={roleOptions.map((role) => ({
                       label: roleLabels[role],
@@ -159,7 +175,7 @@ export function AdminPeopleAccountDialog({
                   required
                 >
                   <Select
-                    disabled={selectedPersonIsCurrentViewer || saving}
+                    disabled={leadsTeam || selectedPersonIsCurrentViewer || saving}
                     onValueChange={onDraftStatusChange}
                     options={statusOptions.map((status) => ({
                       label: statusLabels[status],

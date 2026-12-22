@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { FeedbackNotice } from "@/components/dashboard/dashboard-shared-ui";
 import { Button } from "@/components/ui/button";
 import type { WholesalePageData } from "@/lib/wholesale";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import {
   canAssignWholesaleSalesUser,
   getWholesaleRoleCapabilities,
@@ -35,7 +36,7 @@ export function WholesaleClient({
     initialData.profiles.map((profile) => [profile.user_id, profile]),
   );
   const salesAccounts = initialData.profiles.filter(
-    (profile) => profile.role === "salesman",
+    (profile) => isWholesaleSalesRole(profile.role),
   );
   // 账号合并和追加业务都只使用数据库确认过资格的客户候选列表。
   const registeredAccounts = initialData.registeredCandidates;

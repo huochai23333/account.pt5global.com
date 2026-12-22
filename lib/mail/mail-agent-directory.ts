@@ -1,13 +1,14 @@
 import "server-only";
 
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
+import { WHOLESALE_SALES_ROLES } from "@/lib/sales-staff-roles";
 
 import { databaseError } from "./mail-thread-access";
 import type { MailIdentity, MailSenderRole } from "./mail-types";
 
 /**
  * 按岗位读取仍在职的邮件成员。
- * 发件设置会同时使用管理员和业务员，而会话负责人仍只读取业务员，避免扩大原有分配权限。
+ * 管理员可以配置发件身份，会话分配只开放给在职业务员与业务组长。
  */
 async function listActiveMailMembers(allowedRoles: MailSenderRole[]) {
   const supabase = getSupabaseServiceRoleClient();
@@ -50,17 +51,18 @@ async function listActiveMailMembers(allowedRoles: MailSenderRole[]) {
       role: roleByUser.get(profile.user_id as string) ?? "salesman",
     }))
     .sort((left, right) => {
-      if (left.role !== right.role) return left.role === "administrator" ? -1 : 1;
+      if (left.role === "administrator" && right.role !== "administrator") return -1;
+      if (right.role === "administrator" && left.role !== "administrator") return 1;
       return left.displayName.localeCompare(right.displayName, "zh-CN");
     });
 }
 
 export async function listActiveSalesmen() {
-  return listActiveMailMembers(["salesman"]);
+  return listActiveMailMembers([...WHOLESALE_SALES_ROLES]);
 }
 
 export async function listActiveMailSenders() {
-  return listActiveMailMembers(["administrator", "salesman"]);
+  return listActiveMailMembers(["administrator", ...WHOLESALE_SALES_ROLES]);
 }
 
 export type ActiveMailSender = Awaited<ReturnType<typeof listActiveMailSenders>>[number];

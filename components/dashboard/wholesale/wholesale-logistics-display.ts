@@ -1,3 +1,4 @@
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import type {
   WholesaleCustomer,
   WholesaleProfile,
@@ -67,7 +68,7 @@ export function getWholesaleLogisticsCustomerName(
 
 export function getActiveSalesProfiles(profiles: WholesaleProfile[]) {
   return profiles
-    .filter((profile) => profile.role === "salesman" && profile.status === "active")
+    .filter((profile) => isWholesaleSalesRole(profile.role) && profile.status === "active")
     .sort((left, right) =>
       (left.name || left.email || "").localeCompare(
         right.name || right.email || "",

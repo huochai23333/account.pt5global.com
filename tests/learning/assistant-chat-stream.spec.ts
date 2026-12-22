@@ -187,7 +187,7 @@ for (const [locale, width, copy] of [
 test.describe("助手结汇指令的权限", () => {
   test.use({ learningRole: "manager" });
 
-  test("经理在刷新前后都只看到权限提示", async ({ page, learningUser }) => {
+  test("业务组长不能发布结汇，刷新前后都只看到权限提示", async ({ page, learningUser }) => {
     await assertLocalProvider();
     const { id, runId } = learningUser;
     const copy = zh.DashboardShell.aiAssistant;

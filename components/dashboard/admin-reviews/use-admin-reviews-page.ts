@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import {
@@ -9,6 +10,7 @@ import {
   type AdminReviewsPageData,
   type PendingMediaReviewWithPreview,
   type PendingPrivacyReviewRow,
+  type TeamReviewQueue,
 } from "@/lib/admin-reviews";
 import type { PendingProfileChangeReviewRow } from "@/lib/profile-change-requests";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
@@ -20,22 +22,27 @@ import {
 import { useWorkspaceSyncEffect } from "../workspace-session-provider";
 import { useAdminReviewActions } from "./use-admin-review-actions";
 
-import type { BusyAction, ReviewTab } from "./types";
+import type { BusyAction, ReviewSection, ReviewTab } from "./types";
 
 type PageFeedback = { tone: FeedbackTone; message: string } | null;
 
 export function useAdminReviewsPage(initialData: AdminReviewsPageData) {
   const t = useTranslations("Reviews");
+  const teamsT = useTranslations("Teams.review");
   const sharedT = useTranslations("DashboardShared");
   const sharedCopy = useMemo(() => createDashboardSharedCopy(sharedT), [sharedT]);
   const supabase = getBrowserSupabaseClient();
 
-  const [activeTab, setActiveTab] = useState<ReviewTab>("profile");
+  const requestedTab = useSearchParams().get("tab");
+  const activeTab: ReviewSection =
+    requestedTab === "teams" || requestedTab === "privacy" || requestedTab === "media"
+      ? requestedTab : "profile";
   const [hasPermission, setHasPermission] = useState(initialData.hasPermission);
   const [pageFeedback, setPageFeedback] = useState<PageFeedback>(null);
   const [privacyRows, setPrivacyRows] = useState<PendingPrivacyReviewRow[]>(initialData.privacyRows);
   const [mediaRows, setMediaRows] = useState<PendingMediaReviewWithPreview[]>(initialData.mediaRows);
   const [profileRows, setProfileRows] = useState<PendingProfileChangeReviewRow[]>(initialData.profileRows);
+  const [teamQueue, setTeamQueue] = useState(initialData.teamQueue);
   const refreshVersion = useRef(0);
   const [previewAsset, setPreviewAsset] = useState<PendingMediaReviewWithPreview | null>(null);
 
@@ -44,6 +51,7 @@ export function useAdminReviewsPage(initialData: AdminReviewsPageData) {
     setPrivacyRows(pageData.privacyRows);
     setMediaRows(pageData.mediaRows);
     setProfileRows(pageData.profileRows);
+    setTeamQueue(pageData.teamQueue);
   }, []);
 
   useEffect(() => {
@@ -81,6 +89,21 @@ export function useAdminReviewsPage(initialData: AdminReviewsPageData) {
   );
 
   useWorkspaceSyncEffect(refreshReviewsPage);
+
+  function setActiveTab(next: ReviewSection) {
+    if (next === activeTab) return;
+    const url = new URL(window.location.href);
+    if (next === "profile") url.searchParams.delete("tab");
+    else url.searchParams.set("tab", next);
+    window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    setPageFeedback(null);
+  }
+
+  function applyTeamReview(queue: TeamReviewQueue | null) {
+    // 同一人的另一份申请可能同时失效，按审批后的完整队列更新数量和历史。
+    refreshVersion.current += 1;
+    setTeamQueue(queue);
+  }
 
   function removeConfirmedRow(tab: ReviewTab, id: string) {
     // 先前启动的列表读取可能还含有该行；审核确认后忽略这些旧结果。
@@ -122,12 +145,18 @@ export function useAdminReviewsPage(initialData: AdminReviewsPageData) {
         label: t("tabs.media"),
         count: mediaRows.length,
       },
+      {
+        key: "teams" as const,
+        label: teamsT("tab"),
+        count: teamQueue?.requests.filter((row) => row.status === "pending").length,
+      },
     ],
-    [mediaRows.length, privacyRows.length, profileRows.length, t],
+    [mediaRows.length, privacyRows.length, profileRows.length, t, teamQueue, teamsT],
   );
 
   return {
     activeTab,
+    applyTeamReview,
     busyRows,
     closePreviewDialog,
     handleMediaReview: (row: PendingMediaReviewWithPreview, action: BusyAction) =>
@@ -145,5 +174,6 @@ export function useAdminReviewsPage(initialData: AdminReviewsPageData) {
     reviewTabs,
     setActiveTab,
     setPreviewAsset,
+    teamQueue,
   };
 }

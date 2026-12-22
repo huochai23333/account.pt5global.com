@@ -1,9 +1,10 @@
-// 审核列表先校验会话，再分别读取三类待审数据。审核写入在独立文件中。
+// 审核列表先校验会话，再分别读取各类申请。审核写入在独立文件中。
 import { queryCompleteDashboardRows } from "./dashboard-complete-query";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 
 import { mapWithConcurrencyLimit } from "./async-collection";
 import { withRequestTimeout } from "./request-timeout";
+import type { TeamRequest } from "./wholesale-teams";
 import {
   getCurrentSessionContext,
   type AppRole,
@@ -56,7 +57,26 @@ export type AdminReviewsPageData = {
   privacyRows: PendingPrivacyReviewRow[];
   mediaRows: PendingMediaReviewWithPreview[];
   profileRows: PendingProfileChangeReviewRow[];
+  teamQueue: TeamReviewQueue | null;
 };
+
+export type TeamReviewQueue = { viewer_id: string; requests: TeamRequest[] };
+
+// 审核页只取成员申请，不下载业绩等业务数据。失败时保留其他审核入口，
+// 但绝不能把读取失败当作没有待审申请。
+export async function getTeamReviewQueue(
+  supabase: SupabaseClient,
+  viewerId: string,
+): Promise<TeamReviewQueue | null> {
+  const result = await withRequestTimeout(
+    supabase.rpc("get_wholesale_team_requests"),
+  ).catch(() => null);
+  const queue: unknown = result?.data;
+  if (result?.error || !queue || typeof queue !== "object" ||
+    !("viewer_id" in queue) || queue.viewer_id !== viewerId ||
+    !("requests" in queue) || !Array.isArray(queue.requests)) return null;
+  return { viewer_id: viewerId, requests: queue.requests };
+}
 
 async function attachMediaPreviewUrls(supabase: SupabaseClient, rows: PendingMediaReviewRow[]) {
   return withRequestTimeout(
@@ -103,13 +123,15 @@ export async function getAdminReviewsPageData(
       privacyRows: [],
       mediaRows: [],
       profileRows: [],
+      teamQueue: null,
     };
   }
 
-  const [privacyRows, mediaRows, profileRows] = await Promise.all([
+  const [privacyRows, mediaRows, profileRows, teamQueue] = await Promise.all([
     getPendingPrivacyReviews(supabase),
     getPendingMediaReviews(supabase),
     getPendingProfileChangeReviews(supabase),
+    getTeamReviewQueue(supabase, reviewer.user.id),
   ]);
 
   return {
@@ -117,6 +139,7 @@ export async function getAdminReviewsPageData(
     privacyRows,
     mediaRows,
     profileRows,
+    teamQueue,
   };
 }
 
