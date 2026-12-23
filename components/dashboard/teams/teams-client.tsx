@@ -2,7 +2,6 @@
 
 import {
   ArrowLeft,
-  ArrowUpRight,
   ClipboardList,
   History,
   Plus,
@@ -10,12 +9,10 @@ import {
   UserRound,
   UsersRound,
 } from "lucide-react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { buttonVariants } from "@/components/ui/button-variants";
 import { FeedbackNotice } from "@/components/ui/feedback-notice";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
 import { useSupabaseAuthSync } from "@/lib/use-supabase-auth-sync";
@@ -29,13 +26,16 @@ import { MemberDialog } from "./member-dialog";
 import { TeamEditorDialog } from "./team-dialog";
 import type { TeamEditor } from "./team-dialog-frame";
 import { TeamDirectory, TeamPeople, TeamSummary } from "./team-directory";
+import type { TeamDates } from "./team-display";
 import { TeamFilters } from "./team-filters";
 import { TeamEvents, TeamRequests } from "./team-history";
 import { useTeamBoard } from "./use-team-board";
 
 type Tab = "directory" | "unassigned" | "requests" | "history";
 
-export function TeamsClient({ initialData }: { initialData: TeamBoard }) {
+type TeamsProps = { initialData: TeamBoard; initialDates: TeamDates };
+
+export function TeamsClient({ initialData, initialDates }: TeamsProps) {
   const router = useRouter();
   const t = useTranslations("Teams.ui");
   const [viewerId, setViewerId] = useState<string | null>(initialData.viewer_id);
@@ -57,10 +57,16 @@ export function TeamsClient({ initialData }: { initialData: TeamBoard }) {
     );
   }
 
-  return <TeamsWorkspace key={`${viewerId}-${initialData.is_admin}`} initialData={initialData} />;
+  return (
+    <TeamsWorkspace
+      key={`${viewerId}-${initialData.is_admin}`}
+      initialData={initialData}
+      initialDates={initialDates}
+    />
+  );
 }
 
-function TeamsWorkspace({ initialData }: { initialData: TeamBoard }) {
+function TeamsWorkspace({ initialData, initialDates }: TeamsProps) {
   const t = useTranslations("Teams.ui");
   const handover = useSearchParams().get("handover");
   const [selectedId, setSelectedId] = useState<string | null>(() =>
@@ -83,7 +89,7 @@ function TeamsWorkspace({ initialData }: { initialData: TeamBoard }) {
     window.scrollTo({ top: 0 });
   }
 
-  const view = useTeamBoard(initialData, (action, result) => {
+  const view = useTeamBoard(initialData, initialDates, (action, result) => {
     if (action.action === "create" && result.team_id) selectTeam(result.team_id);
     else if (action.action === "dissolve") selectTeam(null);
     else if (action.action === "request") selectTab("requests");
@@ -200,19 +206,11 @@ function TeamsWorkspace({ initialData }: { initialData: TeamBoard }) {
       ) : (
         <>
           {team && <TeamHeader board={board} team={team} edit={edit} busy={busy} />}
-          <DashboardSegmentedTabs<Tab> value={tab} options={tabs} onChange={selectTab} />
-          {performance && admin && !team && (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm leading-6 text-content-muted">
-              <span>{t("createHint")}</span>
-              <Link className={buttonVariants({ variant: "link", size: "compact" })} href="/admin/accounts">
-                {t("accounts")}
-                <ArrowUpRight />
-              </Link>
-            </div>
-          )}
+          <DashboardSegmentedTabs<Tab> compact value={tab} options={tabs} onChange={selectTab} />
           <TeamFilters
             key={`${team?.id}-${tab}-${dates.start}-${dates.end}`}
             dates={performance ? dates : undefined}
+            defaultDates={initialDates}
             query={query}
             hint={t(searchHint)}
             onQuery={setQuery}

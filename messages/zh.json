@@ -208,6 +208,9 @@
       "apply": "应用日期",
       "range": "业绩日期 {start} 至 {end}",
       "allTime": "全部历史业绩",
+      "recent": "近 30 天",
+      "showHistory": "查看全部历史",
+      "showRecent": "返回近 30 天",
       "dateHint": "按上海时间的下单日筛选订单与提成，包含首尾两天。线索和客户显示当前情况。",
       "invalidDates": "截止日不能早于起始日。",
       "all": "全部",
@@ -269,11 +272,13 @@
     "next": "下一页",
     "page": "第 {page} 页，共 {pageCount} 页",
     "range": "第 {start}-{end} 条，共 {total} 条",
+    "total": "共 {total} 条",
     "label": "列表分页"
   },
   "DashboardFramework": {
     "filters": {
       "active": "已启用 {count} 个筛选条件",
+      "clear": "清空筛选",
       "collapse": "收起筛选条件",
       "count": "{count} 项",
       "expand": "更多筛选条件",
@@ -680,6 +685,12 @@
     "emailDeliveryFailed": "重置邮件没有发送成功，请确认邮箱可用，或联系管理员处理。"
   },
   "DashboardShell": {
+    "navSections": {
+      "sales": "客户与订单",
+      "finance": "财务结算",
+      "documents": "文档",
+      "management": "团队与设置"
+    },
     "navSearch": {
       "label": "搜索板块",
       "clear": "清空搜索",
@@ -837,10 +848,7 @@
     },
     "accountMenu": {
       "open": "打开账号菜单",
-      "personalCenter": "个人中心",
-      "accountCenter": "账号中心",
-      "profileInfo": "个人资料",
-      "accountVerification": "账号与认证",
+      "personalSettings": "个人设置",
       "switchAccount": "切换账号",
       "sessionExpired": "这个常用账号需要重新登录后才能继续切换，请再点一次切换账号。",
       "switchUnavailable": "暂时无法切换账号，请稍后重试。"
@@ -1405,7 +1413,6 @@
         "payment": "订单金额",
         "courier": "物流公司",
         "settlement": "结汇进度",
-        "actions": "操作",
         "details": "查看详情",
         "markSettled": "登记结汇",
         "showAll": "查看全部字段",
@@ -1428,12 +1435,10 @@
         "notGenerated": "未产生"
       },
       "summary": {
-        "currentRange": "当前筛选概览",
+        "currentRange": "汇总与评估",
         "dateRange": "{from} — {to}",
-        "allTime": "全期查单概览",
-        "expand": "展开",
-        "collapse": "收起",
-        "orderCount": "订单",
+        "allTime": "全历史精确查单",
+        "matchCount": "{count} 笔订单",
         "customerPaymentRmb": "客户实付",
         "grossProfit": "毛利",
         "averageMargin": "毛利率"
@@ -1604,6 +1609,7 @@
       "retry": "重新加载",
       "salesmanError": "业务员提成暂时没有加载成功，请刷新页面后重试。",
       "referralsError": "客户推荐佣金暂时没有加载成功，请刷新页面后重试。",
+      "missingReferralRate": "中国银行今日美元现汇买入价尚未就绪，暂时无法核算推荐佣金。",
       "settlementSaved": "提成已标记为已结算。",
       "settlementChanged": "这条提成已不在待结算状态，请刷新页面核对。",
       "settlementUnconfirmed": "暂时无法确认结算结果，请刷新页面核对后再试。",
@@ -1625,7 +1631,12 @@
       "missing": "缺少业务员",
       "choose": "请选择业务员",
       "back": "返回",
-      "filtered": "以下统计按当前筛选范围汇总，包含全部分页。",
+      "filtered": "按当前筛选条件汇总，含全部分页。",
+      "rules": "提成计算规则",
+      "missingRule": "当前缺少可用的提成规则，相关金额暂无法计算。",
+      "allMonths": "全部月份",
+      "calculatedMonth": "提成计算月（上海时间）",
+      "referralMonth": "佣金归属月",
       "incentivePending": "待结算提成",
       "incentiveRecords": "提成记录",
       "visibleRecords": "当前显示",
@@ -3459,7 +3470,7 @@
     },
     "rules": {
       "title": "认领与跟进规则",
-      "mobileSummary": "认领后30天内添加为客户",
+      "summary": "每天最多 5 条，30 天内转客户",
       "claimPeriod": {
         "title": "30天内成为客户",
         "description": "本次认领满30天仍未添加为客户，线索会自动退回大厅。记录联系不会延长期限。"
@@ -3467,9 +3478,7 @@
       "shared": "三类来源共用每日额度。管理员、业务组长和业务员每人每天最多领取 5 条。安排、转派、退回后重新领取均计入当天额度，并开始新的 30 天周期。认领后可查看联系方式和此前的联系记录。"
     },
     "header": {
-      "badge": "客户线索",
-      "title": "线索大厅",
-      "description": "认领潜在客户、记录每次联系，并在有效期内持续推进。"
+      "title": "线索大厅"
     },
     "boards": {
       "hall": "线索大厅",
@@ -3502,8 +3511,8 @@
     },
     "filters": {
       "searchLabel": "搜索线索",
-      "searchPlaceholder": "搜索名称、国家、邮箱或电话",
-      "searchLimited": "搜索名称或国家",
+      "searchPlaceholder": "名称、国家、邮箱或电话",
+      "searchLimited": "名称或国家",
       "source": "线索来源",
       "customerStage": "客户阶段",
       "allStages": "全部客户阶段",
@@ -3671,7 +3680,6 @@
     "sync": {
       "missingSource": "{dates} 的来源资料尚未补齐，其他完整资料会继续同步。",
       "lastSuccess": "最近同步成功",
-      "recentRuns": "最近同步记录",
       "scope": "合作伙伴与 Discord 社群",
       "legacyImported": "最近一次国际站线索导入完成于 {time}（上海时间）",
       "failed": "上一次同步没有完成，系统会自动重试。",
@@ -3861,6 +3869,8 @@
     },
     "components_dashboard_wholesale_wholesale_customers_section": {
       "attribute003": "客户管理",
+      "moreWays": "其他添加方式",
+      "enableWholesale": "为已注册的客户开通批发业务",
       "selectRegistered": "选择已注册客户",
       "text001": "新增客户档案"
     },
@@ -3873,7 +3883,7 @@
       "text016": "时间",
       "text014": "操作方式",
       "text011": "订单",
-      "attribute006": "修改记录",
+      "attribute006": "本页订单修改记录",
       "text013": "操作人",
       "text015": "修改内容",
       "attribute008": "暂无修改记录",
@@ -4204,7 +4214,6 @@
       "attribute007": "搜索客户、订单、发布人或备注",
       "attribute009": "当前没有符合条件的结汇收款。",
       "allAllocated": "已全部分配",
-      "statAllocated": "已全部分配",
       "statMonthlyAllocatedUsd": "本月已分配金额",
       "statMonthlyUnallocatedAmount": "本月未分配金额",
       "statMonthlyMissingRates": "{count} 笔分配缺少收款日美元汇率，请先补齐汇率。",
@@ -4212,9 +4221,8 @@
       "statMonthlyUnavailableHelp": "当前无法核对统计，请稍后刷新。",
       "summaryScope": "以下统计涵盖全部可见收款记录。搜索和筛选只影响下方列表。",
       "listCount": "当前匹配 {count} 条，共 {total} 条",
-      "statRecords": "发布记录",
       "statUnallocatedAmount": "尚未分配金额",
-      "statWaiting": "待继续分配"
+      "statWaiting": "共 {count} 笔待分配"
     },
     "components_dashboard_wholesale_wholesale_settlement_release_table": {
       "text002": "状态",
@@ -4243,6 +4251,7 @@
         "pending": "待分配"
       },
       "publishedAs": "发布时：{customerName}",
+      "allocatedAmount": "已分配 {amount}",
       "remainingAmount": "剩余 {amount}",
       "removedOrder": "订单已移除"
     }

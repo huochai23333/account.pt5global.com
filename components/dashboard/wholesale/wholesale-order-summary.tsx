@@ -1,82 +1,102 @@
-import { ResponsiveDataView } from "@/components/ui/responsive-data-view";
-import {
-  CircleDollarSign,
-  PackageCheck,
-  Percent,
-  TrendingUp,
-} from "lucide-react";
+"use client";
+
+import { useId, useState, type ReactNode } from "react";
+import { ChevronDown, CircleDollarSign, Percent, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { WholesaleOrderFilters, WholesaleOrderPageSummary } from "@/lib/wholesale-order-page";
+import { Button } from "@/components/ui/button";
+import type { WholesaleOrderFilters, WholesaleOrderPage } from "@/lib/wholesale-order-page";
 import { formatCurrency, formatPercent } from "./wholesale-display";
+import { WholesaleOrderAssessmentPanel } from "./wholesale-order-assessment-panel";
 import { WholesaleStatGrid } from "./wholesale-ui";
+
+/** 查询范围和命中笔数始终可见。换页或重新筛选时保留用户是否展开汇总的选择。 */
 export function WholesaleOrderSummary({
   appliedFilters,
-  canViewInternalFields,
-  summary,
+  children,
+  page,
 }: {
   appliedFilters: WholesaleOrderFilters;
-  canViewInternalFields: boolean;
-  summary: WholesaleOrderPageSummary;
+  children?: ReactNode;
+  page: WholesaleOrderPage | null;
 }) {
   const t = useTranslations("WholesaleBusiness.ordersUi");
-  const allTime = appliedFilters.searchMode === "exact_all_time";
-  const stats = [
-    {
-      icon: <PackageCheck className="size-4" />,
-      label: t("summary.orderCount"),
-      tone: "info" as const,
-      value: `${summary.orderCount}`,
-    },
-    ...(canViewInternalFields ? [{
-      icon: <CircleDollarSign className="size-4" />,
-      label: t("summary.customerPaymentRmb"),
-      tone: "success" as const,
-      value: formatCurrency(summary.customerPaymentRmbAmount),
-    }] : []),
-    ...(canViewInternalFields ? [
-      ...([
-        ["serviceFee", summary.serviceFeeAmount],
-        ["cnTaxFee", summary.cnTaxFeeAmount],
-        ["paymentProcessingFee", summary.paymentProcessingFeeAmount],
-      ] as const).map(([key, amount]) => ({
-        icon: <CircleDollarSign className="size-4" />, label: t(`fees.${key}`),
-        tone: "info" as const, value: formatCurrency(amount),
-      })), {
-      icon: <TrendingUp className="size-4" />,
-      label: t("summary.grossProfit"),
-      tone: "success" as const,
-      value: formatCurrency(summary.grossProfitAmount),
-    },
-    {
-      icon: <Percent className="size-4" />,
-      label: t("summary.averageMargin"),
-      tone: "warning" as const,
-      value: formatPercent(summary.averageMargin, t("fallbacks.notGenerated")),
-    }] : []),
-  ];
+  const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+  if (!page) return null;
+  const { summary, canViewInternalFields } = page;
+
   return (
-    <ResponsiveDataView
-      desktop={<WholesaleStatGrid stats={stats} />}
-      mobile={
-        <details className="group rounded-control-large border border-border-subtle bg-surface-panel">
-          <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-4 py-3 text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
-            <span>{allTime ? t("summary.allTime") : t("summary.currentRange")}</span>
-            <span className="whitespace-nowrap group-open:hidden">{t("summary.expand")}</span>
-            <span className="hidden whitespace-nowrap group-open:block">{t("summary.collapse")}</span>
-            {!allTime && (
-              <span className="col-span-full text-xs font-medium tabular-nums text-content-muted">
-                {t("summary.dateRange", {
+    <div className="mb-3">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <div className="mr-auto flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 text-sm tabular-nums">
+          <span className="font-semibold text-content-strong" aria-live="polite">
+            {t("summary.matchCount", { count: page.totalCount })}
+          </span>
+          <span className="text-xs text-content-muted">
+            {appliedFilters.searchMode === "exact_all_time"
+              ? t("summary.allTime")
+              : t("summary.dateRange", {
                   from: appliedFilters.orderedFromDate.replaceAll("-", "/"),
                   to: appliedFilters.orderedToDate.replaceAll("-", "/"),
                 })}
-              </span>
-            )}
-          </summary>
-          <div className="border-t border-border-subtle p-4">
-            <WholesaleStatGrid stats={stats} />
-          </div>
-        </details>
-      }
-    />
+          </span>
+        </div>
+        {canViewInternalFields ? (
+          <Button
+            aria-controls={panelId}
+            aria-expanded={expanded}
+            onClick={() => setExpanded((value) => !value)}
+            size="compact"
+            type="button"
+            variant="ghost"
+          >
+            {t("summary.currentRange")}
+            <ChevronDown className={expanded ? "size-4 rotate-180" : "size-4"} />
+          </Button>
+        ) : null}
+        {children}
+      </div>
+
+      {/* 折叠不卸载评估，避免丢失正在接收的结果。客户视图不挂载内部统计与评估。 */}
+      {canViewInternalFields ? (
+        <div className="mt-3 space-y-3" hidden={!expanded} id={panelId}>
+          {page.totalCount > 0 ? (
+            <WholesaleStatGrid
+              stats={[
+                {
+                  icon: <CircleDollarSign className="size-4" />,
+                  label: t("summary.customerPaymentRmb"),
+                  tone: "success",
+                  value: formatCurrency(summary.customerPaymentRmbAmount),
+                },
+                {
+                  icon: <TrendingUp className="size-4" />,
+                  label: t("summary.grossProfit"),
+                  tone: "success",
+                  value: formatCurrency(summary.grossProfitAmount),
+                },
+                {
+                  icon: <Percent className="size-4" />,
+                  label: t("summary.averageMargin"),
+                  tone: "warning",
+                  value: formatPercent(summary.averageMargin, t("fallbacks.notGenerated")),
+                },
+                ...([
+                  ["serviceFee", summary.serviceFeeAmount],
+                  ["cnTaxFee", summary.cnTaxFeeAmount],
+                  ["paymentProcessingFee", summary.paymentProcessingFeeAmount],
+                ] as const).map(([key, amount]) => ({
+                  icon: <CircleDollarSign className="size-4" />,
+                  label: t(`fees.${key}`),
+                  tone: "info" as const,
+                  value: formatCurrency(amount),
+                })),
+              ]}
+            />
+          ) : null}
+          <WholesaleOrderAssessmentPanel filters={appliedFilters} matchedOrderCount={page.totalCount} />
+        </div>
+      ) : null}
+    </div>
   );
 }

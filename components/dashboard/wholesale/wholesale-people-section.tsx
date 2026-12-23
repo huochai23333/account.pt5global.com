@@ -1,8 +1,6 @@
 "use client";
-import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { UserCog } from "lucide-react";
 import type { WholesaleProfile } from "@/lib/wholesale";
 import { WholesaleAccountDialog } from "./wholesale-account-dialog";
 import { WholesaleSalesAccountPeopleTab } from "./wholesale-people-tabs";
@@ -30,23 +28,15 @@ export function WholesalePeopleSection({
     }),
     [accountRoleFilter, accountSearch, accountStatusFilter, salesAccounts],
   );
-  const hasAccountFilters =
-    accountSearch || accountRoleFilter !== ALL || accountStatusFilter !== ALL;
   return (
     <WholesalePageShell
       title={uiText("attribute003")}
     >
-      <div className="inline-flex w-fit items-center gap-2 rounded-full bg-status-info-soft px-3 py-1 text-xs font-semibold text-primary">
-        <UserCog className="size-4" />
-        <UiMessage id="components_dashboard_wholesale_wholesale_people_section.text001" />
-      </div>
-
       <WholesaleSalesAccountPeopleTab
         accountRoleFilter={accountRoleFilter}
         accountSearch={accountSearch}
         accountStatusFilter={accountStatusFilter}
         filteredAccounts={filteredAccounts}
-        hasAccountFilters={Boolean(hasAccountFilters)}
         onAccountRoleFilterChange={setAccountRoleFilter}
         onAccountSearchChange={setAccountSearch}
         onAccountStatusFilterChange={setAccountStatusFilter}
@@ -56,7 +46,6 @@ export function WholesalePeopleSection({
           setAccountStatusFilter(ALL);
         }}
         onSelectProfile={setSelectedProfile}
-        salesAccounts={salesAccounts}
       />
 
       <WholesaleAccountDialog

@@ -1,27 +1,23 @@
 "use client";
 
 import { Popover } from "@base-ui/react/popover";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import Link from "next/link";
 import {
   ChevronDown,
-  IdCard,
-  LayoutDashboard,
   LoaderCircle,
   LogOut,
   RefreshCw,
   Settings,
-  ShieldCheck,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { InteractiveButton as DesignButton } from "@/components/ui/button";
-import { signOutCurrentBrowserSession } from "@/lib/browser-auth-session";
-import { getBrowserSupabaseClient } from "@/lib/supabase";
 import { useStaleFocusRecovery } from "@/lib/use-stale-focus-recovery";
 import type { AppRole } from "@/lib/auth-routing";
 
+import { useAdminShellLogout } from "./admin-shell-client";
 import { useWorkspaceAccountSwitch } from "./use-workspace-account-switch";
 
 type WorkspaceAccountMenuProps = {
@@ -39,41 +35,9 @@ export function WorkspaceAccountMenu({
 }: WorkspaceAccountMenuProps) {
   const t = useTranslations("DashboardShell");
   const shouldUseFullPageLoad = useStaleFocusRecovery();
-  const supabase = getBrowserSupabaseClient();
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const [logoutPending, setLogoutPending] = useState(false);
+  const { handleLogout, logoutPending } = useAdminShellLogout();
   const accountSwitch = useWorkspaceAccountSwitch(role);
-  const accountMenuItems = useMemo(
-    () => [
-      {
-        href: `${myHref}#personal-center`,
-        icon: LayoutDashboard,
-        label: t("accountMenu.personalCenter"),
-      },
-      {
-        href: `${myHref}#account-center`,
-        icon: Settings,
-        label: t("accountMenu.accountCenter"),
-      },
-      {
-        href: `${myHref}#profile-info`,
-        icon: IdCard,
-        label: t("accountMenu.profileInfo"),
-      },
-      {
-        href: `${myHref}#account-verification`,
-        icon: ShieldCheck,
-        label: t("accountMenu.accountVerification"),
-      },
-    ],
-    [myHref, t],
-  );
-
-  const handleLogout = () => {
-    if (logoutPending) return;
-    setLogoutPending(true);
-    signOutCurrentBrowserSession(supabase);
-  };
 
   return (
     <Popover.Root
@@ -134,33 +98,22 @@ export function WorkspaceAccountMenu({
             </div>
 
             <div className="p-2">
-              {accountMenuItems.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    className="flex min-h-11 items-center gap-3 rounded-control-default px-3 py-2.5 text-sm font-medium text-content-muted transition-colors hover:bg-surface-inset"
-                    href={item.href}
-                    key={item.href}
-                    onClick={(event) => {
-                      setAccountMenuOpen(false);
-
-                      // 长时间挂起后的页面需要完整加载，正常使用时仍保留站内快速跳转。
-                      if (shouldUseFullPageLoad()) {
-                        event.preventDefault();
-                        window.location.assign(item.href);
-                      }
-                    }}
-                    prefetch={false}
-                  >
-                    <Icon className="size-4 text-content-muted" />
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="border-t border-border-subtle p-2">
+              {/* 个人资料、密码及认证的锚点保留在个人设置页，菜单只提供一次跳转。 */}
+              <Link
+                className="flex min-h-11 items-center gap-3 rounded-control-default px-3 py-2.5 text-sm font-medium text-content-muted transition-colors hover:bg-surface-inset"
+                href={myHref}
+                onClick={(event) => {
+                  setAccountMenuOpen(false);
+                  if (shouldUseFullPageLoad()) {
+                    event.preventDefault();
+                    window.location.assign(myHref);
+                  }
+                }}
+                prefetch={false}
+              >
+                <Settings aria-hidden="true" className="size-4" />
+                {t("accountMenu.personalSettings")}
+              </Link>
               <DesignButton
                 className="flex min-h-11 w-full items-center gap-3 rounded-control-default px-3 py-2.5 text-left text-sm font-medium text-content-muted transition-colors hover:bg-surface-inset disabled:cursor-not-allowed disabled:opacity-70"
                 data-testid="workspace-account-switch"
@@ -189,7 +142,7 @@ export function WorkspaceAccountMenu({
             <div className="border-t border-border-subtle p-2">
               <DesignButton
                 className="flex min-h-11 w-full items-center gap-3 rounded-control-default px-3 py-2.5 text-left text-sm font-semibold text-status-danger transition-colors hover:bg-surface-inset disabled:cursor-not-allowed disabled:opacity-70"
-                disabled={logoutPending}
+                disabled={logoutPending || accountSwitch.pending}
                 onClick={handleLogout}
                 type="button"
               >

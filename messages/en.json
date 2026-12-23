@@ -208,6 +208,9 @@
       "apply": "Apply dates",
       "range": "Order dates {start} – {end}",
       "allTime": "All-time results",
+      "recent": "Last 30 days",
+      "showHistory": "View all history",
+      "showRecent": "Back to last 30 days",
       "dateHint": "Dates use Shanghai time and include both days. The filter applies to orders and commissions. Leads and customers show the current status.",
       "invalidDates": "The end date must be on or after the start date.",
       "all": "All",
@@ -269,11 +272,13 @@
     "next": "Next",
     "page": "Page {page} of {pageCount}",
     "range": "{start}-{end} of {total}",
+    "total": "{total, plural, one {# result} other {# results}}",
     "label": "List pagination"
   },
   "DashboardFramework": {
     "filters": {
       "active": "{count} filters active",
+      "clear": "Clear filters",
       "collapse": "Hide filters",
       "count": "{count}",
       "expand": "More filters",
@@ -680,6 +685,12 @@
     "emailDeliveryFailed": "The reset email could not be sent. Confirm the email can receive messages or contact an administrator."
   },
   "DashboardShell": {
+    "navSections": {
+      "sales": "Customers & orders",
+      "finance": "Finance",
+      "documents": "Documents",
+      "management": "Team & settings"
+    },
     "navSearch": {
       "label": "Search sections",
       "clear": "Clear search",
@@ -837,10 +848,7 @@
     },
     "accountMenu": {
       "open": "Open Account Menu",
-      "personalCenter": "Personal Center",
-      "accountCenter": "Account Center",
-      "profileInfo": "Profile",
-      "accountVerification": "Account & Verification",
+      "personalSettings": "Personal settings",
       "switchAccount": "Switch account",
       "sessionExpired": "This saved account needs a new sign-in. Select Switch account again to continue.",
       "switchUnavailable": "Unable to switch accounts right now. Please try again."
@@ -1405,7 +1413,6 @@
         "payment": "Order amount",
         "courier": "Courier",
         "settlement": "Settlement",
-        "actions": "Actions",
         "details": "View details",
         "markSettled": "Record settlement",
         "showAll": "Show all fields",
@@ -1428,12 +1435,10 @@
         "notGenerated": "Not available"
       },
       "summary": {
-        "currentRange": "Filtered summary",
+        "currentRange": "Summary and assessment",
         "dateRange": "{from} – {to}",
-        "allTime": "All-time order summary",
-        "expand": "Expand",
-        "collapse": "Collapse",
-        "orderCount": "Orders",
+        "allTime": "Exact order number across all dates",
+        "matchCount": "{count, plural, one {# order} other {# orders}}",
         "customerPaymentRmb": "Customer Paid",
         "grossProfit": "Gross Profit",
         "averageMargin": "Margin"
@@ -1604,6 +1609,7 @@
       "retry": "Reload",
       "salesmanError": "Salesperson incentives could not be loaded. Please reload and try again.",
       "referralsError": "Customer referral commissions could not be loaded. Please reload and try again.",
+      "missingReferralRate": "Referral commissions are unavailable until today's Bank of China USD spot buying rate is ready.",
       "settlementSaved": "The incentive has been marked as settled.",
       "settlementChanged": "This incentive is no longer pending. Reload the page to check its status.",
       "settlementUnconfirmed": "We couldn't confirm the settlement. Reload the page and check before trying again.",
@@ -1626,6 +1632,11 @@
       "choose": "Select salesperson",
       "back": "Back",
       "filtered": "Totals include all pages matching your filters.",
+      "rules": "Incentive calculation rules",
+      "missingRule": "A commission rule is required before these amounts can be calculated.",
+      "allMonths": "All months",
+      "calculatedMonth": "Calculation month (Shanghai)",
+      "referralMonth": "Commission month",
       "incentivePending": "Pending incentives",
       "incentiveRecords": "Incentive records",
       "visibleRecords": "Showing",
@@ -3459,7 +3470,7 @@
     },
     "rules": {
       "title": "Claim and follow-up rules",
-      "mobileSummary": "Convert within 30 days of claiming",
+      "summary": "Up to 5 per day. Convert within 30 days.",
       "claimPeriod": {
         "title": "Convert within 30 days",
         "description": "Leads return to the hall if not added as customers within 30 days of the current claim. Contact records do not extend this deadline."
@@ -3467,9 +3478,7 @@
       "shared": "Administrators, sales team leads and salespeople can claim up to 5 leads per person per day across all sources. Assignment, reassignment and reclaiming count towards the limit and start a new 30-day period. Claiming a lead reveals its contact details and previous contact records."
     },
     "header": {
-      "badge": "Customer leads",
-      "title": "Lead Hall",
-      "description": "Claim prospects, record every contact, and keep follow-ups moving before the deadline."
+      "title": "Lead Hall"
     },
     "boards": {
       "hall": "Lead Hall",
@@ -3502,8 +3511,8 @@
     },
     "filters": {
       "searchLabel": "Search leads",
-      "searchPlaceholder": "Search name, country, email, or phone",
-      "searchLimited": "Search by name or country",
+      "searchPlaceholder": "Name, country, email, phone",
+      "searchLimited": "Name or country",
       "source": "Lead source",
       "customerStage": "Customer stage",
       "allStages": "All customer stages",
@@ -3671,7 +3680,6 @@
     "sync": {
       "missingSource": "Source information for {dates} is incomplete. Other complete batches will continue to sync.",
       "lastSuccess": "Last successful sync",
-      "recentRuns": "Recent sync records",
       "scope": "Partners and Discord communities",
       "legacyImported": "Latest International Site lead import completed at {time} (Shanghai time)",
       "failed": "The last sync did not finish. The system will retry automatically.",
@@ -3861,6 +3869,8 @@
     },
     "components_dashboard_wholesale_wholesale_customers_section": {
       "attribute003": "Customer management",
+      "moreWays": "More ways to add a customer",
+      "enableWholesale": "Give an existing account wholesale access",
       "selectRegistered": "Select registered customer",
       "text001": "Create customer profile"
     },
@@ -3873,7 +3883,7 @@
       "text016": "Time",
       "text014": "Operation mode",
       "text011": "Order",
-      "attribute006": "Modify records",
+      "attribute006": "Order changes on this page",
       "text013": "Operator",
       "text015": "Modify content",
       "attribute008": "No modification record yet",
@@ -4204,7 +4214,6 @@
       "attribute007": "Search for customers, orders, publishers or notes",
       "attribute009": "There are currently no eligible foreign exchange settlement collections.",
       "allAllocated": "Fully allocated",
-      "statAllocated": "Fully allocated",
       "statMonthlyAllocatedUsd": "Allocated this month (USD)",
       "statMonthlyUnallocatedAmount": "Unallocated this month",
       "statMonthlyMissingRates": "{count} allocations need the USD rate for the payment date.",
@@ -4212,9 +4221,8 @@
       "statMonthlyUnavailableHelp": "We cannot verify this total right now. Please refresh later.",
       "summaryScope": "Totals cover all payments you can view. Search and filters apply only to the list below.",
       "listCount": "{count} of {total} payments match",
-      "statRecords": "Posted payments",
       "statUnallocatedAmount": "Unallocated amount",
-      "statWaiting": "Needs allocation"
+      "statWaiting": "{count, plural, one {# payment pending} other {# payments pending}}"
     },
     "components_dashboard_wholesale_wholesale_settlement_release_table": {
       "text002": "State",
@@ -4243,6 +4251,7 @@
         "pending": "Pending allocation"
       },
       "publishedAs": "Posted as: {customerName}",
+      "allocatedAmount": "Allocated {amount}",
       "remainingAmount": "Remaining {amount}",
       "removedOrder": "Order removed"
     }

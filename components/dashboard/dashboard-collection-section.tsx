@@ -52,14 +52,15 @@ export function DashboardCollectionFooter({
   controls?: ReactNode;
   count: ReactNode;
 }) {
+  if (!controls) {
+    return <p data-slot="pagination-count" className="mt-2 text-xs text-content-muted">{count}</p>;
+  }
   return (
     <div className="mt-5 flex flex-col gap-3 border-t border-border-subtle pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-      <p className="min-w-0 break-words text-sm text-content-muted sm:flex-[1_1_12rem]">{count}</p>
-      {controls ? (
-        <div className="flex w-full max-w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-end">
-          {controls}
-        </div>
-      ) : null}
+      <p data-slot="pagination-count" className="min-w-0 break-words text-sm text-content-muted sm:flex-[1_1_12rem]">{count}</p>
+      <div className="flex w-full max-w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-end">
+        {controls}
+      </div>
     </div>
   );
 }
@@ -114,7 +115,7 @@ export function DashboardPaginationActions({
 }
 
 /**
- * 页码列表的范围文案与操作栏必须成对出现，因此由一个组件统一组装。
+ * 单页只显示匹配数量，多页显示范围和页码操作。
  * 领域列表只传分页数据，不再自行复制“已显示多少条”的位置和样式。
  */
 export function DashboardPaginationFooter({
@@ -142,7 +143,9 @@ export function DashboardPaginationFooter({
 }) {
   const t = useTranslations("DashboardPagination");
 
-  // 空结果也保留“共 0 条”和禁用的翻页按钮，筛选前后的列表结构保持一致。
+  if (pageCount <= 1 && !hasNextPage && !hasPreviousPage) {
+    return <DashboardCollectionFooter count={t("total", { total: totalItems })} />;
+  }
   return (
     <DashboardCollectionFooter
       controls={

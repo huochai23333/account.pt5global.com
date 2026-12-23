@@ -8,20 +8,33 @@ for (const role of ["administrator", "salesman"] as const) {
     await loginAs(page, role);
     const workspace = role === "administrator" ? "admin" : role;
     const prefix = `/${workspace}/wholesale/`;
-    const expected = ["leads", "customers", "orders", "inventory-orders", "settlement-releases", "logistics",
-      ...(role === "administrator" ? ["people"] : []), "vip", "referrals", "commission",
-      ...(role === "administrator" ? ["settings"] : [])];
+    const expected = [
+      "leads", "customers", "orders", "inventory-orders", "logistics", "vip", "referrals",
+      "settlement-releases", "commission",
+      ...(role === "administrator" ? ["people", "team", "settings"] : []),
+    ];
 
     for (const locale of ["zh", "en"] as const) {
       await setTestLocale(page, locale);
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(`${prefix}leads`);
       const aside = page.locator("aside").first();
-      // 桌面侧栏统一排列入口，中英文均不再显示额外的业务分组标题。
+      // 桌面按工作任务分区，各项直接可点；短菜单和无权限分区不占额外位置。
+      const sectionLabels = locale === "zh"
+        ? ["客户与订单", "财务结算", "文档", "团队与设置"]
+        : ["Customers & orders", "Finance", "Documents", "Team & settings"];
+      await expect(aside.locator("nav h3")).toHaveText(role === "administrator" ? sectionLabels : sectionLabels.slice(0, 3));
       await expect(aside.getByText(locale === "zh" ? "批发业务" : "Wholesale Business", { exact: true })).toHaveCount(0);
       await expect(aside.getByRole("button", { name: locale === "zh" ? "批发业务" : "Wholesale Business", exact: true })).toHaveCount(0);
 
       const desktopLinks = aside.locator(`a[href^="${prefix}"]`);
+      const firstLinks = await aside.locator("nav a").evaluateAll((nodes) =>
+        nodes.slice(0, 6).map((node) => node.getAttribute("href")?.split("/").pop()),
+      );
+      expect(firstLinks).toEqual([
+        "home", "mail", ...(role === "administrator" ? ["reviews"] : []),
+        "leads", "customers", "orders", ...(role === "salesman" ? ["inventory-orders"] : []),
+      ]);
       await expect(desktopLinks).toHaveCount(expected.length);
       await expect(desktopLinks.first()).toBeVisible();
       await expect(desktopLinks.last()).toBeVisible();

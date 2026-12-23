@@ -51,7 +51,7 @@ test.describe("wholesale order pagination", () => {
     await expect(page.getByLabel("客户", { exact: true })).toBeVisible();
     await expectNoDocumentHorizontalOverflow(page);
     // 日常默认表格只保留常用列；详细费用和附件可按需查看。
-    await expect(page.getByRole("columnheader")).toHaveCount(7);
+    await expect(page.getByRole("columnheader")).toHaveCount(6);
 
     const rows = page.locator('[data-testid^="wholesale-order-row-"]');
     await expect(rows).toHaveCount(20);
@@ -140,12 +140,14 @@ test.describe("wholesale order pagination", () => {
     await page.goto("/admin/wholesale/orders");
 
     await expect(page.getByLabel("搜索订单")).toBeVisible();
-    const summary = page.locator("summary").filter({ hasText: "当前筛选概览" });
-    await expect(summary.getByText("展开", { exact: true })).toBeVisible();
-    await expect(summary).toContainText(/\d{4}\/\d{2}\/\d{2} — \d{4}\/\d{2}\/\d{2}/);
+    const summary = page.getByRole("button", { name: "汇总与评估" });
+    await expect(summary).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByText(/\d{4}\/\d{2}\/\d{2} — \d{4}\/\d{2}\/\d{2}/)).toBeVisible();
     await summary.click();
-    await expect(summary.getByText("收起", { exact: true })).toBeVisible();
+    await expect(summary).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("button", { name: "生成当前范围评估" })).toBeVisible();
     await summary.click();
+    await expect(page.getByRole("button", { name: "生成当前范围评估" })).toBeHidden();
     await expect(
       page.locator('[data-testid^="wholesale-order-card-"]'),
     ).toHaveCount(20);

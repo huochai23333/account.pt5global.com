@@ -48,7 +48,7 @@ for (const [language, width] of [["zh", 1440], ["en", 390]] as const) {
           await page.getByTestId(`wholesale-order-card-${orderId}`).click();
         } else {
           await page.getByTestId(`wholesale-order-row-${orderId}`)
-            .getByRole("button", { name: orders.compactColumns.details, exact: true }).click();
+            .getByRole("button", { name: `${number} · ${orders.compactColumns.details}`, exact: true }).click();
         }
         await expect(detail).toBeVisible();
       };

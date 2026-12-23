@@ -80,11 +80,11 @@ export function createAttachmentAccessFixture(
               .attribute002,
           );
           await search.fill(`Learning-${id}`);
-          await search.press("Enter");
+          await page.getByRole("button", { name: zh.OrderListFramework.exactSearch.action }).click();
           await page
             .getByTestId(`wholesale-order-row-${id}`)
             .getByRole("button", {
-              name: copy.compactColumns.details,
+              name: `Learning-${id} · ${copy.compactColumns.details}`,
               exact: true,
             })
             .click();

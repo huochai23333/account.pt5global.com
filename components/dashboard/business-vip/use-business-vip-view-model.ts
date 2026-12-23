@@ -26,7 +26,6 @@ export function useBusinessVipViewModel(initialData: BusinessVipPageData) {
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState<BusinessVipStatusFilter>("all");
 
-  const summary = useMemo(() => getBusinessVipSummary(initialData.rows), [initialData.rows]);
   const filteredRows = useMemo(
     () =>
       initialData.rows.filter((row) =>
@@ -34,6 +33,7 @@ export function useBusinessVipViewModel(initialData: BusinessVipPageData) {
       ),
     [initialData.rows, searchText, statusFilter],
   );
+  const summary = useMemo(() => getBusinessVipSummary(filteredRows), [filteredRows]);
   function openDialog(nextDialog: BusinessVipWholesaleDialogState) {
     mutation.clearDialogFeedback();
     mutation.clearPageFeedback();

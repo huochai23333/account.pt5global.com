@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { commissionState, commissionTotals } from "../lib/wholesale-commission-state.ts";
+import {
+  commissionCalculationMonth,
+  commissionState,
+  commissionTotals,
+  referralMonthTotals,
+} from "../lib/wholesale-commission-state.ts";
 import { getWholesaleRoleCapabilities } from "../lib/wholesale-role-permissions.ts";
 import { scopeWholesaleCommissions } from "../lib/wholesale-scope-related.ts";
 import { wholesaleWorkspaceBusinessModule } from "../lib/workspace-wholesale-module.ts";
@@ -18,6 +23,19 @@ const row = {
   commission_amount_rmb: 0.51,
   beneficiary_user_id: "staff",
 };
+test("业务员提成按上海计算月份归属，不使用下单或结算月份", () => {
+  const paid = { ordered_at: "2025-11-30T03:00:00Z", settled_at: "2026-02-02T04:00:00Z" };
+  assert.equal(commissionCalculationMonth({ ...paid, calculated_at: "2025-12-31T15:59:59Z" }), "2025-12");
+  assert.equal(commissionCalculationMonth({ ...paid, calculated_at: "2025-12-31T16:00:00Z" }), "2026-01");
+  assert.equal(commissionCalculationMonth({ ...paid, calculated_at: "invalid" }), null);
+});
+test("推荐佣金按筛选后全月数据合计，缺少有效报价时不显示部分金额", () => {
+  const rows = Array(41).fill({ amount: 1.01, waybillCount: 2 });
+  assert.deepEqual(referralMonthTotals(rows), { amount: 41.41, waybills: 82 });
+  assert.deepEqual(referralMonthTotals([...rows, { amount: null, waybillCount: 2 }]), {
+    amount: null, waybills: 84,
+  });
+});
 test("结汇状态、受益人、金额与停用账户均参与提成分类", () => {
   assert.equal(commissionState(row, order, seller), "pending");
   for (const status of ["unsettled", "partial_settled"])

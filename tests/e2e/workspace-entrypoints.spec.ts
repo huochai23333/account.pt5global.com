@@ -160,8 +160,10 @@ test.describe("workspace entrypoint regression", () => {
 
     await expect(orderedFromInput).toBeVisible();
     await expect(orderedToInput).toBeVisible();
-    // 页面标题已经说明当前任务，评估操作直接靠近订单记录，不再占用独立板块标题。
+    // 评估按需展开，变更日期后保留用户的展开状态。
     await expect(page.getByText("AI订单评估")).toHaveCount(0);
+    await expect(assessmentButton).toBeHidden();
+    await page.getByRole("button", { name: "汇总与评估" }).click();
     await expect(assessmentButton).toBeVisible();
 
     const defaultRange = getLast30DaysDateRange();

@@ -18,11 +18,21 @@ type Props = {
 };
 
 /** 页面只组装标签与业务区块，查询、结算和各自筛选继续由独立模块负责。 */
-export function WholesaleCommissionPage({ initialData, onSettleCommission, pendingKey }: Props) {
+export function WholesaleCommissionPage({
+  initialData,
+  onSettleCommission,
+  pendingKey,
+}: Props) {
   const t = useTranslations("WholesaleBusiness.commissionBoards");
-  const { board, selectBoard } = useWholesaleCommissionBoard(initialData.commissionBoards);
-  const customersById = new Map(initialData.customers.map((row) => [row.id, row]));
-  const profilesById = new Map(initialData.profiles.map((row) => [row.user_id, row]));
+  const { board, selectBoard } = useWholesaleCommissionBoard(
+    initialData.commissionBoards,
+  );
+  const customersById = new Map(
+    initialData.customers.map((row) => [row.id, row]),
+  );
+  const profilesById = new Map(
+    initialData.profiles.map((row) => [row.user_id, row]),
+  );
 
   return (
     <WholesalePageShell title={t("title")}>
@@ -32,6 +42,7 @@ export function WholesaleCommissionPage({ initialData, onSettleCommission, pendi
         <>
           {initialData.commissionBoards.length > 1 ? (
             <DashboardSegmentedTabs
+              compact
               options={initialData.commissionBoards.map((key) => ({
                 key,
                 label: t(key),
@@ -44,7 +55,9 @@ export function WholesaleCommissionPage({ initialData, onSettleCommission, pendi
           {initialData.commissionBoards.includes("salesman") ? (
             <div hidden={board !== "salesman"} data-commission-board="salesman">
               {initialData.commissionBoardErrors.salesman ? (
-                <CommissionLoadError board="salesman" />
+                <CommissionLoadError
+                  reason={initialData.commissionBoardErrors.salesman}
+                />
               ) : (
                 <WholesaleCommissionSection
                   canAdmin={initialData.currentRole === "administrator"}
@@ -60,9 +73,14 @@ export function WholesaleCommissionPage({ initialData, onSettleCommission, pendi
             </div>
           ) : null}
           {initialData.commissionBoards.includes("referrals") ? (
-            <div hidden={board !== "referrals"} data-commission-board="referrals">
+            <div
+              hidden={board !== "referrals"}
+              data-commission-board="referrals"
+            >
               {initialData.commissionBoardErrors.referrals ? (
-                <CommissionLoadError board="referrals" />
+                <CommissionLoadError
+                  reason={initialData.commissionBoardErrors.referrals}
+                />
               ) : (
                 <WholesaleReferralCommissionSection
                   customersById={customersById}
@@ -78,11 +96,15 @@ export function WholesaleCommissionPage({ initialData, onSettleCommission, pendi
 }
 
 /** 加载失败与真正的空记录采用不同反馈，按钮重新请求服务端权威数据。 */
-function CommissionLoadError({ board }: { board?: "salesman" | "referrals" }) {
+function CommissionLoadError({
+  reason,
+}: {
+  reason?: WholesalePageData["commissionBoardErrors"][keyof WholesalePageData["commissionBoardErrors"]];
+}) {
   const t = useTranslations("WholesaleBusiness.commissionBoards");
   return (
     <FeedbackNotice tone="error">
-      {t(board ? `${board}Error` : "loadError")}
+      {t(reason ?? "loadError")}
       <Button
         className="ml-3"
         variant="outline"

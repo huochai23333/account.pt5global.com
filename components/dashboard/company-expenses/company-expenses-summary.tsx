@@ -4,56 +4,57 @@ import { useTranslations } from "next-intl";
 import { WalletCards } from "lucide-react";
 
 import { MetricCard, MetricGrid } from "@/components/ui/data-display";
-import { Surface } from "@/components/ui/surface";
 import type { CompanyExpenseRow } from "@/lib/company-expenses";
 import {
   formatCompanyExpenseAmount,
   getCompanyExpenseSummaries,
 } from "./company-expenses-display";
 
-/** 汇总卡只根据当前筛选结果计算展示值，不读取数据也不修改业务状态。 */
+/** 选择费用月份或报销周期后才展示支出合计。待报销是未结事项，跨月仍需显示。 */
 export function CompanyExpensesSummarySection({
-  copy,
   expenses,
+  hasDateRange,
   locale,
 }: {
-  copy: { count: (count: number) => string; empty: string; title: string };
   expenses: CompanyExpenseRow[];
+  hasDateRange: boolean;
   locale: string;
 }) {
   const t = useTranslations("CompanyExpenses.claims");
-  const summaries = getCompanyExpenseSummaries(expenses);
+  const summaries = getCompanyExpenseSummaries(
+    hasDateRange
+      ? expenses
+      : expenses.filter((row) => row.claim?.status === "unreimbursed"),
+  );
+  if (!summaries.length) return null;
+
+  const fields = hasDateRange
+    ? (["total", "regular", "reimbursed", "unreimbursed"] as const)
+    : (["unreimbursed"] as const);
 
   return (
     <MetricGrid layout="summary-strip">
-      {summaries.length === 0 ? (
-        <Surface
-          as="div"
-          className="text-sm leading-7 text-content-muted"
-          padding="regular"
-          variant="inset"
-        >
-          {copy.empty}
-        </Surface>
-      ) : (
-        summaries.flatMap((summary) =>
-          (["total", "regular", "reimbursed", "unreimbursed"] as const).map(
-            (key) => (
-              <MetricCard
-                description={summary.currencyCode}
-                icon={<WalletCards className="size-4" />}
-                key={summary.currencyCode + key}
-                label={t(key)}
-                presentation="compact"
-                value={formatCompanyExpenseAmount(
-                  key === "total" ? summary.amount : summary[key],
-                  summary.currencyCode,
-                  locale,
-                )}
-              />
-            ),
-          ),
-        )
+      {summaries.flatMap((summary) =>
+        fields.map((key) => (
+          <MetricCard
+            className="[&>div:last-child]:whitespace-normal [&>div:last-child]:[overflow-wrap:anywhere]"
+            description={summary.currencyCode}
+            icon={<WalletCards className="size-4" />}
+            key={summary.currencyCode + key}
+            label={t(key)}
+            presentation="compact"
+            tone={
+              key === "unreimbursed" && summary.unreimbursed > 0
+                ? "warning"
+                : "info"
+            }
+            value={formatCompanyExpenseAmount(
+              key === "total" ? summary.amount : summary[key],
+              summary.currencyCode,
+              locale,
+            )}
+          />
+        )),
       )}
     </MetricGrid>
   );

@@ -39,6 +39,7 @@ for (const role of roles) {
         name: locale === "zh" ? "清空搜索" : "Clear search",
       });
       await expect(search).toBeVisible();
+      await expect(clear).toHaveCount(0);
       const original = await links.evaluateAll((nodes) =>
         nodes.map((node) => ({
           href: node.getAttribute("href")!,
@@ -46,13 +47,17 @@ for (const role of roles) {
         })),
       );
       expect(original.length).toBeGreaterThan(1);
-      const target = original.find((item) => item.href.endsWith("/documents"))!;
+      // 客户无文档权限，使用其有权打开的批发订单验证同一搜索流程。
+      const target = original.find((item) =>
+        item.href.endsWith(role === "client" ? "/wholesale/orders" : "/documents"),
+      )!;
       expect(target).toBeTruthy();
       const keyword = target.label.slice(0, 2);
       const expected = original.filter((item) =>
         item.label.toLowerCase().includes(keyword.toLowerCase()),
       );
       await search.fill(`  ${keyword.toUpperCase()}  `);
+      await expect(sidebar.locator("nav h3")).toHaveCount(0);
       expect(
         await links.evaluateAll((nodes) =>
           nodes.map((node) => node.getAttribute("href")),
@@ -76,7 +81,18 @@ for (const role of roles) {
       );
       await clear.click();
 
-      // 短桌面滚动到末项时，搜索位置不动，菜单末项不能被退出按钮遮挡。
+      // 退出统一在头像菜单。短屏滚动到末项时，搜索位置不动，菜单末项完整可见。
+      const logout = { name: locale === "zh" ? "退出登录" : "Sign Out", exact: true };
+      await expect(sidebar.getByRole("button", logout)).toHaveCount(0);
+      const accountTrigger = page.getByTestId("workspace-account-menu-trigger");
+      await accountTrigger.click();
+      const accountMenu = page.getByTestId("workspace-account-menu");
+      await expect(accountMenu.getByRole("button", logout)).toBeVisible();
+      await expect(accountMenu.getByRole("link")).toHaveCount(1);
+      await expect(accountMenu.getByRole("link")).toHaveText(locale === "zh" ? "个人设置" : "Personal settings");
+      await expect(accountMenu.getByRole("link")).toHaveAttribute("href", original[0].href.replace(/\/home$/, "/my"));
+      await accountTrigger.click();
+      await expect(accountMenu).toHaveCount(0);
       for (const width of [1440, 1024]) {
         await page.setViewportSize({ width, height: 720 });
         const before = await search.boundingBox();
@@ -86,13 +102,8 @@ for (const role of roles) {
         await expect(search).toBeInViewport();
         await expect(links.last()).toBeInViewport();
         const last = await links.last().boundingBox();
-        const logout = await sidebar
-          .getByRole("button", {
-            name: locale === "zh" ? "退出登录" : "Sign Out",
-            exact: true,
-          })
-          .boundingBox();
-        expect(last!.y + last!.height).toBeLessThanOrEqual(logout!.y + 1);
+        const bounds = await sidebar.locator("nav").boundingBox();
+        expect(last!.y + last!.height).toBeLessThanOrEqual(bounds!.y + bounds!.height + 1);
         expect(
           await page.evaluate(
             () => document.documentElement.scrollWidth - innerWidth,
@@ -148,14 +159,17 @@ for (const role of roles) {
             name: locale === "zh" ? "搜索板块" : "Search sections",
           }),
         ).toHaveCount(0);
-        const toggle = page
-          .locator("header button[aria-expanded]")
-          .filter({ has: page.locator("span.min-w-0.truncate") })
-          .first();
+        const toggle = page.locator("header").getByRole("button", {
+          exact: true,
+          name: locale === "zh" ? "首页" : "Home",
+        });
         await toggle.click();
         const menu = page.locator('header nav[aria-hidden="false"]');
         await expect(menu).toHaveCSS("opacity", "1");
         await expect(menu.getByRole("link").first()).toBeVisible();
+        expect(await menu.getByRole("link").evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute("href")),
+        )).toEqual(original.map((item) => item.href).filter((href) => !/\/(company-templates|documents)$/.test(href)));
         expect(
           await page.evaluate(
             () => document.documentElement.scrollWidth - innerWidth,

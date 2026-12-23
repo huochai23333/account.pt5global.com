@@ -60,12 +60,13 @@ export function matchesTeamChange(board: TeamBoard, action: TeamAction, result: 
 
 export function useTeamBoard(
   initialData: TeamBoard,
+  initialDates: TeamDates,
   onChange: (action: TeamAction, result: TeamResult) => void,
 ) {
   const t = useTranslations("Teams.ui");
   const errors = useTranslations("Teams.errors");
   const [board, setBoard] = useState(initialData);
-  const [dates, setDates] = useState<TeamDates>({ start: "", end: "" });
+  const [dates, setDates] = useState(initialDates);
   const [busy, setBusy] = useState(false);
   const [editor, setEditor] = useState<TeamEditor | null>(null);
   const [error, setError] = useState("");

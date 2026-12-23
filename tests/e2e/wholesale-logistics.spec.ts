@@ -49,7 +49,8 @@ test.describe("店小秘物流永久档案", () => {
     const storeFilter = page.getByLabel("店小秘店铺");
     await chooseSelectOption(storeFilter, { label: "Local Shop Alpha" });
     await expectSelectValue(storeFilter, "Local Shop Alpha");
-    await expect(page.getByText("第 1-3 条，共 3 条")).toBeVisible();
+    await expect(page.locator('[data-slot="pagination-count"]')).toHaveText("共 3 条");
+    await expect(page.getByRole("navigation", { name: "列表分页" })).toHaveCount(0);
     const freightSummary = page.locator(
       '[data-slot="dashboard-operational-summary"] [data-summary-tier="secondary"]',
     );
@@ -71,7 +72,7 @@ test.describe("店小秘物流永久档案", () => {
 
     // 搜索使用延迟值，请求完成后只保留目标包裹；更换业务员也会查询完整档案。
     await page.getByLabel("搜索").fill("LOCAL-TRACK-003");
-    await expect(page.getByText("第 1-1 条，共 1 条")).toBeVisible();
+    await expect(page.locator('[data-slot="pagination-count"]')).toHaveText("共 1 条");
     await expect(
       page.getByText("LOCAL-PKG-003").filter({ visible: true }),
     ).toBeVisible();
@@ -89,7 +90,7 @@ test.describe("店小秘物流永久档案", () => {
     // NULL 和 0 都是缺少运费；桌面行和移动卡片都必须有显眼的红色提示。
     await page.getByRole("button", { name: "恢复默认范围" }).click();
     await chooseSelectOption(page.getByLabel("运费记录"), { value: "missing" });
-    await expect(page.getByText("第 1-2 条，共 2 条")).toBeVisible();
+    await expect(page.locator('[data-slot="pagination-count"]')).toHaveText("共 2 条");
     const missingDesktopRow = page
       .getByText("LOCAL-PKG-004")
       .filter({ visible: true })

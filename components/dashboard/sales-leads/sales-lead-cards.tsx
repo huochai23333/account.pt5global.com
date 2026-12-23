@@ -4,36 +4,24 @@
 import { Clock3, MapPin, UserRound } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { Button } from "@/components/ui/button";
 import { MetaGrid, MetaItem, RecordCard } from "@/components/ui/data-display";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { SalesLead } from "@/lib/sales-leads-types";
 
-import { canSuggestLeadReturn, formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
+import { formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
+import { SalesLeadActions, SalesLeadName, type SalesLeadPresentationProps } from "./sales-lead-list-row";
 
 import { SalesLeadContactInfo } from "./sales-lead-contact-info";
 import { SalesLeadSourceSummary } from "./sales-lead-source";
 import { SalesLeadValue } from "./sales-lead-value";
 
 export function SalesLeadCards({
-  canManage,
   items,
-  now,
-  onClaim,
-  onOpen,
-  onConvert,
-  pending,
-}: {
-  canManage: boolean;
-  items: SalesLead[];
-  now: number;
-  onClaim: (leadId: string) => void;
-  onOpen: (lead: SalesLead, suggest?: boolean) => void;
-  onConvert: (lead: SalesLead) => void;
-  pending: string | null;
-}) {
+  ...actions
+}: SalesLeadPresentationProps & { items: SalesLead[] }) {
   const t = useTranslations("SalesLeads");
   const locale = useLocale();
+  const { now, onOpen, pending } = actions;
 
   return (
     <div className="grid min-w-0 gap-4 xl:grid-cols-2" data-testid="sales-lead-cards">
@@ -60,7 +48,7 @@ export function SalesLeadCards({
                 </StatusBadge>
               </div>
               <h3 className="mt-3 break-words text-lg font-bold text-content-strong [overflow-wrap:anywhere]">
-                {lead.name}
+                <SalesLeadName lead={lead} pending={pending} onOpen={onOpen} />
               </h3>
               <SalesLeadSourceSummary lead={lead} />
               {lead.source_kind !== "legacy" ? (
@@ -69,55 +57,8 @@ export function SalesLeadCards({
                 </p>
               ) : null}
             </div>
-            <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto sm:max-w-[52%] sm:justify-end">
-              {lead.status === "claimed" && lead.contacts_visible ? (
-                <Button
-                  data-testid={`convert-lead-${lead.id}`}
-                  disabled={
-                    pending === lead.id || !lead.expires_at || new Date(lead.expires_at).getTime() <= now
-                  }
-                  onClick={() => onConvert(lead)}
-                  size="compact"
-                  wrap
-                >
-                  {t("actions.addCustomer")}
-                </Button>
-              ) : null}
-              {lead.status === "hall" ? (
-                <Button
-                  data-testid={`claim-lead-${lead.id}`}
-                  disabled={pending === lead.id}
-                  loading={pending === lead.id}
-                  onClick={() => onClaim(lead.id)}
-                  size="compact"
-                  wrap
-                >
-                  {t(canManage ? "actions.claimForMe" : "actions.claim")}
-                </Button>
-              ) : null}
-              {canSuggestLeadReturn(lead, now) ? (
-                <Button
-                  data-testid={`suggest-lead-${lead.id}`}
-                  disabled={pending !== null}
-                  focusableWhenDisabled
-                  onClick={() => onOpen(lead, true)}
-                  size="compact"
-                  variant="outline"
-                  wrap
-                >
-                  {t("actions.suggest")}
-                </Button>
-              ) : null}
-              <Button
-                disabled={pending === lead.id}
-                focusableWhenDisabled
-                onClick={() => onOpen(lead)}
-                size="compact"
-                variant="outline"
-                wrap
-              >
-                {t(lead.status === "pending" ? "actions.review" : "actions.details")}
-              </Button>
+            <div className="flex w-full shrink-0 flex-wrap gap-2 empty:hidden sm:w-auto sm:max-w-[52%] sm:justify-end">
+              <SalesLeadActions lead={lead} {...actions} />
             </div>
           </div>
 
@@ -126,13 +67,15 @@ export function SalesLeadCards({
               <MapPin className="size-4 shrink-0" />
               {lead.country}
             </MetaItem>
-            <MetaItem label={t("fields.regionTimezone")}>
-              <SalesLeadValue value={lead.region_timezone} />
-            </MetaItem>
+            {lead.region_timezone?.trim() && (
+              <MetaItem label={t("fields.regionTimezone")}>
+                <SalesLeadValue value={lead.region_timezone} />
+              </MetaItem>
+            )}
             <MetaItem label={t("fields.contactToday")}>
               {t(lead.contact_today ? "detail.recommendedToday" : "detail.normalSchedule")}
             </MetaItem>
-            {lead.contacts_visible && lead.source_kind === "partner" ? (
+            {lead.contacts_visible && lead.source_kind === "partner" && lead.public_pricing?.trim() ? (
               <MetaItem label={t("fields.publicPricing")}>
                 <SalesLeadValue value={lead.public_pricing} />
               </MetaItem>
@@ -164,20 +107,25 @@ export function SalesLeadCards({
             <SalesLeadContactInfo lead={lead} />
           </div>
           {lead.contacts_visible &&
-          (lead.source_kind === "partner" ||
-            lead.customer_profile ||
-            lead.target_customer ||
-            lead.recommended_approach) ? (
+          (lead.customer_profile?.trim() ||
+            lead.target_customer?.trim() ||
+            lead.recommended_approach?.trim()) ? (
             <MetaGrid className="mt-4 grid-cols-1 md:grid-cols-1 xl:grid-cols-1">
-              <MetaItem label={t("fields.customerProfile")}>
-                <SalesLeadValue value={lead.customer_profile} />
-              </MetaItem>
-              <MetaItem label={t("fields.targetCustomer")}>
-                <SalesLeadValue value={lead.target_customer} />
-              </MetaItem>
-              <MetaItem label={t("fields.recommendedApproach")}>
-                <SalesLeadValue value={lead.recommended_approach} />
-              </MetaItem>
+              {lead.customer_profile?.trim() && (
+                <MetaItem label={t("fields.customerProfile")}>
+                  <SalesLeadValue value={lead.customer_profile} />
+                </MetaItem>
+              )}
+              {lead.target_customer?.trim() && (
+                <MetaItem label={t("fields.targetCustomer")}>
+                  <SalesLeadValue value={lead.target_customer} />
+                </MetaItem>
+              )}
+              {lead.recommended_approach?.trim() && (
+                <MetaItem label={t("fields.recommendedApproach")}>
+                  <SalesLeadValue value={lead.recommended_approach} />
+                </MetaItem>
+              )}
             </MetaGrid>
           ) : null}
         </RecordCard>

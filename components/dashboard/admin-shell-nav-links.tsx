@@ -17,6 +17,7 @@ import {
   Megaphone,
   Network,
   ReceiptText,
+  Settings,
   ShieldCheck,
   ShoppingCart,
   Truck,
@@ -34,8 +35,7 @@ import type { AdminShellNavLink } from "./admin-shell-nav-types";
 import { useAdminShellNavigation } from "./use-admin-shell-navigation";
 
 // 图标与链接外观放在独立模块，桌面侧栏和手机菜单共用同一套入口。
-export const ADMIN_NAV_ICONS: Record<WorkspaceNavSegment, LucideIcon> = {
-  // 统一资料入口在电脑侧栏和手机菜单中使用同一图标。
+const ADMIN_NAV_ICONS: Record<WorkspaceNavSegment, LucideIcon> = {
   documents: FolderOpen,
   accounts: UserCog,
   announcements: Megaphone,
@@ -50,7 +50,7 @@ export const ADMIN_NAV_ICONS: Record<WorkspaceNavSegment, LucideIcon> = {
   leads: ContactRound,
   my: UserRound,
   orders: ShoppingCart,
-  people: UsersRound,
+  people: UserRound,
   records: ClipboardClock,
   referrals: GitBranchPlus,
   reviews: ShieldCheck,
@@ -60,6 +60,11 @@ export const ADMIN_NAV_ICONS: Record<WorkspaceNavSegment, LucideIcon> = {
   team: Network,
   vip: BadgeCheck,
 };
+
+export function AdminNavIcon({ item, className }: { item: AdminShellNavLink; className: string }) {
+  const Icon = item.icon === "settings" && item.groupKey ? Settings : ADMIN_NAV_ICONS[item.icon];
+  return <Icon aria-hidden="true" className={className} />;
+}
 
 type NavLinkProps = {
   handleNavClick: ReturnType<typeof useAdminShellNavigation>["handleNavClick"];
@@ -77,8 +82,7 @@ export function DesktopAdminNavLink({
   prefetchRoute,
   resolvedPendingHref,
 }: NavLinkProps & { isFocusable?: boolean }) {
-  const Icon = ADMIN_NAV_ICONS[item.icon];
-  const isActive = pathname === item.href;
+  const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
   const isPending = resolvedPendingHref === item.href && !isActive;
 
   // 登录后的板块只在用户悬停或聚焦时手动预载，
@@ -88,13 +92,13 @@ export function DesktopAdminNavLink({
       aria-busy={isPending || undefined}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "mx-1 flex items-center gap-3 rounded-record-card px-4 py-3 text-sm transition-all duration-200",
+        "flex min-h-10 items-center gap-2 rounded-control-default px-3 py-2 text-sm transition-colors",
         // 选中和等待跳转时只改变颜色，不横向移动，保证整列图标与文字始终对齐。
         isActive
           ? "bg-primary text-white shadow-surface-interactive"
           : isPending
             ? "bg-surface-inset text-brand-hover shadow-surface-interactive"
-            : "text-content-muted/72 hover:bg-surface-inset hover:text-content-muted",
+            : "text-content-muted hover:bg-surface-inset hover:text-primary",
       )}
       href={item.href}
       onClick={(event) => handleNavClick(event, item.href)}
@@ -106,9 +110,9 @@ export function DesktopAdminNavLink({
       {isPending ? (
         <LoaderCircle className="size-[18px] shrink-0 animate-spin" />
       ) : (
-        <Icon className="size-[18px] shrink-0" />
+        <AdminNavIcon item={item} className="size-[18px] shrink-0" />
       )}
-      <span className="min-w-0 flex-1 truncate font-medium">{item.label}</span>
+      <span className="min-w-0 flex-1 font-medium [overflow-wrap:anywhere]">{item.label}</span>
       {item.badgeCount ? (
         <span className="min-w-5 rounded-full bg-status-danger px-1.5 py-0.5 text-center text-[11px] font-bold text-white">
           {item.badgeCount > 99 ? "99+" : item.badgeCount}
@@ -130,10 +134,7 @@ export function MobileAdminNavLink({
   isFocusable?: boolean;
   setMobileMenuOpen: (value: boolean) => void;
 }) {
-  // 报价模板需要桌面录入和打印，手机菜单不提供这个入口。
-  if (item.icon === "company-templates") return null;
-  const Icon = ADMIN_NAV_ICONS[item.icon];
-  const isActive = pathname === item.href;
+  const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
   const isPending = resolvedPendingHref === item.href && !isActive;
 
   // 移动端没有稳定的悬停动作，点击时直接读取最新页面，
@@ -163,7 +164,7 @@ export function MobileAdminNavLink({
       {isPending ? (
         <LoaderCircle className="size-4 shrink-0 animate-spin" />
       ) : (
-        <Icon className="size-4 shrink-0" />
+        <AdminNavIcon item={item} className="size-4 shrink-0" />
       )}
       <span className="min-w-0 flex-1 font-medium [overflow-wrap:anywhere]">{item.label}</span>
       {item.badgeCount ? (

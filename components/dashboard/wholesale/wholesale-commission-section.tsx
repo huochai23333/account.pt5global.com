@@ -3,7 +3,7 @@ import type { CommissionAction } from "@/lib/wholesale-commission-state";
 
 import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-records";
 
-import * as FormControls from "@/components/ui/form-controls";
+import { DashboardDirectoryFilters } from "@/components/dashboard/dashboard-resource-filter-section";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import {
@@ -12,12 +12,10 @@ import {
   Clock3,
   ListFilter,
   ReceiptText,
-  RefreshCcw,
 } from "lucide-react";
 import {
   DashboardFilterField,
   DashboardListSection,
-  dashboardFilterInputClassName,
 } from "@/components/dashboard/dashboard-section-panel";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -65,6 +63,9 @@ export function WholesaleCommissionSection({
     setDuplicatesOnly,
     incentiveSearch,
     setIncentiveSearch,
+    month,
+    months,
+    setMonth,
     incentiveStatusFilter,
     setIncentiveStatusFilter,
     incentiveSalesFilter,
@@ -76,7 +77,7 @@ export function WholesaleCommissionSection({
     reviewCommission,
     pendingCommission,
     salesAccounts,
-    hasActiveFilters,
+    activeCount,
   } = useWholesaleIncentiveViewModel({
     commissions,
     customersById,
@@ -85,84 +86,37 @@ export function WholesaleCommissionSection({
     commissionRuleSettings,
   });
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <DuplicatePanel mode="commission" />
-      <p className="text-sm text-content-muted">{commissionDescription}</p>
-      <p className="text-sm text-content-muted">
-        {boardText("filtered")} {hasDuplicates && duplicateText("totalsNote")}
-      </p>
-      <WholesaleStatGrid
-        stats={[
-          {
-            icon: <CircleDollarSign className="size-4" />,
-            label: boardText("paidTotal"),
-            tone: "success",
-            value: formatCurrency(paidCommission),
-          },
-          {
-            icon: <Clock3 className="size-4" />,
-            label: boardText("incentivePending"),
-            tone: "warning",
-            value: formatCurrency(pendingCommission),
-          },
-          {
-            icon: <ReceiptText className="size-4" />,
-            label: boardText("reviewTotal"),
-            tone: "info",
-            value: formatCurrency(reviewCommission),
-          },
-          {
-            icon: <ListFilter className="size-4" />,
-            label: boardText("visibleRecords"),
-            tone: "info",
-            value: `${filteredCommissions.length}`,
-          },
-        ]}
-      />
-
-      <DashboardListSection
-        actions={
-          <>
-            {(hasDuplicates || duplicatesOnly) && (
-              <Button
-                type="button"
-                variant={duplicatesOnly ? "primary" : "outline"}
-                aria-pressed={duplicatesOnly}
-                onClick={() => setDuplicatesOnly((value) => !value)}
-              >
-                <ListFilter className="size-4" />
-                {duplicateText("duplicatesOnly")}
-              </Button>
-            )}
-            <Button
-              size="default"
-              disabled={!hasActiveFilters}
-              onClick={() => {
-                setIncentiveSearch("");
-                setIncentiveStatusFilter(ALL);
-                setIncentiveSalesFilter(ALL);
-                setDuplicatesOnly(false);
-              }}
-              type="button"
-              variant="outline"
-            >
-              <RefreshCcw className="size-4" />
-              <UiMessage id="components_dashboard_wholesale_wholesale_commission_section.text001" />
-            </Button>
-          </>
-        }
-        ariaLabel={uiText("attribute003")}
-      >
-        <div className="mb-5 grid gap-4 md:grid-cols-3">
-          <DashboardFilterField label={uiText("attribute004")}>
-            <FormControls.Input
-              className={dashboardFilterInputClassName}
-              onChange={(event) => setIncentiveSearch(event.target.value)}
-              placeholder={uiText("attribute005")}
-              type="search"
-              value={incentiveSearch}
-            />
-          </DashboardFilterField>
+      <DashboardListSection ariaLabel={uiText("attribute003")}>
+        <DashboardDirectoryFilters
+          activeCount={activeCount}
+          hasOtherFilters={month !== ALL || duplicatesOnly}
+          primaryFilter={
+            <DashboardFilterField label={boardText("calculatedMonth")}>
+              <Select
+                aria-label={boardText("calculatedMonth")}
+                value={month}
+                onValueChange={setMonth}
+                options={[
+                  { label: boardText("allMonths"), value: ALL },
+                  ...months.map((key) => ({ label: key, value: key })),
+                ]}
+              />
+            </DashboardFilterField>
+          }
+          onReset={() => {
+            setIncentiveSearch("");
+            setIncentiveStatusFilter(ALL);
+            setIncentiveSalesFilter(ALL);
+            setMonth(ALL);
+            setDuplicatesOnly(false);
+          }}
+          onSearch={setIncentiveSearch}
+          search={incentiveSearch}
+          searchLabel={uiText("attribute004")}
+          placeholder={uiText("attribute005")}
+        >
           <DashboardFilterField label={uiText("attribute006")}>
             <Select
               aria-label={uiText("attribute006")}
@@ -219,7 +173,77 @@ export function WholesaleCommissionSection({
               value={incentiveStatusFilter}
             />
           </DashboardFilterField>
+        </DashboardDirectoryFilters>
+        <div className="my-2 flex flex-wrap items-start justify-between gap-2">
+          {commissionDescription ? (
+            <details className="min-w-0 flex-auto basis-40 text-sm leading-6 text-content-muted">
+              <summary className="min-h-10 cursor-pointer py-2 font-semibold text-primary">
+                {boardText("rules")}
+              </summary>
+              {commissionDescription}
+            </details>
+          ) : (
+            <p className="text-sm text-status-warning" role="status">
+              {boardText("missingRule")}
+            </p>
+          )}
+          {(hasDuplicates || duplicatesOnly) && (
+            <Button
+              type="button"
+              size="compact"
+              variant={duplicatesOnly ? "primary" : "outline"}
+              aria-pressed={duplicatesOnly}
+              onClick={() => setDuplicatesOnly((value) => !value)}
+            >
+              <ListFilter className="size-4" />
+              {duplicateText("duplicatesOnly")}
+            </Button>
+          )}
         </div>
+        {filteredCommissions.length > 0 && (
+          <div className="mb-4 space-y-2">
+            <WholesaleStatGrid
+              className={
+                month === ALL
+                  ? "min-[1360px]:grid-cols-2"
+                  : "xl:grid-cols-3 min-[1360px]:grid-cols-3"
+              }
+              stats={[
+                {
+                  icon: <Clock3 className="size-4" />,
+                  label: boardText("incentivePending"),
+                  tone: "warning",
+                  value: formatCurrency(pendingCommission),
+                },
+                {
+                  icon: <ReceiptText className="size-4" />,
+                  label: boardText("reviewTotal"),
+                  tone: "info",
+                  value: formatCurrency(reviewCommission),
+                },
+                ...(month === ALL
+                  ? []
+                  : [
+                      {
+                        icon: <CircleDollarSign className="size-4" />,
+                        label: boardText("paidTotal"),
+                        tone: "success" as const,
+                        value: formatCurrency(paidCommission),
+                      },
+                    ]),
+              ]}
+            />
+            <p className="text-xs leading-5 text-content-muted">
+              {month !== ALL && (
+                <strong>
+                  {boardText("calculatedMonth")} {month} ·{" "}
+                </strong>
+              )}
+              {boardText("filtered")}{" "}
+              {hasDuplicates && duplicateText("totalsNote")}
+            </p>
+          </div>
+        )}
 
         {filteredCommissions.length === 0 ? (
           <WholesaleEmptyState
@@ -232,6 +256,7 @@ export function WholesaleCommissionSection({
             items={filteredCommissions}
             queryKey={JSON.stringify([
               incentiveSearch,
+              month,
               incentiveStatusFilter,
               incentiveSalesFilter,
               duplicatesOnly,

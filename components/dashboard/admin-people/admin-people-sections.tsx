@@ -2,21 +2,13 @@
 
 import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-records";
 import { Select } from "@/components/ui/select";
-import {
-  Filter,
-  ShieldAlert,
-  ShieldCheck,
-  UserCheck,
-  UsersRound,
-} from "lucide-react";
+import { Filter, ShieldAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   DashboardFilterField,
   DashboardListSection,
-  DashboardSearchInput,
 } from "@/components/dashboard/dashboard-section-panel";
-import { DashboardResourceFilterSection } from "@/components/dashboard/dashboard-resource-filter-section";
-import { DashboardOperationalSummary } from "@/components/dashboard/dashboard-operational-summary";
+import { DashboardDirectoryFilters } from "@/components/dashboard/dashboard-resource-filter-section";
 import { DashboardSectionHeader } from "@/components/dashboard/dashboard-section-header";
 import { EmptyState } from "@/components/dashboard/dashboard-shared-ui";
 import type { AdminPersonRow } from "@/lib/admin-people-contract";
@@ -34,41 +26,25 @@ export function AdminPeopleHeaderSection({
 }) {
   const t = useTranslations("AdminPeople");
   return (
-    <div className="space-y-3">
-      <DashboardSectionHeader presentation="work" title={t("header.title")} />
-      <DashboardOperationalSummary
-        primaryItems={[
-        {
-          icon: <UsersRound className="size-4" />,
-          id: "total",
-          label: t("summary.total"),
-          tone: "info",
-          value: summary.totalCount,
-        },
-        {
-          icon: <UserCheck className="size-4" />,
-          id: "active",
-          label: t("summary.active"),
-          tone: "success",
-          value: summary.activeCount,
-        },
-        {
-          icon: <ShieldCheck className="size-4" />,
-          id: "administrators",
-          label: t("summary.administrators"),
-          tone: "info",
-          value: summary.administratorCount,
-        },
-        {
-          icon: <ShieldAlert className="size-4" />,
-          id: "suspended",
-          label: t("summary.suspended"),
-          tone: "warning",
-          value: summary.suspendedCount,
-        },
-      ]}
-      />
-    </div>
+    <DashboardSectionHeader
+      presentation="work"
+      title={t("header.title")}
+      meta={
+        <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-live="polite">
+          {[
+            [t("summary.total"), summary.totalCount],
+            [t("summary.active"), summary.activeCount],
+            [t("summary.administrators"), summary.administratorCount],
+            [t("summary.suspended"), summary.suspendedCount],
+          ].map(([label, count]) => (
+            <div key={label} className="flex items-baseline gap-1.5">
+              <dt>{label}</dt>
+              <dd className="font-semibold tabular-nums text-content-strong">{count}</dd>
+            </div>
+          ))}
+        </dl>
+      }
+    />
   );
 }
 export function AdminPeopleNoPermissionSection() {
@@ -121,26 +97,13 @@ export function AdminPeopleDirectorySection({
     <DashboardListSection
       title={t("directory.title")}
     >
-      <DashboardResourceFilterSection
-        activeFilterCount={[
-          Boolean(searchText),
-          roleFilter !== "all",
-          statusFilter !== "all",
-        ].filter(Boolean).length}
-        gridClassName="sm:grid-cols-2"
+      <DashboardDirectoryFilters
+        activeCount={[roleFilter, statusFilter].filter((v) => v !== "all").length}
         onReset={onReset}
-        primary={
-          <DashboardFilterField label={t("filters.search")}>
-            <DashboardSearchInput
-              onChange={onSearchTextChange}
-              placeholder={t("filters.searchPlaceholder")}
-              value={searchText}
-            />
-          </DashboardFilterField>
-        }
-        resetDisabled={
-          !searchText && roleFilter === "all" && statusFilter === "all"
-        }
+        onSearch={onSearchTextChange}
+        placeholder={t("filters.searchPlaceholder")}
+        search={searchText}
+        searchLabel={t("filters.search")}
       >
         <DashboardFilterField label={t("filters.role")}>
           <Select
@@ -169,7 +132,7 @@ export function AdminPeopleDirectorySection({
             value={statusFilter}
           />
         </DashboardFilterField>
-      </DashboardResourceFilterSection>
+      </DashboardDirectoryFilters>
 
       <div className="mt-5">
         {filteredPeople.length === 0 ? (

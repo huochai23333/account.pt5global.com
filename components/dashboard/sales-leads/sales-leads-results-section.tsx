@@ -1,12 +1,15 @@
 import { UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DashboardListSection } from "@/components/dashboard/dashboard-section-panel";
+import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segmented-tabs";
 import { Button } from "@/components/ui/button";
 import { DashboardPaginationFooter } from "../dashboard-collection-section";
 import { getDashboardPaginationState } from "@/lib/dashboard-pagination";
 import type { SalesLead } from "@/lib/sales-leads-types";
 import { SalesLeadCards } from "./sales-lead-cards";
 import { SalesLeadList } from "./sales-lead-list";
+import { SalesLeadRules } from "./sales-lead-rules";
+import { SalesLeadSourceFilters } from "./sales-lead-source";
 import { SalesLeadsToolbar } from "./sales-leads-toolbar";
 import type { useSalesLeadsPage } from "./use-sales-leads-page";
 import type { useSalesLeadsDisplay } from "./use-sales-leads-display";
@@ -37,18 +40,38 @@ export function SalesLeadsResultsSection({
   return (
     <DashboardListSection
       ariaLabel={t("list.title")}
+      className="p-3 sm:p-4 xl:p-5"
       actions={
-        <SalesLeadsToolbar
-          search={view.search}
-          limitedSearch={!view.data.canManage && view.board === "hall"}
-          onSearch={view.setSearch}
-          showAssignee={view.data.canManage && view.board === "all_claimed"}
-          assignee={view.assigneeUserId}
-          onAssignee={view.setAssigneeUserId}
-          people={view.data.salespeople}
-          mode={display.mode}
-          onMode={display.setMode}
-        />
+        <>
+          <SalesLeadsToolbar
+            search={view.search}
+            limitedSearch={!view.data.canManage && view.board === "hall"}
+            onSearch={view.setSearch}
+            showAssignee={view.data.canManage && view.board === "all_claimed"}
+            assignee={view.assigneeUserId}
+            onAssignee={view.setAssigneeUserId}
+            people={view.data.salespeople}
+            mode={display.mode}
+            onMode={display.setMode}
+          />
+          <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <SalesLeadSourceFilters
+              source={view.sourceKind}
+              onSource={view.setSource}
+              stage={view.customerStage}
+              onStage={view.setStage}
+            />
+            <SalesLeadRules />
+          </div>
+          <DashboardSegmentedTabs
+            compact
+            className="sm:grid-cols-3"
+            onChange={view.setBoard}
+            options={display.boardOptions}
+            pendingValue={view.loading ? view.board : null}
+            value={view.board}
+          />
+        </>
       }
     >
       {view.error && !view.action ? (

@@ -1,4 +1,7 @@
 import { useTranslations } from "next-intl";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { useState } from "react";
 import type { Team, TeamPerson } from "@/lib/wholesale-teams";
 import { ChoiceField, Input } from "@/components/ui/form-controls";
@@ -68,6 +71,17 @@ function TeamProfileDialog({
           onChange={(event) => setDescription(event.target.value)}
         />
       </DashboardFormField>
+      {!team && (
+        <div className="flex flex-wrap items-center gap-x-2 text-sm leading-6 text-content-muted">
+          <span>{t("createHint")}</span>
+          {!props.busy && (
+            <Link className={buttonVariants({ variant: "link", size: "compact" })} href="/admin/accounts">
+              {t("accounts")}
+              <ArrowUpRight />
+            </Link>
+          )}
+        </div>
+      )}
       {!team && (
         <TeamCandidatePicker
           disabled={props.busy}

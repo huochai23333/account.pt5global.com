@@ -67,15 +67,27 @@ export function CompanyExpensesFilterSection({
   return (
     <DashboardResourceFilterSection
       activeFilterCount={activeFilterCount}
-      gridClassName="sm:grid-cols-2 xl:grid-cols-4"
+      gridClassName="sm:grid-cols-2 xl:grid-cols-3"
       onReset={onReset}
       primary={
-        <DashboardSearchInput
-          ariaLabel={copy.searchPlaceholder}
-          onChange={onSearchQueryChange}
-          placeholder={copy.searchPlaceholder}
-          value={searchQuery}
-        />
+        <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_11rem]">
+          <DashboardSearchInput
+            ariaLabel={copy.searchPlaceholder}
+            onChange={onSearchQueryChange}
+            placeholder={copy.searchPlaceholder}
+            value={searchQuery}
+          />
+          <Select
+            aria-label={copy.monthLabel}
+            controlSize="compact"
+            onValueChange={onMonthFilterChange}
+            options={[
+              { label: copy.allMonths, value: "all" },
+              ...monthOptions.map((month) => ({ label: month, value: month })),
+            ]}
+            value={monthFilter}
+          />
+        </div>
       }
       resetDisabled={
         !extraCount &&
@@ -85,16 +97,6 @@ export function CompanyExpensesFilterSection({
         currencyFilter === "all"
       }
     >
-      <DashboardFilterField label={copy.monthLabel}>
-        <Select
-          onValueChange={onMonthFilterChange}
-          options={[
-            { label: copy.allMonths, value: "all" },
-            ...monthOptions.map((month) => ({ label: month, value: month })),
-          ]}
-          value={monthFilter}
-        />
-      </DashboardFilterField>
       <DashboardFilterField label={copy.categoryLabel}>
         <Select
           onValueChange={onCategoryFilterChange}

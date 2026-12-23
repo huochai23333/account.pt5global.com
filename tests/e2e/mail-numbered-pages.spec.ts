@@ -131,9 +131,9 @@ test("删除末页唯一会话后回到有效页，独立删除凭证与刷新�
     await confirmation
       .getByRole("button", { name: "确认操作", exact: true })
       .click();
-    await expect(page.getByText("第 1-20 条，共 20 条")).toBeVisible();
+    await expect(page.getByText("共 20 条", { exact: true })).toBeVisible();
     await expect(page.locator('[data-testid^="mail-thread-"]')).toHaveCount(20);
-    await expect(page.getByRole("button", { name: "下一页" })).toBeDisabled();
+    await expect(page.getByRole("navigation", { name: "列表分页" })).toHaveCount(0);
     const [receipt] = readLocalPostgresRows<{
       count: number;
       audit_count: number;
@@ -144,7 +144,7 @@ test("删除末页唯一会话后回到有效页，独立删除凭证与刷新�
     );
     expect(receipt).toEqual({ count: 0, audit_count: 1 });
     await page.reload();
-    await expect(page.getByText("第 1-20 条，共 20 条")).toBeVisible();
+    await expect(page.getByText("共 20 条", { exact: true })).toBeVisible();
     await expect(page.getByTestId(`mail-thread-${THREAD_ID}`)).toHaveCount(0);
   } finally {
     const cleanup = await getMailAdmin()

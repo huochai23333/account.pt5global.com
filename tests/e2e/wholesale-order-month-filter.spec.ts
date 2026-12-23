@@ -131,13 +131,10 @@ async function expectNoFrameworkError(page: Page) {
 
 async function expectOrderSummaryCount(page: Page, count: number) {
   expect(Number.isSafeInteger(count) && count >= 0).toBe(true);
-  const orderMetric = page
-    .locator('[data-slot="metric-card"]')
-    .filter({ has: page.getByText("订单", { exact: true }) })
-    .filter({ visible: true });
-  // 桌面/手机会保留隐藏副本，须唯一定位当前可见卡片，并完整比较数字而非子串。
+  // 桌面和手机共用范围栏，数量是当前筛选结果总计，与单页条数分开核对。
+  const orderMetric = page.getByText(`${count} 笔订单`, { exact: true });
   await expect(orderMetric).toHaveCount(1);
-  await expect(orderMetric).toHaveText(new RegExp(`^订单\\s*${count}$`));
+  await expect(orderMetric).toBeVisible();
 }
 
 async function expectNoLayoutRegression(page: Page) {

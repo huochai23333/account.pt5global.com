@@ -3,7 +3,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, InteractiveButton } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { SalesLead } from "@/lib/sales-leads-types";
 import { canSuggestLeadReturn, formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
@@ -21,6 +21,100 @@ export type SalesLeadPresentationProps = {
   onConvert: (lead: SalesLead) => void;
 };
 
+type LeadRowProps = SalesLeadPresentationProps & { lead: SalesLead };
+
+// 同一条线索只有一个详情入口。待审核时用明确的审核按钮，其余状态由名称打开详情。
+export function SalesLeadName({
+  lead,
+  pending,
+  onOpen,
+}: Pick<LeadRowProps, "lead" | "pending" | "onOpen">) {
+  const t = useTranslations("SalesLeads");
+  if (lead.status === "pending") return lead.name || t("detail.notProvided");
+  return (
+    <InteractiveButton
+      aria-haspopup="dialog"
+      className="min-h-11 max-w-full rounded-control-default text-left font-bold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary [overflow-wrap:anywhere] xl:min-h-8"
+      disabled={pending === lead.id}
+      focusableWhenDisabled
+      onClick={() => onOpen(lead)}
+      title={t("actions.details")}
+      type="button"
+    >
+      {lead.name?.trim() || t("actions.details")}
+    </InteractiveButton>
+  );
+}
+
+// 卡片与表格共享当前状态允许的操作；行内展开仅属于表格。
+export function SalesLeadActions({
+  lead,
+  canManage,
+  now,
+  pending,
+  onClaim,
+  onOpen,
+  onConvert,
+}: LeadRowProps) {
+  const t = useTranslations("SalesLeads");
+  return (
+    <>
+      {lead.status === "claimed" && lead.contacts_visible ? (
+        <Button
+          data-testid={`convert-lead-${lead.id}`}
+          disabled={
+            pending === lead.id ||
+            !lead.expires_at ||
+            new Date(lead.expires_at).getTime() <= now
+          }
+          onClick={() => onConvert(lead)}
+          size="compact"
+          wrap
+        >
+          {t("actions.addCustomer")}
+        </Button>
+      ) : null}
+      {lead.status === "hall" ? (
+        <Button
+          data-testid={`claim-lead-${lead.id}`}
+          disabled={pending === lead.id}
+          loading={pending === lead.id}
+          onClick={() => onClaim(lead.id)}
+          size="compact"
+          wrap
+        >
+          {t(canManage ? "actions.claimForMe" : "actions.claim")}
+        </Button>
+      ) : null}
+      {canSuggestLeadReturn(lead, now) ? (
+        <Button
+          data-testid={`suggest-lead-${lead.id}`}
+          disabled={pending !== null}
+          focusableWhenDisabled
+          onClick={() => onOpen(lead, true)}
+          size="compact"
+          variant="outline"
+          wrap
+        >
+          {t("actions.suggest")}
+        </Button>
+      ) : null}
+      {lead.status === "pending" ? (
+        <Button
+          aria-haspopup="dialog"
+          disabled={pending === lead.id}
+          focusableWhenDisabled
+          onClick={() => onOpen(lead)}
+          size="compact"
+          wrap
+        >
+          {t("actions.review")}
+        </Button>
+      ) : null}
+    </>
+  );
+}
+
 function Cell({ label, children }: { label?: string; children: ReactNode }) {
   return (
     <td className="block min-w-0 px-3 py-2 align-top xl:table-cell xl:py-4">
@@ -33,15 +127,8 @@ function Cell({ label, children }: { label?: string; children: ReactNode }) {
 }
 
 // 行内展开只使用已读取的公开字段，不请求联系历史；认领和详情复用页面回调。
-export function SalesLeadListRow({
-  lead,
-  canManage,
-  now,
-  pending,
-  onClaim,
-  onOpen,
-  onConvert,
-}: SalesLeadPresentationProps & { lead: SalesLead }) {
+export function SalesLeadListRow(props: LeadRowProps) {
+  const { lead, now, pending, onOpen } = props;
   const t = useTranslations("SalesLeads");
   const locale = useLocale();
   const [expanded, setExpanded] = useState(false);
@@ -54,7 +141,7 @@ export function SalesLeadListRow({
       >
         <Cell>
           <h3 className="break-words font-bold text-content-strong [overflow-wrap:anywhere]">
-            {lead.name}
+            <SalesLeadName lead={lead} pending={pending} onOpen={onOpen} />
           </h3>
           <SalesLeadSourceSummary lead={lead} />
           {lead.source_kind !== "legacy" ? (
@@ -62,21 +149,25 @@ export function SalesLeadListRow({
               {lead.category}
             </p>
           ) : null}
-          {lead.contacts_visible && (lead.source_kind === "partner" || lead.customer_profile) ? (
+          {lead.contacts_visible && lead.customer_profile?.trim() ? (
             <>
               <p className="mt-2 text-xs text-content-muted">{t("fields.customerProfile")}</p>
               <p
                 className="line-clamp-2 break-words text-sm leading-6 [overflow-wrap:anywhere]"
                 data-testid="profile-summary"
               >
-                {lead.customer_profile?.trim() || t("detail.notProvided")}
+                {lead.customer_profile.trim()}
               </p>
             </>
           ) : null}
         </Cell>
         <Cell label={t("list.location")}>
           <p className="break-words [overflow-wrap:anywhere]">{lead.country}</p>
-          <SalesLeadValue value={lead.region_timezone} />
+          {lead.region_timezone?.trim() && (
+            <div className="text-xs text-content-muted">
+              <SalesLeadValue value={lead.region_timezone} />
+            </div>
+          )}
         </Cell>
         <Cell label={t("list.priorityStatus")}>
           <div className="flex flex-wrap gap-2">
@@ -138,60 +229,13 @@ export function SalesLeadListRow({
         </Cell>
         <Cell label={t("list.actions")}>
           <div className="flex min-w-0 flex-wrap gap-2 xl:flex-col xl:items-stretch">
-            {lead.status === "claimed" && lead.contacts_visible ? (
-              <Button
-                data-testid={`convert-lead-${lead.id}`}
-                disabled={
-                  pending === lead.id ||
-                  !lead.expires_at ||
-                  new Date(lead.expires_at).getTime() <= now
-                }
-                onClick={() => onConvert(lead)}
-                size="compact"
-                wrap
-              >
-                {t("actions.addCustomer")}
-              </Button>
-            ) : null}
-            {lead.status === "hall" ? (
-              <Button
-                data-testid={`claim-lead-${lead.id}`}
-                disabled={pending === lead.id}
-                loading={pending === lead.id}
-                onClick={() => onClaim(lead.id)}
-                size="compact"
-                wrap
-              >
-                {t(canManage ? "actions.claimForMe" : "actions.claim")}
-              </Button>
-            ) : null}
-            {canSuggestLeadReturn(lead, now) ? (
-              <Button
-                data-testid={`suggest-lead-${lead.id}`}
-                disabled={pending !== null}
-                focusableWhenDisabled
-                onClick={() => onOpen(lead, true)}
-                size="compact" variant="outline" wrap
-              >
-                {t("actions.suggest")}
-              </Button>
-            ) : null}
-            <Button
-              disabled={pending === lead.id}
-              focusableWhenDisabled
-              onClick={() => onOpen(lead)}
-              size="compact"
-              variant="outline"
-              wrap
-            >
-              {t(lead.status === "pending" ? "actions.review" : "actions.details")}
-            </Button>
+            <SalesLeadActions {...props} />
             <Button
               aria-controls={`${id}-public`}
               aria-expanded={expanded}
               onClick={() => setExpanded(!expanded)}
               size="compact"
-              variant="outline"
+              variant="ghost"
               wrap
             >
               {expanded ? (

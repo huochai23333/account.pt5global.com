@@ -28,18 +28,29 @@ test("财务和管理员看到的推荐佣金与数据库一致，刷新后仍�
     expect(error).toBeNull();
     const rows = await getWholesaleReferralCommissionRows(db);
     expect(rows.length).toBeGreaterThan(0);
-    const total = rows.reduce((sum, row) => sum + (row.amount ?? 0), 0);
-    const amount = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(total);
     await loginAs(page, role);
     await page.goto(`/${role === "administrator" ? "admin" : role}/wholesale/commission?board=referrals`);
     const totalCard = page.locator('[data-slot="metric-card"]').filter({ hasText: "佣金合计" });
     const countCard = page.locator('[data-slot="metric-card"]').filter({ hasText: "月度记录" });
-    await expect(totalCard).toContainText(amount);
-    await expect(countCard).toContainText(String(rows.length));
-    for (const row of rows) await expect(page.getByText(row.monthKey, { exact: true }).first()).toBeVisible();
+    async function verifyMonths() {
+      await expect(totalCard).toHaveCount(0);
+      await expect(countCard).toHaveCount(0);
+      for (const month of new Set(rows.map((row) => row.monthKey))) {
+        const monthly = rows.filter((row) => row.monthKey === month);
+        const total = monthly.reduce((sum, row) => sum + (row.amount ?? 0), 0);
+        const amount = monthly.some((row) => row.amount === null)
+          ? "暂无法计算"
+          : new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" }).format(total);
+        await page.getByRole("combobox", { name: "佣金归属月" }).click();
+        await page.getByRole("option", { name: month, exact: true }).click();
+        await expect(totalCard).toContainText(amount);
+        await expect(countCard).toContainText(String(monthly.length));
+        await expect(page.getByRole("cell", { name: month, exact: true }).first()).toBeVisible();
+      }
+    }
+    await verifyMonths();
     await page.reload();
-    await expect(totalCard).toContainText(amount);
-    await expect(countCard).toContainText(String(rows.length));
+    await verifyMonths();
     await page.goto("/auth/sign-out?next=%2Flogin");
     await page.getByRole("button", { name: "退出登录" }).click();
   }
@@ -104,7 +115,7 @@ test.describe("finance business access", () => {
       mobileNav.getByText("旅游业务", { exact: true }),
     ).toHaveCount(0);
     await expect(
-      mobileNav.getByText("批发业务", { exact: true }),
+      mobileNav.getByText("财务结算", { exact: true }),
     ).toBeVisible();
     await expect(
       mobileNav.getByRole("link", { name: "公司费用" }),

@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { AdminShellNav } from "@/components/dashboard/admin-shell-nav";
-import { AdminShellLogoutButton } from "@/components/dashboard/admin-shell-client";
 import type {
   AdminShellNavGroup,
   AdminShellNavLink,
@@ -80,7 +79,7 @@ export async function AdminShell({
                   <WorkspaceDesktopSidebar
                     defaultContent={
                       <>
-                        <div className="mb-10 flex items-center gap-3 px-3">
+                        <div className="mb-5 flex items-center gap-3 px-3">
                           <BrandMark priority size={48} />
                           <div>
                             <h2 className="text-sm font-bold tracking-wide text-primary">
@@ -96,8 +95,6 @@ export async function AdminShell({
                           groups={workspace.navGroups}
                           mode="desktop"
                         />
-
-                        <AdminShellLogoutButton label={t("logout")} />
                       </>
                     }
                   />
@@ -112,12 +109,12 @@ export async function AdminShell({
                     data-slot="workspace-header"
                   >
                     <div className="mx-auto grid w-full max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-3 py-3 sm:flex sm:justify-between sm:px-6 sm:py-4 lg:px-8">
-                      {/* 超窄屏优先给语言和账号按钮留足触控空间；下一行的系统标题仍能标明当前位置。 */}
+                      {/* 系统名与账号操作并排，小屏只保留一个标题行，当前模块在下方菜单中。 */}
                       <div className="min-w-0">
-                        <p className="font-label hidden whitespace-nowrap text-[10px] tracking-[0.08em] text-content-muted uppercase min-[360px]:block sm:text-[11px] sm:tracking-[0.2em]">
+                        <p className="font-label sr-only whitespace-nowrap text-content-muted uppercase sm:not-sr-only sm:text-[11px] sm:tracking-[0.2em]">
                           {workspace.workspaceLabel}
                         </p>
-                        <h1 className="hidden text-xl font-bold tracking-tight text-primary sm:block sm:text-3xl">
+                        <h1 className="break-words text-base font-bold tracking-tight text-primary min-[375px]:text-lg sm:text-3xl">
                           {companyText.productName}
                         </h1>
                       </div>
@@ -133,9 +130,6 @@ export async function AdminShell({
                         />
                       </div>
 
-                      <h1 className="col-span-2 break-words text-2xl font-bold tracking-tight text-primary sm:hidden">
-                        {companyText.productName}
-                      </h1>
                     </div>
 
                     <div className="px-3 pb-3 lg:hidden">

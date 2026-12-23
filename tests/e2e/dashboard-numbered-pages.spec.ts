@@ -74,14 +74,14 @@ test("完整费用集合超过二百条仍可分页、筛选、刷新，桌面�
     expect(nextTitles.some((title) => firstTitles.includes(title))).toBe(false);
     await search.fill(`${marker}-204`);
     await expect(
-      page.getByText("第 1-1 条，共 1 条", { exact: true }),
+      page.getByText("共 1 条", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "上一页" })).toBeDisabled();
+    await expect(page.getByRole("navigation", { name: "列表分页" })).toHaveCount(0);
     await search.fill(`${marker}-missing`);
     await expect(
-      page.getByText("第 0-0 条，共 0 条", { exact: true }),
+      page.getByText("共 0 条", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "下一页" })).toBeDisabled();
+    await expect(page.getByRole("navigation", { name: "列表分页" })).toHaveCount(0);
     await search.fill(marker);
     for (let index = 0; index < 10; index += 1)
       await page.getByRole("button", { name: "下一页" }).click();
@@ -173,7 +173,7 @@ test("所有启用的完整列表均可渲染，并在两个宽度保持分页�
         page.getByRole("button", { name: "继续加载", exact: true }),
       ).toHaveCount(0);
       await expect(
-        page.getByRole("navigation", { name: "列表分页", exact: true }).first(),
+        page.locator('main [data-slot="pagination-count"]:visible').first(),
       ).toBeVisible();
       if (path === "wholesale/referrals") {
         // 分页只限制客户卡片数量，下级人数仍必须来自完整推荐关系。
@@ -193,9 +193,7 @@ test("所有启用的完整列表均可渲染，并在两个宽度保持分页�
       if (path === "wholesale/inventory-orders") {
         await page.getByRole("button", { name: /^信贷管理/ }).click();
         await expect(
-          page
-            .getByRole("navigation", { name: "列表分页", exact: true })
-            .first(),
+          page.locator('main [data-slot="pagination-count"]:visible').first(),
         ).toBeVisible();
         await expectLayout(page, "inventory-credit-mobile");
         await page.setViewportSize({ width: 1440, height: 900 });

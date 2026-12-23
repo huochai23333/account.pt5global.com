@@ -1,9 +1,8 @@
 "use client";
 import { UiMessage } from "@/components/i18n/ui-message";
-import { CheckCircle2, LoaderCircle, PencilLine } from "lucide-react";
+import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
 import {
   MOTION_DURATION,
   MOTION_EASING,
@@ -29,12 +28,10 @@ import {
 } from "./wholesale-display";
 import { WholesaleOrderListAttachments } from "./wholesale-order-list-attachments";
 import { WholesaleOrderSettlementRecordsCell } from "./wholesale-order-settlement-records-cell";
-import { OrderWarning } from "./wholesale-duplicate-panel";
 import {
   WholesaleTable,
   WholesaleTd,
   WholesaleTh,
-  wholesaleStickyFirstTdClassName,
   wholesaleStickyFirstThClassName,
 } from "./wholesale-ui";
 export type WholesaleOrderEditAction = {
@@ -63,22 +60,22 @@ export type WholesaleOrdersTableProps = {
   pendingKey: string | null;
   profilesById: Map<string, WholesaleProfile>;
 };
+export type WholesaleDesktopTableProps = WholesaleOrdersTableProps & {
+  renderOrderCell: (order: WholesaleOrderListItem) => ReactNode;
+};
 export function WholesaleOrdersTable({
-  canMarkOrderSettled,
   canManageOrderListAttachments,
   canViewInternalFields,
   customersById,
-  getOrderEditAction,
   onDeleteOrderListAttachment,
   orderSettlementsByOrderId,
-  onOpenOrderEdit,
-  onOpenOrderSettlement,
   onUploadOrderListAttachments,
   orderListAttachmentsByOrderId,
   orders,
   pendingKey,
   profilesById,
-}: WholesaleOrdersTableProps) {
+  renderOrderCell,
+}: WholesaleDesktopTableProps) {
   const t = useTranslations("WholesaleBusiness.ordersUi");
   // 同一列定义同时用于表头和单元格。调整费用顺序时只需要改这里。
   const internalFeeColumns = [
@@ -102,12 +99,8 @@ export function WholesaleOrdersTable({
     <WholesaleTable minWidth={canViewInternalFields ? 3500 : 2140}>
       <thead>
         <tr>
-          <WholesaleTh className={wholesaleStickyFirstThClassName}>
-            <UiMessage id="components_dashboard_wholesale_wholesale_orders_table.text001" />
-          </WholesaleTh>
-          <WholesaleTh>
-            <UiMessage id="components_dashboard_wholesale_wholesale_orders_table.text002" />
-          </WholesaleTh>
+          <WholesaleTh className={wholesaleStickyFirstThClassName}>{t("compactColumns.order")}</WholesaleTh>
+          <WholesaleTh>{t("compactColumns.customer")}</WholesaleTh>
           <WholesaleTh>
             <UiMessage id="components_dashboard_wholesale_wholesale_orders_table.text003" />
           </WholesaleTh>
@@ -179,7 +172,6 @@ export function WholesaleOrdersTable({
       <tbody>
         <AnimatePresence initial={false}>
           {orders.map((order, index) => {
-            const editAction = getOrderEditAction(order);
             const settlements = orderSettlementsByOrderId.get(order.id) ?? [];
             const settledAmount = settlements.reduce(
               (sum, settlement) => sum + Number(settlement.settlement_amount),
@@ -204,47 +196,7 @@ export function WholesaleOrdersTable({
                   ease: MOTION_EASING.enter,
                 }}
               >
-                <WholesaleTd
-                  className={`${wholesaleStickyFirstTdClassName} min-w-[230px] px-4 py-3`}
-                >
-                  <div className="space-y-2">
-                    <div className="font-semibold [overflow-wrap:anywhere]">
-                      {order.order_number}
-                    </div>
-                    {canViewInternalFields ? <OrderWarning orderId={order.id} /> : null}
-                    <div className="flex flex-wrap gap-2">
-                      {editAction ? (
-                        <Button
-                          onClick={() => onOpenOrderEdit(order)}
-                          data-testid={`wholesale-order-edit-${order.id}`}
-                          size="compact"
-                          type="button"
-                          variant="outline"
-                        >
-                          <PencilLine className="size-3.5" />
-                          {editAction.label}
-                        </Button>
-                      ) : null}
-                      {canMarkOrderSettled(order) ? (
-                        <Button
-                          variant="primary"
-                          size="compact"
-                          data-testid={`wholesale-order-settle-${order.id}`}
-                          disabled={pendingKey === `order:settle:${order.id}`}
-                          onClick={() => onOpenOrderSettlement(order)}
-                          type="button"
-                        >
-                          {pendingKey === `order:settle:${order.id}` ? (
-                            <LoaderCircle className="size-3.5 animate-spin" />
-                          ) : (
-                            <CheckCircle2 className="size-3.5" />
-                          )}
-                          <UiMessage id="components_dashboard_wholesale_wholesale_orders_table.text027" />
-                        </Button>
-                      ) : null}
-                    </div>
-                  </div>
-                </WholesaleTd>
+                {renderOrderCell(order)}
                 <WholesaleTd className="min-w-[160px] whitespace-normal">
                   {getCustomerName(customersById, order.customer_id)}
                 </WholesaleTd>

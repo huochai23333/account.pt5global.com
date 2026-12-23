@@ -2,16 +2,14 @@
 
 import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-records";
 
-import * as FormControls from "@/components/ui/form-controls";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { Plus, RefreshCcw, ReceiptText } from "lucide-react";
 import {
-  DashboardFilterField,
   DashboardListSection,
-  dashboardFilterInputClassName,
+  DashboardSearchInput,
 } from "@/components/dashboard/dashboard-section-panel";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -209,10 +207,31 @@ export function WholesaleSettlementReleaseSection({
         releases={releases}
       />
 
-      <DashboardListSection
-        actions={
+      <DashboardListSection ariaLabel={uiText("attribute004")}>
+        <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 md:grid-cols-[minmax(0,1fr)_14rem_auto]">
+          <DashboardSearchInput
+            ariaLabel={uiText("attribute006")}
+            className="max-md:col-span-2"
+            onChange={setSearchText}
+            placeholder={uiText("attribute007")}
+            value={searchText}
+          />
+          <Select
+            aria-label={uiText("attribute008")}
+            controlSize="compact"
+            onValueChange={setStatusFilter}
+            options={[
+              { label: uiText("text003"), value: ALL },
+              { label: t("filter"), value: REVIEW },
+              ...WHOLESALE_SETTLEMENT_RELEASE_STATUSES.map((status) => ({
+                label: tableText(`status.${status}`),
+                value: status,
+              })),
+            ]}
+            value={statusFilter}
+          />
           <Button
-            size="default"
+            size="compact"
             disabled={!hasActiveFilters}
             onClick={() => {
               setSearchText("");
@@ -222,46 +241,13 @@ export function WholesaleSettlementReleaseSection({
             variant="outline"
           >
             <RefreshCcw className="size-4" />
-            <UiMessage id="components_dashboard_wholesale_wholesale_settlement_release_section.text002" />
+            {uiText("text002")}
           </Button>
-        }
-        ariaLabel={uiText("attribute004")}
-        description={
-          <span aria-live="polite">
-            {uiText("listCount", { count: filteredReleases.length, total: releases.length })}
-          </span>
-        }
-      >
-        <div className="mb-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_220px]">
-          <DashboardFilterField label={uiText("attribute005")}>
-            <FormControls.Input
-              aria-label={uiText("attribute006")}
-              className={dashboardFilterInputClassName}
-              onChange={(event) => setSearchText(event.target.value)}
-              placeholder={uiText("attribute007")}
-              value={searchText}
-            />
-          </DashboardFilterField>
-          <DashboardFilterField label={uiText("attribute008")}>
-            <Select
-              aria-label={uiText("attribute008")}
-              onValueChange={setStatusFilter}
-              options={[
-                {
-                  label: (
-                    <UiMessage id="components_dashboard_wholesale_wholesale_settlement_release_section.text003" />
-                  ),
-                  value: ALL,
-                },
-                { label: t("filter"), value: REVIEW },
-                ...WHOLESALE_SETTLEMENT_RELEASE_STATUSES.map((status) => ({
-                  label: tableText(`status.${status}`),
-                  value: status,
-                })),
-              ]}
-              value={statusFilter}
-            />
-          </DashboardFilterField>
+          {hasActiveFilters && (
+            <span aria-live="polite" className="col-span-full text-xs text-content-muted">
+              {uiText("listCount", { count: filteredReleases.length, total: releases.length })}
+            </span>
+          )}
         </div>
 
         <DashboardPagedRecords items={filteredReleases}

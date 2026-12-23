@@ -60,7 +60,7 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const acknowledge = (locale === "zh" ? zh : en).DashboardShell.announcements.acknowledge;
       const notice = page.getByRole("button", { name: acknowledge, exact: true });
       await page.addLocatorHandler(notice, async () => { await notice.click(); });
-      const search = page.getByRole("textbox", { name: section.attribute006, exact: true });
+      const search = page.getByRole("searchbox", { name: section.attribute006, exact: true });
       await search.fill(name);
       const row = page.getByTestId(`wholesale-settlement-release-row-${releaseId}`);
       const start = row.getByRole("button", { name: table.text010.trim(), exact: true });

@@ -35,7 +35,7 @@ test.describe.serial("sales lead hall", () => {
       expect(firstActor.user_id).not.toBe(peerActor.user_id);
       await Promise.all([firstPage.goto("/salesman/wholesale/leads"), peerPage.goto("/salesman/wholesale/leads")]);
       for (const page of [firstPage, peerPage]) {
-        await page.getByRole("button", { name: "线索大厅", exact: true }).click();
+        await page.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
         await page.getByLabel("搜索线索").fill(fixture.name);
         await expect(page.getByTestId(`claim-lead-${fixture.id}`)).toBeVisible();
       }
@@ -72,7 +72,7 @@ test.describe.serial("sales lead hall", () => {
         ended_by_user_id: firstActor.user_id, end_note: returnNote });
 
       await peerPage.reload();
-      await peerPage.getByRole("button", { name: "线索大厅", exact: true }).click();
+      await peerPage.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
       await peerPage.getByLabel("搜索线索").fill(fixture.name);
       await peerPage.getByTestId(`claim-lead-${fixture.id}`).click();
       await expect.poll(() => readLeadSnapshot(fixture.id).current_assignee_user_id).toBe(peerActor.user_id);
@@ -137,7 +137,7 @@ test.describe.serial("sales lead hall", () => {
       expect(returned.history[0]).toMatchObject({ id: assigned.current_assignment_id, ended_by_user_id: actor.user_id,
         ended_reason: "admin_return", end_note: returnNote });
       await page.reload();
-      await page.getByRole("button", { name: "线索大厅", exact: true }).click();
+      await page.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
       await page.getByLabel("搜索线索").fill(fixture.name);
       await expect(page.getByRole("heading", { name: fixture.name, exact: true })).toBeVisible();
       expect(readLeadSnapshot(fixture.id)).toEqual(returned);
@@ -225,8 +225,8 @@ function readLeadSnapshot(id: string) {
 }
 
 async function openLead(page: Page, leadName: string) {
-  const card = page.locator('[data-testid^="sales-lead-row-"]').filter({ has: page.getByRole("heading", { name: leadName, exact: true }) });
-  await card.getByRole("button", { name: "查看详情" }).click();
+  await page.locator('[data-testid^="sales-lead-row-"]').getByRole("heading", { level: 3 })
+    .getByRole("button", { name: leadName, exact: true }).click();
 }
 
 async function expectNoHorizontalOverflow(page: Page) {

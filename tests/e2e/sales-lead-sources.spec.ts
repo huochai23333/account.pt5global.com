@@ -24,9 +24,11 @@ const source = (page: Page, lead: SourceCase) => page.getByTestId("lead-source-"
 const rows = (page: Page) => page.locator('[data-testid^="sales-lead-row-"]:visible');
 
 async function openDetail(page: Page, lead: SourceCase, visible: boolean, en = false) {
+  const name = row(page, lead).getByRole("heading", { level: 3 }).getByRole("button", { name: lead.name, exact: true });
+  await expect(name).toHaveAttribute("title", en ? "View details" : "查看详情");
   const data = page.waitForResponse(response =>
     response.url().includes("/rpc/get_sales_lead_detail") && response.request().postDataJSON()?.p_lead_id === lead.id);
-  await row(page, lead).getByRole("button", { name: en ? "View details" : "查看详情", exact: true }).click();
+  await name.click();
   const payload = await (await data).json();
   expect(payload.lead.contacts_visible).toBe(visible);
   expect(JSON.stringify(payload).includes(lead.contact)).toBe(visible);

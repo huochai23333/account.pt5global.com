@@ -21,7 +21,7 @@ test.describe("global review center entrypoint", () => {
     await expect(reviewLink).toHaveAttribute("href", "/admin/reviews");
     await expect(reviewLink).toHaveCount(1);
 
-    // 审核中心属于全局入口，应位于业务入口之前；全部入口在同一层排列。
+    // 审核中心属于全局入口，位于客户与订单分区之前。
     const topLevelLabels = await navigation
       .locator(":scope > a")
       .allTextContents();
@@ -58,7 +58,7 @@ test.describe("global review center entrypoint", () => {
       name: "审核中心",
       exact: true,
     });
-    const wholesaleGroupLabel = mobileNavigation.getByText("批发业务", {
+    const wholesaleGroupLabel = mobileNavigation.getByText("客户与订单", {
       exact: true,
     });
 

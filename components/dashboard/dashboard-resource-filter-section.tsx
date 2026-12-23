@@ -1,12 +1,91 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 
 import { ChevronDown, RefreshCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "../ui/button";
-import { DashboardFilterPanel, DashboardSectionPanel } from "./dashboard-section-panel";
+import {
+  DashboardFilterField,
+  DashboardFilterPanel,
+  DashboardSearchInput,
+  DashboardSectionPanel,
+} from "./dashboard-section-panel";
+
+/** 简单目录只需要一行搜索和一至两个筛选项，避免在列表里再嵌一整张筛选卡。 */
+export function DashboardDirectoryFilters({
+  activeCount,
+  children,
+  primaryFilter,
+  hasOtherFilters = false,
+  onReset,
+  onSearch,
+  placeholder,
+  search,
+  searchLabel,
+}: {
+  activeCount: number;
+  children: ReactNode;
+  primaryFilter?: ReactNode;
+  hasOtherFilters?: boolean;
+  onReset: () => void;
+  onSearch: (value: string) => void;
+  placeholder: string;
+  search: string;
+  searchLabel: string;
+}) {
+  const t = useTranslations("DashboardFramework.filters");
+  const [expanded, setExpanded] = useState(false);
+  const searchContainer = useRef<HTMLDivElement>(null);
+  const id = useId();
+  return (
+    <div className="flex min-w-0 flex-wrap items-end gap-2.5 sm:gap-3">
+      <div ref={searchContainer} className="min-w-0 basis-full lg:flex-[1.5_1_13rem]">
+        <DashboardFilterField label={searchLabel}>
+          <DashboardSearchInput
+            onChange={onSearch}
+            placeholder={placeholder}
+            value={search}
+          />
+        </DashboardFilterField>
+      </div>
+      {primaryFilter && <div className="min-w-0 basis-full sm:flex-[1_1_13rem]">{primaryFilter}</div>}
+      <Button
+        aria-controls={id}
+        aria-expanded={expanded}
+        className="min-w-0 flex-1 justify-between sm:hidden"
+        onClick={() => setExpanded(!expanded)}
+        type="button"
+        variant="outline"
+      >
+        {expanded ? t("collapse") : t("expand")}
+        {activeCount > 0 && <span>{t("count", { count: activeCount })}</span>}
+        <ChevronDown className={expanded ? "rotate-180" : ""} />
+      </Button>
+      <div
+        className={`${expanded ? "grid" : "hidden"} order-last min-w-0 basis-full gap-2.5 sm:order-none sm:grid sm:flex-[2_1_16rem] sm:auto-cols-fr sm:grid-flow-col sm:gap-3`}
+        id={id}
+      >
+        {children}
+      </div>
+      {search || activeCount > 0 || hasOtherFilters ? (
+        <Button
+          onClick={() => {
+            onReset();
+            searchContainer.current?.querySelector("input")?.focus({ preventScroll: true });
+          }}
+          size="compact"
+          type="button"
+          variant="ghost"
+        >
+          <RefreshCcw className="size-4" />
+          {t("clear")}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
 
 /**
  * 非订单和订单页面共同使用的筛选卡底座。

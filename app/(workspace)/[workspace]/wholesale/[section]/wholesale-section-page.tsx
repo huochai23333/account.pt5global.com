@@ -5,6 +5,7 @@ import { ScopedIntlProvider } from "@/components/i18n/scoped-intl-provider";
 import { getBusinessVipPageData } from "@/lib/business-vip-management";
 import { getBusinessSettingsPageData } from "@/lib/business-settings";
 import { getCustomerInventoryPageData } from "@/lib/customer-inventory";
+import { getDefaultOrderDateRange } from "@/lib/order-date-range";
 import { getSalesLeadPageData } from "@/lib/sales-leads";
 import { getServerSupabaseClient } from "@/lib/supabase-server";
 import { redirectToWorkspaceAccessLimited } from "@/lib/server-auth";
@@ -77,10 +78,14 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
   const supabase = await getServerSupabaseClient();
 
   if (wholesaleSection === "team") {
-    const initialData = await measureServerStage("page.wholesale.team", () => getTeamBoard(supabase));
+    // 首屏业绩和日期控件共用服务端确定的上海日期，避免跨午夜时范围不一致。
+    const { fromDate: start, toDate: end } = getDefaultOrderDateRange();
+    const initialData = await measureServerStage("page.wholesale.team", () =>
+      getTeamBoard(supabase, start, end),
+    );
     return (
       <ScopedIntlProvider namespaces={["Teams", "DashboardShared", "SalesLeads", "WholesaleBusiness"]}>
-        <TeamsClient initialData={initialData} />
+        <TeamsClient initialData={initialData} initialDates={{ start, end }} />
       </ScopedIntlProvider>
     );
   }
@@ -165,6 +170,7 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
         // 批发订单和物流页面共用同一套订单列表框架文案。
         "OrderListFramework",
         "WholesaleBusiness",
+        ...(wholesaleSection === "commission" ? ["Commission.settings"] : []),
         ...(wholesaleSection === "orders" || wholesaleSection === "commission" ? ["DuplicateChecks"] : []),
       ]}
     >

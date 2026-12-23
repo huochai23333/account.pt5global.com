@@ -21,10 +21,11 @@ export function AdminShellNavSearch({ query, onQueryChange }: AdminShellNavSearc
   };
 
   return (
-    <div className="mx-1 mb-3 flex shrink-0 items-center gap-1">
+    <div className="relative mx-1 mb-3 flex shrink-0 items-center">
       <Field className="min-w-0 flex-1" label={t("label")} labelHidden>
         <Input
           autoComplete="off"
+          className="sm:pr-11"
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={(event) => {
             // 输入法组合期间的 Esc 用于取消组词，不应同时清空整个搜索。
@@ -40,16 +41,18 @@ export function AdminShellNavSearch({ query, onQueryChange }: AdminShellNavSearc
           value={query}
         />
       </Field>
-      <Button
-        aria-label={t("clear")}
-        disabled={!query}
-        onClick={clearSearch}
-        size="icon"
-        type="button"
-        variant="ghost"
-      >
-        <X aria-hidden="true" className="size-4" />
-      </Button>
+      {query ? (
+        <Button
+          aria-label={t("clear")}
+          className="absolute right-1"
+          onClick={clearSearch}
+          size="icon-compact"
+          type="button"
+          variant="ghost"
+        >
+          <X aria-hidden="true" className="size-4" />
+        </Button>
+      ) : null}
     </div>
   );
 }

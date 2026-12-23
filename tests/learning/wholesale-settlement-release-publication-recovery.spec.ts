@@ -99,7 +99,7 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
         expect(original.publication_request_id).toMatch(/^[a-f0-9-]{36}$/);
         expect(requestIds).toEqual(locale === "zh" ? [original.publication_request_id, original.publication_request_id] : [original.publication_request_id]);
         await page.reload();
-        const search = page.getByRole("textbox", { name: section.attribute006, exact: true });
+        const search = page.getByRole("searchbox", { name: section.attribute006, exact: true });
         await search.fill(marker);
         await expect(page.getByTestId(`wholesale-settlement-release-row-${original.id}`))
           .toContainText(table.status.pending);

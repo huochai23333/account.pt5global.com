@@ -1,6 +1,10 @@
 "use client";
 
-import { commissionState, commissionTotals } from "@/lib/wholesale-commission-state";
+import {
+  commissionCalculationMonth,
+  commissionState,
+  commissionTotals,
+} from "@/lib/wholesale-commission-state";
 import { useMemo, useState } from "react";
 import { useLocale } from "@/components/i18n/locale-provider";
 import type { CommissionRuleSetting } from "@/lib/commission-settings";
@@ -31,24 +35,46 @@ export function useWholesaleIncentiveViewModel({
   commissionRuleSettings: CommissionRuleSetting[];
 }) {
   const [incentiveSearch, setIncentiveSearch] = useState("");
+  const [month, setMonth] = useState(ALL);
   const [incentiveStatusFilter, setIncentiveStatusFilter] = useState(ALL);
   const [incentiveSalesFilter, setIncentiveSalesFilter] = useState(ALL);
   const [duplicatesOnly, setDuplicatesOnly] = useState(false);
   const { report } = useDuplicateChecks();
   // 先按有权查看的完整提成识别，再与页面筛选取交集。另一笔在其他页或状态时仍保留提示。
   const duplicateIds = useMemo(
-    () => new Set(report.commissions.flatMap(({ items }) => items.map(({ commission }) => commission.id))),
+    () =>
+      new Set(
+        report.commissions.flatMap(({ items }) =>
+          items.map(({ commission }) => commission.id),
+        ),
+      ),
     [report.commissions],
   );
   const { locale } = useLocale();
-  const orderById = useMemo(() => new Map(orders.map((order) => [order.id, order])), [orders]);
+  const orderById = useMemo(
+    () => new Map(orders.map((order) => [order.id, order])),
+    [orders],
+  );
+  const { monthById, months } = useMemo(() => {
+    const monthById = new Map<string, string>();
+    for (const row of commissions) {
+      const key = commissionCalculationMonth(row);
+      if (key) monthById.set(row.id, key);
+    }
+    return {
+      monthById,
+      months: Array.from(new Set(monthById.values())).sort().reverse(),
+    };
+  }, [commissions]);
   const commissionDescription = useMemo(
-    () => formatWholesaleOrderCommissionDescription(commissionRuleSettings, locale),
+    () =>
+      formatWholesaleOrderCommissionDescription(commissionRuleSettings, locale),
     [commissionRuleSettings, locale],
   );
   const filteredCommissions = useMemo(() => {
     const searchValue = normalizeSearchText(incentiveSearch);
     return commissions.filter((commission) => {
+      if (month !== ALL && monthById.get(commission.id) !== month) return false;
       if (duplicatesOnly && !duplicateIds.has(commission.id)) return false;
       const order = orderById.get(commission.order_id);
       if (
@@ -82,14 +108,19 @@ export function useWholesaleIncentiveViewModel({
     incentiveSalesFilter,
     incentiveSearch,
     incentiveStatusFilter,
+    month,
+    monthById,
     orderById,
     profilesById,
   ]);
-  const { paidCommission, reviewCommission, pendingCommission } = commissionTotals(
-    filteredCommissions,
-    (c) =>
-      commissionState(c, orderById.get(c.order_id), profilesById.get(c.beneficiary_user_id ?? "")),
-  );
+  const { paidCommission, reviewCommission, pendingCommission } =
+    commissionTotals(filteredCommissions, (c) =>
+      commissionState(
+        c,
+        orderById.get(c.order_id),
+        profilesById.get(c.beneficiary_user_id ?? ""),
+      ),
+    );
   const salesAccounts = useMemo(() => {
     const userIds = new Set(
       commissions
@@ -101,14 +132,19 @@ export function useWholesaleIncentiveViewModel({
       userId,
     }));
   }, [commissions, profilesById]);
-  const hasActiveFilters =
-    incentiveSearch || incentiveStatusFilter !== ALL || incentiveSalesFilter !== ALL || duplicatesOnly;
+  const activeCount = [
+    incentiveStatusFilter !== ALL,
+    incentiveSalesFilter !== ALL,
+  ].filter(Boolean).length;
   return {
     hasDuplicates: duplicateIds.size > 0,
     duplicatesOnly,
     setDuplicatesOnly,
     incentiveSearch,
     setIncentiveSearch,
+    month,
+    months,
+    setMonth,
     incentiveStatusFilter,
     setIncentiveStatusFilter,
     incentiveSalesFilter,
@@ -120,6 +156,6 @@ export function useWholesaleIncentiveViewModel({
     reviewCommission,
     pendingCommission,
     salesAccounts,
-    hasActiveFilters,
+    activeCount,
   };
 }

@@ -5,7 +5,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { RecordCard } from "@/components/ui/data-display";
 
 import { ResponsiveDataView } from "@/components/ui/responsive-data-view";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { DashboardTableFrame } from "@/components/dashboard/dashboard-section-panel";
 import { CommissionActionDialog } from "./commission-action-dialog";
@@ -50,6 +50,7 @@ export function WholesaleCommissionRecords({
   profilesById,
 }: WholesaleCommissionRecordsProps) {
   const t = useTranslations("WholesaleBusiness.orderFees");
+  const locale = useLocale();
   const statusText = useTranslations("WholesaleBusiness.commissionBoards");
   return (
     <>
@@ -57,15 +58,15 @@ export function WholesaleCommissionRecords({
         desktop={
           <>
             <DashboardTableFrame>
-              <table className="w-full min-w-[980px] table-fixed border-collapse text-left text-sm">
+              <table className="w-full min-w-[810px] table-fixed border-collapse text-left text-sm [overflow-wrap:anywhere] [&_td]:px-2.5 [&_th]:px-2.5">
                 <colgroup>
                   <col className="w-[18%]" />
-                  <col className="w-[16%]" />
-                  <col className="w-[16%]" />
                   <col className="w-[14%]" />
-                  <col className="w-[12%]" />
-                  <col className="w-[12%]" />
-                  <col className="w-[12%]" />
+                  <col className="w-[13%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[11%]" />
+                  <col className="w-[13%]" />
+                  {canAdmin && <col className="w-[16%]" />}
                 </colgroup>
                 <thead>
                   <tr>
@@ -103,7 +104,7 @@ export function WholesaleCommissionRecords({
                           <p className="font-semibold">{order?.order_number ?? "未找到订单"}</p>
                           <OrderWarning orderId={commission.order_id} commission />
                           <p className="mt-1 text-xs text-content-muted">
-                            {formatDateTime(commission.calculated_at)}
+                            {formatDateTime(commission.calculated_at, "—", locale)}
                           </p>
                         </WholesaleTd>
                         <WholesaleTd className="whitespace-normal">
@@ -175,6 +176,9 @@ export function WholesaleCommissionRecords({
                         {order?.order_number ?? "未找到订单"}
                       </p>
                       <OrderWarning orderId={commission.order_id} commission />
+                      <p className="mt-1 text-xs text-content-muted">
+                        {formatDateTime(commission.calculated_at, "—", locale)}
+                      </p>
                       <p className="mt-1 break-words text-sm text-content-muted">
                         {getCustomerName(customersById, commission.customer_id)}
                       </p>

@@ -52,7 +52,7 @@ async function claim(page: Page, person: "manager" | "salesman", id: string) {
   await page.getByTestId("claim-lead-" + id).filter({ visible: true }).click();
   const row = page.getByTestId("sales-lead-row-" + id).filter({ visible: true });
   await expect(row).toContainText(id + "@example.invalid");
-  await row.getByRole("button", { name: en ? "View details" : "查看详情", exact: true }).click();
+  await row.getByRole("heading", { level: 3 }).getByRole("button", { name: `Team ${id}`, exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText(en ? "International Site" : "国际站");
   await dialog.getByRole("button", { name: en ? "Record contact" : "记录联系", exact: true }).click();
@@ -133,12 +133,22 @@ async function sellerOnBoard(page: Page, team: TeamCase, date = "") {
 async function member(page: Page, team: TeamCase, commission: string, locale: "zh" | "en", info: TestInfo) {
   await page.goto(leadPage);
   await expect(page.getByTestId("team-detail-" + team.seller.id)).toBeVisible();
+  const history = page.getByTestId("team-toggle-history");
+  await expect(history).toHaveText(locale === "zh" ? "查看全部历史" : "View all history");
+  await expect(page.getByText(locale === "zh" ? "近 30 天" : "Last 30 days", { exact: true })).toBeVisible();
+  await history.click();
+  await expect(history).toHaveText(locale === "zh" ? "返回近 30 天" : "Back to last 30 days");
+  await history.click();
+  await expect(history).toHaveText(locale === "zh" ? "查看全部历史" : "View all history");
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 920 });
     await layout(page, info, `team-${locale}-${width}`);
   }
   await page.setViewportSize({ width: locale === "zh" ? 1440 : 390, height: 900 });
+  const reading = page.waitForRequest((request) => request.url().includes(endpoint + "?member=" + team.seller.id));
   await page.getByTestId("team-detail-" + team.seller.id).click();
+  const params = new URL((await reading).url()).searchParams;
+  expect(Date.parse(params.get("end")!) - Date.parse(params.get("start")!)).toBe(29 * 86_400_000);
   const dialog = page.getByRole("dialog", { name: new RegExp(team.seller.runId) });
   await dialog.getByTestId("team-member-record-" + team.lead).click();
   await expect(dialog).toContainText(team.lead + "@example.invalid");

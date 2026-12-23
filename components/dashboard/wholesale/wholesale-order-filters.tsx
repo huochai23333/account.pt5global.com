@@ -1,13 +1,12 @@
 "use client";
 
-import * as FormControls from "@/components/ui/form-controls";
-
-import { Search } from "lucide-react";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 
 import {
   DashboardFilterField,
-  dashboardFilterInputClassName,
+  DashboardSearchInput,
 } from "@/components/dashboard/dashboard-section-panel";
 import { DashboardOrderFilterSection } from "@/components/dashboard/dashboard-order-filter-section";
 import { UiMessage } from "@/components/i18n/ui-message";
@@ -54,12 +53,13 @@ export function WholesaleOrderFiltersPanel({
     "UiText.components_dashboard_wholesale_wholesale_order_filters",
   );
   const frameworkT = useTranslations("OrderListFramework");
+  const searchId = useId();
   const defaultRange = getDefaultOrderDateRange();
+  const exact = filters.searchMode === "exact_all_time";
   return (
     <DashboardOrderFilterSection
       collapseDesktop
-      activeFilterCount={[
-        Boolean(filters.searchText),
+      activeFilterCount={exact ? 0 : [
         filters.status !== "all",
         // 客户账号只能看到自己的订单，再展示“客户”条件既没有筛选价值，
         // 也容易让客户误以为可以查询其他客户，因此客户视角不计入这一条件。
@@ -69,18 +69,12 @@ export function WholesaleOrderFiltersPanel({
         !hideOrderMonthFilter && Boolean(filters.orderMonth),
         filters.orderedFromDate !== defaultRange.fromDate ||
           filters.orderedToDate !== defaultRange.toDate,
-        filters.searchMode !== "date_range",
       ].filter(Boolean).length}
       customInputId="wholesale-order-date-from"
       dateRange={{
         fromDate: filters.orderedFromDate,
         toDate: filters.orderedToDate,
       }}
-      exactOrderNumber={
-        filters.searchMode === "exact_all_time"
-          ? filters.searchText.trim()
-          : null
-      }
       // 内部账号共有六项条件：普通桌面分成两行，超宽屏再并排展示，
       // 避免月份和日期控件在较窄桌面被压缩；客户视角仍维持四项紧凑布局。
       gridClassName={
@@ -88,36 +82,34 @@ export function WholesaleOrderFiltersPanel({
           ? "md:grid-cols-2 xl:grid-cols-4"
           : "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6"
       }
-      onExitExactSearch={onExitExactSearch}
       onPresetChange={onSelectDatePreset}
       onReset={onClear}
       primary={
-        <DashboardFilterField label={uiText("attribute001")}>
-          <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
-            <FormControls.Input
-              className={`${dashboardFilterInputClassName} min-w-0`}
-              onChange={(event) => onUpdate("searchText", event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && filters.searchText.trim()) {
-                  event.preventDefault();
-                  onExactSearch();
-                }
-              }}
+        <DashboardFilterField controlId={searchId} label={uiText("attribute001")}>
+          <div className="flex min-w-0 flex-wrap items-center gap-1">
+            {/* 普通输入持续匹配客户和订单号，回车不改变搜索范围。精确查单和退出使用同一位置。 */}
+            <DashboardSearchInput
+              className="min-w-0 flex-[1_1_15rem]"
+              onChange={(value) => onUpdate("searchText", value)}
               placeholder={uiText("attribute002")}
-              type="search"
               value={filters.searchText}
             />
-            <Button
-              className="shrink-0"
-              disabled={!filters.searchText.trim()}
-              onClick={onExactSearch}
-              type="button"
-              variant="outline"
-              size="compact"
-            >
-              <Search className="size-4" />
-              {frameworkT("exactSearch.action")}
-            </Button>
+            {filters.searchText.trim() ? (
+              <Button
+                onClick={() => {
+                  if (!exact) return onExactSearch();
+                  // 退出后按钮消失，将焦点还给输入框，方便继续查单。
+                  onExitExactSearch();
+                  document.getElementById(searchId)?.focus();
+                }}
+                type="button"
+                variant={exact ? "secondary" : "ghost"}
+                size="compact"
+              >
+                {exact ? <X className="size-4" /> : null}
+                {frameworkT(exact ? "exactSearch.exit" : "exactSearch.action")}
+              </Button>
+            ) : null}
           </div>
         </DashboardFilterField>
       }

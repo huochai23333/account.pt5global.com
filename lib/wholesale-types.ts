@@ -197,7 +197,10 @@ export type WholesalePageData = {
   businessAddCandidates: ClientBusinessCandidate[];
   businessAddCandidatesUnavailable: boolean;
   commissionBoards: WholesaleCommissionBoard[];
-  commissionBoardErrors: Partial<Record<WholesaleCommissionBoard, string>>;
+  commissionBoardErrors: {
+    salesman?: "salesmanError";
+    referrals?: "referralsError" | "missingReferralRate";
+  };
   commissionPageError: string | null;
   currentUserId: string | null;
   currentRole: AppRole | null;

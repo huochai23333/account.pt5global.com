@@ -1,44 +1,27 @@
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-// 手机先展示简短入口，把完整规则留在展开区，确保首屏还能看到待处理线索。
+// 所有屏幕都常显额度和期限，展开后才占用整行展示完整规则。
 export function SalesLeadRules() {
   const t = useTranslations("SalesLeads.rules");
-  const content = (
-    <>
-      <dl className="mt-3 grid min-w-0 gap-4 text-sm leading-6 md:grid-cols-1">
-        {(["claimPeriod"] as const).map((rule) => (
-          <div className="min-w-0 break-words [overflow-wrap:anywhere]" key={rule}>
-            <dt className="font-semibold text-content-strong">{t(`${rule}.title`)}</dt>
-            <dd className="mt-1 text-content-muted">{t(`${rule}.description`)}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-3 break-words text-sm leading-6 text-content-muted [overflow-wrap:anywhere]">
-        {t("shared")}
-      </p>
-    </>
-  );
   return (
-    <>
-      <details
-        className="min-w-0 rounded-record-card border border-border-subtle bg-surface-inset p-4 md:hidden"
-        data-testid="sales-lead-rules"
+    <details
+      className="group/rules min-w-0 text-sm leading-6 open:basis-full"
+      data-testid="sales-lead-rules"
+    >
+      <summary
+        className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control-default text-xs text-content-muted focus-visible:ring-4 focus-visible:ring-ring"
       >
-        <summary className="cursor-pointer font-bold text-content-strong">
-          {t("title")} · {t("mobileSummary")}
-        </summary>
-        {content}
-      </details>
-      <section
-        aria-labelledby="sales-lead-rules-heading"
-        className="hidden min-w-0 rounded-record-card border border-border-subtle bg-surface-inset p-5 md:block"
-        data-testid="sales-lead-rules-desktop"
-      >
-        <h2 className="font-bold text-content-strong" id="sales-lead-rules-heading">
-          {t("title")}
-        </h2>
-        {content}
-      </section>
-    </>
+        <span>
+          <strong className="text-primary">{t("title")}</strong> · {t("summary")}
+        </span>
+        <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/rules:rotate-180" />
+      </summary>
+      <dl>
+        <dt className="font-semibold text-content-strong">{t("claimPeriod.title")}</dt>
+        <dd className="text-content-muted">{t("claimPeriod.description")}</dd>
+      </dl>
+      <p className="my-2 text-content-muted">{t("shared")}</p>
+    </details>
   );
 }

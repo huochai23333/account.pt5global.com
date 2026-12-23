@@ -84,7 +84,7 @@ test.describe("工作台分阶段视觉升级", () => {
     await page.setViewportSize({ height: 844, width: 390 });
     await page.goto("/admin/home");
 
-    for (const name of ["切换语言", "查看公告", "提交反馈", "打开账号菜单"]) {
+    for (const name of ["切换语言", "查看公告", "打开账号菜单"]) {
       await expectTouchTarget(page.getByRole("button", { name }), 44);
     }
 
@@ -96,19 +96,13 @@ test.describe("工作台分阶段视觉升级", () => {
     const accountTrigger = page.getByTestId("workspace-account-menu-trigger");
     await accountTrigger.click();
     const accountMenu = page.getByTestId("workspace-account-menu");
-    const accountCenter = page.getByRole("link", { name: "账号中心" });
-    const accountVerification = page.getByRole("link", { name: "账号与认证" });
+    const settings = accountMenu.getByRole("link", { name: "个人设置" });
     await expect(accountMenu).toBeVisible();
-    await expectTouchTarget(accountCenter, 44);
-    await expectTouchTarget(accountVerification, 44);
-    await expect(accountCenter).toHaveAttribute(
-      "href",
-      "/admin/my#account-center",
-    );
-    await expect(accountVerification).toHaveAttribute(
-      "href",
-      "/admin/my#account-verification",
-    );
+    await expect(accountMenu.getByRole("link")).toHaveCount(1);
+    await expectTouchTarget(settings, 44);
+    await expectTouchTarget(accountMenu.getByRole("button", { name: "切换账号" }), 44);
+    await expectTouchTarget(accountMenu.getByRole("button", { name: "退出登录" }), 44);
+    await expect(settings).toHaveAttribute("href", "/admin/my");
     const accountMenuBounds = await accountMenu.boundingBox();
     expect(accountMenuBounds).not.toBeNull();
     expect(Math.round(accountMenuBounds?.x ?? -1)).toBeGreaterThanOrEqual(0);
@@ -155,6 +149,15 @@ test.describe("工作台分阶段视觉升级", () => {
     );
     expect(avatarContrast).toBeGreaterThanOrEqual(4.5);
 
+    await settings.click();
+    await expect(page).toHaveURL(/\/admin\/my$/);
+    await expect(page.locator("header").getByRole("button", { name: "个人设置" })).toBeVisible();
+    const accountCenter = page.getByRole("link", { name: "账号中心" });
+    const accountVerification = page.getByRole("link", { name: "账号与认证" });
+    await expectTouchTarget(accountCenter, 44);
+    await expectTouchTarget(accountVerification, 44);
+    await expect(accountCenter).toHaveAttribute("href", "#account-center");
+    await expect(accountVerification).toHaveAttribute("href", "#account-verification");
     await accountCenter.click();
     await expect(page).toHaveURL(/\/admin\/my#account-center$/);
     await expect(page.locator("#account-center")).toBeVisible();
@@ -172,7 +175,7 @@ test.describe("工作台分阶段视觉升级", () => {
         await expect(page.getByTestId("home-widget-card").first()).toBeVisible();
 
         const label = page.locator("header p.font-label");
-        // 320px 装不下辅助岗位标签和四个操作入口，系统标题仍在第二行完整显示。
+        // 320px 下隐藏辅助岗位标签，系统标题仍在第二行完整显示。
         if (width === 320) await expect(label).toBeHidden();
         else await expect(label).toBeVisible();
 

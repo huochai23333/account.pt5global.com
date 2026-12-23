@@ -85,10 +85,5 @@ export function createCompanyExpensesCopy(t: Translator) {
     },
     noPermissionDescription: t("noPermissionDescription"),
     noPermissionTitle: t("noPermissionTitle"),
-    summary: {
-      count: (count: number) => t("summary.count", { count }),
-      empty: t("summary.empty"),
-      title: t("summary.title"),
-    },
   };
 }

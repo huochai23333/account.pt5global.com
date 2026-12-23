@@ -12,9 +12,9 @@
 
 目标是在本地线索页看到一条自己的说明，并理解文案怎样到达页面。
 
-1. 在 `messages/zh.json` 找到 `SalesLeads.header.description`，同时找到英文文件中的相同键。
+1. 在 `messages/zh.json` 找到 `SalesLeads.rules.summary`，同时找到英文文件中的相同键。
 2. 在两种语言的原说明后增加一句对应的练习提示，保留原业务含义。
-3. 打开 `components/dashboard/sales-leads/sales-leads-client.tsx`，找到 `useTranslations("SalesLeads")` 和 `t("header.description")`。
+3. 打开 `components/dashboard/sales-leads/sales-lead-rules.tsx`，找到 `useTranslations("SalesLeads.rules")` 和 `t("summary")`。
 4. 沿批发 renderer 确认页面已下发 `SalesLeads` 命名空间。
 5. 执行 `npm run check:i18n`，打开有权限的本地线索页，切换中英文，分别检查 1440px 与 390px，并刷新。
 

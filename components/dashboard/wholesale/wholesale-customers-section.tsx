@@ -1,8 +1,9 @@
 "use client";
-import { UiMessage } from "@/components/i18n/ui-message";
+import { Popover } from "@base-ui/react/popover";
 import { useMemo, useState } from "react";
-import { Plus, UserRoundSearch } from "lucide-react";
+import { ChevronDown, Plus, UserRoundSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Surface } from "@/components/ui/surface";
 import { ClientBusinessAddDialog } from "@/components/dashboard/client-business-add-dialog";
 import { useTranslations } from "next-intl";
 import type { ClientBusinessCandidate } from "@/lib/client-business-access";
@@ -58,6 +59,7 @@ export function WholesaleCustomersSection({
   );
   const accessT = useTranslations("ClientBusinessAccess");
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [moreWaysOpen, setMoreWaysOpen] = useState(false);
   const [businessAddDialogOpen, setBusinessAddDialogOpen] = useState(false);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(
     null,
@@ -87,37 +89,58 @@ export function WholesaleCustomersSection({
     }),
     [customerKindFilter, customerSalesFilter, customerSearch, customers, profilesById],
   );
-  const hasCustomerFilters =
-    customerSearch || customerKindFilter !== ALL || customerSalesFilter !== ALL;
+  // 建档仍然一次点击。只有同时具备两项能力时才把开通业务放进同组菜单。
+  const registeredAction = (
+    <Button
+      onClick={() => {
+        setMoreWaysOpen(false);
+        setBusinessAddDialogOpen(true);
+      }}
+      type="button"
+      variant={canEdit ? "ghost" : "primary"}
+      wrap
+    >
+      <UserRoundSearch className="size-4" />
+      {uiText(canEdit ? "enableWholesale" : "selectRegistered")}
+    </Button>
+  );
   return (
     <WholesalePageShell
       actions={
-        canEdit || canAddRegisteredCustomer ? (
-          <div className="grid w-full min-w-0 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-end">
+        canEdit ? (
+          <div className="inline-flex max-w-full items-stretch">
+            <Button
+              join={canAddRegisteredCustomer ? "start" : undefined}
+              onClick={() => setCreateDialogOpen(true)}
+              type="button"
+            >
+              <Plus className="size-4" />
+              {uiText("text001")}
+            </Button>
             {canAddRegisteredCustomer ? (
-              <Button
-                size="default"
-                onClick={() => setBusinessAddDialogOpen(true)}
-                type="button"
-                variant="outline"
-              >
-                <UserRoundSearch className="size-4" />
-                {uiText("selectRegistered")}
-              </Button>
-            ) : null}
-            {canEdit ? (
-              <Button
-                variant="primary"
-                size="default"
-                onClick={() => setCreateDialogOpen(true)}
-                type="button"
-              >
-                <Plus className="size-4" />
-                <UiMessage id="components_dashboard_wholesale_wholesale_customers_section.text001" />
-              </Button>
+              <Popover.Root open={moreWaysOpen} onOpenChange={setMoreWaysOpen}>
+                <Popover.Trigger
+                  aria-label={uiText("moreWays")}
+                  render={<Button join="end" size="icon" type="button" />}
+                >
+                  <ChevronDown className="size-4" />
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Positioner align="end" className="z-[65]" collisionPadding={12} sideOffset={6}>
+                    <Popover.Popup
+                      aria-label={uiText("moreWays")}
+                      className="max-w-[min(20rem,calc(100vw-1.5rem))]"
+                    >
+                      <Surface as="div" className="p-1" padding={null} variant="floating">
+                        {registeredAction}
+                      </Surface>
+                    </Popover.Popup>
+                  </Popover.Positioner>
+                </Popover.Portal>
+              </Popover.Root>
             ) : null}
           </div>
-        ) : null
+        ) : canAddRegisteredCustomer ? registeredAction : null
       }
       title={uiText("attribute003")}
     >
@@ -127,7 +150,6 @@ export function WholesaleCustomersSection({
         customerSearch={customerSearch}
         customers={customers}
         filteredCustomers={filteredCustomers}
-        hasCustomerFilters={Boolean(hasCustomerFilters)}
         onCustomerKindFilterChange={setCustomerKindFilter}
         onCustomerSalesFilterChange={setCustomerSalesFilter}
         onCustomerSearchChange={setCustomerSearch}

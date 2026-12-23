@@ -24,11 +24,14 @@ test.describe("sales lead daily claim limit", () => {
       const fifth = fixture.leads[4], sixth = fixture.leads[5];
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto("/salesman/wholesale/leads");
-      // 页面当前介绍30天期限；每日5次仍由数据库及拒绝提示证明，不断言已移除的规则文案。
-      const rules = page.getByTestId("sales-lead-rules-desktop");
+      // 默认摘要提示额度，实际限制仍独立核对数据库和拒绝提示。
+      const rules = page.getByTestId("sales-lead-rules");
+      await expect(rules.locator("summary")).toContainText(/5\s*条/);
+      await rules.locator("summary").click();
+      await expect(rules.locator("dt")).toBeVisible();
       await expect(rules.locator("dt")).toHaveText(["30天内成为客户"]);
       await expectNoHorizontalOverflow(page);
-      await page.getByRole("button", { name: "线索大厅", exact: true }).click();
+      await page.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
       await page.getByLabel("搜索线索").fill(fifth.name);
       const fifthLead = getLeadRow(page, fifth.name);
       await expect(fifthLead).toBeVisible();

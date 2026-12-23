@@ -130,7 +130,7 @@ for (const [language, width] of [["zh", 1440], ["en", 390]] as const) {
           await page.getByTestId(`wholesale-order-card-${committed[0].id}`).click();
         } else {
           await page.getByTestId(`wholesale-order-row-${committed[0].id}`)
-            .getByRole("button", { name: orderCopy.compactColumns.details, exact: true }).click();
+            .getByRole("button", { name: `${committed[0].order_number} · ${orderCopy.compactColumns.details}`, exact: true }).click();
         }
         await expect(detail.getByText(orderCopy.detailFields.purchase, { exact: true })).toBeVisible();
         await expect(detail.getByText(/6\.30/)).toBeVisible();

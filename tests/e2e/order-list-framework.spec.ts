@@ -47,8 +47,9 @@ test.describe("批发订单与物流列表统一框架", () => {
       ).toBeDisabled();
 
       // 列表加载进度只在统一底栏出现一次，标题区域不再重复显示。
-      const progress = getOrderListProgress(page);
+      const progress = page.locator('main [data-slot="pagination-count"]');
       await expect(progress).toHaveCount(1);
+      await expect(progress).toHaveText(/^(第 \d+-\d+ 条，)?共 \d+ 条$/);
       await expect(progress).toBeVisible();
       await expectNoDocumentHorizontalOverflow(page);
     }

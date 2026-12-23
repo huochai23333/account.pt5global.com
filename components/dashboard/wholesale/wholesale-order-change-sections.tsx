@@ -2,8 +2,7 @@
 
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
-import { History } from "lucide-react";
-import { DashboardListSection } from "@/components/dashboard/dashboard-section-panel";
+import { ChevronDown, History } from "lucide-react";
 import type {
   WholesaleCustomer,
   WholesaleOrderListItem,
@@ -16,7 +15,6 @@ import {
   getProfileName,
 } from "./wholesale-display";
 import {
-  WholesaleEmptyState,
   WholesaleTable,
   WholesaleTd,
   WholesaleTh,
@@ -59,18 +57,16 @@ export function WholesaleOrderChangeSections({
     "UiText.components_dashboard_wholesale_wholesale_order_change_sections",
   );
 
+  // 变更记录仅属于本页订单。没有记录时省去整块空状态，读取异常仍由订单列表提示。
+  if (!logs.length) return null;
   return (
-    <DashboardListSection
-      description={uiText("attribute005")}
-      title={uiText("attribute006")}
-    >
-      {logs.length === 0 ? (
-        <WholesaleEmptyState
-          description={uiText("attribute007")}
-          icon={<History className="size-5" />}
-          title={uiText("attribute008")}
-        />
-      ) : (
+    <details className="group min-w-0">
+      <summary className="flex min-h-button-default cursor-pointer list-none items-center gap-2 rounded-control-default text-sm font-medium text-primary focus-visible:ring-4 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <History className="size-4" />
+        {uiText("attribute006")}
+        <ChevronDown className="size-4 group-open:rotate-180" />
+      </summary>
+      <div className="mt-2">
         <WholesaleTable minWidth={920}>
           <thead>
             <tr>
@@ -120,8 +116,8 @@ export function WholesaleOrderChangeSections({
             })}
           </tbody>
         </WholesaleTable>
-      )}
-    </DashboardListSection>
+      </div>
+    </details>
   );
 }
 

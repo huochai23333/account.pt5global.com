@@ -4,24 +4,20 @@ import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-re
 
 import { ResponsiveDataView } from "@/components/ui/responsive-data-view";
 
-import * as FormControls from "@/components/ui/form-controls";
+import { DashboardDirectoryFilters } from "@/components/dashboard/dashboard-resource-filter-section";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import {
   Calculator,
   CalendarRange,
   CircleDollarSign,
-  ListFilter,
   PackageCheck,
-  RefreshCcw,
 } from "lucide-react";
 import {
   DashboardFilterField,
   DashboardListSection,
   DashboardTableFrame,
-  dashboardFilterInputClassName,
 } from "@/components/dashboard/dashboard-section-panel";
-import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import type { WholesaleCustomer } from "@/lib/wholesale";
 import type { WholesaleReferralCommissionRow } from "@/lib/wholesale-referral-commissions";
@@ -51,91 +47,109 @@ export function WholesaleReferralCommissionSection({
     "UiText.components_dashboard_wholesale_wholesale_referral_commission_section",
   );
   const commissionText = useTranslations("Commission.settings");
-  const { search, setSearch, customerFilter, setCustomerFilter, filteredRows,
-    totalReferralCommission, chargedWaybillCount, hasActiveFilters } =
-    useWholesaleReferralCommissionViewModel(customersById, referralRows);
+  const {
+    search,
+    setSearch,
+    customerFilter,
+    setCustomerFilter,
+    month,
+    setMonth,
+    months,
+    filteredRows,
+    totals,
+    activeCount,
+  } = useWholesaleReferralCommissionViewModel(customersById, referralRows);
   return (
-    <div className="space-y-6">
-      <WholesaleStatGrid
-        stats={[
-          {
-            icon: <CircleDollarSign className="size-4" />,
-            label: boardText("referralTotal"),
-            tone: "success",
-            value: formatCurrency(totalReferralCommission),
-          },
-          {
-            icon: <CalendarRange className="size-4" />,
-            label: boardText("monthlyRecords"),
-            tone: "info",
-            value: `${referralRows.length}`,
-          },
-          {
-            icon: <ListFilter className="size-4" />,
-            label: boardText("visibleRecords"),
-            tone: "info",
-            value: `${filteredRows.length}`,
-          },
-          {
-            icon: <PackageCheck className="size-4" />,
-            label: boardText("waybills"),
-            tone: "warning",
-            value: `${chargedWaybillCount}`,
-          },
-        ]}
-      />
-      <DashboardListSection
-        actions={
-          <Button
-            size="default"
-            disabled={!hasActiveFilters}
-            onClick={() => {
-              setSearch("");
-              setCustomerFilter(ALL);
-            }}
-            type="button"
-            variant="outline"
-          >
-            <RefreshCcw className="size-4" />
-            <UiMessage id="components_dashboard_wholesale_wholesale_referral_commission_section.text001" />
-          </Button>
-        }
-        ariaLabel={uiText("attribute004")}
-      >
-        <div className="mb-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_260px]">
-          <DashboardFilterField label={uiText("attribute005")}>
-            <FormControls.Input
-              className={dashboardFilterInputClassName}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={uiText("attribute006")}
-              type="search"
-              value={search}
-            />
-          </DashboardFilterField>
-          <DashboardFilterField label={uiText("attribute007")}>
+    <DashboardListSection
+      ariaLabel={uiText("attribute004")}
+      bodyClassName="space-y-4"
+    >
+      <DashboardDirectoryFilters
+        activeCount={activeCount}
+        hasOtherFilters={month !== ALL}
+        primaryFilter={
+          <DashboardFilterField label={boardText("referralMonth")}>
             <Select
-              aria-label={uiText("attribute007")}
-              onValueChange={setCustomerFilter}
+              aria-label={boardText("referralMonth")}
+              value={month}
+              onValueChange={setMonth}
               options={[
-                {
-                  label: (
-                    <UiMessage id="components_dashboard_wholesale_wholesale_referral_commission_section.text002" />
-                  ),
-                  value: ALL,
-                },
-                ...[...customersById.values()].map((customer) => ({
-                  label: customer.unique_name,
-                  value: customer.id,
-                })),
+                { label: boardText("allMonths"), value: ALL },
+                ...months.map((key) => ({ label: key, value: key })),
               ]}
-              value={customerFilter}
             />
           </DashboardFilterField>
+        }
+        onReset={() => {
+          setSearch("");
+          setCustomerFilter(ALL);
+          setMonth(ALL);
+        }}
+        onSearch={setSearch}
+        search={search}
+        searchLabel={uiText("attribute005")}
+        placeholder={uiText("attribute006")}
+      >
+        <DashboardFilterField label={uiText("attribute007")}>
+          <Select
+            aria-label={uiText("attribute007")}
+            onValueChange={setCustomerFilter}
+            options={[
+              {
+                label: (
+                  <UiMessage id="components_dashboard_wholesale_wholesale_referral_commission_section.text002" />
+                ),
+                value: ALL,
+              },
+              ...[...customersById.values()].map((customer) => ({
+                label: customer.unique_name,
+                value: customer.id,
+              })),
+            ]}
+            value={customerFilter}
+          />
+        </DashboardFilterField>
+      </DashboardDirectoryFilters>
+      {totals && (
+        <div className="mb-4 space-y-2">
+          <WholesaleStatGrid
+            className="xl:grid-cols-3 min-[1360px]:grid-cols-3"
+            stats={[
+              {
+                icon: <CircleDollarSign className="size-4" />,
+                label: boardText("referralTotal"),
+                tone: totals.amount === null ? "warning" : "success",
+                value:
+                  totals.amount === null
+                    ? commissionText("calculationUnavailable")
+                    : formatCurrency(totals.amount),
+              },
+              {
+                icon: <CalendarRange className="size-4" />,
+                label: boardText("monthlyRecords"),
+                value: `${filteredRows.length}`,
+              },
+              {
+                icon: <PackageCheck className="size-4" />,
+                label: boardText("waybills"),
+                value: `${totals.waybills}`,
+              },
+            ]}
+          />
+          <p className="text-xs leading-5 text-content-muted">
+            <strong>
+              {boardText("referralMonth")} {month} ·{" "}
+            </strong>
+            {boardText("filtered")}
+          </p>
         </div>
-        <DashboardPagedRecords items={filteredRows}
-          queryKey={JSON.stringify([search, customerFilter])}>
-          {(pageRows) => (
-            <>
+      )}
+      <DashboardPagedRecords
+        items={filteredRows}
+        queryKey={JSON.stringify([search, customerFilter, month])}
+      >
+        {(pageRows) => (
+          <>
             {filteredRows.length === 0 ? (
               <WholesaleEmptyState
                 description={uiText("attribute008")}
@@ -252,11 +266,10 @@ export function WholesaleReferralCommissionSection({
                 />
               </>
             )}
-            </>
-          )}
-        </DashboardPagedRecords>
-      </DashboardListSection>
-    </div>
+          </>
+        )}
+      </DashboardPagedRecords>
+    </DashboardListSection>
   );
 }
 function ReferralCommissionBreakdown({

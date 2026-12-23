@@ -106,7 +106,12 @@ test.describe("sales lead display modes", () => {
         if (request.url().includes("get_sales_lead_detail")) historyRequests++;
       });
       const first = rows(page).first();
-      const profile = role === "administrator" ? await first.getByTestId("profile-summary").innerText() : null;
+      const profile = role === "administrator" ? batch.items[0].customer_profile?.trim() || "未提供" : null;
+      if (batch.items[0].customer_profile?.trim()) {
+        await expect(first.getByTestId("profile-summary")).toHaveText(batch.items[0].customer_profile.trim());
+      } else {
+        await expect(first.getByTestId("profile-summary")).toHaveCount(0);
+      }
       if (role === "salesman") await expectMaskedPreview(first);
       const info = await expandedArea(page, first, "展开资料");
       if (profile !== null) {
@@ -114,7 +119,10 @@ test.describe("sales lead display modes", () => {
       } else await expectMaskedPreview(info);
       await expandedArea(page, rows(page).nth(1), "展开资料");
       expect(historyRequests).toBe(0);
-      const openDetails = first.getByRole("button", { name: "查看详情", exact: true });
+      const openDetails = first.getByRole("heading", { level: 3 })
+        .getByRole("button", { name: batch.items[0].name, exact: true });
+      await expect(openDetails).toHaveAttribute("aria-haspopup", "dialog");
+      await expect(first.getByRole("button", { name: "查看详情", exact: true })).toHaveCount(0);
       await openDetails.click();
       await expect(page.getByRole("dialog")).toBeVisible();
       if (profile !== null) {
@@ -141,7 +149,17 @@ test.describe("sales lead display modes", () => {
 
       for (const locale of ["zh", "en"] as const) {
         await setTestLocale(page, locale);
+        await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(path);
+        // 等跟进队列取代加载提示后再核对首屏，避免展开资料时的自动滚动掩盖问题。
+        const leadName = rows(page).first().getByRole("heading", { level: 3 }).getByRole("button");
+        const searchBox = page.getByRole("searchbox", { name: locale === "zh" ? "搜索线索" : "Search leads", exact: true });
+        await expect(page.getByRole("button", { name: locale === "zh" ? /^今日必须跟进/ : /^Due today/ })).toBeVisible();
+        await expect(leadName).toBeInViewport();
+        await page.screenshot({ path: testInfo.outputPath(`lead-start-${role}-${locale}-1440.png`) });
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect(searchBox).toBeInViewport({ ratio: 1 });
+        await page.screenshot({ path: testInfo.outputPath(`lead-start-${role}-${locale}-390.png`) });
         const info = await expandedArea(page, rows(page).first(), locale === "zh" ? "展开资料" : "Show information");
         if (role === "salesman") await expectMaskedPreview(info, locale);
         for (const width of [1440, 1024, 390, 375]) {
@@ -177,7 +195,8 @@ test.describe("sales lead display modes", () => {
       await setTestLocale(page, locale);
       await page.goto("/admin/wholesale/leads");
       await expect(page.getByText(locale === "zh" ? "2026-09-07 的来源资料尚未补齐" : "Source information for 2026-09-07 is incomplete", { exact: false })).toBeVisible();
-      await expect(rows(page).nth(1).getByTestId("profile-summary")).toHaveText(locale === "zh" ? "未提供" : "Not provided");
+      await expect(rows(page).nth(1)).toBeVisible();
+      await expect(rows(page).nth(1).getByTestId("profile-summary")).toHaveCount(0);
       const info = await expandedArea(page, rows(page).first(), locale === "zh" ? "展开资料" : "Show information");
       await expect(info.getByText(profile, { exact: true })).toBeVisible();
       await expect(info.getByText(website, { exact: true })).toBeVisible();

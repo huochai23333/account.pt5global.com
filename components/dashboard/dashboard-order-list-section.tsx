@@ -42,7 +42,7 @@ export function DashboardOrderListSection({
   return (
     <DashboardCollectionSection
       ariaLabel={ariaLabel}
-      controls={progress && progress.total > 0 ? controls : undefined}
+      controls={progress && hasOtherPages(progress) ? controls : undefined}
       count={progress && progress.total > 0 ? count : undefined}
     >
       {children}
@@ -59,10 +59,14 @@ export function DashboardOrderListFooter({
 }) {
   return (
     <DashboardCollectionFooter
-      controls={controls}
+      controls={hasOtherPages(progress) ? controls : undefined}
       count={<DashboardOrderProgressText progress={progress} />}
     />
   );
+}
+
+function hasOtherPages({ start, end, total }: DashboardOrderListProgress) {
+  return start > 1 || end < total;
 }
 
 function DashboardOrderProgressText({
@@ -71,7 +75,9 @@ function DashboardOrderProgressText({
   progress: DashboardOrderListProgress;
 }) {
   const t = useTranslations("DashboardPagination");
-  const countText = t("range", { end: progress.end, start: progress.start, total: progress.total });
+  const countText = hasOtherPages(progress)
+    ? t("range", { end: progress.end, start: progress.start, total: progress.total })
+    : t("total", { total: progress.total });
 
   return <>{countText}</>;
 }

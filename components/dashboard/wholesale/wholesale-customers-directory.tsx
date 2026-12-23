@@ -86,20 +86,16 @@ export function WholesaleCustomerDirectory({
                         >
                           {customer.unique_name}
                         </Button>
-                        <p className="mt-1 text-xs text-content-muted">
-                          {customer.other_names.length > 0
-                            ? customer.other_names.join("、")
-                            : t("fallbacks.noOtherNames")}
-                        </p>
+                        {customer.other_names.length > 0 && (
+                          <p className="mt-1 text-xs text-content-muted">{customer.other_names.join("、")}</p>
+                        )}
                       </WholesaleTd>
                       <WholesaleTd className="whitespace-normal">
                         <p>
                           {customer.contact_details ??
                             t("fallbacks.notRecorded")}
                         </p>
-                        <p className="mt-1 text-xs text-content-muted">
-                          {customer.source ?? t("fallbacks.noSource")}
-                        </p>
+                        {customer.source && <p className="mt-1 text-xs text-content-muted">{customer.source}</p>}
                       </WholesaleTd>
                       <WholesaleTd className="whitespace-normal">
                         {getLocalizedProfileName(
@@ -141,8 +137,8 @@ export function WholesaleCustomerDirectory({
                 onClick={() => onSelect(customer)}
                 type="button"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0 flex-[1_1_10rem] [overflow-wrap:anywhere]">
                     <p className="break-words font-semibold text-content-strong">
                       {customer.unique_name}
                     </p>
@@ -150,7 +146,7 @@ export function WholesaleCustomerDirectory({
                       {customer.contact_details ?? t("fallbacks.noContact")}
                     </p>
                   </div>
-                  <StatusBadge>
+                  <StatusBadge className="shrink-0">
                     {t(`customerKinds.${customer.customer_kind}`)}
                   </StatusBadge>
                 </div>

@@ -92,25 +92,6 @@ export function useAdminPeopleViewModel({
     },
     setFeedback,
   });
-  const summary = useMemo(() => {
-    const activeCount = people.filter(
-      (person) => person.status === "active",
-    ).length;
-    const suspendedCount = people.filter(
-      (person) => person.status === "suspended",
-    ).length;
-    const administratorCount = people.filter(
-      (person) => person.role === "administrator",
-    ).length;
-
-    return {
-      activeCount,
-      administratorCount,
-      suspendedCount,
-      totalCount: people.length,
-    };
-  }, [people]);
-
   const filteredPeople = useMemo(
     () =>
       people.filter((person) => {
@@ -126,6 +107,14 @@ export function useAdminPeopleViewModel({
       }),
     [people, roleFilter, searchText, statusFilter],
   );
+
+  // 统计与目录共用筛选结果，跨页计数，不受当前分页影响。
+  const summary = useMemo(() => ({
+    activeCount: filteredPeople.filter((person) => person.status === "active").length,
+    administratorCount: filteredPeople.filter((person) => person.role === "administrator").length,
+    suspendedCount: filteredPeople.filter((person) => person.status === "suspended").length,
+    totalCount: filteredPeople.length,
+  }), [filteredPeople]);
 
   const handleRoleFilterChange = (value: string) => {
     setRoleFilter(value === "all" || isAdminPeopleRole(value) ? value : "all");

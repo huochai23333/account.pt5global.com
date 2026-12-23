@@ -92,11 +92,20 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const filter = messages.UiText.components_dashboard_wholesale_wholesale_order_filters;
       const search = page.getByPlaceholder(filter.attribute002);
       await search.fill(name);
+      // 默认回车保持当前日期范围。只有明确查全历史，才应出现这笔旧订单。
       await search.press("Enter");
       const order = page.getByTestId(width === 390 ? `wholesale-order-card-${id}` : `wholesale-order-row-${id}`);
+      const exact = messages.OrderListFramework.exactSearch;
+      const summary = page.getByRole("button", { name: messages.WholesaleBusiness.ordersUi.summary.currentRange });
+      await expect(page.getByRole("button", { name: exact.action })).toBeVisible();
+      await expect(order).toHaveCount(0);
+      await page.getByRole("button", { name: exact.action }).click();
+      await expect(page.getByRole("button", { name: exact.exit })).toBeVisible();
       await expect(order.getByText(name, { exact: true })).toBeVisible();
 
       const button = page.getByRole("button", { name: copy.generate, exact: true });
+      await expect(button).toBeHidden();
+      await summary.click();
       const [started] = await Promise.all([
         page.waitForRequest("**/api/wholesale/order-assessment", { timeout: 15_000 }),
         button.click({ timeout: 10_000 }),
@@ -161,7 +170,9 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       await expect(output).toHaveCount(0);
       expect(readRuns(learningUser.id)).toEqual(runs);
       await search.fill(`Missing-${id}`);
-      await search.press("Enter");
+      await page.getByRole("button", { name: exact.action }).click();
+      await expect(page.getByText(messages.WholesaleBusiness.ordersUi.summary.allTime)).toBeVisible();
+      await summary.click();
       await expect(button).toBeDisabled();
       expect(errors).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

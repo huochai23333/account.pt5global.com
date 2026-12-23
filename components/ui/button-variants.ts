@@ -34,6 +34,11 @@ export const buttonVariants = cva(
         false: null,
         true: "h-auto min-h-button-default whitespace-normal py-2 leading-5",
       },
+      // 分体按钮的两个区域保留独立键盘焦点和完整触控宽度。
+      join: {
+        start: "rounded-e-none pe-3 focus-visible:relative focus-visible:z-10",
+        end: "rounded-s-none border-s-primary-foreground/30 focus-visible:relative focus-visible:z-10",
+      },
     },
     // 只有单行按钮使用固定主题高度，避免它覆盖可换行按钮的自动高度。
     compoundVariants: [

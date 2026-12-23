@@ -20,7 +20,7 @@ export function SalesLeadsSyncStatus({
     const latest = data.recentImportRuns.find((run) =>
       run.source_file_path.startsWith("legacy/") && run.status === "success");
     return latest ? (
-      <p className="text-sm text-content-muted">
+      <p className="text-xs text-content-muted">
         {t("sync.legacyImported", { time: formatLeadDate(latest.finished_at ?? latest.started_at, locale) })}
       </p>
     ) : null;
@@ -35,14 +35,11 @@ export function SalesLeadsSyncStatus({
     ),
   ];
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 rounded-record-card border border-border-subtle bg-surface-inset px-4 py-3 text-sm text-content-muted">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-content-muted">
       <span>
         {t("sync.scope")} ·{" "}
         {t("sync.lastSuccess")}:{" "}
         {formatLeadDate(data.syncState?.last_successful_at ?? null, locale)}
-      </span>
-      <span>
-        {t("sync.recentRuns")}: {data.recentImportRuns.length}
       </span>
       {error ? (
         <span className="min-w-0 break-words text-status-danger [overflow-wrap:anywhere]">
@@ -51,6 +48,7 @@ export function SalesLeadsSyncStatus({
       ) : null}
       {syncNotice ? (
         <span
+          role="status"
           className={cn(
             "min-w-0 break-words font-medium [overflow-wrap:anywhere]",
             syncNotice === "succeeded"

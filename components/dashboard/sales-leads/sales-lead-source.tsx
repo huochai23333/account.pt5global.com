@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { InteractiveButton } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { SalesLead, SalesLeadSource, SalesLeadStage } from "@/lib/sales-leads-types";
@@ -25,21 +25,19 @@ export function SalesLeadSourceFilters({
 }) {
   const t = useTranslations("SalesLeads");
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-3">
-      <div aria-label={t("filters.source")} className="flex min-w-0 flex-wrap gap-2" role="group">
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
+      <div aria-label={t("filters.source")} className="flex min-w-0 flex-wrap gap-1" role="group">
         {(["partner", "discord", "legacy"] as const).map((key) => (
-          <Button
+          <InteractiveButton
             aria-pressed={source === key}
+            className="min-h-11 rounded-control-default px-2 text-sm text-content-muted hover:text-primary aria-pressed:bg-surface-brand-soft aria-pressed:font-semibold aria-pressed:text-primary sm:px-3"
             data-testid={`lead-source-${key}`}
             key={key}
             onClick={() => onSource(key)}
-            size="compact"
             type="button"
-            variant={source === key ? "primary" : "outline"}
-            wrap
           >
             {t(`sources.${key}`)}
-          </Button>
+          </InteractiveButton>
         ))}
       </div>
       {source === "legacy" ? (

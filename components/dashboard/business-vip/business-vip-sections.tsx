@@ -4,16 +4,14 @@ import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-re
 
 import { Select } from "@/components/ui/select";
 
-import { BadgeCheck, Filter, UserRound } from "lucide-react";
+import { Filter } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import {
   DashboardFilterField,
   DashboardListSection,
-  DashboardSearchInput,
 } from "@/components/dashboard/dashboard-section-panel";
-import { DashboardResourceFilterSection } from "@/components/dashboard/dashboard-resource-filter-section";
-import { DashboardOperationalSummary } from "@/components/dashboard/dashboard-operational-summary";
+import { DashboardDirectoryFilters } from "@/components/dashboard/dashboard-resource-filter-section";
 import { DashboardSectionHeader } from "@/components/dashboard/dashboard-section-header";
 import { EmptyState } from "@/components/dashboard/dashboard-shared-ui";
 import type {
@@ -38,32 +36,20 @@ export function BusinessVipHeaderSection({
   summary: { activeCount: number; pendingCount: number; totalCount: number };
 }) {
   const t = useTranslations("BusinessVip");
-  const summaryItems = [
-    {
-      icon: <UserRound className="size-4" />,
-      id: "total",
-      label: t("summary.total"),
-      tone: "info" as const,
-      value: summary.totalCount,
-    },
-    {
-      icon: <BadgeCheck className="size-4" />,
-      id: "active",
-      label: t("summary.active"),
-      tone: "success" as const,
-      value: summary.activeCount,
-    },
-  ];
-
   return (
-    <div className="space-y-3">
-      <DashboardSectionHeader
-        meta={t(`business.${data.business}`)}
-        presentation="work"
-        title={t("header.title")}
-      />
-      <DashboardOperationalSummary primaryItems={summaryItems} />
-    </div>
+    <DashboardSectionHeader
+      meta={
+        <>
+          <span>{t(`business.${data.business}`)}</span>
+          <span aria-live="polite" className="flex flex-wrap gap-x-4">
+            <span>{t("summary.total")} <strong className="text-content-strong">{summary.totalCount}</strong></span>
+            <span>{t("summary.active")} <strong className="text-content-strong">{summary.activeCount}</strong></span>
+          </span>
+        </>
+      }
+      presentation="work"
+      title={t("header.title")}
+    />
   );
 }
 
@@ -81,25 +67,16 @@ export function BusinessVipFiltersSection({
   const t = useTranslations("BusinessVip");
 
   return (
-    <DashboardResourceFilterSection
-      activeFilterCount={[
-        Boolean(searchText),
-        statusFilter !== "all",
-      ].filter(Boolean).length}
+    <DashboardDirectoryFilters
+      activeCount={statusFilter === "all" ? 0 : 1}
       onReset={() => {
         onSearchTextChange("");
         onStatusFilterChange("all");
       }}
-      primary={
-        <DashboardFilterField label={t("filters.search")}>
-          <DashboardSearchInput
-            onChange={onSearchTextChange}
-            placeholder={t("filters.searchPlaceholder")}
-            value={searchText}
-          />
-        </DashboardFilterField>
-      }
-      resetDisabled={!searchText && statusFilter === "all"}
+      onSearch={onSearchTextChange}
+      placeholder={t("filters.searchPlaceholder")}
+      search={searchText}
+      searchLabel={t("filters.search")}
     >
       <DashboardFilterField label={t("filters.status")}>
         <Select
@@ -111,7 +88,7 @@ export function BusinessVipFiltersSection({
           value={statusFilter}
         />
       </DashboardFilterField>
-    </DashboardResourceFilterSection>
+    </DashboardDirectoryFilters>
   );
 }
 

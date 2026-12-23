@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -9,7 +9,6 @@ import {
   DashboardAccessState,
 } from "@/components/dashboard/dashboard-page-shell";
 import { DashboardSectionHeader } from "@/components/dashboard/dashboard-section-header";
-import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segmented-tabs";
 import { Button } from "@/components/ui/button";
 import type { SalesLeadPageData } from "@/lib/sales-leads-types";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
@@ -17,13 +16,11 @@ import { useSupabaseAuthSync } from "@/lib/use-supabase-auth-sync";
 import { SalesLeadActionDialog } from "./sales-lead-action-dialog";
 import { SalesLeadDetailDialog } from "./sales-lead-detail-dialog";
 import { SalesLeadFollowupPanel } from "./sales-lead-followup-panel";
-import { SalesLeadRules } from "./sales-lead-rules";
 import { SalesLeadsResultsSection } from "./sales-leads-results-section";
 import { SalesLeadsSyncStatus } from "./sales-leads-sync-status";
 import { useSalesLeadsPage } from "./use-sales-leads-page";
 import { useSalesLeadsDisplay } from "./use-sales-leads-display";
 import { SalesLeadCustomerDialog } from "./sales-lead-customer-dialog";
-import { SalesLeadSourceFilters } from "./sales-lead-source";
 import { FeedbackNotice } from "@/components/ui/feedback-notice";
 
 // 页面只组装各区块；业务请求、展示状态与行内容分别由独立模块负责。
@@ -61,6 +58,7 @@ function SalesLeadsWorkspace({ initialData }: { initialData: SalesLeadPageData }
   const { customer } = view;
   return (
     <DashboardPageShell
+      className="gap-3 sm:gap-4"
       header={
         <DashboardSectionHeader
           actions={
@@ -69,37 +67,25 @@ function SalesLeadsWorkspace({ initialData }: { initialData: SalesLeadPageData }
                 disabled={view.syncing}
                 loading={view.syncing}
                 onClick={() => void view.syncNow()}
+                size="compact"
                 variant="outline"
-                wrap
               >
                 <RefreshCw className="size-4" />
                 {t("actions.syncNow")}
               </Button>
             ) : undefined
           }
-          badge={t("header.badge")}
-          badgeIcon={<BriefcaseBusiness className="size-3.5" />}
-          description={t("header.description")}
-          presentation="overview"
+          meta={
+            view.data.canManage ? (
+              <SalesLeadsSyncStatus data={view.data} syncNotice={view.syncNotice} />
+            ) : undefined
+          }
+          presentation="work"
           title={t("header.title")}
         />
       }
     >
       <SalesLeadFollowupPanel snapshot={view.data} open={view.openDetail} busy={Boolean(view.actionPending)} />
-      <SalesLeadRules />
-      <SalesLeadSourceFilters
-        source={view.sourceKind}
-        onSource={view.setSource}
-        stage={view.customerStage}
-        onStage={view.setStage}
-      />
-      <DashboardSegmentedTabs
-        onChange={view.setBoard}
-        options={display.boardOptions}
-        pendingValue={view.loading ? view.board : null}
-        value={view.board}
-      />
-      <SalesLeadsSyncStatus data={view.data} syncNotice={view.syncNotice} />
       {customer.notice ? (
         <FeedbackNotice tone={customer.notice === "saved" ? "success" : "info"}>
           {t(`customer.${customer.notice}`)}

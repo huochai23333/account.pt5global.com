@@ -67,7 +67,9 @@ for (const [locale, width] of [["zh", 1440], ["zh", 390], ["en", 1440], ["en", 3
       });
       expect(claim.lead?.current_assignment_id).toBeTruthy();
 
-      await row.getByRole("button", { name: locale === "zh" ? "查看详情" : "View details", exact: true }).click();
+      const leadName = row.getByRole("heading", { level: 3 }).getByRole("button", { name: `PT5 学习练习 ${id}`, exact: true });
+      await expect(leadName).toHaveAttribute("title", locale === "zh" ? "查看详情" : "View details");
+      await leadName.click();
       await page.getByRole("button", { name: locale === "zh" ? "记录联系" : "Record contact", exact: true }).click();
       const dialog = page.getByRole("dialog");
       const submit = dialog.getByTestId("submit-lead-contact");
@@ -112,7 +114,7 @@ for (const [locale, width] of [["zh", 1440], ["zh", 390], ["en", 1440], ["en", 3
       await page.reload();
       await page.getByRole("button", { name: locale === "zh" ? /我的线索/ : /My leads/i }).click();
       await search.fill(id);
-      await row.getByRole("button", { name: locale === "zh" ? "查看详情" : "View details", exact: true }).click();
+      await leadName.click();
       await expect(dialog.getByText(note, { exact: true })).toBeVisible();
       expect(inspect()).toEqual(saved);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

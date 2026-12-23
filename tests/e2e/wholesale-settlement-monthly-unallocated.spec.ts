@@ -40,8 +40,12 @@ test("本月未分配按收款月统计，三种角色均可查看并随分配�
     await insertMonthlySettlementBalances(admin, fixture);
     await financePage.reload();
     await expect(value).toHaveText("¥124,293.70 / US$50,203.40");
-    await expect(financePage.locator('[data-slot="metric-card"]')).toHaveCount(6);
-    await expect(financePage.locator('[data-slot="metric-card"]').filter({ hasText: "尚未分配金额" })).toContainText("US$51,202.40");
+    const metrics = financePage.locator('[data-slot="metric-card"]');
+    await expect(metrics).toHaveCount(3);
+    const pending = metrics.filter({ hasText: "尚未分配金额" });
+    await expect(pending).toContainText("US$51,202.40");
+    await expect(pending).toContainText("共 3 笔待分配");
+    await expect(metrics.filter({ hasText: "本月已分配金额" })).toBeVisible();
 
     await financePage.getByRole("button", { name: "发布收款" }).click();
     const publish = financePage.getByRole("dialog", { name: "发布结汇收款" });
@@ -60,6 +64,16 @@ test("本月未分配按收款月统计，三种角色均可查看并随分配�
     await chooseSelectOption(salesmanPage.getByLabel("处理状态"), { value: "all" });
     await salesmanPage.getByLabel("搜索收款").fill(notes[0]);
     const row = salesmanPage.getByRole("row").filter({ hasText: notes[0] });
+    for (const width of [390, 1440]) {
+      await salesmanPage.setViewportSize({ width, height: 900 });
+      const start = row.getByRole("button", { name: "开始分配" });
+      await expect(start).toBeVisible();
+      // 元素即使被内部滚动条裁切也可能通过 toBeVisible，另核对表格容器宽度。
+      await expect.poll(() => start.evaluate((button) => {
+        const frame = button.closest("table")!.parentElement!;
+        return frame.scrollWidth <= frame.clientWidth + 1;
+      })).toBe(true);
+    }
     const salesmanValue = salesmanPage.locator('[data-slot="metric-card"]').filter({ hasText: "本月未分配金额" }).locator(":scope > div").last();
     for (const [amount, expected, buttonName] of [
       ["40", "¥124,353.70 / US$50,203.40", "开始分配"],

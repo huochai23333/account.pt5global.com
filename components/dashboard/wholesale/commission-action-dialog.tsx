@@ -130,6 +130,7 @@ export function CommissionActionDialog({
       <Button
         className={className}
         size="compact"
+        wrap
         type="button"
         variant="primary"
         disabled={!!pendingKey}

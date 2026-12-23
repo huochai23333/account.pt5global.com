@@ -7,7 +7,7 @@ import {
   getWholesaleCustomers,
   queryWholesaleRows,
 } from "./wholesale-row-queries";
-import type { WholesaleCommission } from "./wholesale-types";
+import type { WholesaleCommission, WholesalePageData } from "./wholesale-types";
 import type { WholesaleCommissionBoard } from "./wholesale-commission-boards";
 
 /** 两个标签共用客户查询；客户分支不读取内部订单、员工资料或业务员提成。 */
@@ -16,10 +16,13 @@ export async function getWholesaleCommissionPageRows(
   boards: WholesaleCommissionBoard[],
 ) {
   if (!boards.length) throw new Error("当前账号无法查看提成与佣金。");
-  const commissionBoardErrors: Partial<Record<WholesaleCommissionBoard, string>> = {};
+  const commissionBoardErrors: WholesalePageData["commissionBoardErrors"] = {};
   // 两类账目独立处理读取失败；推荐佣金缺报价时仍允许查看已经生成的业务员提成。
-  const referralRows = getWholesaleReferralCommissionRows(supabase).catch(() => {
-    commissionBoardErrors.referrals = "客户推荐佣金暂时没有加载成功，请刷新页面后重试。";
+  const referralRows = getWholesaleReferralCommissionRows(supabase).catch((error: unknown) => {
+    commissionBoardErrors.referrals =
+      error && typeof error === "object" && "code" in error && error.code === "PXR01"
+        ? "missingReferralRate"
+        : "referralsError";
     return [];
   });
   if (!boards.includes("salesman")) {
@@ -49,7 +52,7 @@ export async function getWholesaleCommissionPageRows(
       commissionRuleSettings,
     }))
     .catch(() => {
-      commissionBoardErrors.salesman = "业务员提成暂时没有加载成功，请刷新页面后重试。";
+      commissionBoardErrors.salesman = "salesmanError";
       return { orders: [], commissions: [], profiles: [], commissionRuleSettings: [] };
     });
   const [customers, incentiveRows, referralCommissionRows] = await Promise.all([

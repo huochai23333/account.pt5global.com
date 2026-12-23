@@ -49,22 +49,25 @@ test("clearing an optional date keeps the selected month", () => {
 
 // Exercise the actual card, including the call site that previously truncated the timestamp.
 // Only presentation wrappers and translations are substituted.
-function loadExpenseList() {
-  const source = new URL("../components/dashboard/company-expenses/company-expenses-list.tsx", import.meta.url);
+function loadExpenseComponent(section) {
+  const fileName = `company-expenses-${section}.tsx`;
+  const source = new URL(`../components/dashboard/company-expenses/${fileName}`, import.meta.url);
   const { outputText } = ts.transpileModule(readFileSync(source, "utf8"), {
-    fileName: "company-expenses-list.tsx",
+    fileName,
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
   });
   const wrap = ({ children }) => children;
   const modules = {
     "react/jsx-runtime": jsxRuntime,
     "next-intl": { useTranslations: () => (key) => key },
-    "lucide-react": { CalendarDays: () => null, Edit3: () => null, Trash2: () => null },
+    "lucide-react": { CalendarDays: () => null, Edit3: () => null, Trash2: () => null, WalletCards: () => null },
     "@/components/dashboard/dashboard-paged-records": { DashboardPagedRecords: ({ items, children }) => children(items) },
     "@/components/ui/button": { Button: wrap },
     "@/components/ui/data-display": {
       MetaGrid: wrap, RecordCard: wrap,
       MetaItem: ({ label, children }) => createElement("div", null, label, "=", children),
+      MetricGrid: wrap,
+      MetricCard: ({ label, value }) => createElement("div", null, label, "=", value),
     },
     "../dashboard-section-panel": { DashboardListSection: wrap },
     "../dashboard-shared-ui": {},
@@ -75,10 +78,32 @@ function loadExpenseList() {
     assert.ok(Object.hasOwn(modules, name), name);
     return modules[name];
   } });
-  return exports.CompanyExpensesListSection;
+  return exports;
 }
 
-const List = loadExpenseList();
+const { CompanyExpensesListSection: List } = loadExpenseComponent("list");
+const { CompanyExpensesSummarySection: Summary } = loadExpenseComponent("summary");
+
+test("未指定期间只显示待报销，选择期间后按币种汇总且排除未报销金额", () => {
+  const regular = { currency_code: "CNY", amount: 2.22 };
+  const rows = [
+    regular,
+    { currency_code: "USD", amount: 5 },
+    { currency_code: "CNY", amount: 1.11, claim: { status: "reimbursed" } },
+    { currency_code: "CNY", amount: 4.44, claim: { status: "unreimbursed" } },
+  ];
+  const render = (expenses, hasDateRange) => renderToStaticMarkup(
+    createElement(Summary, { locale: "zh-CN", expenses, hasDateRange }),
+  );
+  assert.equal(render(rows, false), "<div>unreimbursed=¥4.44</div>");
+  assert.equal(render([regular], false), "");
+  assert.equal(render([], true), "");
+  const selected = render(rows, true);
+  assert.match(selected, /total=¥3\.33</);
+  assert.match(selected, /total=US\$5\.00</);
+  assert.match(selected, /unreimbursed=¥4\.44</);
+});
+
 function renderExpense(locale, claim) {
   return renderToStaticMarkup(createElement(List, {
     locale, copy: { updatedAt: "updated", paidAt: "spent", categoryOptions: { other: "other" } },

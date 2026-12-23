@@ -9,14 +9,12 @@ import type { WholesaleOrderListItem } from "@/lib/wholesale";
 import { useWholesaleOrderFilters } from "./use-wholesale-order-filters";
 import { useWholesaleOrderPage } from "./use-wholesale-order-page";
 import { useWholesaleOrderListHandlers } from "./use-wholesale-order-list-handlers";
-import { WholesaleOrderAssessmentPanel } from "./wholesale-order-assessment-panel";
 import { WholesaleOrderChangeSections } from "./wholesale-order-change-sections";
 import { WholesaleOrderEditDialog } from "./wholesale-order-edit-dialog";
 import { canCurrentUserManageWholesaleOrder } from "./wholesale-order-permissions";
 import { WholesaleOrderFiltersPanel } from "./wholesale-order-filters";
 import { WholesaleOrderFormDialog } from "./wholesale-order-form-dialog";
 import { WholesaleOrderSettlementDialog } from "./wholesale-order-rate-dialogs";
-import { WholesaleOrderSummary } from "./wholesale-order-summary";
 import { useWholesaleOrderViewData } from "./wholesale-order-view-data";
 import { WholesaleOrdersListSection } from "./wholesale-orders-list-section";
 import type { WholesaleOrderEditAction } from "./wholesale-orders-table";
@@ -155,18 +153,8 @@ function OrderContent({
         salesAccounts={salesAccounts}
       />
 
-      {page ? <WholesaleOrderSummary appliedFilters={pageState.appliedFilters} canViewInternalFields={page.canViewInternalFields} summary={page.summary} /> : null}
-
       <WholesaleOrdersListSection
-        assessmentPanel={
-          page?.canViewInternalFields ? (
-            <WholesaleOrderAssessmentPanel
-              // 直接复用列表的筛选，避免另组字段时遗漏精确单号模式。
-              filters={pageState.appliedFilters}
-              matchedOrderCount={page.totalCount}
-            />
-          ) : undefined
-        }
+        appliedFilters={pageState.appliedFilters}
         loadError={pageState.loadError}
         loading={pageState.loading}
         pagination={pageState.pagination}

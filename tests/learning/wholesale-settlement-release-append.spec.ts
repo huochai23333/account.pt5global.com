@@ -60,7 +60,7 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       const acknowledge = (locale === "zh" ? zh : en).DashboardShell.announcements.acknowledge;
       const notice = page.getByRole("button", { name: acknowledge, exact: true });
       await page.addLocatorHandler(notice, async () => { await notice.click(); });
-      const search = page.getByRole("textbox", { name: section.attribute006, exact: true });
+      const search = page.getByRole("searchbox", { name: section.attribute006, exact: true });
       await search.fill(name);
       const row = page.getByTestId(`wholesale-settlement-release-row-${releaseId}`);
       const start = row.getByRole("button", { name: table.text010.trim(), exact: true });
@@ -134,9 +134,11 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       await expect(row).toContainText(table.status.allocated);
       expect(errors).toEqual([]);
       const html = await response!.text();
-      for (const value of [expected.date, expected.handled]) {
-        expect(html.includes(`>${value}</td>`), `服务端应显示 ${value}`).toBe(true);
-        await expect(row.getByRole("cell", { name: value, exact: true })).toBeVisible();
+      for (const [slot, value] of [["received-on", expected.date], ["last-handled", expected.handled]]) {
+        expect(html.includes(`data-slot="${slot}">${value}</span>`), `服务端应显示 ${value}`).toBe(true);
+        const stamp = row.locator(`[data-slot="${slot}"]`);
+        await expect(stamp).toBeVisible();
+        await expect(stamp).toHaveText(value);
       }
       await row.getByRole("button", { name: table.text014.trim() }).click();
       await input(firstOrderId).fill("0");

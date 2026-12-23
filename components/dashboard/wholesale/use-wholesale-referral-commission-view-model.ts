@@ -4,16 +4,29 @@ import { useMemo, useState } from "react";
 import { normalizeSearchText } from "@/lib/value-normalizers";
 import type { WholesaleCustomer } from "@/lib/wholesale";
 import type { WholesaleReferralCommissionRow } from "@/lib/wholesale-referral-commissions";
+import { referralMonthTotals } from "@/lib/wholesale-commission-state";
 import { getCustomerName } from "./wholesale-display";
 
 const ALL = "all";
 /** 推荐佣金的筛选与汇总独立管理，两个标签的筛选条件互不覆盖。 */
-export function useWholesaleReferralCommissionViewModel(customersById: Map<string, WholesaleCustomer>, referralRows: WholesaleReferralCommissionRow[]) {
+export function useWholesaleReferralCommissionViewModel(
+  customersById: Map<string, WholesaleCustomer>,
+  referralRows: WholesaleReferralCommissionRow[],
+) {
   const [search, setSearch] = useState("");
+  const [month, setMonth] = useState(ALL);
   const [customerFilter, setCustomerFilter] = useState(ALL);
+  const months = useMemo(
+    () =>
+      Array.from(new Set(referralRows.map((row) => row.monthKey)))
+        .sort()
+        .reverse(),
+    [referralRows],
+  );
   const filteredRows = useMemo(() => {
     const searchValue = normalizeSearchText(search);
     return referralRows.filter((row) => {
+      if (month !== ALL && row.monthKey !== month) return false;
       if (
         customerFilter !== ALL &&
         row.referrerCustomerId !== customerFilter &&
@@ -29,16 +42,22 @@ export function useWholesaleReferralCommissionViewModel(customersById: Map<strin
         row.monthKey,
       ].some((value) => normalizeSearchText(value).includes(searchValue));
     });
-  }, [customerFilter, customersById, referralRows, search]);
-  const totalReferralCommission = referralRows.reduce(
-    (sum, row) => sum + (row.amount ?? 0),
-    0,
-  );
-  const chargedWaybillCount = referralRows.reduce(
-    (sum, row) => sum + row.waybillCount,
-    0,
-  );
-  const hasActiveFilters = search || customerFilter !== ALL;
-  return { search, setSearch, customerFilter, setCustomerFilter, filteredRows,
-    totalReferralCommission, chargedWaybillCount, hasActiveFilters };
+  }, [customerFilter, customersById, month, referralRows, search]);
+  const totals =
+    month !== ALL && filteredRows.length
+      ? referralMonthTotals(filteredRows)
+      : null;
+  const activeCount = customerFilter === ALL ? 0 : 1;
+  return {
+    search,
+    setSearch,
+    customerFilter,
+    setCustomerFilter,
+    month,
+    setMonth,
+    months,
+    filteredRows,
+    totals,
+    activeCount,
+  };
 }

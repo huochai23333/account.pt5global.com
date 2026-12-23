@@ -15,6 +15,7 @@ function Button({
   className,
   variant = "primary",
   size = "default",
+  join,
   wrap = false,
   loading = false,
   disabled,
@@ -29,7 +30,7 @@ function Button({
       data-size={size}
       data-variant={variant}
       data-wrap={wrap ? "true" : "false"}
-      className={cn(buttonVariants({ variant, size, wrap, className }), loading && "[&>svg:nth-of-type(n+2)]:hidden")}
+      className={cn(buttonVariants({ variant, size, join, wrap, className }), loading && "[&>svg:nth-of-type(n+2)]:hidden")}
       disabled={disabled || loading}
       {...props}
     >

@@ -4,23 +4,23 @@
 
 | 模块 | 已审 | 待审 | 受阻 | 合计 |
 | --- | ---: | ---: | ---: | ---: |
-| [工作台路由与导航](../modules/workspace.md) | 23 | 16 | 0 | 39 |
+| [工作台路由与导航](../modules/workspace.md) | 20 | 19 | 0 | 39 |
 | [认证与权限](../modules/auth.md) | 52 | 16 | 0 | 68 |
 | [个人中心、账号切换与媒体](../modules/profile.md) | 24 | 24 | 0 | 48 |
 | [首页与布局](../modules/home.md) | 31 | 8 | 0 | 39 |
-| [共享控件、主题与动效](../modules/design-system.md) | 36 | 16 | 0 | 52 |
+| [共享控件、主题与动效](../modules/design-system.md) | 32 | 20 | 0 | 52 |
 | [中英文文案](../modules/localization.md) | 7 | 3 | 0 | 10 |
 | [帮助与公开内容](../modules/public-content.md) | 7 | 2 | 0 | 9 |
 | [共享读取、恢复与格式工具](../modules/shared-utilities.md) | 22 | 3 | 0 | 25 |
 | [汇率与金额换算](../modules/exchange-rates.md) | 41 | 8 | 0 | 49 |
-| [线索大厅](../modules/sales-leads.md) | 5 | 36 | 0 | 41 |
-| [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 19 | 7 | 0 | 26 |
-| [批发团队管理](../modules/wholesale-teams.md) | 22 | 0 | 0 | 22 |
-| [批发订单与费用](../modules/wholesale-orders.md) | 50 | 28 | 0 | 78 |
+| [线索大厅](../modules/sales-leads.md) | 4 | 37 | 0 | 41 |
+| [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 15 | 11 | 0 | 26 |
+| [批发团队管理](../modules/wholesale-teams.md) | 18 | 4 | 0 | 22 |
+| [批发订单与费用](../modules/wholesale-orders.md) | 47 | 31 | 0 | 78 |
 | [库存订单与专属信贷](../modules/inventory.md) | 23 | 7 | 0 | 30 |
 | [物流同步与档案](../modules/logistics.md) | 17 | 3 | 0 | 20 |
-| [结汇收款发布与分配](../modules/settlements.md) | 12 | 8 | 0 | 20 |
-| [批发提成与推荐佣金](../modules/wholesale-commission.md) | 7 | 7 | 0 | 14 |
+| [结汇收款发布与分配](../modules/settlements.md) | 11 | 9 | 0 | 20 |
+| [批发提成与推荐佣金](../modules/wholesale-commission.md) | 3 | 11 | 0 | 14 |
 | [批发业务参数](../modules/business-settings.md) | 4 | 7 | 0 | 11 |
 | [批发 VIP](../modules/vip.md) | 8 | 10 | 0 | 18 |
 | [公司费用与员工报销](../modules/expenses.md) | 2 | 14 | 0 | 16 |
@@ -30,12 +30,12 @@
 | [工作台 AI 助手](../modules/assistant.md) | 16 | 3 | 0 | 19 |
 | [审核中心](../modules/reviews.md) | 7 | 4 | 0 | 11 |
 | [公告](../modules/announcements.md) | 11 | 1 | 0 | 12 |
-| [账号、人员档案与私有备注](../modules/accounts.md) | 28 | 3 | 0 | 31 |
+| [账号、人员档案与私有备注](../modules/accounts.md) | 26 | 5 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 657 | 110 | 2 | 769 |
+| [测试、合同与维护脚本](../modules/verification.md) | 638 | 129 | 2 | 769 |
 | [数据库迁移与回滚资料](../modules/database-history.md) | 248 | 21 | 0 | 269 |
-| **总计** | 1633 | 414 | 2 | 2049 |
+| **总计** | 1588 | 459 | 2 | 2049 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 

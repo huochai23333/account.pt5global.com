@@ -24,13 +24,13 @@ export function createAttachmentInterruptionPage(
         .attribute002,
     );
     await search.fill(`Learning-${orderId}`);
-    await search.press("Enter");
+    await page.getByRole("button", { name: copy.OrderListFramework.exactSearch.action }).click();
     if (width === 390)
       await page.getByTestId(`wholesale-order-card-${orderId}`).click();
     else
       await page
         .getByTestId(`wholesale-order-row-${orderId}`)
-        .getByRole("button", { name: ui.compactColumns.details, exact: true })
+        .getByRole("button", { name: `Learning-${orderId} · ${ui.compactColumns.details}`, exact: true })
         .click();
     await expect(detail).toBeVisible();
   };

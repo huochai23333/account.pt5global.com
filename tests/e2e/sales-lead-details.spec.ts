@@ -59,12 +59,16 @@ function fieldText(key: string, value: string | null) {
 }
 
 async function openFirstDetail(page: Page) {
+  const heading = page.getByTestId("sales-lead-list").getByRole("heading", { level: 3 }).first();
+  const name = heading.getByRole("button");
+  await expect(name).toHaveAttribute("aria-haspopup", "dialog");
+  await expect(name).toHaveAttribute("title", /^(查看详情|View details)$/);
   // 先监听再点击，避免快速响应已经返回后才开始等待；这里只比较页面请求返回值。
   const response = page.waitForResponse((item) =>
     item.url().endsWith("/rpc/get_sales_lead_detail") &&
     item.request().method() === "POST",
   );
-  await page.getByTestId("sales-lead-list").getByRole("button", { name: /查看详情|View details/ }).first().click();
+  await name.click();
   const result = await response;
   expect(result.ok()).toBe(true);
   return await result.json() as SalesLeadDetail;

@@ -30,7 +30,9 @@ function getRoleTasks(
     case "administrator":
       return [
         { key: "accounts", path: "/admin/accounts" },
-        ...(wholesale ? [{ key: "leads" as const, path: "/admin/wholesale/leads" }] : []),
+        ...(wholesale
+          ? [{ key: "leads" as const, path: "/admin/wholesale/leads" }]
+          : []),
         { key: "mail", path: "/admin/mail" },
       ];
     case "finance":
@@ -70,7 +72,9 @@ function getRoleTasks(
         : [];
     case "operator":
       return [
-        ...(wholesale ? [{ key: "orders" as const, path: "/operator/wholesale/orders" }] : []),
+        ...(wholesale
+          ? [{ key: "orders" as const, path: "/operator/wholesale/orders" }]
+          : []),
         { key: "exchangeRates", path: "/operator/settings" },
       ];
     case "recruiter":
@@ -108,39 +112,43 @@ export function DashboardHomeRoleTasks({
   );
   if (tasks.length === 0) return null;
   return (
-    <section
-      aria-labelledby="home-role-tasks-title"
-      className="rounded-surface-panel border border-border-subtle bg-surface-panel p-4 sm:p-5"
-    >
+    <section aria-labelledby="home-role-tasks-title" className="min-w-0">
       {role === "administrator" && <MailHealthPanel home />}
-      <h2 className="text-base font-bold text-content-strong" id="home-role-tasks-title">
-        {t("title")}
-      </h2>
-      <p className="mt-1 text-sm text-content-muted">{t("description")}</p>
-      <div className="mt-4 grid gap-2 sm:grid-cols-3">
-        {tasks.map((task) => {
-          const count = roleTaskCounts[task.key as keyof HomeRoleTaskCounts];
-          return (
-            <Link
-              className="flex min-h-12 items-center justify-between gap-2 rounded-control-default border border-border-subtle bg-surface-interactive px-3 py-2 font-semibold text-primary transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href={task.path}
-              key={task.key}
-            >
-              <span>
-                {t(task.key)}
-                {typeof count === "number" ? (
-                  <span
-                    className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-xs"
-                    data-testid={`role-task-count-${task.key}`}
-                  >
-                    {t("pendingCount", { count })}
-                  </span>
-                ) : null}
-              </span>
-              <ArrowUpRight className="size-4 shrink-0" />
-            </Link>
-          );
-        })}
+      <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+        <h2
+          className="text-sm font-bold text-content-strong"
+          id="home-role-tasks-title"
+        >
+          {t("title")}
+        </h2>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-1">
+          {tasks.map((task) => {
+            const count = roleTaskCounts[task.key as keyof HomeRoleTaskCounts];
+            return (
+              <Link
+                className="flex min-h-11 items-center gap-1.5 rounded-control-default px-2.5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-surface-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                href={task.path}
+                key={task.key}
+              >
+                <span>
+                  {t(task.key)}
+                  {typeof count === "number" ? (
+                    <span
+                      className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-xs"
+                      data-testid={`role-task-count-${task.key}`}
+                    >
+                      {t("pendingCount", { count })}
+                    </span>
+                  ) : null}
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0"
+                />
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

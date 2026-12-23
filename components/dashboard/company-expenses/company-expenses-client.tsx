@@ -83,9 +83,9 @@ export function CompanyExpensesClient({
           <ClaimFilters model={viewModel} />
         </CompanyExpensesFilterSection>
         <CompanyExpensesSummarySection
-          copy={copy.summary}
           expenses={viewModel.filteredExpenses}
           locale={locale}
+          hasDateRange={viewModel.monthFilter !== "all" || viewModel.claimFilters.period !== "all"}
         />
         <CompanyExpensesListSection
           paginationKey={JSON.stringify([

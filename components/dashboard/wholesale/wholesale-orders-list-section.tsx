@@ -2,7 +2,6 @@
 
 import { LoaderCircle, ReceiptText } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
 import { useState } from "react";
 
 import {
@@ -13,16 +12,14 @@ import { FeedbackNotice } from "@/components/dashboard/dashboard-shared-ui";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { ResponsiveDataView } from "@/components/ui/responsive-data-view";
 import { Button } from "@/components/ui/button";
-import type { WholesaleOrderPage } from "@/lib/wholesale-order-page";
+import type { WholesaleOrderFilters, WholesaleOrderPage } from "@/lib/wholesale-order-page";
 import type { DashboardPaginationState } from "@/lib/dashboard-pagination";
 
 import { WholesaleOrdersMobileList } from "./wholesale-orders-mobile-list";
 import { ClientWholesaleOrdersTable } from "./client-wholesale-orders-table";
-import { WholesaleOrdersCompactTable } from "./wholesale-orders-compact-table";
-import {
-  WholesaleOrdersTable,
-  type WholesaleOrdersTableProps,
-} from "./wholesale-orders-table";
+import { WholesaleOrderSummary } from "./wholesale-order-summary";
+import { WholesaleOrdersDesktopTable } from "./wholesale-orders-compact-table";
+import type { WholesaleOrdersTableProps } from "./wholesale-orders-table";
 import { WholesaleEmptyState } from "./wholesale-ui";
 
 type WholesaleOrderRenderProps = Omit<
@@ -35,7 +32,7 @@ type WholesaleOrderRenderProps = Omit<
  * 页面协调组件只负责准备权限与事件，不再直接承载完整列表渲染。
  */
 export function WholesaleOrdersListSection({
-  assessmentPanel,
+  appliedFilters,
   loadError,
   loading,
   pagination,
@@ -44,7 +41,7 @@ export function WholesaleOrdersListSection({
   page,
   renderProps,
 }: {
-  assessmentPanel?: ReactNode;
+  appliedFilters: WholesaleOrderFilters;
   loadError: string | null;
   loading: boolean;
   pagination: DashboardPaginationState;
@@ -67,7 +64,8 @@ export function WholesaleOrdersListSection({
           onPreviousPage={() => onPageChange(pagination.page - 1)} />
       }
       progress={
-        page && page.orders.length > 0
+        // 单页时表头已经显示匹配笔数，无需重复整条底栏。
+        page && page.orders.length > 0 && pagination.pageCount > 1
           ? {
               kind: "range",
               start: pagination.startIndex,
@@ -98,65 +96,58 @@ export function WholesaleOrdersListSection({
         </FeedbackNotice>
       ))}
 
+      <WholesaleOrderSummary appliedFilters={appliedFilters} page={loading ? null : page}>
+        {page?.canViewInternalFields && page.orders.length > 0 ? (
+          <Button
+            className="hidden md:inline-flex"
+            onClick={() => setShowAllColumns((current) => !current)}
+            size="compact"
+            type="button"
+            variant="outline"
+          >
+            {showAllColumns ? t("compactColumns.showCommon") : t("compactColumns.showAll")}
+          </Button>
+        ) : null}
+      </WholesaleOrderSummary>
+
       {loading ? (
         <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-content-muted">
           <LoaderCircle className="size-4 animate-spin" />
           <UiMessage id="components_dashboard_wholesale_wholesale_orders_section.text003" />
         </div>
       ) : page && page.orders.length === 0 ? (
-        <>
-          <WholesaleEmptyState
-            description={uiText("attribute005")}
-            icon={<ReceiptText className="size-5" />}
-            title={uiText("attribute006")}
-          />
-          {/* 空结果仍给出评估入口的禁用原因，恢复筛选后同一入口可继续使用。 */}
-          {assessmentPanel ? <div className="mt-3">{assessmentPanel}</div> : null}
-        </>
+        <WholesaleEmptyState
+          description={uiText("attribute005")}
+          icon={<ReceiptText className="size-5" />}
+          title={uiText("attribute006")}
+        />
       ) : page ? (
-        <>
-          {page.canViewInternalFields ? (
-            <div className="mb-3 flex flex-wrap items-start justify-end gap-2">
-              {/* 评估状态只保留一份，手机卡片和桌面表格共用。列切换只服务桌面。 */}
-              {assessmentPanel ? <div className="min-w-0 flex-1">{assessmentPanel}</div> : null}
-              <div className="hidden md:block">
-                <Button
-                  onClick={() => setShowAllColumns((current) => !current)}
-                  size="compact"
-                  type="button"
-                  variant="outline"
-                >
-                  {showAllColumns ? t("compactColumns.showCommon") : t("compactColumns.showAll")}
-                </Button>
-              </div>
-            </div>
-          ) : null}
-          <ResponsiveDataView
-            desktop={
-              page.canViewInternalFields ? (
-                showAllColumns ? (
-                  <WholesaleOrdersTable {...renderProps} canViewInternalFields orders={page.orders} />
-                ) : (
-                  <WholesaleOrdersCompactTable {...renderProps} canViewInternalFields orders={page.orders} />
-                )
-              ) : (
-                <ClientWholesaleOrdersTable
-                  orders={page.orders}
-                  clientContactsByOrderId={page.clientContactsByOrderId}
-                  orderListAttachmentsByOrderId={renderProps.orderListAttachmentsByOrderId}
-                />
-              )
-            }
-            mobile={
-              <WholesaleOrdersMobileList
+        <ResponsiveDataView
+          desktop={
+            page.canViewInternalFields ? (
+              <WholesaleOrdersDesktopTable
                 {...renderProps}
-                canViewInternalFields={page.canViewInternalFields}
-                clientContactsByOrderId={page.clientContactsByOrderId}
+                canViewInternalFields
                 orders={page.orders}
+                showAllColumns={showAllColumns}
               />
-            }
-          />
-        </>
+            ) : (
+              <ClientWholesaleOrdersTable
+                orders={page.orders}
+                clientContactsByOrderId={page.clientContactsByOrderId}
+                orderListAttachmentsByOrderId={renderProps.orderListAttachmentsByOrderId}
+              />
+            )
+          }
+          mobile={
+            <WholesaleOrdersMobileList
+              {...renderProps}
+              canViewInternalFields={page.canViewInternalFields}
+              clientContactsByOrderId={page.clientContactsByOrderId}
+              orders={page.orders}
+            />
+          }
+        />
       ) : null}
     </DashboardOrderListSection>
   );

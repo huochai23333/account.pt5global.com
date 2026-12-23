@@ -29,24 +29,32 @@ test.describe("lead rules and administrator claims", () => {
           await setTestLocale(page, locale);
           await page.goto(`/${role === "administrator" ? "admin" : role}/wholesale/leads`);
           const rules = page.getByTestId("sales-lead-rules");
+          const summary = rules.locator("summary");
+          await expect(rules).toHaveJSProperty("open", false);
+          await expect(summary).toBeVisible();
+          await expect(summary).toContainText(locale === "zh" ? "每天最多 5 条" : "Up to 5 per day");
+          await expect(summary).toContainText(locale === "zh" ? "30 天内转客户" : "Convert within 30 days");
+          await expect(rules.locator("dd")).toBeHidden();
+          await summary.click();
           await expect(rules.locator("dt")).toHaveText(locale === "zh"
             ? ["30天内成为客户"] : ["Convert within 30 days"]);
           await expect(rules.locator("dd").last()).toContainText(locale === "zh" ? "记录联系不会延长期限" : "Contact records do not extend");
-          await expect(rules.locator("p")).toContainText(locale === "zh" ? "管理员和业务员遵循相同规则" : "Administrators and salespeople follow the same rules");
+          await expect(rules.locator("p")).toContainText(locale === "zh"
+            ? "管理员、业务组长和业务员每人每天最多领取 5 条"
+            : "Administrators, sales team leads and salespeople can claim up to 5 leads per person per day");
           for (const width of [1440, 375, 390]) {
             await page.setViewportSize({ width, height: 900 });
-            const visibleRules = width < 768 ? rules : page.getByTestId("sales-lead-rules-desktop");
-            // 375切到390仍是同一details，不重复点击已展开的summary把规则关掉。
-            if (width < 768 && await visibleRules.getAttribute("open") === null) await visibleRules.locator("summary").click();
-            await visibleRules.scrollIntoViewIfNeeded();
+            // 桌面和手机共用同一处规则，调整窗口不能丢失已展开的内容。
+            await expect(rules).toHaveJSProperty("open", true);
+            await rules.scrollIntoViewIfNeeded();
             const board = page.getByRole("button", { name: locale === "zh" ? "我的线索" : "My Leads" });
-            const rulesBox = await visibleRules.boundingBox(), boardBox = await board.boundingBox();
+            const rulesBox = await rules.boundingBox(), boardBox = await board.boundingBox();
             expect(rulesBox).not.toBeNull();
             expect(boardBox).not.toBeNull();
             expect(rulesBox!.y + rulesBox!.height).toBeLessThanOrEqual(boardBox!.y);
             expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
             // 必须真的存在规则文字，空集合的every不能算排版通过。
-            const text = visibleRules.locator("dt, dd, p");
+            const text = rules.locator("dt, dd, p");
             await expect(text.first()).toBeVisible();
             expect(await text.evaluateAll(elements => elements.length > 0 && elements.every(element => {
               const rect = element.getBoundingClientRect();
@@ -54,8 +62,10 @@ test.describe("lead rules and administrator claims", () => {
             }))).toBe(true);
             await page.screenshot({ path: testInfo.outputPath(`lead-rules-${role}-${locale}-${width}.png`) });
           }
+          await summary.click();
+          await expect(rules.locator("dd")).toBeHidden();
           await page.getByRole("button", { name: locale === "zh" ? "我的线索" : "My Leads" }).click();
-          await expect(page.getByTestId("sales-lead-rules")).toBeVisible();
+          await expect(summary).toBeVisible();
         }
       } catch (error) { errors.push(error); }
       await finishLeadTest(errors, [() => context.close()]);
@@ -70,7 +80,7 @@ test.describe("lead rules and administrator claims", () => {
       expect(actor.claim_count).toBeLessThanOrEqual(3);
       const contactNote = `管理员已联系客户，等待确认采购清单 ${fixture.id}`;
       await page.goto("/admin/wholesale/leads");
-      await page.getByRole("button", { name: "线索大厅", exact: true }).click();
+      await page.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
       await page.getByLabel("搜索线索").fill(fixture.name);
       const claimId = `claim-lead-${fixture.id}`;
       await page.getByTestId(claimId).click();
@@ -128,7 +138,7 @@ test.describe("lead rules and administrator claims", () => {
       await Promise.all([admin.goto("/admin/wholesale/leads"), sales.goto("/salesman/wholesale/leads")]);
       const id = `claim-lead-${fixture.id}`;
       for (const page of [admin, sales]) {
-        await page.getByRole("button", { name: "线索大厅", exact: true }).click();
+        await page.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
         await page.getByLabel("搜索线索").fill(fixture.name);
         await expect(page.getByTestId(id)).toBeVisible();
       }
@@ -165,7 +175,7 @@ test.describe("lead rules and administrator claims", () => {
       expect(returned.history[0]).toMatchObject({ id: claimed.current_assignment_id, ended_by_user_id: actors[winnerIndex].user_id,
         ended_reason: winnerIndex === 0 ? "admin_return" : "voluntary_return", end_note: note });
       await winner.reload();
-      await winner.getByRole("button", { name: "线索大厅", exact: true }).click();
+      await winner.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
       await winner.getByLabel("搜索线索").fill(fixture.name);
       await expect(winner.getByRole("heading", { name: fixture.name, exact: true })).toBeVisible();
       expect(readLeadSnapshot(fixture.id)).toEqual(returned);
@@ -174,8 +184,8 @@ test.describe("lead rules and administrator claims", () => {
 });
 
 async function openLead(page: Page, name: string) {
-  await page.getByTestId("sales-lead-list").locator('[data-testid^="sales-lead-row-"]').filter({ has: page.getByRole("heading", { name, exact: true }) })
-    .getByRole("button", { name: "查看详情" }).click();
+  await page.getByTestId("sales-lead-list").locator('[data-testid^="sales-lead-row-"]')
+    .getByRole("heading", { level: 3 }).getByRole("button", { name, exact: true }).click();
 }
 
 type OwnedLead = { id: string; name: string; markConversion: () => void; openPage: (browser: Browser) => Promise<Page> };

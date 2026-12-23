@@ -108,7 +108,7 @@ export function SalesLeadFollowupPanel({
     setLimit(10);
   };
   return (
-    <Surface>
+    <Surface padding="compact" aria-label={t("heading")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="font-bold text-content-strong">{t("heading")}</h2>
@@ -117,11 +117,12 @@ export function SalesLeadFollowupPanel({
             {board ? ` · ${t("updated", { time: date.format(new Date(board.asOf)) })}` : null}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-1">
           {snapshot.canManage && people.size > 0 && panel !== "efficiency" && (
-            <div className="w-40">
+            <div className="min-w-0 basis-full sm:w-40 sm:basis-auto">
               <Select
                 aria-label={t("owner")}
+                controlSize="compact"
                 value={person}
                 onValueChange={(v) => {
                   setOwner(v);
@@ -137,19 +138,20 @@ export function SalesLeadFollowupPanel({
           <Button
             type="button"
             size="compact"
-            variant="outline"
+            variant="ghost"
             aria-expanded={panel === "efficiency"}
             onClick={() => toggle("efficiency")}
           >
             <ChartNoAxesCombined className="size-4" />
             {t("efficiency")}
-            <ChevronDown className="size-4" />
+            <ChevronDown className={panel === "efficiency" ? "size-4 rotate-180" : "size-4"} />
           </Button>
           <Button
-            variant="outline"
-            size="compact"
+            variant="ghost"
+            size="icon-compact"
             type="button"
             aria-label={t("refresh")}
+            title={t("refresh")}
             onClick={() => setRefresh((n) => n + 1)}
           >
             <RefreshCw className="size-4" />
@@ -167,7 +169,7 @@ export function SalesLeadFollowupPanel({
       ) : (
         <>
           {panel !== "efficiency" && (
-            <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+            <div className="mt-2 grid grid-cols-2 gap-1 lg:grid-cols-4">
               {queueNames.map((key) => {
                 const Icon = icons[key];
                 return (
@@ -176,13 +178,13 @@ export function SalesLeadFollowupPanel({
                     key={key}
                     onClick={() => toggle(key)}
                     aria-expanded={panel === key}
-                    className="flex min-w-0 flex-col items-start justify-between gap-2 rounded-xl border border-border-subtle bg-surface-inset p-3 text-left hover:bg-surface-interactive aria-expanded:ring-2 aria-expanded:ring-primary"
+                    className="flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-control-default bg-surface-inset px-2 py-1 text-left hover:bg-surface-brand-soft aria-expanded:bg-surface-brand-soft aria-expanded:ring-1 aria-expanded:ring-primary sm:px-3"
                   >
-                    <span className="flex items-center gap-2 text-sm text-content-muted">
-                      <Icon className="size-4 shrink-0" />
+                    <span className="flex min-w-0 items-center gap-2 text-xs text-content-muted [overflow-wrap:anywhere] sm:text-sm">
+                      <Icon className="hidden size-4 shrink-0 sm:inline" />
                       {t(key)}
                     </span>
-                    <span className="text-xl font-bold tabular-nums text-content-strong">
+                    <span className="text-base font-bold tabular-nums text-content-strong">
                       {rows.filter((row) => row.flags[key]).length}
                     </span>
                   </InteractiveButton>

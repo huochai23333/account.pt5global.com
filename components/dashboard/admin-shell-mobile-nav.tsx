@@ -2,48 +2,37 @@
 
 import { InteractiveButton as DesignButton } from "@/components/ui/button";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { ChevronDown, LoaderCircle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-import { ADMIN_NAV_ICONS, MobileAdminNavLink } from "./admin-shell-nav-links";
-import type { AdminShellNavGroup, AdminShellNavLink } from "./admin-shell-nav-types";
+import { AdminNavIcon, MobileAdminNavLink } from "./admin-shell-nav-links";
+import type { AdminShellNavLink, AdminShellNavViewProps } from "./admin-shell-nav-types";
 import { useAdminShellNavigation } from "./use-admin-shell-navigation";
-
-type AdminShellMobileNavProps = {
-  emptyGroupsLabel: string;
-  globalItems: readonly AdminShellNavLink[];
-  groups: readonly AdminShellNavGroup[];
-};
 
 /** 移动导航保留顶部菜单，展开时展示当前账号可访问的完整板块清单。 */
 export function AdminShellMobileNav({
   emptyGroupsLabel,
-  globalItems,
-  groups,
-}: AdminShellMobileNavProps) {
-  const items = useMemo(
-    () => [...globalItems, ...groups.flatMap((group) => group.items)],
-    [globalItems, groups],
-  );
-  const { activeItem, handleNavClick, pathname, prefetchRoute, resolvedPendingHref } =
+  hasBusiness,
+  items,
+  sections,
+}: AdminShellNavViewProps) {
+  const t = useTranslations("DashboardShell");
+  const { activeItem: current, handleNavClick, pathname, prefetchRoute, resolvedPendingHref } =
     useAdminShellNavigation(items);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // 个人设置只从头像进入。当前页标题仍须准确，不能回落为菜单首项“首页”。
+  const activeItem: AdminShellNavLink | null = pathname.endsWith("/my")
+    ? { icon: "my", label: t("accountMenu.personalSettings"), href: pathname }
+    : current;
   if (!activeItem) {
     return null;
   }
 
-  const activeGroupKey = activeItem.groupKey ?? null;
-  const mobileGroups = activeGroupKey
-    ? [
-        ...groups.filter((group) => group.key === activeGroupKey),
-        ...groups.filter((group) => group.key !== activeGroupKey),
-      ]
-    : groups;
-  const ActiveIcon = ADMIN_NAV_ICONS[activeItem.icon];
   const activeIsPending = resolvedPendingHref === activeItem.href;
   const activeLabel = activeItem.groupLabel
     ? `${activeItem.groupLabel} / ${activeItem.label}`
@@ -62,9 +51,9 @@ export function AdminShellMobileNav({
           {activeIsPending ? (
             <LoaderCircle className="size-4 shrink-0 animate-spin" />
           ) : (
-            <ActiveIcon className="size-4 shrink-0" />
+            <AdminNavIcon item={activeItem} className="size-4 shrink-0" />
           )}
-          <span className="grid min-w-0 gap-0.5 [overflow-wrap:anywhere]">
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 [overflow-wrap:anywhere]">
             {activeItem.groupLabel ? (
               <span className="text-xs font-medium text-content-muted">{activeItem.groupLabel}</span>
             ) : null}
@@ -89,42 +78,31 @@ export function AdminShellMobileNav({
             : "pointer-events-none -translate-y-1 opacity-0 [clip-path:inset(0_0_100%_0)]",
         )}
       >
-        <div className="grid gap-2">
-          {globalItems.map((item) => (
-            <MobileAdminNavLink
-              handleNavClick={handleNavClick}
-              isFocusable={mobileMenuOpen}
-              item={item}
-              key={item.href}
-              pathname={pathname}
-              prefetchRoute={prefetchRoute}
-              resolvedPendingHref={resolvedPendingHref}
-              setMobileMenuOpen={setMobileMenuOpen}
-            />
-          ))}
-          {mobileGroups.length > 0 ? (
-            mobileGroups.map((group) => (
-              <div className="grid gap-1.5" key={group.key}>
-                <p className="px-3 pt-2 text-[11px] font-semibold tracking-[0.12em] text-content-muted uppercase">
-                  {group.label}
+        <div className="grid gap-3">
+          {sections.map((section) => (
+            <div className="grid gap-1" key={section.key}>
+              {section.key !== "main" ? (
+                <p className="px-3 pt-1 text-xs font-semibold text-content-muted">
+                  {t(`navSections.${section.key}`)}
                 </p>
-                {group.items.map((item) => (
-                  <MobileAdminNavLink
-                    handleNavClick={handleNavClick}
-                    isFocusable={mobileMenuOpen}
-                    item={item}
-                    key={item.href}
-                    pathname={pathname}
-                    prefetchRoute={prefetchRoute}
-                    resolvedPendingHref={resolvedPendingHref}
-                    setMobileMenuOpen={setMobileMenuOpen}
-                  />
-                ))}
-              </div>
-            ))
-          ) : (
+              ) : null}
+              {section.items.map((item) => (
+                <MobileAdminNavLink
+                  handleNavClick={handleNavClick}
+                  isFocusable={mobileMenuOpen}
+                  item={item}
+                  key={item.href}
+                  pathname={pathname}
+                  prefetchRoute={prefetchRoute}
+                  resolvedPendingHref={resolvedPendingHref}
+                  setMobileMenuOpen={setMobileMenuOpen}
+                />
+              ))}
+            </div>
+          ))}
+          {!hasBusiness ? (
             <p className="px-3 py-3 text-sm leading-6 text-content-muted">{emptyGroupsLabel}</p>
-          )}
+          ) : null}
         </div>
       </nav>
     </div>

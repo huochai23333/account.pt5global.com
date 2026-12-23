@@ -190,11 +190,13 @@ for (const role of [
         style: "currency",
         currency: "CNY",
       }).format(Number(amount));
-      await expect(
-        panel(page, "salesman")
-          .locator('[data-slot="metric-card"]')
-          .filter({ hasText: "待结算提成" }),
-      ).toContainText(total);
+      const metrics = panel(page, "salesman").locator('[data-slot="metric-card"]');
+      await expect(metrics.filter({ hasText: "已结算金额" })).toHaveCount(0);
+      if (Number(sql(`select count(*) from public.wholesale_commissions where ${condition};`))) {
+        await expect(metrics.filter({ hasText: "待结算提成" })).toContainText(total);
+      } else {
+        await expect(panel(page, "salesman")).toContainText("暂无匹配提成");
+      }
       if (role !== "administrator")
         await expect(
           panel(page, "salesman").getByRole("button", { name: "确认已发放" }),
@@ -207,23 +209,40 @@ for (const role of [
     const expected = JSON.parse(
       sql(`begin; set local role authenticated;
       set local request.jwt.claims=${q(JSON.stringify({ sub: userId, role: "authenticated" }))};
-      select jsonb_build_object('count',count(*),'amount',coalesce(sum(amount),0)) from public.get_wholesale_referral_commission_rows(); rollback;`),
-    );
-    const amount = new Intl.NumberFormat("zh-CN", {
-      style: "currency",
-      currency: "CNY",
-    }).format(Number(expected.amount));
+      select coalesce(jsonb_agg(stats order by month_key desc),'[]') from (
+        select month_key, count(*) as records, sum(waybill_count) as waybills,
+          case when count(*) = count(amount) then sum(amount) end as total
+        from public.get_wholesale_referral_commission_rows() group by month_key
+      ) stats; rollback;`),
+    ) as { month_key: string; records: number; waybills: number; total: number | null }[];
     const total = panel(page, "referrals")
       .locator('[data-slot="metric-card"]')
       .filter({ hasText: "佣金合计" });
     const count = panel(page, "referrals")
       .locator('[data-slot="metric-card"]')
       .filter({ hasText: "月度记录" });
-    await expect(total).toContainText(amount);
-    await expect(count).toContainText(String(expected.count));
+    const waybills = panel(page, "referrals").locator('[data-slot="metric-card"]').filter({ hasText: "计佣运单" });
+    async function verifyReferrals() {
+      const month = panel(page, "referrals").getByRole("combobox", { name: "佣金归属月" });
+      await expect(month).toContainText("全部月份");
+      await expect(total).toHaveCount(0);
+      await expect(count).toHaveCount(0);
+      await expect(waybills).toHaveCount(0);
+      if (!expected.length) await expect(panel(page, "referrals")).toContainText("暂无匹配佣金");
+      for (const row of expected) {
+        await month.click();
+        await page.getByRole("option", { name: row.month_key, exact: true }).click();
+        const amount = row.total === null
+          ? "暂无法计算"
+          : new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" }).format(row.total);
+        await expect(total).toContainText(amount);
+        await expect(count).toContainText(String(row.records));
+        await expect(waybills).toContainText(String(row.waybills));
+      }
+    }
+    await verifyReferrals();
     await page.reload();
-    await expect(total).toContainText(amount);
-    await expect(count).toContainText(String(expected.count));
+    await verifyReferrals();
   });
 }
 

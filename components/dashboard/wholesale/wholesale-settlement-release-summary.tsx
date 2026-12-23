@@ -1,4 +1,4 @@
-import { BadgeCheck, CircleDollarSign, Clock3, ReceiptText, WalletCards } from "lucide-react";
+import { CircleDollarSign, WalletCards } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type {
@@ -30,7 +30,6 @@ export function WholesaleSettlementReleaseSummary({
   const waitingCount = releases.filter(
     (release) => release.status === "pending" || release.status === "partially_allocated",
   ).length;
-  const allocatedCount = releases.filter((release) => release.status === "allocated").length;
   const monthlyUnavailable = monthlyAllocatedUsd?.missingRateCount
     ? uiText("statMonthlyMissingRates", {
         count: monthlyAllocatedUsd.missingRateCount,
@@ -46,33 +45,17 @@ export function WholesaleSettlementReleaseSummary({
       className="min-[85rem]:grid-cols-3 [&_[data-slot=metric-card]>div:last-child]:shrink [&_[data-slot=metric-card]>div:last-child]:whitespace-normal [&_[data-slot=metric-card]>div:last-child]:[overflow-wrap:anywhere]"
       stats={[
         {
-          icon: <ReceiptText className="size-4" />,
-          label: uiText("statRecords"),
-          tone: "info",
-          value: `${releases.length}`,
-        },
-        {
-          icon: <Clock3 className="size-4" />,
-          label: uiText("statWaiting"),
-          tone: "warning",
-          value: `${waitingCount}`,
-        },
-        {
-          icon: <BadgeCheck className="size-4" />,
-          label: uiText("statAllocated"),
-          tone: "success",
-          value: `${allocatedCount}`,
-        },
-        {
+          // 仍有余额的往月收款也要继续处理，笔数与余额使用相同的跨月范围。
+          helper: waitingCount ? uiText("statWaiting", { count: waitingCount }) : undefined,
           icon: <CircleDollarSign className="size-4" />,
           label: uiText("statUnallocatedAmount"),
-          tone: "warning",
+          tone: waitingCount ? "warning" : "success",
           value: formatUnallocatedAmountSummary(releases, allocations, uiText("allAllocated")),
         },
         {
           icon: <CircleDollarSign className="size-4" />,
           label: uiText("statMonthlyUnallocatedAmount"),
-          tone: "warning",
+          tone: monthlyUnallocated.amounts.length ? "warning" : "success",
           value:
             monthlyUnallocated.amounts.length === 0
               ? uiText("allAllocated")

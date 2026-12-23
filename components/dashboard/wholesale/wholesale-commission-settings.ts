@@ -13,10 +13,8 @@ export function formatWholesaleOrderCommissionDescription(
   const existingRate = rule ? getRuleConfigValue(rule.config, "existing_customer_rate") : null;
   const newRate = rule ? getRuleConfigValue(rule.config, "new_customer_service_fee_rate") : null;
   const isEnglish = locale.startsWith("en");
-  if (existingRate === null || newRate === null)
-    return isEnglish
-      ? "A commission rule is required before these amounts can be calculated."
-      : "当前缺少可用的提成规则，相关金额暂无法计算。";
+  // 缺少规则属于异常，交由页面常驻提示，不随说明折叠。
+  if (existingRate === null || newRate === null) return null;
   if (isEnglish)
     return `Commission is earned after full payment: existing customers use ${formatCommissionSettingValue("rate", existingRate, locale)} of positive gross profit; new customers use ${formatCommissionSettingValue("rate", newRate, locale)} of the service fee. Customer creation time is compared with 8 October 2026, 00:00 Shanghai time. Each order keeps the rule version assigned at creation.`;
   return `全款收齐后计提成：老客户按毛利 ${formatCommissionSettingValue("rate", existingRate, locale)}，新客户按服务费 ${formatCommissionSettingValue("rate", newRate, locale)}。客户按上海时间2026年10月8日零点的创建时间划分，订单使用创建时锁定的规则。`;

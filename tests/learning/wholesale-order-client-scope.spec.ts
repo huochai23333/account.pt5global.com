@@ -147,7 +147,7 @@ for (const { role, scope, manage } of roles) {
                   .attribute002,
               );
               await search.fill(`Learning-${fixture.orders[0]}`);
-              await search.press("Enter");
+              await page.getByRole("button", { name: copy.OrderListFramework.exactSearch.action }).click();
               const row = page.getByTestId(
                 `wholesale-order-row-${fixture.orders[0]}`,
               );
@@ -165,7 +165,7 @@ for (const { role, scope, manage } of roles) {
               else if (scope === "all")
                 await row
                   .getByRole("button", {
-                    name: ordersUi.compactColumns.details,
+                    name: `Learning-${fixture.orders[0]} · ${ordersUi.compactColumns.details}`,
                     exact: true,
                   })
                   .click();

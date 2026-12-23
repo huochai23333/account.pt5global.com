@@ -17,7 +17,8 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
     const name = `Learning commission ${orderId.slice(0, 8)}`;
     const owner = learningUser.id;
     const read = () => JSON.parse(executeLearningSql(`select coalesce((select row_to_json(r) from (
-      select id, order_id, status, settled_at, settled_by_user_id, commission_amount_rmb, xmin::text as version
+      select id, order_id, status, settled_at, settled_by_user_id, commission_amount_rmb, xmin::text as version,
+        to_char(calculated_at at time zone 'Asia/Shanghai', 'YYYY-MM') as calculated_month
       from public.wholesale_commissions where id='${id}'
     ) r), 'null'::json);`));
     const target = new RegExp("/(rpc/settle_wholesale_commission$|wholesale_commissions[?].*order_id=eq[.]"+orderId+")");
@@ -108,6 +109,20 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       await search.fill(name);
       await expect(settle).toHaveCount(0);
       await expect(row.getByText(feedback.settled, { exact: true })).toBeVisible();
+      const total = board.locator('[data-slot="metric-card"]').filter({ hasText: feedback.paidTotal });
+      await expect(total).toHaveCount(0);
+      const month = board.getByRole("combobox", { name: feedback.calculatedMonth });
+      await month.click();
+      await page.getByRole("option", { name: committed.calculated_month, exact: true }).click();
+      await expect(total).toContainText(
+        new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" }).format(committed.commission_amount_rmb),
+      );
+      await search.fill(name + "-missing");
+      await expect(total).toHaveCount(0);
+      await search.fill(name);
+      await month.click();
+      await page.getByRole("option", { name: feedback.allMonths, exact: true }).click();
+      await expect(total).toHaveCount(0);
       expect(read()).toEqual(committed);
       expect(errors).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

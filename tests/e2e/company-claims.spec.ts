@@ -85,6 +85,11 @@ for (const role of ["administrator", "finance"] as const) {
           const search = page.getByPlaceholder("搜索费用名称、收款方或备注");
           await search.fill(title);
           const metrics = page.locator('[data-slot="metric-card"]');
+          await expect(metrics).toHaveCount(1);
+          await expect(metrics).toContainText(["待报销"]);
+          await expect(metrics).toContainText(["¥12.34"]);
+          const month = page.getByRole("combobox", { name: "所属月份" });
+          await chooseSelectOption(month, { value: "2021-03" });
           await expect(
             metrics.filter({ hasText: "公司费用总额" }),
           ).toContainText("¥0.00");
@@ -108,6 +113,8 @@ for (const role of ["administrator", "finance"] as const) {
           await expect(metrics.filter({ hasText: "待报销" })).toContainText(
             "¥0.00",
           );
+          await chooseSelectOption(month, { value: "all" });
+          await expect(metrics).toHaveCount(0);
           await page.reload();
           await expect(card).toContainText("已报销");
           await expect(card.getByRole("button")).toHaveCount(0);
