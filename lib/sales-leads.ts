@@ -57,17 +57,25 @@ export async function fetchSalesLeadPage(
     canManage: boolean;
     search?: string;
     assigneeUserId?: string | null;
+    pendingEmailOnly?: boolean;
     offset?: number;
   },
 ): Promise<SalesLeadPageData> {
   const sourceKind = input.sourceKind ?? "partner";
   const customerStage = sourceKind === "legacy" ? (input.customerStage ?? null) : null;
+  const claimedBoard = input.board === "mine" || input.board === "all_claimed";
+  const pendingEmailOnly = claimedBoard && input.pendingEmailOnly;
+  const assignee = input.board === "all_claimed" ? input.assigneeUserId || null : null;
+  if (input.board === "all_claimed" && !input.canManage) {
+    throw new Error("sales_lead_board_not_allowed");
+  }
   const { data, error } = await supabase.rpc("get_sales_lead_page", {
     p_source_kind: sourceKind,
     p_customer_stage: customerStage,
     p_board: input.board,
     p_search: input.search?.trim() || null,
-    p_assignee_user_id: input.assigneeUserId || null,
+    p_assignee_user_id: assignee,
+    ...(pendingEmailOnly ? { p_pending_email_only: true } : {}),
     p_limit: 20,
     p_offset: input.offset ?? 0,
   });
@@ -87,6 +95,9 @@ export async function fetchSalesLeadPage(
     value.items?.some(
       (lead) =>
         typeof lead.contacts_visible !== "boolean" ||
+        (claimedBoard && (lead.status !== "claimed" || !lead.contacts_visible)) ||
+        (input.board === "mine" && lead.current_assignee_user_id !== input.viewerId) ||
+        (assignee && lead.current_assignee_user_id !== assignee) ||
         (!input.canManage &&
           (lead.status === "hall"
             ? lead.contacts_visible
@@ -94,6 +105,15 @@ export async function fetchSalesLeadPage(
     )
   ) {
     throw new Error("sales_lead_read_not_allowed");
+  }
+  // 缺失邮件凭证字段不能当作“待发”，也不能用覆盖历史周期的联系次数代替。
+  if (
+    claimedBoard &&
+    value.items?.some(
+      (lead) => typeof lead.has_sent_email !== "boolean" || (pendingEmailOnly && lead.has_sent_email),
+    )
+  ) {
+    throw new Error("sales_lead_email_status_invalid");
   }
   if (
     value.items?.some(

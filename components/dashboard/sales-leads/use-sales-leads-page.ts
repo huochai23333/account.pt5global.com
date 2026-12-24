@@ -14,11 +14,7 @@ import { useSalesLeadsList } from "./use-sales-leads-list";
 
 export function useSalesLeadsPage(initialData: SalesLeadPageData) {
   const list = useSalesLeadsList(initialData);
-  const { refresh, clearList } = list;
-  const refreshAfterWrite = useCallback(() => {
-    clearList();
-    return refresh();
-  }, [clearList, refresh]);
+  const { refresh, refreshAfterWrite } = list;
   const actions = useSalesLeadActions(() => list.setBoard("mine"), refreshAfterWrite);
   const customer = useSalesLeadCustomer(
     (lead) => {
@@ -79,6 +75,7 @@ export function useSalesLeadsPage(initialData: SalesLeadPageData) {
     setStage: changeFilter(list.setStage),
     setSearch: changeFilter(list.setSearch),
     setAssigneeUserId: changeFilter(list.setAssigneeUserId),
+    setPendingEmailOnly: changeFilter(list.setPendingEmailOnly),
     error: list.loadError ?? actions.actionError ?? (list.sourceKind === "legacy" ? null : syncError),
     syncing,
     syncNotice,

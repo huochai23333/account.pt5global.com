@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
 import { usableLeadEmail } from "../lib/sales-lead-email.ts";
 import { createSalesLeadCustomerDraft } from "../components/dashboard/sales-leads/sales-lead-customer-draft.ts";
 import { followUpMinutes, isFollowUpAllowed } from "../components/dashboard/sales-leads/sales-leads-display.ts";
@@ -10,6 +11,77 @@ import {
   pendingForAssignment,
   briefRate,
 } from "../lib/sales-lead-followup.ts";
+
+// 只测列表 RPC 的请求与回执，不启动服务端会话或连接数据库。
+const hook = registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === "./current-session-context") {
+      return next("data:text/javascript,export const getCurrentSessionContext = undefined", context);
+    }
+    return next(specifier === "./sales-staff-roles" ? specifier + ".ts" : specifier, context);
+  },
+});
+const { fetchSalesLeadPage } = await import("../lib/sales-leads.ts");
+hook.deregister();
+
+function leadPageClient(items = []) {
+  const requests = [];
+  return {
+    requests,
+    rpc(name, args) {
+      assert.equal(name, "get_sales_lead_page");
+      requests.push(args);
+      return { data: { items, totalCount: items.length, offset: args.p_offset } };
+    },
+  };
+}
+
+const mine = { viewerId: "owner", board: "mine", canManage: false };
+const pendingLead = {
+  status: "claimed", current_assignee_user_id: "owner", contacts_visible: true,
+  expires_at: "2099-12-31T16:00:00Z", has_sent_email: false, contact_count: 3,
+};
+
+test("combine the pending email filter with source, stage, assignee, search and pagination", async () => {
+  const client = leadPageClient([{ ...pendingLead, source_kind: "legacy", customer_stage: "询盘客户" }]);
+  const page = await fetchSalesLeadPage(client, {
+    viewerId: "admin", board: "all_claimed", canManage: true, sourceKind: "legacy",
+    customerStage: "询盘客户", assigneeUserId: "owner", search: " test ", offset: 20, pendingEmailOnly: true,
+  });
+  assert.deepEqual(client.requests, [{
+    p_source_kind: "legacy", p_customer_stage: "询盘客户", p_board: "all_claimed",
+    p_search: "test", p_assignee_user_id: "owner", p_limit: 20, p_offset: 20, p_pending_email_only: true,
+  }]);
+  assert.equal(page.items[0].has_sent_email, false);
+});
+
+test("email filter never leaks to other boards or replaces the server's result order", async () => {
+  const client = leadPageClient();
+  for (const board of ["hall", "converted", "pending"]) {
+    await fetchSalesLeadPage(client, { ...mine, board, canManage: true, pendingEmailOnly: true, assigneeUserId: "x" });
+  }
+  await fetchSalesLeadPage(client, mine);
+  for (const args of client.requests) {
+    assert.equal("p_pending_email_only" in args, false);
+    assert.equal(args.p_assignee_user_id, null);
+  }
+  const items = [{ ...pendingLead, has_sent_email: true }, pendingLead];
+  assert.deepEqual((await fetchSalesLeadPage(leadPageClient(items), mine)).items, items);
+});
+
+test("unconfirmed results and rows outside the account or filter cannot be presented as pending", async () => {
+  for (const has_sent_email of [undefined, "false", true]) {
+    const client = leadPageClient([{ ...pendingLead, has_sent_email }]);
+    await assert.rejects(fetchSalesLeadPage(client, { ...mine, pendingEmailOnly: true }), /sales_lead_email_status_invalid/);
+  }
+  const client = leadPageClient([pendingLead]);
+  await assert.rejects(fetchSalesLeadPage(client, { ...mine, board: "all_claimed" }), /sales_lead_board_not_allowed/);
+  assert.equal(client.requests.length, 0);
+  await assert.rejects(fetchSalesLeadPage(client, { ...mine, viewerId: "other" }), /sales_lead_read_not_allowed/);
+  await assert.rejects(fetchSalesLeadPage(client, {
+    ...mine, board: "all_claimed", canManage: true, assigneeUserId: "other",
+  }), /sales_lead_read_not_allowed/);
+});
 
 const asOf = "2026-12-15T15:00:00Z";
 test("follow-up minutes exclude exact boundaries and cross Shanghai midnight", () => {

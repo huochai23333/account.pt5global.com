@@ -23,6 +23,33 @@ export type SalesLeadPresentationProps = {
 
 type LeadRowProps = SalesLeadPresentationProps & { lead: SalesLead };
 
+// 只展示本次认领的发件凭证。没有收到明确结果时，不能把未知状态标为待发。
+export function SalesLeadClaimSummary({ lead }: { lead: SalesLead }) {
+  const t = useTranslations("SalesLeads");
+  const locale = useLocale();
+  if (lead.status !== "claimed" || !lead.contacts_visible) return null;
+  return (
+    <div
+      className="mt-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5"
+      data-testid={`sales-lead-claim-${lead.id}`}
+    >
+      {typeof lead.has_sent_email === "boolean" ? (
+        <StatusBadge tone={lead.has_sent_email ? "success" : "warning"}>
+          {t(lead.has_sent_email ? "outcomes.mail_sent" : "list.noSentEmail")}
+        </StatusBadge>
+      ) : null}
+      {lead.claimed_at ? (
+        <span className="text-xs leading-5 text-content-muted">
+          {t("fields.claimedAt")}{" "}
+          <time className="inline-block tabular-nums text-content-strong" dateTime={lead.claimed_at}>
+            {formatLeadDate(lead.claimed_at, locale)}
+          </time>
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 // 同一条线索只有一个详情入口。待审核时用明确的审核按钮，其余状态由名称打开详情。
 export function SalesLeadName({
   lead,
@@ -143,6 +170,7 @@ export function SalesLeadListRow(props: LeadRowProps) {
           <h3 className="break-words font-bold text-content-strong [overflow-wrap:anywhere]">
             <SalesLeadName lead={lead} pending={pending} onOpen={onOpen} />
           </h3>
+          <SalesLeadClaimSummary lead={lead} />
           <SalesLeadSourceSummary lead={lead} />
           {lead.source_kind !== "legacy" ? (
             <p className="mt-1 break-words text-sm text-content-muted [overflow-wrap:anywhere]">

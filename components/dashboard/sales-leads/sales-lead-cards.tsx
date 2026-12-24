@@ -9,7 +9,12 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import type { SalesLead } from "@/lib/sales-leads-types";
 
 import { formatLeadCountdown, formatLeadDate } from "./sales-leads-display";
-import { SalesLeadActions, SalesLeadName, type SalesLeadPresentationProps } from "./sales-lead-list-row";
+import {
+  SalesLeadActions,
+  SalesLeadClaimSummary,
+  SalesLeadName,
+  type SalesLeadPresentationProps,
+} from "./sales-lead-list-row";
 
 import { SalesLeadContactInfo } from "./sales-lead-contact-info";
 import { SalesLeadSourceSummary } from "./sales-lead-source";
@@ -50,6 +55,7 @@ export function SalesLeadCards({
               <h3 className="mt-3 break-words text-lg font-bold text-content-strong [overflow-wrap:anywhere]">
                 <SalesLeadName lead={lead} pending={pending} onOpen={onOpen} />
               </h3>
+              <SalesLeadClaimSummary lead={lead} />
               <SalesLeadSourceSummary lead={lead} />
               {lead.source_kind !== "legacy" ? (
                 <p className="mt-1 break-words text-sm text-content-muted [overflow-wrap:anywhere]">

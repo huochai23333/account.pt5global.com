@@ -298,6 +298,7 @@
 | [supabase/migrations/20261222054459_wholesale_leader_sales_parity.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261222054459_wholesale_leader_sales_parity.sql) | 已审保留：统一组长与业务员的个人批发资格；限定个人协作与全局后台读取的边界 |
 | [supabase/migrations/20261222054540_wholesale_teams.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261222054540_wholesale_teams.sql) | 已审保留：维护唯一的当前团队归属和申请审批记录；在同一事务内办理组长交接、解散与账号岗位变更 |
 | [supabase/migrations/20261222054748_wholesale_team_views.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261222054748_wholesale_team_views.sql) | 已审保留：按当前管理范围组织团队看板与成员业务明细；向人员目录和审核中心提供团队归属及申请数据 |
+| [supabase/migrations/20261224090227_sales_lead_claimed_email.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261224090227_sales_lead_claimed_email.sql) | 已审保留：按本次认领时间和编号稳定排序；按本次认领的系统发件记录筛选并分页 |
 | [supabase/rollbacks/logistics-page-date-range.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-page-date-range.sql) | 已审保留：规范化筛选并按当前权限读取；计算完整范围汇总及稳定编号分页；移除日期优化专属索引 |
 | [supabase/rollbacks/logistics-sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync.sql) | 已审保留：维护窗口停工检查及事务锁；回写观测并停止旧接口不能续办的队列；按包含文件恢复函数及显式授权 |
 | [supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql) | 已审保留：检查旧同步模式；原子领取或接管15分钟租约；返回令牌及三路游标 |

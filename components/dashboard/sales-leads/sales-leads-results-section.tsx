@@ -1,8 +1,9 @@
-import { UsersRound } from "lucide-react";
+import { ArrowDownNarrowWide, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DashboardListSection } from "@/components/dashboard/dashboard-section-panel";
 import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segmented-tabs";
 import { Button } from "@/components/ui/button";
+import { ChoiceField } from "@/components/ui/form-controls";
 import { DashboardPaginationFooter } from "../dashboard-collection-section";
 import { getDashboardPaginationState } from "@/lib/dashboard-pagination";
 import type { SalesLead } from "@/lib/sales-leads-types";
@@ -26,8 +27,12 @@ export function SalesLeadsResultsSection({
 }) {
   const t = useTranslations("SalesLeads");
   const Presentation = display.mode === "card" ? SalesLeadCards : SalesLeadList;
-  const filteredEmpty = Boolean(view.search.trim() || view.customerStage ||
-    (view.board === "all_claimed" && view.assigneeUserId));
+  const claimedBoard = view.board === "mine" || view.board === "all_claimed";
+  const filteredEmpty = Boolean(
+    view.search.trim() || view.customerStage ||
+    (view.board === "all_claimed" && view.assigneeUserId) ||
+    (claimedBoard && view.pendingEmailOnly),
+  );
   const firstUse =
     view.board === "mine" &&
     view.data.totalCount === 0 &&
@@ -71,6 +76,21 @@ export function SalesLeadsResultsSection({
             pendingValue={view.loading ? view.board : null}
             value={view.board}
           />
+          {claimedBoard ? (
+            <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2">
+              <p className="flex min-w-0 flex-1 items-center gap-1.5 text-xs text-content-muted">
+                <ArrowDownNarrowWide className="size-4 shrink-0" aria-hidden="true" />
+                {t("list.claimOrder")}
+              </p>
+              <ChoiceField
+                checked={view.pendingEmailOnly}
+                data-testid="sales-lead-pending-email-only"
+                label={t("filters.pendingEmailOnly")}
+                onChange={(event) => view.setPendingEmailOnly(event.target.checked)}
+                rootClassName="min-h-11 gap-2 rounded-control-default px-3 py-2.5 has-checked:border-primary has-checked:bg-surface-brand-soft"
+              />
+            </div>
+          ) : null}
         </>
       }
     >

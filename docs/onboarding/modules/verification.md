@@ -187,12 +187,15 @@
 | [scripts/wholesale-order-fees.test.mjs](../../../scripts/wholesale-order-fees.test.mjs) | 已审保留：费用计算和舍入顺序检查 |
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
+| [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审保留：编译线索列表浏览器测试入口与样式 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
+| [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载合成身份下的线索筛选与结果组件 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
 | [tests/contracts/playwright.config.ts](../../../tests/contracts/playwright.config.ts) | 已审保留：受控合同套件运行配置 |
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/contracts/sales-lead-email.spec.ts](../../../tests/contracts/sales-lead-email.spec.ts) | 已审保留：验证认领列表的邮件筛选和分页；验证发件状态变化及错误恢复 |
 | [tests/contracts/workspace-page-contracts.spec.ts](../../../tests/contracts/workspace-page-contracts.spec.ts) | 已审拆分：十三页正文正反例；错误页与结构故障；双宽度刷新和手机筛选 |
 | [tests/e2e/account-switcher.spec.ts](../../../tests/e2e/account-switcher.spec.ts) | 已审拆分：账号切换生命周期用例；身份与刷新终态核对 |
 | [tests/e2e/admin-auth-sync-recovery.spec.ts](../../../tests/e2e/admin-auth-sync-recovery.spec.ts) | 已审保留：旧 Auth 同步补偿场景；种子状态快照与恢复 |
@@ -770,6 +773,7 @@
 | [supabase/tests/order_date_pages.sql](../../../../PT5-dropshipping-supabase/supabase/tests/order_date_pages.sql) | 已审拆分：独立日期边界订单夹具；默认最近30日与精确跨日期检索；非法或缺失筛选拒绝 |
 | [supabase/tests/pending_task_reviews_security.sql](../../../../PT5-dropshipping-supabase/supabase/tests/pending_task_reviews_security.sql) | 已审拆分：七岗位及完整待审历史的只读夹具准入；停用旅游下原角色视图和客户底表的读取断言；维护读取及原完整待审关联的保留核对 |
 | [supabase/tests/sales_lead_admin_claim.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_admin_claim.sql) | 已审拆分：空白线索及八身份/临时权限夹具；认领联系归还的真实周期与岗位拒绝；停用与固定30天期限边界 |
+| [supabase/tests/sales_lead_claimed_email.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_claimed_email.sql) | 已审保留：核对当前认领的发件判断与跨页顺序；验证管理员与业务员的查询权限 |
 | [supabase/tests/sales_lead_conversion.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_conversion_concurrency.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_concurrency.mjs) | 已审拆分：专属SQL连接及实际阻塞观测；随机夹具归属与精确清理；四种转换/回收业务终态断言 |
 | [supabase/tests/sales_lead_conversion_migration_guard.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_migration_guard.mjs) | 已审拆分：隔离实例和合成身份核验；原迁移保护反例与回滚；原认领期限重算回归 |

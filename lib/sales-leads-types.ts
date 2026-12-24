@@ -54,6 +54,8 @@ export type SalesLead = {
   converted_by_user_id: string | null;
   assignee_name?: string | null;
   contact_count?: number;
+  /** 仅认领列表返回，按当前认领周期核对成功发件。 */
+  has_sent_email?: boolean;
 };
 
 export type SalesLeadContact = {

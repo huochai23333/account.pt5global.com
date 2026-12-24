@@ -29278,6 +29278,25 @@
     },
     {
       "repo": "web",
+      "file": "tests/contracts/helpers/compile-sales-lead-screen.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "d1f141cb7edac4cea70aa04b41ed0fa47e143d9119a0e0e0d8cefca759b485b3",
+      "responsibilities": [
+        "编译线索列表浏览器测试入口与样式"
+      ],
+      "reason": "将编译器依赖和合成连接参数放在测试入口之外，可复用真实页面组件，测试无需启动开发服务器。",
+      "dataFlow": "读取全局样式和线索测试入口，经项目内的 PostCSS 与 Next 编译器生成供浏览器夹具加载的 CSS 和 JS。",
+      "permissionBoundary": "只写 Playwright 测试输出目录，打包时固定回环地址和合成公钥。",
+      "verification": [
+        "npm run test:contracts -- sales-lead-email.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+    },
+    {
+      "repo": "web",
       "file": "tests/contracts/helpers/render-home-editor.ts",
       "module": "verification",
       "status": "refactored",
@@ -29296,6 +29315,25 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/helpers/sales-lead-screen.tsx",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "47033c11e8a05641f69c298dc91fefcdfb28ba795d4591259f8a27a86aa03588",
+      "responsibilities": [
+        "挂载合成身份下的线索筛选与结果组件"
+      ],
+      "reason": "让真实分页、访问刷新和双语列表共用一份测试外壳，避免在用例里复制业务展示逻辑。",
+      "dataFlow": "用测试页面参数选择语言和管理员视图，挂载真实页面状态与展示组件，列表请求交给测试路由拦截。",
+      "permissionBoundary": "仅用于受控组件测试，角色开关只设置合成视图，不能证明线上角色权限。",
+      "verification": [
+        "npm run test:contracts -- sales-lead-email.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
     },
     {
       "repo": "web",
@@ -29389,6 +29427,26 @@
       "unresolved": [],
       "reviewer": "",
       "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/sales-lead-email.spec.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "a3911efef778e340a59a9a21057caa04e3a00c6b8fb51d15ec069f2097882d66",
+      "responsibilities": [
+        "验证认领列表的邮件筛选和分页",
+        "验证发件状态变化及错误恢复"
+      ],
+      "reason": "同一组模拟认领数据覆盖两种语言、两种屏宽、业务员和管理员视图，便于比较筛选前后的位置和数量。",
+      "dataFlow": "编译测试外壳并拦截列表 RPC，用合成响应核对请求参数、列表与卡片、末页回退和缺失凭证后的重试。",
+      "permissionBoundary": "浏览器仅使用受控回环路由，拒绝其他请求，不向真实客户发送邮件。数据库权限由独立 SQL 测试核验。",
+      "verification": [
+        "npm run test:contracts -- sales-lead-email.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
     },
     {
       "repo": "web",
@@ -44847,6 +44905,26 @@
     },
     {
       "repo": "supabase",
+      "file": "supabase/tests/sales_lead_claimed_email.sql",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "35f841ee4e2dffa5c719b872b864c8e43cb822eb206f825a0221672689b18e48",
+      "responsibilities": [
+        "核对当前认领的发件判断与跨页顺序",
+        "验证管理员与业务员的查询权限"
+      ],
+      "reason": "通过同一组线索的当前和历史认领周期，区分重领、转派、人工联系及系统确认发件，复核筛选与完整列表的关系。",
+      "dataFlow": "专属空库中建立合成认领、历史周期与联系记录，切换测试角色调用不同参数的列表入口，断言顺序、权限和总数后回滚。",
+      "permissionBoundary": "启动时校验空线索表和三个种子账号，合成写入只在测试事务内，禁止用于生产。",
+      "verification": [
+        "在专属空库执行 supabase/tests/sales_lead_claimed_email.sql"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+    },
+    {
+      "repo": "supabase",
       "file": "supabase/tests/sales_lead_conversion.sql",
       "module": "verification",
       "previousReview": {
@@ -51784,6 +51862,27 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261224090227_sales_lead_claimed_email.sql",
+      "module": "database-history",
+      "status": "retained",
+      "sha256": "2025a5220a54d306e1b400934d842ca3696b3a6bfea689066600b6852fa4ea9d",
+      "responsibilities": [
+        "按本次认领时间和编号稳定排序",
+        "按本次认领的系统发件记录筛选并分页"
+      ],
+      "reason": "排序、筛选和总数由同一个查询提供。保留原有默认参数和可见范围，避免不同调用方使用冲突的重载。",
+      "dataFlow": "公开入口把筛选参数传入私有查询，先限制来源与可见线索，再匹配本次认领关联的成功发件，筛选后分页并按同一顺序聚合。",
+      "permissionBoundary": "公开入口按调用者身份执行，私有函数检查登录、角色和归属，仅管理员能查看全部认领。其他看板不展示邮件状态。",
+      "verification": [
+        "supabase/tests/sales_lead_claimed_email.sql",
+        "supabase/tests/sales_lead_visibility.sql"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
     },
     {
       "repo": "supabase",

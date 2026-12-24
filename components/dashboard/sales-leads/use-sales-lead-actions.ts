@@ -31,7 +31,7 @@ export type LeadActionInput = {
 
 type LeadClient = NonNullable<ReturnType<typeof getBrowserSupabaseClient>>;
 
-export function useSalesLeadActions(onClaimed: () => void, refresh: () => Promise<void>) {
+export function useSalesLeadActions(onClaimed: () => void, refresh: (keepPage?: boolean) => Promise<void>) {
   const [detail, setDetail] = useState<SalesLeadDetail | null>(null);
   const [action, setAction] = useState<LeadAction | null>(null);
   const [actionPending, setActionPending] = useState<string | null>(null);
@@ -120,7 +120,7 @@ export function useSalesLeadActions(onClaimed: () => void, refresh: () => Promis
     }
     // 只有服务确认凭证后才关闭表单，失败时保留本次填写内容。
     closeDetails();
-    await refresh();
+    await refresh(input.action === "contact");
   });
 
   return { action, actionError, actionPending, detail, claim, cancelOpen, closeDetails, openDetail, setAction, submitAction };

@@ -32,6 +32,9 @@
 
 - [web: scripts/learning/sales-lead-conversion-fixture.test.mjs](../../../scripts/learning/sales-lead-conversion-fixture.test.mjs)
 - [web: scripts/sales-lead-followup.test.mjs](../../../scripts/sales-lead-followup.test.mjs)
+- [web: tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts)
+- [web: tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx)
+- [web: tests/contracts/sales-lead-email.spec.ts](../../../tests/contracts/sales-lead-email.spec.ts)
 - [web: tests/e2e/helpers/sales-lead-conversion-fixture.ts](../../../tests/e2e/helpers/sales-lead-conversion-fixture.ts)
 - [web: tests/e2e/helpers/sales-lead-conversion.ts](../../../tests/e2e/helpers/sales-lead-conversion.ts)
 - [web: tests/e2e/sales-lead-admin-claim.spec.ts](../../../tests/e2e/sales-lead-admin-claim.spec.ts)
@@ -49,6 +52,7 @@
 - [supabase: scripts/import-legacy-leads.test.py](../../../../PT5-dropshipping-supabase/scripts/import-legacy-leads.test.py)
 - [supabase: supabase/tests/discord_lead_sync.test.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/discord_lead_sync.test.mjs)
 - [supabase: supabase/tests/sales_lead_admin_claim.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_admin_claim.sql)
+- [supabase: supabase/tests/sales_lead_claimed_email.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_claimed_email.sql)
 - [supabase: supabase/tests/sales_lead_conversion.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion.sql)
 - [supabase: supabase/tests/sales_lead_conversion_concurrency.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_concurrency.mjs)
 - [supabase: supabase/tests/sales_lead_conversion_migration_guard.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_migration_guard.mjs)

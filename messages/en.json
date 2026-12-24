@@ -3516,6 +3516,7 @@
       "source": "Lead source",
       "customerStage": "Customer stage",
       "allStages": "All customer stages",
+      "pendingEmailOnly": "Pending emails only",
       "assignee": "Filter by salesperson",
       "allSalespeople": "All salespeople"
     },
@@ -3664,12 +3665,14 @@
       "firstUseTitle": "You have not claimed a lead yet",
       "firstUseDescription": "Browse the lead hall for customers you can follow up with.",
       "openHall": "Open lead hall",
-      "clearSearch": "Clear search",
+      "clearSearch": "Clear filters",
       "noPermissionTitle": "Leads are unavailable",
       "noPermissionDescription": "The lead hall is available only to administrators, sales team leads and salespeople."
     },
     "list": {
       "title": "Leads",
+      "claimOrder": "Earliest claim first · Shanghai time",
+      "noSentEmail": "No sent email on record",
       "name": "Lead and category",
       "location": "Country and region",
       "priorityStatus": "Priority and status",
@@ -3702,6 +3705,7 @@
       "unknown": "The action could not be completed. Please try again.",
       "sales_lead_already_claimed": "Another salesperson just claimed this lead.",
       "sales_lead_source_kind_invalid": "The lead source did not match the selected filters. Reload the list.",
+      "sales_lead_email_status_invalid": "The email status could not be verified. Reload the list.",
       "sales_lead_daily_limit_reached": "You have already received 5 leads today. Please continue tomorrow.",
       "sales_lead_not_active": "This lead changed, expired or was reassigned. Reopen the details to check.",
       "sales_lead_contact_not_owned": "You can record contact only for your current leads.",

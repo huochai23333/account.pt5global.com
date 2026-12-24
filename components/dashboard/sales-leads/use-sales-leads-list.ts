@@ -16,6 +16,7 @@ import { withRequestTimeout } from "@/lib/request-timeout";
 type Filters = Pick<SalesLeadPageData, "board" | "customerStage" | "sourceKind"> & {
   search: string;
   assigneeUserId: string | null;
+  pendingEmailOnly: boolean;
 };
 
 export function useSalesLeadsList(initialData: SalesLeadPageData) {
@@ -26,6 +27,7 @@ export function useSalesLeadsList(initialData: SalesLeadPageData) {
     customerStage: initialData.customerStage,
     search: "",
     assigneeUserId: null,
+    pendingEmailOnly: false,
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -71,17 +73,21 @@ export function useSalesLeadsList(initialData: SalesLeadPageData) {
       if (!background) setLoading(true);
       setError(null);
       try {
-        const nextData = await withRequestTimeout(
-          fetchSalesLeadPage(supabase, {
-            ...query,
-            viewerId,
-            canManage,
-            assigneeUserId: query.board === "all_claimed" ? query.assigneeUserId : null,
-            offset: nextOffset,
-          }),
-          { timeoutMs: background ? 8000 : 30000 },
-        );
-        if (version === requestVersion.current) setData(nextData);
+        let offset = nextOffset;
+        while (version === requestVersion.current) {
+          const page = await withRequestTimeout(
+            fetchSalesLeadPage(supabase, { ...query, viewerId, canManage, offset }),
+            { timeoutMs: background ? 8000 : 30000 },
+          );
+          if (version !== requestVersion.current) return;
+          // 最后一条待发邮件确认后，原末页可能消失。按新总数回退，不提交过期筛选的响应。
+          if (page.totalCount > 0 && offset >= page.totalCount) {
+            offset = Math.floor((page.totalCount - 1) / page.limit) * page.limit;
+            continue;
+          }
+          setData(page.totalCount === 0 ? { ...page, offset: 0 } : page);
+          break;
+        }
       } catch (nextError) {
         if (version !== requestVersion.current) return;
         clearList();
@@ -97,12 +103,23 @@ export function useSalesLeadsList(initialData: SalesLeadPageData) {
   const update = useCallback(
     (patch: Partial<Filters>, delay = 0) => {
       const query = { ...latest.current, ...patch };
+      if (query.board !== "mine" && query.board !== "all_claimed") query.pendingEmailOnly = false;
       latest.current = query;
       setFilters(query);
       clearList();
       refreshTimer.current = setTimeout(() => void refresh(), delay);
     },
     [clearList, refresh],
+  );
+
+  const refreshAfterWrite = useCallback(
+    (keepPage = false) => {
+      // 登记联系后留在原页，但不把提交前的页码带到新筛选里。
+      const keepOffset = keepPage && latest.current === filters;
+      clearList(keepOffset);
+      return refresh(keepOffset ? data.offset : 0);
+    },
+    [clearList, data.offset, filters, refresh],
   );
 
   useEffect(() => {
@@ -117,8 +134,10 @@ export function useSalesLeadsList(initialData: SalesLeadPageData) {
     loadError: error,
     loading,
     refresh,
+    refreshAfterWrite,
     clearList,
     setAssigneeUserId: (assigneeUserId: string | null) => update({ assigneeUserId }),
+    setPendingEmailOnly: (pendingEmailOnly: boolean) => update({ pendingEmailOnly }),
     setBoard: (board: SalesLeadBoard) => update({ board }),
     showConverted: (lead: SalesLead) => {
       const sourceKind = lead.source_kind ?? "partner";
@@ -137,6 +156,6 @@ export function useSalesLeadsList(initialData: SalesLeadPageData) {
     },
     setStage: (customerStage: SalesLeadStage | null) => update({ customerStage }),
     setSearch: (search: string) => update({ search }, 300),
-    clearFilters: () => update({ search: "", assigneeUserId: null, customerStage: null }),
+    clearFilters: () => update({ search: "", assigneeUserId: null, customerStage: null, pendingEmailOnly: false }),
   };
 }
