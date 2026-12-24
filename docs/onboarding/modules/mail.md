@@ -4,7 +4,7 @@
 
 ## 业务与阅读顺序
 
-在共享邮箱中收发、分配和跟进邮件，连接 Gmail 与飞书。
+在共享邮箱中收发、分配和跟进邮件，连接 Gmail 与飞书。在「未关联发件」中核对收件人和线索认领记录。
 
 数据流：页面 → requireMailIdentity → createOutboundMessage → mail_outbound_jobs → worker/content → 提供商 SENT 核对 → persistence 归档；来信事件 → 解析/已联系名单/路由 → commit_mail_inbound → 通知。
 
@@ -12,19 +12,19 @@
 
 ## 权限与完成凭证
 
-服务密钥和加密正文仅在服务端；发件人、会话负责人及管理员权限逐次核验。
+服务密钥和加密正文仅在服务端。每次请求核验发件人、会话负责人和角色。业务员和业务组长可以为自己的发件申请关联。只有管理员能审核申请、忽略未匹配项或恢复已忽略项。
 
-完成依据：会话状态和发件人设置核对编号、目标和下一版本。转交及隔离另有审计行。发送核对提供商消息编号、任务终态和数据库归档。
+完成依据：会话状态和发件人设置核对编号、目标和下一版本。转交及隔离另有审计行。发送核对提供商消息编号、任务终态和数据库归档。批量操作后核对生效与跳过数量，按收件凭证和版本读回审核结果。同一封邮件关联同一次认领只记一次联系。
 
 ## 常见维护
 
-通过[邮件会话链路](../explanation/mail-thread-flow.md)定位权限、列表和状态写入。人员配置、内容解析、发送、归档及后台调度各有维护入口。
+通过[邮件会话链路](../explanation/mail-thread-flow.md)定位权限、列表和状态写入。排查未关联发件时，从 `MailLeadLinks` 的收件类型筛选追到 `/api/mail/lead-links`，用原始发件时间核对认领周期。忽略和恢复都不应增加联系记录。
 
-验证入口：npm run test:learning:browser -- mail-thread-workflow mail-sender-profile mail-quarantine-flow mail-oauth-failure。npm run test:mail-intake。npm run test:mail-security。npm run test:mail-outbound-reconciliation。npm run test:mail-inbound-recovery。具体测试路径见下方源码表或[测试手册](../how-to/verification.md)。
+验证入口：npm run test:learning:browser -- mail-thread-workflow mail-sender-profile mail-quarantine-flow mail-oauth-failure。npm run test:mail-intake。npm run test:mail-security。npm run test:mail-outbound-reconciliation。npm run test:mail-inbound-recovery。未关联发件用 node --test scripts/learning/mail-lead-links.test.mjs 和 npm run test:contracts -- mail-lead-links.spec.ts，另在隔离库执行 supabase/tests/mail_lead_batch_review.sql。具体测试路径见下方源码表或[测试手册](../how-to/verification.md)。
 
 ## 数据库调用与关联测试
 
-源码中直接调用的数据库函数：`apply_mail_lead_contacts`、`assign_mail_thread`、`begin_mail_recovery`、`claim_mail_inbound_events`、`claim_mail_notifications`、`claim_mail_outbound_jobs`、`claim_mail_task`、`commit_mail_inbound`、`consume_mail_tick`、`create_mail_intake_rule`、`delete_mail_intake_rule`、`finish_mail_task`、`get_mail_average_first_reply_minutes`、`get_mail_report_metrics`、`get_mail_unread_thread_ids`、`list_mail_lead_links`、`mail_lead_contact_batch`、`mark_mail_thread_read`、`quarantine_mail_threads`、`query_mail_thread_page`、`record_mail_ignored_inbound`、`record_mail_intake_rule_hit`、`record_mail_rejected_inbound`、`restore_mail_thread`、`review_mail_lead_link`、`save_mail_shared_mailbox`、`settle_mail_inbound_event`、`update_mail_intake_rule`、`update_mail_thread_state`。
+源码中直接调用的数据库函数：`apply_mail_lead_contacts`、`assign_mail_thread`、`begin_mail_recovery`、`claim_mail_inbound_events`、`claim_mail_notifications`、`claim_mail_outbound_jobs`、`claim_mail_task`、`commit_mail_inbound`、`consume_mail_tick`、`create_mail_intake_rule`、`delete_mail_intake_rule`、`finish_mail_task`、`get_mail_average_first_reply_minutes`、`get_mail_report_metrics`、`get_mail_unread_thread_ids`、`list_mail_lead_links_v2`、`mail_lead_contact_batch`、`mark_mail_thread_read`、`quarantine_mail_threads`、`query_mail_thread_page`、`record_mail_ignored_inbound`、`record_mail_intake_rule_hit`、`record_mail_rejected_inbound`、`restore_mail_thread`、`review_mail_lead_link`、`review_mail_lead_links_batch`、`save_mail_shared_mailbox`、`settle_mail_inbound_event`、`update_mail_intake_rule`、`update_mail_thread_state`。
 
 源码中直接引用的数据表/存储桶：`mail_agent_profiles`、`mail_assignment_events`、`mail_attachments`、`mail_audit_events`、`mail_feishu_bindings`、`mail_inbound_events`、`mail_inbound_rejection_receipts`、`mail_intake_rules`、`mail_messages`、`mail_notifications`、`mail_oauth_transactions`、`mail_outbound_jobs`、`mail_outbound_recipients`、`mail_recovery`、`mail_shared_mailbox_credentials`、`mail_shared_mailbox_watches`、`mail_shared_mailboxes`、`mail_threads`、`mail_uploads`、`mail_worker_state`、`user_profiles`、`user_roles`、`user_roles_data`。
 
@@ -33,6 +33,7 @@
 - [web: scripts/learning/mail-boundary.test.mjs](../../../scripts/learning/mail-boundary.test.mjs)
 - [web: scripts/learning/mail-fixture-data.test.mjs](../../../scripts/learning/mail-fixture-data.test.mjs)
 - [web: scripts/learning/mail-fixture-records.test.mjs](../../../scripts/learning/mail-fixture-records.test.mjs)
+- [web: scripts/learning/mail-lead-links.test.mjs](../../../scripts/learning/mail-lead-links.test.mjs)
 - [web: scripts/mail-display.test.mjs](../../../scripts/mail-display.test.mjs)
 - [web: scripts/mail-google-push.test.cjs](../../../scripts/mail-google-push.test.cjs)
 - [web: scripts/mail-inbound-recovery.test.cjs](../../../scripts/mail-inbound-recovery.test.cjs)
@@ -40,6 +41,8 @@
 - [web: scripts/mail-outbound-reconciliation.test.cjs](../../../scripts/mail-outbound-reconciliation.test.cjs)
 - [web: scripts/mail-routing-members.test.cjs](../../../scripts/mail-routing-members.test.cjs)
 - [web: scripts/mail-security.test.mjs](../../../scripts/mail-security.test.mjs)
+- [web: tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx)
+- [web: tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts)
 - [web: tests/e2e/helpers/mail-boundary-mock-server.ts](../../../tests/e2e/helpers/mail-boundary-mock-server.ts)
 - [web: tests/e2e/helpers/mail-boundary-state.ts](../../../tests/e2e/helpers/mail-boundary-state.ts)
 - [web: tests/e2e/helpers/mail-feishu-boundary.ts](../../../tests/e2e/helpers/mail-feishu-boundary.ts)
@@ -83,6 +86,7 @@
 - [supabase: scripts/mail-lead-review.test.mjs](../../../../PT5-dropshipping-supabase/scripts/mail-lead-review.test.mjs)
 - [supabase: supabase/tests/mail_inbound_atomic_recovery.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_atomic_recovery.sql)
 - [supabase: supabase/tests/mail_inbound_event_settlement.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_event_settlement.sql)
+- [supabase: supabase/tests/mail_lead_batch_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_lead_batch_review.sql)
 - [supabase: supabase/tests/mail_thread_pagination_and_report_metrics.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_thread_pagination_and_report_metrics.sql)
 - [supabase: supabase/tests/mail_workspace.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_workspace.sql)
 
@@ -138,6 +142,7 @@
 | [components/dashboard/mail/mail-feishu-status.tsx](../../../components/dashboard/mail/mail-feishu-status.tsx) | 已审保留：飞书绑定入口与显示 |
 | [components/dashboard/mail/mail-health-panel.tsx](../../../components/dashboard/mail/mail-health-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-intake-rules-panel.tsx](../../../components/dashboard/mail/mail-intake-rules-panel.tsx) | 已审保留：呈现新规则表单；呈现现有规则与编辑回调 |
+| [components/dashboard/mail/mail-lead-link-row.tsx](../../../components/dashboard/mail/mail-lead-link-row.tsx) | 已审拆分：展示单个发件收件人的认领候选和审核状态；选择候选、提交申请和确认单项审核 |
 | [components/dashboard/mail/mail-lead-links.tsx](../../../components/dashboard/mail/mail-lead-links.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-own-settings-panel.tsx](../../../components/dashboard/mail/mail-own-settings-panel.tsx) | 已审保留：组装业务员自己的发件设置卡片 |
 | [components/dashboard/mail/mail-quarantine-panel.tsx](../../../components/dashboard/mail/mail-quarantine-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

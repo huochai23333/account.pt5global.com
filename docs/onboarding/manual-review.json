@@ -20952,6 +20952,26 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/mail/mail-lead-link-row.tsx",
+      "module": "mail",
+      "status": "refactored",
+      "sha256": "4b2e40248c0fa7721cac7032dc9e0a2e0f834bcf6b158872e43ff235581582cf",
+      "responsibilities": [
+        "展示单个发件收件人的认领候选和审核状态",
+        "选择候选、提交申请和确认单项审核"
+      ],
+      "reason": "逐行处理与跨页批量选择共用收件凭证，审批时只能使用申请人选定的认领周期。",
+      "dataFlow": "行组件接收收件凭证、版本和候选。选择或确认后交给面板保存，刷新时丢弃先前的选项。重复项只读，管理员可勾选已忽略的收件人并批量恢复。",
+      "permissionBoundary": "业务员只能提交单条申请，管理员确认后才能审核。候选失效时禁用批准，服务端继续校验权限、版本和认领周期。",
+      "verification": [
+        "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/mail/mail-lead-links.tsx",
       "module": "mail",
       "status": "pending",
@@ -27239,6 +27259,26 @@
     },
     {
       "repo": "web",
+      "file": "scripts/learning/mail-lead-links.test.mjs",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "eeed0b808d49c69847b36414e80e5c84ab52135f5478244b96f66ee685d2105a",
+      "responsibilities": [
+        "验证未关联发件的接口权限、参数和结果校验",
+        "检查不同角色可见的收件地址与候选范围"
+      ],
+      "reason": "批量处理和原单项申请共用接口。需要防止越权操作、错误的凭证版本和其他收件地址泄露。",
+      "dataFlow": "使用合成会话、收件地址和数据库响应，执行真实 GET 与 POST 处理逻辑，检查返回字段、请求参数和异常时的写入次数。",
+      "permissionBoundary": "用受控替身代替真实身份、解密和数据库访问。校验非管理员不能执行批量操作，服务器只返回匹配的收件人。",
+      "verification": [
+        "node --test scripts/learning/mail-lead-links.test.mjs"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
       "file": "scripts/learning/manual-review.mjs",
       "module": "verification",
       "previousReview": {
@@ -29280,20 +29320,58 @@
       "repo": "web",
       "file": "tests/contracts/helpers/compile-sales-lead-screen.ts",
       "module": "verification",
-      "status": "retained",
-      "sha256": "d1f141cb7edac4cea70aa04b41ed0fa47e143d9119a0e0e0d8cefca759b485b3",
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/contracts/helpers/compile-sales-lead-screen.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "d1f141cb7edac4cea70aa04b41ed0fa47e143d9119a0e0e0d8cefca759b485b3",
+        "responsibilities": [
+          "编译线索列表浏览器测试入口与样式"
+        ],
+        "reason": "将编译器依赖和合成连接参数放在测试入口之外，可复用真实页面组件，测试无需启动开发服务器。",
+        "dataFlow": "读取全局样式和线索测试入口，经项目内的 PostCSS 与 Next 编译器生成供浏览器夹具加载的 CSS 和 JS。",
+        "permissionBoundary": "只写 Playwright 测试输出目录，打包时固定回环地址和合成公钥。",
+        "verification": [
+          "npm run test:contracts -- sales-lead-email.spec.ts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+      },
+      "status": "refactored",
+      "sha256": "7e8d13a5103fb5b8edf7a3117dbebaf829cd3379233745c15a83b264f8e191d9",
       "responsibilities": [
-        "编译线索列表浏览器测试入口与样式"
+        "编译线索列表和未关联发件面板的浏览器测试入口及样式"
       ],
-      "reason": "将编译器依赖和合成连接参数放在测试入口之外，可复用真实页面组件，测试无需启动开发服务器。",
-      "dataFlow": "读取全局样式和线索测试入口，经项目内的 PostCSS 与 Next 编译器生成供浏览器夹具加载的 CSS 和 JS。",
-      "permissionBoundary": "只写 Playwright 测试输出目录，打包时固定回环地址和合成公钥。",
+      "reason": "两种组件测试共用同一套样式处理和打包设置，显式限定可选择的两个入口，保留线索列表作为默认入口。",
+      "dataFlow": "由测试指定输出目录和入口，用项目内的 PostCSS 与 Next 编译器打包测试页，返回 CSS 和 JS 给受控路由。",
+      "permissionBoundary": "仅向测试输出目录写入，打包时固定回环地址和合成公钥，不加载生产页面。",
       "verification": [
-        "npm run test:contracts -- sales-lead-email.spec.ts"
+        "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/helpers/mail-lead-links-screen.tsx",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "ea82f16423d0884b2f8e77c6a78fefcd11eab455e60ea81b655688cdc567c40c",
+      "responsibilities": [
+        "在受控浏览器挂载未关联发件面板与确认弹窗"
+      ],
+      "reason": "复用真实的确认组件和双语消息。测试页面只提供面板所需的上下文，便于验证独立交互。",
+      "dataFlow": "读取测试网址中的语言及管理员视图参数，挂载确认弹窗提供器、语言提供器和 MailLeadLinks，网络响应由测试夹具提供。",
+      "permissionBoundary": "合成管理员标记仅选择测试视图，不可用于服务端鉴权或真实邮箱访问。",
+      "verification": [
+        "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -29377,6 +29455,26 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/mail-lead-links.spec.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "7dc43c701324b1d6887b25f85a4d48a9295015f6c5534358ab0ae14d9062d99a",
+      "responsibilities": [
+        "核对双语未关联发件面板的跨页选择和收件类型筛选",
+        "验证批量审核、忽略恢复、只读重复项和业务员权限"
+      ],
+      "reason": "同一批申请的状态可能发生变化。需要验证取消、切换筛选和刷新后都能准确识别仍选中的凭证。",
+      "dataFlow": "在两种窗口宽度下运行真实面板，拦截列表与保存请求，对比确认内容、请求参数以及重新读取后的结果，覆盖一百条上限和异常回执。",
+      "permissionBoundary": "仅提供合成地址和测试数据，拦截全部网络请求，验证业务员视图没有批量处理入口。",
+      "verification": [
+        "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -44713,6 +44811,26 @@
     },
     {
       "repo": "supabase",
+      "file": "supabase/tests/mail_lead_batch_review.sql",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "0633f2503025464214c0c217eff4d8f16e1af6fc4eed6efa9dde269c366ecc27",
+      "responsibilities": [
+        "验证重复申请、过期版本、忽略恢复与批量审核",
+        "检查审核事件、联系时间和异常回滚结果"
+      ],
+      "reason": "仅凭接口返回的计数无法确认同一封邮件关联不同认领时是否各记了一次联系，也无法验证整批回滚。",
+      "dataFlow": "构造独立的发件任务和各类收件凭证，用列表真实版本提交申请与审核。注入审计失败并直接核对数据表，最后回滚事务。",
+      "permissionBoundary": "要求专属隔离库、空业务表与八个合成身份，验证浏览器角色不能直接调用接口，非管理员及停用身份不能审核。",
+      "verification": [
+        "按 docs/onboarding/sales-lead-sql-tests.md 在专用隔离库运行 supabase/tests/mail_lead_batch_review.sql"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "supabase",
       "file": "supabase/tests/mail_thread_pagination_and_report_metrics.sql",
       "module": "verification",
       "status": "refactored",
@@ -51883,6 +52001,26 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261224101015_mail_lead_batch_review.sql",
+      "module": "database-history",
+      "status": "retained",
+      "sha256": "42ff7c817843e44c4c67d2493327bbed6db8faff16a0d11a2ae207d01332a293",
+      "responsibilities": [
+        "区分重复申请、已忽略发件和可审核收件凭证",
+        "批量批准或驳回待审申请，忽略或恢复未匹配发件"
+      ],
+      "reason": "同一封邮件可以关联不同认领。同一认领已经登记的其他收件地址不能重复记入联系，忽略和恢复也应保留操作历史。",
+      "dataFlow": "用真实发件任务、收件凭证和最新审核事件计算状态。锁定后逐项校验版本和认领，复用单条审核或记录忽略与恢复事件，返回生效和跳过数量。",
+      "permissionBoundary": "新增函数只授权服务端角色。管理员才能查看已处理项和执行批量操作。请求不得重复或超过一百条，异常时整批回滚。",
+      "verification": [
+        "按 docs/onboarding/sales-lead-sql-tests.md 在专用隔离库运行 supabase/tests/mail_lead_batch_review.sql"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "supabase",

@@ -1111,14 +1111,17 @@
       "repo": "web",
       "file": "app/api/mail/lead-links/route.ts",
       "module": "mail",
-      "sha256": "14102b56d041c585939bc63ed4e99331f2339028687a9f8cc6e6b3b3204c1495",
-      "lines": 93,
+      "sha256": "5aeb7de8ea5ed799b96189b6b20e291f9e04fb8efdda967540c5b7953588110b",
+      "lines": 140,
       "longestLine": 124,
       "parseErrors": 0,
       "declarations": [
         "displayLink",
         "GET",
         "isCounter",
+        "isAssignment",
+        "validBatch",
+        "reviewBatch",
         "POST"
       ],
       "reviewKind": "static_structure_scan",
@@ -6539,14 +6542,28 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/mail/mail-lead-links.tsx",
+      "file": "components/dashboard/mail/mail-lead-link-row.tsx",
       "module": "mail",
-      "sha256": "85add764c600b4a8265666b9854c89d0786337ce763afdc0afbc764adb75adc2",
-      "lines": 277,
-      "longestLine": 114,
+      "sha256": "4b2e40248c0fa7721cac7032dc9e0a2e0f834bcf6b158872e43ff235581582cf",
+      "lines": 189,
+      "longestLine": 106,
       "parseErrors": 0,
       "declarations": [
-        "LeadLinkRow",
+        "LeadLinkRow"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/mail/mail-lead-links.tsx",
+      "module": "mail",
+      "sha256": "1573e113790207435e7bc3c7a07c8fbce020505d205d7dc114805efdf78d1365",
+      "lines": 337,
+      "longestLine": 126,
+      "parseErrors": 0,
+      "declarations": [
+        "isActive",
         "MailLeadLinks"
       ],
       "reviewKind": "static_structure_scan",
@@ -6743,8 +6760,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-lead-links.ts",
       "module": "mail",
-      "sha256": "aa5c1cfc0ad712108c36114eb8afc0189d75170858f98fbd6c69d5e4cb0cf103",
-      "lines": 98,
+      "sha256": "15ed76dd8040e38f628d303b98e014c44f96d79e3cf7164865df23e4bb59b1b9",
+      "lines": 135,
       "longestLine": 110,
       "parseErrors": 0,
       "declarations": [
@@ -11907,11 +11924,13 @@
       "repo": "web",
       "file": "lib/mail/lead-link-types.ts",
       "module": "mail",
-      "sha256": "f54d79d91159a48216f763c94cf2b88ce9ed125ea96a0f97c695ffa1951e9275",
-      "lines": 22,
-      "longestLine": 65,
+      "sha256": "3935945244c2e16249fba2d167d97a461c5b158b1c6d27c84da2f0d77b43fed9",
+      "lines": 46,
+      "longestLine": 108,
       "parseErrors": 0,
-      "declarations": [],
+      "declarations": [
+        "isMailLeadBatchResult"
+      ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
     },

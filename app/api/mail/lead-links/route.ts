@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 
-import type { MailLeadLinkAction, MailLeadLinkItem } from "@/lib/mail/lead-link-types";
+import {
+  isMailLeadBatchResult,
+  MAIL_LEAD_BATCH_LIMIT,
+  type MailLeadBatchRequest,
+  type MailLeadLinkAction,
+  type MailLeadLinkItem,
+} from "@/lib/mail/lead-link-types";
 import { getMailEnv } from "@/lib/mail/mail-env";
 import { requireMailIdentity } from "@/lib/mail/mail-identity";
 import { createBlindIndex, decryptMailValue } from "@/lib/mail/mail-security";
@@ -44,11 +50,14 @@ function displayLink(row: EncryptedLink, env: ReturnType<typeof getMailEnv>): Ma
 
 export async function GET() {
   try {
-    const { userId } = await requireMailIdentity();
-    const { data, error } = await getSupabaseServiceRoleClient().rpc("list_mail_lead_links", { p_actor: userId });
+    const { userId, role } = await requireMailIdentity();
+    const { data, error } = await getSupabaseServiceRoleClient().rpc("list_mail_lead_links_v2", { p_actor: userId });
     if (error || !Array.isArray(data)) throw new Error("关联列表暂时无法读取。");
     const env = getMailEnv();
-    const items = data.map((row: EncryptedLink) => displayLink(row, env));
+    const items = data
+      .filter((row: EncryptedLink) => role === "administrator" ||
+        (row.isOwn && row.status !== "ignored" && row.status !== "duplicate"))
+      .map((row: EncryptedLink) => displayLink(row, env));
     return NextResponse.json({ items }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     return mailApiError(error, "关联列表暂时无法读取。");
@@ -59,14 +68,52 @@ function isCounter(value: unknown): value is string {
   return typeof value === "string" && /^(?:0|[1-9]\d{0,18})$/.test(value) && BigInt(value) <= BigInt("9223372036854775807");
 }
 
+function isAssignment(value: unknown): value is string {
+  return typeof value === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value);
+}
+
+// 审批只接收申请当时的认领编号，忽略和恢复不允许附带认领。数据库还会在锁内复核每项版本和状态。
+function validBatch({ action, items }: MailLeadBatchRequest) {
+  if (!["approve", "reject", "ignore", "restore"].includes(action) ||
+      !Array.isArray(items) || items.length === 0 || items.length > MAIL_LEAD_BATCH_LIMIT) return false;
+  const receipts = new Set<string>();
+  return items.every((item) => {
+    if (!item || !isCounter(item.receiptId) || item.receiptId === "0" || receipts.has(item.receiptId) ||
+        !isCounter(item.revision)) return false;
+    receipts.add(item.receiptId);
+    return action === "approve" || action === "reject" ? isAssignment(item.assignmentId) : item.assignmentId === null;
+  });
+}
+
+async function reviewBatch(userId: string, batch: MailLeadBatchRequest) {
+  if (!validBatch(batch) || "assignmentId" in batch || "receiptId" in batch || "revision" in batch) {
+    return NextResponse.json({ error: "请核对批量操作和收件记录。" }, { status: 400 });
+  }
+  const { data, error } = await getSupabaseServiceRoleClient().rpc("review_mail_lead_links_batch", {
+    p_actor: userId,
+    p_action: batch.action,
+    p_items: batch.items.map(({ receiptId, revision, assignmentId }) => ({ receiptId, revision, assignmentId })),
+  });
+  if (error?.code === "42501") return NextResponse.json({ error: "请检查当前权限。" }, { status: 403 });
+  if (error || !isMailLeadBatchResult(data, batch.items.length)) {
+    throw new Error("批量操作结果暂时无法确认，请刷新后核对。");
+  }
+  return NextResponse.json({ ok: true, applied: data.applied, skipped: data.skipped });
+}
+
 export async function POST(request: Request) {
   try {
-    const { identity, body } = await readAuthenticatedMailJson<{
+    const { identity, body } = await readAuthenticatedMailJson<MailLeadBatchRequest | {
       receiptId: string; revision: string; assignmentId: string; action: MailLeadLinkAction;
-    }>(request, 2048);
+    }>(request, 16 * 1024);
+    if (body && typeof body === "object" && "items" in body) {
+      if (identity.role !== "administrator") {
+        return NextResponse.json({ error: "只有管理员可以批量处理关联。" }, { status: 403 });
+      }
+      return await reviewBatch(identity.userId, body);
+    }
     if (!body || !isCounter(body.receiptId) || body.receiptId === "0" || !isCounter(body.revision) ||
-        typeof body.assignmentId !== "string" ||
-        !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(body.assignmentId) ||
+        !isAssignment(body.assignmentId) ||
         !["submit", "approve", "reject"].includes(body.action)) {
       return NextResponse.json({ error: "请核对收件记录和线索。" }, { status: 400 });
     }

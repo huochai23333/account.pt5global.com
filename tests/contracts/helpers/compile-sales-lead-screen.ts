@@ -5,7 +5,10 @@ import postcss from "postcss";
 import tailwind from "@tailwindcss/postcss";
 
 // 用项目随附的编译器打包真实交互组件，避免启动共享 Next 开发服务或加载 .env。
-export async function compileSalesLeadScreen(output: string) {
+export async function compileSalesLeadScreen(
+  output: string,
+  entry: "sales-lead-screen.tsx" | "mail-lead-links-screen.tsx" = "sales-lead-screen.tsx",
+) {
   const root = path.resolve(__dirname, "../../..");
   const local = createRequire(__filename);
   const { webpack } = local("next/dist/compiled/webpack/webpack");
@@ -18,7 +21,7 @@ export async function compileSalesLeadScreen(output: string) {
         mode: "production",
         devtool: false,
         optimization: { minimize: false },
-        entry: path.join(__dirname, "sales-lead-screen.tsx"),
+        entry: path.join(__dirname, entry),
         resolve: { alias: { "@": root }, extensions: [".ts", ".tsx", "..."] },
         module: {
           rules: [

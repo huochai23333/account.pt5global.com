@@ -27,13 +27,13 @@ export const collaborationModules = [
     id: "mail",
     title: "系统邮件与外部连接",
     status: "共享",
-    purpose: "在共享邮箱中收发、分配和跟进邮件，连接 Gmail 与飞书。",
+    purpose: "在共享邮箱中收发、分配和跟进邮件，连接 Gmail 与飞书。在「未关联发件」中核对收件人和线索认领记录。",
     flow: "页面 → requireMailIdentity → createOutboundMessage → mail_outbound_jobs → worker/content → 提供商 SENT 核对 → persistence 归档；来信事件 → 解析/已联系名单/路由 → commit_mail_inbound → 通知",
-    permissions: "服务密钥和加密正文仅在服务端；发件人、会话负责人及管理员权限逐次核验。",
-    evidence: "会话状态和发件人设置核对编号、目标和下一版本。转交及隔离另有审计行。发送核对提供商消息编号、任务终态和数据库归档。",
-    maintenance: "通过[邮件会话链路](../explanation/mail-thread-flow.md)定位权限、列表和状态写入。人员配置、内容解析、发送、归档及后台调度各有维护入口。",
+    permissions: "服务密钥和加密正文仅在服务端。每次请求核验发件人、会话负责人和角色。业务员和业务组长可以为自己的发件申请关联。只有管理员能审核申请、忽略未匹配项或恢复已忽略项。",
+    evidence: "会话状态和发件人设置核对编号、目标和下一版本。转交及隔离另有审计行。发送核对提供商消息编号、任务终态和数据库归档。批量操作后核对生效与跳过数量，按收件凭证和版本读回审核结果。同一封邮件关联同一次认领只记一次联系。",
+    maintenance: "通过[邮件会话链路](../explanation/mail-thread-flow.md)定位权限、列表和状态写入。排查未关联发件时，从 `MailLeadLinks` 的收件类型筛选追到 `/api/mail/lead-links`，用原始发件时间核对认领周期。忽略和恢复都不应增加联系记录。",
     verification:
-      "npm run test:learning:browser -- mail-thread-workflow mail-sender-profile mail-quarantine-flow mail-oauth-failure。npm run test:mail-intake。npm run test:mail-security。npm run test:mail-outbound-reconciliation。npm run test:mail-inbound-recovery",
+      "npm run test:learning:browser -- mail-thread-workflow mail-sender-profile mail-quarantine-flow mail-oauth-failure。npm run test:mail-intake。npm run test:mail-security。npm run test:mail-outbound-reconciliation。npm run test:mail-inbound-recovery。未关联发件用 node --test scripts/learning/mail-lead-links.test.mjs 和 npm run test:contracts -- mail-lead-links.spec.ts，另在隔离库执行 supabase/tests/mail_lead_batch_review.sql",
   },
   {
     id: "assistant",

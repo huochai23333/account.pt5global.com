@@ -104,6 +104,7 @@
 | [scripts/learning/mail-boundary.test.mjs](../../../scripts/learning/mail-boundary.test.mjs) | 已审拆分：HTTP 失败与资源回收验证；Gmail/AI/飞书协议验证；OAuth 模式验证 |
 | [scripts/learning/mail-fixture-data.test.mjs](../../../scripts/learning/mail-fixture-data.test.mjs) | 已审拆分：邮箱与加密材料关联；人员及消息关系；清理顺序和失败停止 |
 | [scripts/learning/mail-fixture-records.test.mjs](../../../scripts/learning/mail-fixture-records.test.mjs) | 已审拆分：插入丢失或错误凭证检查；清理缺失影响数或残留检查；失败停止与cause检查 |
+| [scripts/learning/mail-lead-links.test.mjs](../../../scripts/learning/mail-lead-links.test.mjs) | 已审保留：验证未关联发件的接口权限、参数和结果校验；检查不同角色可见的收件地址与候选范围 |
 | [scripts/learning/manual-review.mjs](../../../scripts/learning/manual-review.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/manual-review.test.mjs](../../../scripts/learning/manual-review.test.mjs) | 已审保留：人工审查摘要和完整性反例 |
 | [scripts/learning/module-definitions.mjs](../../../scripts/learning/module-definitions.mjs) | 已审保留：汇总模块事实和指南路径 |
@@ -187,11 +188,13 @@
 | [scripts/wholesale-order-fees.test.mjs](../../../scripts/wholesale-order-fees.test.mjs) | 已审保留：费用计算和舍入顺序检查 |
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
-| [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审保留：编译线索列表浏览器测试入口与样式 |
+| [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表和未关联发件面板的浏览器测试入口及样式 |
+| [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：在受控浏览器挂载未关联发件面板与确认弹窗 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
 | [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载合成身份下的线索筛选与结果组件 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
+| [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对双语未关联发件面板的跨页选择和收件类型筛选；验证批量审核、忽略恢复、只读重复项和业务员权限 |
 | [tests/contracts/playwright.config.ts](../../../tests/contracts/playwright.config.ts) | 已审保留：受控合同套件运行配置 |
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -765,6 +768,7 @@
 | [supabase/tests/mail-workspace/threads.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/threads.sql) | 已审拆分：验证转交的真实负责人/版本及历史；验证隔离恢复的元数据/路由和审计；验证过期版本及整批失败保持完整状态 |
 | [supabase/tests/mail_inbound_atomic_recovery.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_atomic_recovery.sql) | 已审保留：入站事务原子失败和重试；永久拒绝凭证去重 |
 | [supabase/tests/mail_inbound_event_settlement.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_event_settlement.sql) | 已审拆分：准备和限定清理合成事件；验证领取竞争、事务回滚和执行权限 |
+| [supabase/tests/mail_lead_batch_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_lead_batch_review.sql) | 已审保留：验证重复申请、过期版本、忽略恢复与批量审核；检查审核事件、联系时间和异常回滚结果 |
 | [supabase/tests/mail_thread_pagination_and_report_metrics.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_thread_pagination_and_report_metrics.sql) | 已审拆分：未读筛选与分页 SQL 回归；完整报表统计校验 |
 | [supabase/tests/mail_workspace.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_workspace.sql) | 已审拆分：准备空基线/无密码身份和邮件上下文；逐项验证后台与浏览器数据库权限；调度三段相对包含及统一回滚/TAP终态 |
 | [supabase/tests/manual_media_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/manual_media_review.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
