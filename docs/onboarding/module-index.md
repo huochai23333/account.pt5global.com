@@ -34,7 +34,7 @@
 | [业务操作凭证与共享后台运行](modules/operations.md) | 共享 | 17 | 3 |
 | [开发配置与本地启动](modules/tooling.md) | 开发 | 6 | 5 |
 | [测试、合同与维护脚本](modules/verification.md) | 开发 | 542 | 235 |
-| [数据库迁移与回滚资料](modules/database-history.md) | 历史源文件 | 0 | 271 |
+| [数据库迁移与回滚资料](modules/database-history.md) | 历史源文件 | 0 | 272 |
 
 机器清单：[module-map.json](module-map.json)。静态结构扫描：[source-review.json](source-review.json)。[逐文件审查覆盖](reference/manual-review-coverage.md)。
 

@@ -45,7 +45,11 @@ node scripts/learning-lead-fixture.mjs cleanup $practiceId
 
 「我的线索」和管理员「全部认领」按本次认领时间从早到晚排列。相同时间按线索编号固定先后。认领顺序由数据库在分页前确定，发件后完整列表保持原位。管理员可以先选业务员再勾选「只看待发」。登记联系后保留当前页，待发结果缩减导致末页消失时回到最后一个有效页。
 
-从 `useSalesLeadsList` 追到 `fetchSalesLeadPage` 和后端的 `20261224090227_sales_lead_claimed_email.sql`。勾选时请求带上 `p_pending_email_only=true`。查询在本次认领编号内查找系统自动匹配的成功发件或管理员核实关联的发件，返回 `has_sent_email`。筛选后的条数用于分页，页签数字仍显示该范围的总数。
+从 `useSalesLeadsList` 追到 `fetchSalesLeadPage` 和后端的 `20261224090227_sales_lead_claimed_email.sql`。勾选时请求带上 `p_pending_email_only=true`。系统在本次认领周期内查找自动匹配的成功发件（`mail_sent`）或确认关联的发件（`mail_verified`），返回 `has_sent_email`。筛选后的条数用于分页，页签数字仍显示该范围的总数。
+
+如果邮件已经发出，线索仍显示「暂无发件记录」，业务员或业务组长可到邮件工作台的「未关联发件」核对本人发件。确认邮件会话仍归自己、发信时的认领周期仍有效后，选择对应线索并点击「确认关联」。
+
+系统按原发信时间记录联系，刷新后该线索会从「只看待发」中移出。忽略或恢复发件记录都不会改变线索的发件状态。
 
 | 情况 | 完整列表 | 只看待发 |
 | --- | --- | --- |

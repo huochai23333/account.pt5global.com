@@ -4,7 +4,7 @@
 
 ## 业务与阅读顺序
 
-在共享邮箱中收发、分配和跟进邮件，连接 Gmail 与飞书。在「未关联发件」中核对收件人和线索认领记录。
+在共享邮箱中收发、分配和跟进邮件，连接 Gmail 与飞书。业务员和业务组长可以在「未关联发件」中为自己的发件补充线索关联。
 
 数据流：页面 → requireMailIdentity → createOutboundMessage → mail_outbound_jobs → worker/content → 提供商 SENT 核对 → persistence 归档；来信事件 → 解析/已联系名单/路由 → commit_mail_inbound → 通知。
 
@@ -12,13 +12,13 @@
 
 ## 权限与完成凭证
 
-服务密钥和加密正文仅在服务端。每次请求核验发件人、会话负责人和角色。业务员和业务组长可以为自己的发件申请关联。只有管理员能审核申请、忽略未匹配项或恢复已忽略项。
+服务密钥和加密正文仅在服务端。每次请求核验发件人、会话负责人和角色。在「未关联发件」中，业务员和业务组长只能处理本人发出且会话仍归本人的邮件。候选线索必须在发信时已由本人认领，且该次认领当前仍有效。本人选定后直接确认，管理员没有审批队列，也不能代为关联。
 
-完成依据：会话状态和发件人设置核对编号、目标和下一版本。转交及隔离另有审计行。发送核对提供商消息编号、任务终态和数据库归档。批量操作后核对生效与跳过数量，按收件凭证和版本读回审核结果。同一封邮件关联同一次认领只记一次联系。
+完成依据：会话状态和发件人设置核对编号、目标和下一版本。转交及隔离另有审计行。发送核对提供商消息编号、任务终态和数据库归档。手动关联后核对 `mail_verified` 联系记录的发件人、认领编号和原始发信时间。同一封邮件在同一次认领中只记一次联系，重复项只读。
 
 ## 常见维护
 
-通过[邮件会话链路](../explanation/mail-thread-flow.md)定位权限、列表和状态写入。排查未关联发件时，从 `MailLeadLinks` 的收件类型筛选追到 `/api/mail/lead-links`，用原始发件时间核对认领周期。忽略和恢复都不应增加联系记录。
+通过[邮件会话链路](../explanation/mail-thread-flow.md)定位权限、列表和状态写入。排查未关联发件时，从 `MailLeadLinks` 追到 `/api/mail/lead-links`。旧待审和驳回记录有有效候选时按原分类重新展示，不预选或自动关联。跨页批量操作仅支持忽略未匹配项和恢复已忽略项，每次最多 100 条，均不增加联系记录。
 
 验证入口：npm run test:learning:browser -- mail-thread-workflow mail-sender-profile mail-quarantine-flow mail-oauth-failure。npm run test:mail-intake。npm run test:mail-security。npm run test:mail-outbound-reconciliation。npm run test:mail-inbound-recovery。未关联发件用 node --test scripts/learning/mail-lead-links.test.mjs 和 npm run test:contracts -- mail-lead-links.spec.ts，另在隔离库执行 supabase/tests/mail_lead_batch_review.sql。具体测试路径见下方源码表或[测试手册](../how-to/verification.md)。
 
@@ -109,7 +109,7 @@
 | [app/api/mail/feishu-connect/route.ts](../../../app/api/mail/feishu-connect/route.ts) | 已审保留：响应邮件工作台发起的本人飞书连接请求，生成对应岗位的站内授权起点。 |
 | [app/api/mail/health/route.ts](../../../app/api/mail/health/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/mail/intake-rules/route.ts](../../../app/api/mail/intake-rules/route.ts) | 已审保留：把读取和维护请求分发给收件规则服务 |
-| [app/api/mail/lead-links/route.ts](../../../app/api/mail/lead-links/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [app/api/mail/lead-links/route.ts](../../../app/api/mail/lead-links/route.ts) | 已审保留：按登录发件人读取个人收件凭证和候选线索；校验直接关联及批量忽略或恢复的请求与结果 |
 | [app/api/mail/mailbox-connect/route.ts](../../../app/api/mail/mailbox-connect/route.ts) | 已审保留：准备 Gmail 公司邮箱授权入口 |
 | [app/api/mail/metrics/route.ts](../../../app/api/mail/metrics/route.ts) | 已审保留：管理员运行统计入口 |
 | [app/api/mail/oauth/feishu/callback/route.ts](../../../app/api/mail/oauth/feishu/callback/route.ts) | 已审保留：校对并领取飞书授权；请求身份并确认绑定；返回角色邮件页 |
@@ -142,8 +142,8 @@
 | [components/dashboard/mail/mail-feishu-status.tsx](../../../components/dashboard/mail/mail-feishu-status.tsx) | 已审保留：飞书绑定入口与显示 |
 | [components/dashboard/mail/mail-health-panel.tsx](../../../components/dashboard/mail/mail-health-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-intake-rules-panel.tsx](../../../components/dashboard/mail/mail-intake-rules-panel.tsx) | 已审保留：呈现新规则表单；呈现现有规则与编辑回调 |
-| [components/dashboard/mail/mail-lead-link-row.tsx](../../../components/dashboard/mail/mail-lead-link-row.tsx) | 已审拆分：展示单个发件收件人的认领候选和审核状态；选择候选、提交申请和确认单项审核 |
-| [components/dashboard/mail/mail-lead-links.tsx](../../../components/dashboard/mail/mail-lead-links.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/mail/mail-lead-link-row.tsx](../../../components/dashboard/mail/mail-lead-link-row.tsx) | 已审拆分：展示本人发件的收件地址、发信时间与认领候选；确认单个收件人与本人认领线索的关联 |
+| [components/dashboard/mail/mail-lead-links.tsx](../../../components/dashboard/mail/mail-lead-links.tsx) | 已审保留：按分类、收件类型和关键词筛选本人未关联发件；分页展示并确认跨页忽略或恢复的收件记录 |
 | [components/dashboard/mail/mail-own-settings-panel.tsx](../../../components/dashboard/mail/mail-own-settings-panel.tsx) | 已审保留：组装业务员自己的发件设置卡片 |
 | [components/dashboard/mail/mail-quarantine-panel.tsx](../../../components/dashboard/mail/mail-quarantine-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/mail/mail-send-flow.ts](../../../components/dashboard/mail/mail-send-flow.ts) | 已审保留：发件意图恢复与入队；等待发送终态 |
@@ -157,7 +157,7 @@
 | [components/dashboard/mail/use-mail-draft-guard.ts](../../../components/dashboard/mail/use-mail-draft-guard.ts) | 已审保留：草稿离开确认 |
 | [components/dashboard/mail/use-mail-intake-rules.ts](../../../components/dashboard/mail/use-mail-intake-rules.ts) | 已审拆分：读取和暂存收件规则；提交规则增删改并核对回执 |
 | [components/dashboard/mail/use-mail-intake.ts](../../../components/dashboard/mail/use-mail-intake.ts) | 已审拆分：维护隔离页和详情状态；维护收件列表的批量勾选；调度隔离、恢复及删除 |
-| [components/dashboard/mail/use-mail-lead-links.ts](../../../components/dashboard/mail/use-mail-lead-links.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
+| [components/dashboard/mail/use-mail-lead-links.ts](../../../components/dashboard/mail/use-mail-lead-links.ts) | 已审保留：读取发件人本人的收件记录；管理单条关联和批量忽略或恢复的读写状态 |
 | [components/dashboard/mail/use-mail-secondary-data.ts](../../../components/dashboard/mail/use-mail-secondary-data.ts) | 已审保留：次要资料并发加载；独立重试状态 |
 | [components/dashboard/mail/use-mail-thread-access.ts](../../../components/dashboard/mail/use-mail-thread-access.ts) | 已审拆分：前台会话权限复查；请求生命周期与失效回调 |
 | [components/dashboard/mail/use-mail-thread-mutations.ts](../../../components/dashboard/mail/use-mail-thread-mutations.ts) | 已审拆分：提交当前会话状态和转交；校对写入回执并更新显示 |
@@ -166,7 +166,7 @@
 | [components/dashboard/mail/use-mail-workspace-services.ts](../../../components/dashboard/mail/use-mail-workspace-services.ts) | 已审拆分：发件人设置；外部账号连接 |
 | [components/dashboard/mail/use-mail-workspace.ts](../../../components/dashboard/mail/use-mail-workspace.ts) | 已审保留：维护收件箱分页、摘要和当前会话的视图一致性。；协调选中会话与草稿、转交、移除及发件设置等子 Hook 的更新时机。 |
 | [lib/email-code-settings.ts](../../../lib/email-code-settings.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [lib/mail/lead-link-types.ts](../../../lib/mail/lead-link-types.ts) | 待审候选：数据形状与输入输出类型 |
+| [lib/mail/lead-link-types.ts](../../../lib/mail/lead-link-types.ts) | 已审保留：定义发件人自助关联的状态、候选和请求类型；校验批量处理的生效与跳过数量 |
 | [lib/mail/mail-admin-deletion.ts](../../../lib/mail/mail-admin-deletion.ts) | 已审保留：清理系统副本的附件；记录删除审计并核对会话删除 |
 | [lib/mail/mail-admin-reporting.ts](../../../lib/mail/mail-admin-reporting.ts) | 已审保留：管理员运行指标；日期报告上下文 |
 | [lib/mail/mail-agent-directory.ts](../../../lib/mail/mail-agent-directory.ts) | 已审保留：按在职岗位编制发件人和可指派销售人员两种名单。；为手动转交接口裁剪负责人字段。 |

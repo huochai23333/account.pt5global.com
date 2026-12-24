@@ -9,7 +9,6 @@ import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { Button } from "@/components/ui/button";
 import { ChoiceField, Input } from "@/components/ui/form-controls";
 import { Select } from "@/components/ui/select";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { Surface } from "@/components/ui/surface";
 import { paginateDashboardItems } from "@/lib/dashboard-pagination";
 import {
@@ -24,19 +23,24 @@ import { useMailLeadLinks } from "./use-mail-lead-links";
 type Category = "active" | MailLeadLinkItem["status"];
 type RecipientType = "all" | MailLeadLinkItem["recipientKind"];
 
-const categories: Category[] = ["active", "pending", "unmatched", "ambiguous", "rejected", "ignored", "duplicate"];
+const categories: Category[] = ["active", "unmatched", "ambiguous", "ignored", "duplicate"];
 const recipientTypes: RecipientType[] = ["all", "to", "cc", "bcc"];
-const batchActions: Partial<Record<Category, MailLeadBatchAction[]>> = {
-  pending: ["approve", "reject"],
-  unmatched: ["ignore"],
-  ignored: ["restore"],
+const batchActions: Partial<Record<Category, MailLeadBatchAction>> = {
+  unmatched: "ignore",
+  ignored: "restore",
 };
 
 function isActive(item: MailLeadLinkItem) {
-  return item.status !== "ignored" && item.status !== "duplicate";
+  return item.status === "unmatched" || item.status === "ambiguous";
 }
 
 export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending: boolean }) {
+  // 管理员没有个人关联队列。不要挂载读取组件，以免后台仍然请求发件记录。
+  if (isAdmin) return null;
+  return <MyMailLeadLinks sending={sending} />;
+}
+
+function MyMailLeadLinks({ sending }: { sending: boolean }) {
   const locale = useLocale();
   const t = useTranslations("MailWorkspace.leadLinks");
   const [expanded, setExpanded] = useState(false);
@@ -44,17 +48,16 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
   const [category, setCategory] = useState<Category>("active");
   const [kind, setKind] = useState<RecipientType>("all");
   const [page, setPage] = useState(1);
-  // 勾选绑定本次读取的记录对象。刷新后即使编号相同，也不能沿用上次的审核选择。
+  // 勾选绑定本次读取的记录对象。刷新后即使编号相同，也不能沿用上次的选择。
   const [selection, setSelection] = useState(() => new Set<MailLeadLinkItem>());
   const [dialog, setDialog] = useState<{ action: MailLeadBatchAction; items: MailLeadLinkItem[] } | null>(null);
   const { items, loading, failed, saving, outcome, refresh, save, batchSaving, saveBatch, batchResult } =
-    useMailLeadLinks(isAdmin, sending);
+    useMailLeadLinks(sending);
   if (!items.length && !expanded && !failed && !outcome && !batchResult) return null;
 
   const busy = Boolean(saving) || loading || batchSaving;
   const confirmation = dialog?.items === items ? dialog.action : null;
   const active = items.filter(isActive).length;
-  const pending = items.filter((item) => item.status === "pending").length;
   const term = query.trim().toLowerCase();
   const matching = items.filter((item) =>
     (kind === "all" || item.recipientKind === kind) &&
@@ -76,18 +79,13 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
     hourCycle: "h23",
   });
 
-  const actions = isAdmin ? batchActions[category] : undefined;
+  const action = batchActions[category];
   // 全选按搜索、收件类型与分类取交集，再限制条数，不能只选屏幕上的这一页。
-  const selected = actions ? filtered.filter((item) => selection.has(item)) : [];
+  const selected = action ? filtered.filter((item) => selection.has(item)) : [];
   const selectable = filtered.slice(0, MAIL_LEAD_BATCH_LIMIT);
   const allChecked = selected.length > 0 && selectable.every((item) => selection.has(item));
   const exceedsLimit = filtered.length > MAIL_LEAD_BATCH_LIMIT;
-  const unavailable = selected.filter((item) =>
-    item.status === "pending" && !item.candidates.some((c) => c.assignmentId === item.selectedAssignmentId),
-  ).length;
-  const canApply = (action: MailLeadBatchAction) =>
-    !busy && actions?.includes(action) && selected.length > 0 && selected.length <= MAIL_LEAD_BATCH_LIMIT &&
-    (action !== "approve" || !unavailable);
+  const canApply = !busy && selected.length > 0 && selected.length <= MAIL_LEAD_BATCH_LIMIT;
 
   const resetSelection = () => {
     setSelection(new Set());
@@ -104,7 +102,7 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
     setSelection(next);
   };
   const apply = () => {
-    if (!confirmation || !canApply(confirmation)) return;
+    if (!confirmation || confirmation !== action || !canApply) return;
     resetSelection();
     void saveBatch(confirmation, selected);
   };
@@ -116,7 +114,6 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
           <Link2 aria-hidden="true" className="size-4" />
           {failed ? t("title") : t("summary", { count: active })}
         </h2>
-        {pending > 0 && <StatusBadge tone="info">{t("reviewCount", { count: pending })}</StatusBadge>}
         <div className="ml-auto flex items-center gap-2">
           <Button
             aria-label={t("refresh")}
@@ -170,7 +167,7 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
       )}
       {expanded && !failed && (
         <>
-          <p className="text-sm text-content-muted">{t(isAdmin ? "adminHint" : "senderHint")}</p>
+          <p className="text-sm text-content-muted">{t("senderHint")}</p>
           <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_12rem]">
             <Input
               aria-label={t("search")}
@@ -196,30 +193,28 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
               value={kind}
             />
           </div>
-          {isAdmin && (
-            <div className="flex flex-wrap gap-2" role="group" aria-label={t("categories.label")}>
-              {categories.map((key) => (
-                <Button
-                  aria-pressed={category === key}
-                  data-testid={`mail-link-status-${key}`}
-                  disabled={busy}
-                  key={key}
-                  onClick={() => {
-                    resetFiltersPage();
-                    setCategory(key);
-                  }}
-                  size="compact"
-                  type="button"
-                  variant={category === key ? "primary" : "outline"}
-                  wrap
-                >
-                  {t(`categories.${key}`)}
-                  <span className="tabular-nums">{matching.filter((item) => matchesCategory(item, key)).length}</span>
-                </Button>
-              ))}
-            </div>
-          )}
-          {actions && filtered.length > 0 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("categories.label")}>
+            {categories.map((key) => (
+              <Button
+                aria-pressed={category === key}
+                data-testid={`mail-link-status-${key}`}
+                disabled={busy}
+                key={key}
+                onClick={() => {
+                  resetFiltersPage();
+                  setCategory(key);
+                }}
+                size="compact"
+                type="button"
+                variant={category === key ? "primary" : "outline"}
+                wrap
+              >
+                {t(`categories.${key}`)}
+                <span className="tabular-nums">{matching.filter((item) => matchesCategory(item, key)).length}</span>
+              </Button>
+            ))}
+          </div>
+          {action && filtered.length > 0 && (
             <div className="space-y-2 rounded-control-default bg-surface-inset p-2">
               <div className="flex flex-wrap items-center gap-2">
                 <ChoiceField
@@ -240,27 +235,19 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
                     {t("batch.clear")}
                   </Button>
                 )}
-                <div className="flex flex-wrap gap-2 sm:ml-auto">
-                  {actions.map((action) => (
-                    <Button
-                      data-testid={`mail-link-batch-${action}`}
-                      disabled={!canApply(action)}
-                      key={action}
-                      onClick={() => setDialog({ action, items })}
-                      size="compact"
-                      type="button"
-                      variant={action === "reject" ? "danger" : "primary"}
-                    >
-                      {t(`batch.${action}`)}
-                    </Button>
-                  ))}
-                </div>
+                <Button
+                  className="sm:ml-auto"
+                  data-testid={`mail-link-batch-${action}`}
+                  disabled={!canApply}
+                  onClick={() => setDialog({ action, items })}
+                  size="compact"
+                  type="button"
+                >
+                  {t(`batch.${action}`)}
+                </Button>
               </div>
               {exceedsLimit && (
                 <p className="text-xs text-content-muted">{t("batch.limit", { limit: MAIL_LEAD_BATCH_LIMIT })}</p>
-              )}
-              {unavailable > 0 && (
-                <p className="text-sm text-status-warning">{t("batch.unavailable", { count: unavailable })}</p>
               )}
             </div>
           )}
@@ -270,12 +257,11 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
               checked={selection.has(item)}
               canSelect={selection.has(item) || selected.length < MAIL_LEAD_BATCH_LIMIT}
               formatter={formatter}
-              isAdmin={isAdmin}
               item={item}
               key={[item.receiptId, item.revision, category, kind, term].join("-")}
               save={save}
               saving={saving?.receiptId === item.receiptId ? saving.action : undefined}
-              toggle={actions ? () => toggle(item) : undefined}
+              toggle={action ? () => toggle(item) : undefined}
             />
           ))}
           {!results.totalItems && (
@@ -291,7 +277,7 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
               pending={busy}
             />
           )}
-          {confirmation && canApply(confirmation) && (
+          {confirmation && confirmation === action && canApply && (
             <DashboardDialog
               actions={
                 <>
@@ -301,7 +287,7 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
                   <Button
                     onClick={apply}
                     type="button"
-                    variant={confirmation === "reject" || confirmation === "ignore" ? "danger" : "primary"}
+                    variant={confirmation === "ignore" ? "danger" : "primary"}
                   >
                     {t(`confirm.${confirmation}`)}
                   </Button>
@@ -322,9 +308,6 @@ export function MailLeadLinks({ isAdmin, sending }: { isAdmin: boolean; sending:
                     <p className="text-content-muted">
                       {item.sender} → {t(item.recipientKind)} · {item.recipient}
                     </p>
-                    {item.status === "pending" && (
-                      <p>{item.candidates.find((c) => c.assignmentId === item.selectedAssignmentId)?.name ?? t("expired")}</p>
-                    )}
                   </li>
                 ))}
               </ul>

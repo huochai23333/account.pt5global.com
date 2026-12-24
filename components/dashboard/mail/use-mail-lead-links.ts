@@ -22,7 +22,7 @@ type Decision = {
 const endpoint = "/api/mail/lead-links";
 
 /** 关联提醒独立读写，不刷新会话、切换编辑器或触发草稿丢弃确认。 */
-export function useMailLeadLinks(isAdmin: boolean, sending: boolean) {
+export function useMailLeadLinks(sending: boolean) {
   const [items, setItems] = useState<MailLeadLinkItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -48,15 +48,11 @@ export function useMailLeadLinks(isAdmin: boolean, sending: boolean) {
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
       });
       if (controller.signal.aborted) return;
-      // 已处理记录不附带可选认领，仍需允许管理员查询重复项、恢复误忽略的地址。
-      const visible = data.items.filter((item) => {
-        if (item.status === "ignored" || item.status === "duplicate") return isAdmin;
-        return (isAdmin || item.isOwn) &&
-          (item.candidates.length > 0 || (isAdmin && item.status === "pending" && item.selectedAssignmentId));
-      });
-      // 同一状态沿用服务端的发件时间顺序，管理员优先看到待审核申请。
-      const priority = isAdmin ? "pending" : "rejected";
-      setItems(visible.sort((a, b) => Number(b.status === priority) - Number(a.status === priority)));
+      // 保留服务端的发信时间顺序。已忽略和重复记录没有候选线索。
+      setItems(data.items.filter((item) => item.isOwn === true && (
+        item.status === "ignored" || item.status === "duplicate" ||
+        ((item.status === "ambiguous" || item.status === "unmatched") && item.candidates.length > 0)
+      )));
       setFailed(false);
     } catch {
       if (controller.signal.aborted) return;
@@ -68,7 +64,7 @@ export function useMailLeadLinks(isAdmin: boolean, sending: boolean) {
         setLoading(false);
       }
     }
-  }, [isAdmin]);
+  }, []);
 
   useEffect(() => {
     mounted.current = true;
@@ -103,9 +99,10 @@ export function useMailLeadLinks(isAdmin: boolean, sending: boolean) {
         setOutcome(result.ok === true ? decision.action : "uncertain");
       }
     } catch (error) {
-      // 网络中断时写入仍可能成功，先读回最新申请，不自动重试。
+      // 网络中断时写入仍可能成功，先读回最新状态，不自动重试。
       setOutcome(
-        error instanceof MailWorkspaceRequestError && error.code === "mail_link_stale"
+        error instanceof MailWorkspaceRequestError &&
+          (error.code === "mail_link_stale" || error.code === "mail_link_denied")
           ? "stale"
           : "uncertain",
       );
@@ -119,15 +116,13 @@ export function useMailLeadLinks(isAdmin: boolean, sending: boolean) {
 
   const save = (decision: Decision) => write(decision);
   const saveBatch = async (action: MailLeadBatchAction, selected: MailLeadLinkItem[]) => {
-    if (!isAdmin || !selected.length || selected.length > MAIL_LEAD_BATCH_LIMIT) return;
-    // 只提交确认时选中的收件记录和版本，不发送主题、邮箱或其他候选资料。
+    const expected = action === "ignore" ? "unmatched" : "ignored";
+    if (!selected.length || selected.length > MAIL_LEAD_BATCH_LIMIT ||
+        selected.some((item) => item.isOwn !== true || item.status !== expected)) return;
+    // 批量仅改变列表的可见状态，不指定关联线索。
     await write({
       action,
-      items: selected.map(({ receiptId, revision, selectedAssignmentId }) => ({
-        receiptId,
-        revision,
-        assignmentId: action === "approve" || action === "reject" ? selectedAssignmentId : null,
-      })),
+      items: selected.map(({ receiptId, revision }) => ({ receiptId, revision, assignmentId: null })),
     });
   };
 

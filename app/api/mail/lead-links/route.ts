@@ -23,7 +23,7 @@ type EncryptedLink = Omit<MailLeadLinkItem, "subject" | "recipient"> & {
 };
 
 // A receipt refers to one recipient. Never return other To/CC/BCC addresses,
-// blind indices, encrypted fields, or any message body in the review queue.
+// blind indices, encrypted fields, or any message body in the sender's list.
 function displayLink(row: EncryptedLink, env: ReturnType<typeof getMailEnv>): MailLeadLinkItem {
   const addresses: unknown = JSON.parse(decryptMailValue(row.addressesEnc, env.contentKey));
   const recipient = Array.isArray(addresses) && addresses.find(
@@ -41,8 +41,7 @@ function displayLink(row: EncryptedLink, env: ReturnType<typeof getMailEnv>): Ma
     sentAt: row.sentAt,
     status: row.status,
     isOwn: row.isOwn,
-    selectedAssignmentId: row.selectedAssignmentId,
-    candidates: row.candidates.map((candidate) => ({
+    candidates: row.status === "ignored" || row.status === "duplicate" ? [] : row.candidates.map((candidate) => ({
       ...candidate, email: usableLeadEmail(candidate.email),
     })),
   };
@@ -51,17 +50,25 @@ function displayLink(row: EncryptedLink, env: ReturnType<typeof getMailEnv>): Ma
 export async function GET() {
   try {
     const { userId, role } = await requireMailIdentity();
+    if (!isWholesaleSalesRole(role)) return senderOnly();
     const { data, error } = await getSupabaseServiceRoleClient().rpc("list_mail_lead_links_v2", { p_actor: userId });
+    if (error?.code === "42501") return senderOnly();
     if (error || !Array.isArray(data)) throw new Error("关联列表暂时无法读取。");
     const env = getMailEnv();
     const items = data
-      .filter((row: EncryptedLink) => role === "administrator" ||
-        (row.isOwn && row.status !== "ignored" && row.status !== "duplicate"))
+      .filter((row: EncryptedLink) => row.isOwn === true &&
+        ["unmatched", "ambiguous", "ignored", "duplicate"].includes(row.status))
       .map((row: EncryptedLink) => displayLink(row, env));
     return NextResponse.json({ items }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     return mailApiError(error, "关联列表暂时无法读取。");
   }
+}
+
+function senderOnly() {
+  return NextResponse.json({
+    error: "仅限业务员和业务组长管理自己的发件关联。", code: "mail_link_denied",
+  }, { status: 403 });
 }
 
 function isCounter(value: unknown): value is string {
@@ -72,20 +79,20 @@ function isAssignment(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value);
 }
 
-// 审批只接收申请当时的认领编号，忽略和恢复不允许附带认领。数据库还会在锁内复核每项版本和状态。
+// 忽略和恢复只能改变本人列表的可见状态，不能在批量请求中关联线索。
 function validBatch({ action, items }: MailLeadBatchRequest) {
-  if (!["approve", "reject", "ignore", "restore"].includes(action) ||
+  if (!["ignore", "restore"].includes(action) ||
       !Array.isArray(items) || items.length === 0 || items.length > MAIL_LEAD_BATCH_LIMIT) return false;
   const receipts = new Set<string>();
   return items.every((item) => {
     if (!item || !isCounter(item.receiptId) || item.receiptId === "0" || receipts.has(item.receiptId) ||
         !isCounter(item.revision)) return false;
     receipts.add(item.receiptId);
-    return action === "approve" || action === "reject" ? isAssignment(item.assignmentId) : item.assignmentId === null;
+    return item.assignmentId === null;
   });
 }
 
-async function reviewBatch(userId: string, batch: MailLeadBatchRequest) {
+async function updateBatch(userId: string, batch: MailLeadBatchRequest) {
   if (!validBatch(batch) || "assignmentId" in batch || "receiptId" in batch || "revision" in batch) {
     return NextResponse.json({ error: "请核对批量操作和收件记录。" }, { status: 400 });
   }
@@ -94,7 +101,7 @@ async function reviewBatch(userId: string, batch: MailLeadBatchRequest) {
     p_action: batch.action,
     p_items: batch.items.map(({ receiptId, revision, assignmentId }) => ({ receiptId, revision, assignmentId })),
   });
-  if (error?.code === "42501") return NextResponse.json({ error: "请检查当前权限。" }, { status: 403 });
+  if (error?.code === "42501") return senderOnly();
   if (error || !isMailLeadBatchResult(data, batch.items.length)) {
     throw new Error("批量操作结果暂时无法确认，请刷新后核对。");
   }
@@ -106,29 +113,20 @@ export async function POST(request: Request) {
     const { identity, body } = await readAuthenticatedMailJson<MailLeadBatchRequest | {
       receiptId: string; revision: string; assignmentId: string; action: MailLeadLinkAction;
     }>(request, 16 * 1024);
+    if (!isWholesaleSalesRole(identity.role)) return senderOnly();
     if (body && typeof body === "object" && "items" in body) {
-      if (identity.role !== "administrator") {
-        return NextResponse.json({ error: "只有管理员可以批量处理关联。" }, { status: 403 });
-      }
-      return await reviewBatch(identity.userId, body);
+      return await updateBatch(identity.userId, body);
     }
     if (!body || !isCounter(body.receiptId) || body.receiptId === "0" || !isCounter(body.revision) ||
-        !isAssignment(body.assignmentId) ||
-        !["submit", "approve", "reject"].includes(body.action)) {
+        !isAssignment(body.assignmentId) || body.action !== "link") {
       return NextResponse.json({ error: "请核对收件记录和线索。" }, { status: 400 });
     }
-    // 业务组长与业务员仅能提交自己的关联申请，审批仍限管理员。
-    const allowed = body.action === "submit"
-      ? isWholesaleSalesRole(identity.role)
-      : identity.role === "administrator";
-    if (!allowed) {
-      return NextResponse.json({ error: "当前账号不能执行此操作。" }, { status: 403 });
-    }
+    // 发件人只能来自当前会话。数据库在同一事务中复核会话、发件凭证和认领归属。
     const { data, error } = await getSupabaseServiceRoleClient().rpc("review_mail_lead_link", {
       p_actor: identity.userId, p_recipient: body.receiptId, p_revision: body.revision,
       p_assignment: body.assignmentId, p_action: body.action,
     });
-    if (error?.code === "42501") return NextResponse.json({ error: "请检查当前权限。" }, { status: 403 });
+    if (error?.code === "42501") return senderOnly();
     if (error?.message === "mail_link_stale") {
       return NextResponse.json({ error: "关联状态或归属已变化，请刷新后核对。", code: "mail_link_stale" }, { status: 409 });
     }

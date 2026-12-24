@@ -26,7 +26,7 @@
 | mail-in | R3 | /@/mail | 按原始邮件标识接收带附件的来信 | 正确邮箱仅一条，附件对象可读取 | 重放事件不重复，越权下载失败 | mail-inbound |
 | mail-out | R3 | /@/mail | 从撰写到提供商成功凭证 | 发件身份、收件人、附件及已发送记录对应 | 丢回执先对账，重试不二次投递 | mail-outbound |
 | mail-lead | R3 | /@/mail /@/wholesale/leads | 从领取记录和同一负责人成功发件的收件人、时间独立推算 | 与匹配的领取记录、最早联系时间、明细及已联系数逐项比对 | 失败、领取前、他人发件及歧义不得误记，重复发送不重复计数 | sales-leads |
-| mail-review | R3 | /@/mail /@/wholesale/leads | 从未匹配凭证提交候选并由管理员复核 | 批准后原发件时间只记入被选周期，历史周期不改现任负责人 | 拒绝、越权和重复审批不新增联系 | mail-permissions |
+| mail-review | R3 | /@/mail /@/wholesale/leads | 业务员或业务组长从本人发件中选择发信时已认领且仍持有的线索，逐条确认关联 | 按原发信时间记入所选认领周期，同一封邮件对该周期只记一次，刷新后核对联系记录及邮件状态 | 管理员或他人不能代办，转派、重复操作、批量忽略和恢复均不新增联系 | mail-permissions |
 | conversion | R3 | /@/wholesale/leads /@/wholesale/customers | 两名业务员竞争认领再转客户 | 唯一负责人、额度变化、来源和客户档案关联正确 | 重试不新建第二个客户 | sales-lead-conversion |
 | expenses | R3 | /@/company-expenses | 从原始金额、日期和币种新增费用 | 刷新后费用明细与当期合计增量符合独立计算 | 跨月筛选或重复提交不串账 | company-expenses |
 | claims | R3 | /@/company-expenses | 从报销原单批量确认 | 同批状态和按分计算的合计一致 | 批中失败整批回滚，已确认不可重写 | company-claims |

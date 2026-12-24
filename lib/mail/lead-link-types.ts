@@ -1,12 +1,12 @@
-export type MailLeadLinkAction = "submit" | "approve" | "reject";
-export type MailLeadBatchAction = "approve" | "reject" | "ignore" | "restore";
+export type MailLeadLinkAction = "link";
+export type MailLeadBatchAction = "ignore" | "restore";
 
 export const MAIL_LEAD_BATCH_LIMIT = 100;
 
 export type MailLeadBatchReceipt = {
   receiptId: string;
   revision: string;
-  assignmentId: string | null;
+  assignmentId: null;
 };
 
 export type MailLeadBatchRequest = {
@@ -33,9 +33,8 @@ export type MailLeadLinkItem = {
   recipientKind: "to" | "cc" | "bcc";
   subject: string;
   sender: string;
-  status: "unmatched" | "ambiguous" | "pending" | "rejected" | "ignored" | "duplicate";
+  status: "unmatched" | "ambiguous" | "ignored" | "duplicate";
   isOwn: boolean;
-  selectedAssignmentId: string | null;
   candidates: Array<{
     assignmentId: string;
     name: string;

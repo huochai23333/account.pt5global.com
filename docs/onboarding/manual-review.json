@@ -20233,16 +20233,21 @@
       "repo": "web",
       "file": "app/api/mail/lead-links/route.ts",
       "module": "mail",
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "eca7263f1dd238226a99c17944a16cfae2d04ca7fc160361c0d1a411b2248686",
+      "responsibilities": [
+        "按登录发件人读取个人收件凭证和候选线索",
+        "校验直接关联及批量忽略或恢复的请求与结果"
+      ],
+      "reason": "原始发件可能包含多个收件人。需要按凭证核实一个收件地址，并区分单条关联和批量可见状态调整。",
+      "dataFlow": "读取时先筛除他人和旧状态，再按地址索引核实收件人。写入时校验版本和参数，调用数据库函数并核对回执。权限拒绝返回 403，版本冲突返回 409。",
+      "permissionBoundary": "仅允许当前会话中的业务员和业务组长操作。管理员无法读取或写入，其他收件地址、正文和服务端密钥不返回客户端。",
+      "verification": [
+        "node --test scripts/learning/mail-lead-links.test.mjs"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -20954,15 +20959,35 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-lead-link-row.tsx",
       "module": "mail",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/mail/mail-lead-link-row.tsx",
+        "module": "mail",
+        "status": "refactored",
+        "sha256": "4b2e40248c0fa7721cac7032dc9e0a2e0f834bcf6b158872e43ff235581582cf",
+        "responsibilities": [
+          "展示单个发件收件人的认领候选和审核状态",
+          "选择候选、提交申请和确认单项审核"
+        ],
+        "reason": "逐行处理与跨页批量选择共用收件凭证，审批时只能使用申请人选定的认领周期。",
+        "dataFlow": "行组件接收收件凭证、版本和候选。选择或确认后交给面板保存，刷新时丢弃先前的选项。重复项只读，管理员可勾选已忽略的收件人并批量恢复。",
+        "permissionBoundary": "业务员只能提交单条申请，管理员确认后才能审核。候选失效时禁用批准，服务端继续校验权限、版本和认领周期。",
+        "verification": [
+          "npm run test:contracts -- mail-lead-links.spec.ts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      },
       "status": "refactored",
-      "sha256": "4b2e40248c0fa7721cac7032dc9e0a2e0f834bcf6b158872e43ff235581582cf",
+      "sha256": "2bcbfa4188aef541ced8f86850a140404bb35a40717de48531cb731f07ad25b0",
       "responsibilities": [
-        "展示单个发件收件人的认领候选和审核状态",
-        "选择候选、提交申请和确认单项审核"
+        "展示本人发件的收件地址、发信时间与认领候选",
+        "确认单个收件人与本人认领线索的关联"
       ],
-      "reason": "逐行处理与跨页批量选择共用收件凭证，审批时只能使用申请人选定的认领周期。",
-      "dataFlow": "行组件接收收件凭证、版本和候选。选择或确认后交给面板保存，刷新时丢弃先前的选项。重复项只读，管理员可勾选已忽略的收件人并批量恢复。",
-      "permissionBoundary": "业务员只能提交单条申请，管理员确认后才能审核。候选失效时禁用批准，服务端继续校验权限、版本和认领周期。",
+      "reason": "同一封邮件可能包含多位收件人。即使只有一个候选，也要让发件人主动选定并确认收件地址和认领周期。",
+      "dataFlow": "根据当前收件凭证筛选候选。对话框展示邮件、联系人和认领信息，选择仍有效时才提交版本、凭证和认领编号。",
+      "permissionBoundary": "隐藏他人记录，已忽略和重复项都不提供关联入口。刷新后旧选择失效，服务端再校验会话归属和候选。",
       "verification": [
         "npm run test:contracts -- mail-lead-links.spec.ts"
       ],
@@ -20974,16 +20999,21 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-lead-links.tsx",
       "module": "mail",
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "2f07ac74b4fef8d37935c2c43329ddd8d9fffd8c2269ba748e94f16230475639",
+      "responsibilities": [
+        "按分类、收件类型和关键词筛选本人未关联发件",
+        "分页展示并确认跨页忽略或恢复的收件记录"
+      ],
+      "reason": "单个收件人需要逐条选定认领。忽略和恢复可以跨页处理，确认前需要看到完整的选择范围和收件人清单。",
+      "dataFlow": "对筛选结果分页，跨页全选最多一百条。切换筛选或刷新后清除旧选择，弹窗确认的列表与当前读取结果一致才提交。",
+      "permissionBoundary": "管理员不挂载个人面板，也不触发列表请求。仅未匹配项可批量忽略，已忽略项可恢复，重复项只读。",
+      "verification": [
+        "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21295,16 +21325,21 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-lead-links.ts",
       "module": "mail",
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "6505f17ef9c9f5c1ca758049285012010d1d6599734cb0c9d8532409d8e41722",
+      "responsibilities": [
+        "读取发件人本人的收件记录",
+        "管理单条关联和批量忽略或恢复的读写状态"
+      ],
+      "reason": "关联操作独立于当前邮件编辑器。保存后的请求即使超时也可能已经生效，需要先读回，避免重复写入。",
+      "dataFlow": "取消过期读取，按服务端顺序保留本人可见的记录。提交时携带版本，核对批量结果。权限拒绝或版本冲突时提示操作未生效并刷新列表，不自动重试。",
+      "permissionBoundary": "仅对本人未匹配或已忽略的收件记录批量操作，请求中不附带认领编号。最终权限、版本和状态由服务端复核。",
+      "verification": [
+        "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21513,16 +21548,22 @@
       "repo": "web",
       "file": "lib/mail/lead-link-types.ts",
       "module": "mail",
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "892b8d05631dc0b6c63b12ed55af337c4507200b4f606bbfb2d6969cf3e4b5a9",
+      "responsibilities": [
+        "定义发件人自助关联的状态、候选和请求类型",
+        "校验批量处理的生效与跳过数量"
+      ],
+      "reason": "前端和接口需要约定相同的单条动作、批量动作、数量上限和回执格式，防止部分处理被误判为全部成功。",
+      "dataFlow": "面板和接口共用每次一百条的上限。仅当操作成功且两个非负整数之和等于请求条数时，才确认批量回执。",
+      "permissionBoundary": "单条关联需要指定认领编号。批量仅限忽略和恢复，认领编号必须为空。实际身份和权限在接口及数据库中核验。",
+      "verification": [
+        "node --test scripts/learning/mail-lead-links.test.mjs",
+        "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -27261,15 +27302,35 @@
       "repo": "web",
       "file": "scripts/learning/mail-lead-links.test.mjs",
       "module": "verification",
+      "previousReview": {
+        "repo": "web",
+        "file": "scripts/learning/mail-lead-links.test.mjs",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "eeed0b808d49c69847b36414e80e5c84ab52135f5478244b96f66ee685d2105a",
+        "responsibilities": [
+          "验证未关联发件的接口权限、参数和结果校验",
+          "检查不同角色可见的收件地址与候选范围"
+        ],
+        "reason": "批量处理和原单项申请共用接口。需要防止越权操作、错误的凭证版本和其他收件地址泄露。",
+        "dataFlow": "使用合成会话、收件地址和数据库响应，执行真实 GET 与 POST 处理逻辑，检查返回字段、请求参数和异常时的写入次数。",
+        "permissionBoundary": "用受控替身代替真实身份、解密和数据库访问。校验非管理员不能执行批量操作，服务器只返回匹配的收件人。",
+        "verification": [
+          "node --test scripts/learning/mail-lead-links.test.mjs"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      },
       "status": "retained",
-      "sha256": "eeed0b808d49c69847b36414e80e5c84ab52135f5478244b96f66ee685d2105a",
+      "sha256": "a52947143e5b372dde6dc0e3357d5f36cbe41d2ad72691317c2afe3f3364bca7",
       "responsibilities": [
-        "验证未关联发件的接口权限、参数和结果校验",
-        "检查不同角色可见的收件地址与候选范围"
+        "验证未关联发件接口的身份限制与收件地址隔离",
+        "验证直接关联、批量忽略恢复和旧审批动作拒绝"
       ],
-      "reason": "批量处理和原单项申请共用接口。需要防止越权操作、错误的凭证版本和其他收件地址泄露。",
-      "dataFlow": "使用合成会话、收件地址和数据库响应，执行真实 GET 与 POST 处理逻辑，检查返回字段、请求参数和异常时的写入次数。",
-      "permissionBoundary": "用受控替身代替真实身份、解密和数据库访问。校验非管理员不能执行批量操作，服务器只返回匹配的收件人。",
+      "reason": "业务员和组长可直接关联本人发件。需要确认请求无法伪造身份、读取他人地址，或借批量路径关联线索。",
+      "dataFlow": "编译真实路由和鉴权逻辑，使用合成会话和收件数据模拟数据库调用，检查字段、版本、数量、请求上限及异常后的读写次数。",
+      "permissionBoundary": "测试使用临时密钥和合成地址。管理员不能读写个人关联，停用账号和非邮件岗位不能访问，密送记录仅展示目标地址。",
       "verification": [
         "node --test scripts/learning/mail-lead-links.test.mjs"
       ],
@@ -29358,14 +29419,34 @@
       "repo": "web",
       "file": "tests/contracts/helpers/mail-lead-links-screen.tsx",
       "module": "verification",
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/contracts/helpers/mail-lead-links-screen.tsx",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "ea82f16423d0884b2f8e77c6a78fefcd11eab455e60ea81b655688cdc567c40c",
+        "responsibilities": [
+          "在受控浏览器挂载未关联发件面板与确认弹窗"
+        ],
+        "reason": "复用真实的确认组件和双语消息。测试页面只提供面板所需的上下文，便于验证独立交互。",
+        "dataFlow": "读取测试网址中的语言及管理员视图参数，挂载确认弹窗提供器、语言提供器和 MailLeadLinks，网络响应由测试夹具提供。",
+        "permissionBoundary": "合成管理员标记仅选择测试视图，不可用于服务端鉴权或真实邮箱访问。",
+        "verification": [
+          "npm run test:contracts -- mail-lead-links.spec.ts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      },
       "status": "retained",
-      "sha256": "ea82f16423d0884b2f8e77c6a78fefcd11eab455e60ea81b655688cdc567c40c",
+      "sha256": "ff425a7e6b18cce33c540d8e9b837a52bd1cf323062ac6730f810c80f55e1afc",
       "responsibilities": [
-        "在受控浏览器挂载未关联发件面板与确认弹窗"
+        "为未关联发件面板提供双语浏览器测试入口",
+        "标记真实组件首次挂载完成"
       ],
-      "reason": "复用真实的确认组件和双语消息。测试页面只提供面板所需的上下文，便于验证独立交互。",
-      "dataFlow": "读取测试网址中的语言及管理员视图参数，挂载确认弹窗提供器、语言提供器和 MailLeadLinks，网络响应由测试夹具提供。",
-      "permissionBoundary": "合成管理员标记仅选择测试视图，不可用于服务端鉴权或真实邮箱访问。",
+      "reason": "管理员没有关联面板，需要在组件完成挂载后确认页面确实隐藏入口并且未发送读取请求。",
+      "dataFlow": "读取测试网址中的语言与角色，挂载真实面板并在首次渲染后写入就绪标记，供浏览器断言。",
+      "permissionBoundary": "角色参数仅用于切换合成测试视图。测试不登录真实账号，不访问邮件服务。",
       "verification": [
         "npm run test:contracts -- mail-lead-links.spec.ts"
       ],
@@ -29460,15 +29541,35 @@
       "repo": "web",
       "file": "tests/contracts/mail-lead-links.spec.ts",
       "module": "verification",
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/contracts/mail-lead-links.spec.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "7dc43c701324b1d6887b25f85a4d48a9295015f6c5534358ab0ae14d9062d99a",
+        "responsibilities": [
+          "核对双语未关联发件面板的跨页选择和收件类型筛选",
+          "验证批量审核、忽略恢复、只读重复项和业务员权限"
+        ],
+        "reason": "同一批申请的状态可能发生变化。需要验证取消、切换筛选和刷新后都能准确识别仍选中的凭证。",
+        "dataFlow": "在两种窗口宽度下运行真实面板，拦截列表与保存请求，对比确认内容、请求参数以及重新读取后的结果，覆盖一百条上限和异常回执。",
+        "permissionBoundary": "仅提供合成地址和测试数据，拦截全部网络请求，验证业务员视图没有批量处理入口。",
+        "verification": [
+          "npm run test:contracts -- mail-lead-links.spec.ts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      },
       "status": "retained",
-      "sha256": "7dc43c701324b1d6887b25f85a4d48a9295015f6c5534358ab0ae14d9062d99a",
+      "sha256": "138ddd1f8950f1ef44f7bb14427d086fce9cab515768cd13cbff984a0caf01e6",
       "responsibilities": [
-        "核对双语未关联发件面板的跨页选择和收件类型筛选",
-        "验证批量审核、忽略恢复、只读重复项和业务员权限"
+        "核对本人发件的候选选择、二次确认和保存后重读",
+        "检查跨页忽略、恢复、重复项只读和管理员入口隐藏"
       ],
-      "reason": "同一批申请的状态可能发生变化。需要验证取消、切换筛选和刷新后都能准确识别仍选中的凭证。",
-      "dataFlow": "在两种窗口宽度下运行真实面板，拦截列表与保存请求，对比确认内容、请求参数以及重新读取后的结果，覆盖一百条上限和异常回执。",
-      "permissionBoundary": "仅提供合成地址和测试数据，拦截全部网络请求，验证业务员视图没有批量处理入口。",
+      "reason": "业务员和组长自行确认关联，必须在保存前核对原始邮件和选定线索。筛选变化、取消或刷新后不能沿用过期选择。",
+      "dataFlow": "在双语和两种窗口宽度下打开真实面板，用合成接口记录请求和更新列表。检查确认内容与批量上限，验证收到 403、409 或异常回执后重新读取且不自动补发。",
+      "permissionBoundary": "仅使用合成数据，拦截全部网络请求。验证管理员加载及刷新都不读取个人列表，其他发件人的记录不能被选中。",
       "verification": [
         "npm run test:contracts -- mail-lead-links.spec.ts"
       ],
@@ -43112,16 +43213,21 @@
       "repo": "supabase",
       "file": "scripts/mail-lead-review.test.mjs",
       "module": "verification",
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "b42a9e7c70ce46f79d0d52e64bc3bc4bdf5f1560071d1f83851aa69bf2cb7cb4",
+      "responsibilities": [
+        "回放旧审批流程到发件人直接关联的迁移",
+        "检验个人关联、忽略恢复及跟进指标"
+      ],
+      "reason": "升级时要保留原有联系、跟进提醒和历史审批证据。未完成的申请需要由发件人重新选择，不能在迁移时记入联系。",
+      "dataFlow": "在内存数据库依次应用真实迁移，构造自动匹配、审批、待审和驳回数据。升级后复查列表、直接关联回执、操作历史与跟进统计。",
+      "permissionBoundary": "使用独立 PGlite 和合成数据，验证管理员和其他业务员不能代操作，浏览器角色不能直接执行数据库函数。",
+      "verification": [
+        "在后端仓库安装本地 PGlite 测试依赖后运行 node scripts/mail-lead-review.test.mjs"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "supabase",
@@ -44813,15 +44919,36 @@
       "repo": "supabase",
       "file": "supabase/tests/mail_lead_batch_review.sql",
       "module": "verification",
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/tests/mail_lead_batch_review.sql",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "0633f2503025464214c0c217eff4d8f16e1af6fc4eed6efa9dde269c366ecc27",
+        "responsibilities": [
+          "验证重复申请、过期版本、忽略恢复与批量审核",
+          "检查审核事件、联系时间和异常回滚结果"
+        ],
+        "reason": "仅凭接口返回的计数无法确认同一封邮件关联不同认领时是否各记了一次联系，也无法验证整批回滚。",
+        "dataFlow": "构造独立的发件任务和各类收件凭证，用列表真实版本提交申请与审核。注入审计失败并直接核对数据表，最后回滚事务。",
+        "permissionBoundary": "要求专属隔离库、空业务表与八个合成身份，验证浏览器角色不能直接调用接口，非管理员及停用身份不能审核。",
+        "verification": [
+          "按 docs/onboarding/sales-lead-sql-tests.md 在专用隔离库运行 supabase/tests/mail_lead_batch_review.sql"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      },
       "status": "retained",
-      "sha256": "0633f2503025464214c0c217eff4d8f16e1af6fc4eed6efa9dde269c366ecc27",
+      "sha256": "17743d6db59144f671dca59ca016ed58eab0a6698dfc65694312889d3ccac34b",
       "responsibilities": [
-        "验证重复申请、过期版本、忽略恢复与批量审核",
-        "检查审核事件、联系时间和异常回滚结果"
+        "验证业务员与组长只能处理本人发件、本人当前认领",
+        "核对历史申请、重复收件人、批量忽略与恢复",
+        "检查事务回滚、原始发信时间和联系归属"
       ],
-      "reason": "仅凭接口返回的计数无法确认同一封邮件关联不同认领时是否各记了一次联系，也无法验证整批回滚。",
-      "dataFlow": "构造独立的发件任务和各类收件凭证，用列表真实版本提交申请与审核。注入审计失败并直接核对数据表，最后回滚事务。",
-      "permissionBoundary": "要求专属隔离库、空业务表与八个合成身份，验证浏览器角色不能直接调用接口，非管理员及停用身份不能审核。",
+      "reason": "即使会话被转交、线索重领或多地址对应同一封邮件，也只能在原发件人当前有效的同一次认领中记入一次联系。",
+      "dataFlow": "构造旧申请和多种认领周期，读取真实版本后直接关联或调整可见状态。注入批量写入失败，核对操作事件、收件凭证、联系和起止时间后回滚事务。",
+      "permissionBoundary": "仅限专属隔离库、空业务表和八个合成身份。验证管理员、其他员工、停用账号及浏览器角色均无法代操作。",
       "verification": [
         "按 docs/onboarding/sales-lead-sql-tests.md 在专用隔离库运行 supabase/tests/mail_lead_batch_review.sql"
       ],
@@ -52015,6 +52142,27 @@
       "reason": "同一封邮件可以关联不同认领。同一认领已经登记的其他收件地址不能重复记入联系，忽略和恢复也应保留操作历史。",
       "dataFlow": "用真实发件任务、收件凭证和最新审核事件计算状态。锁定后逐项校验版本和认领，复用单条审核或记录忽略与恢复事件，返回生效和跳过数量。",
       "permissionBoundary": "新增函数只授权服务端角色。管理员才能查看已处理项和执行批量操作。请求不得重复或超过一百条，异常时整批回滚。",
+      "verification": [
+        "按 docs/onboarding/sales-lead-sql-tests.md 在专用隔离库运行 supabase/tests/mail_lead_batch_review.sql"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261224155230_mail_lead_sender_link.sql",
+      "module": "database-history",
+      "status": "retained",
+      "sha256": "b1fdd908c026ac6d24bf74b7e65761adbbc75b5339cb6f35e3ea2709810d0be1",
+      "responsibilities": [
+        "按发件人和当前会话归属列出个人未关联邮件",
+        "按原始发信时间记录本人确认的线索联系",
+        "限制批量操作为本人忽略和恢复"
+      ],
+      "reason": "发件人直接确认当前有效的本人认领。旧待审和驳回项按原始分类重新选择，保留历史关联和审计，防止同一封邮件在同一认领周期重复记账。",
+      "dataFlow": "锁定收件凭证、会话、线索和认领周期后，复核角色、版本与发信时间。直接关联在一笔事务内写入联系和操作记录，更新联系时间和凭证状态。批量忽略或恢复只追加操作事件。",
+      "permissionBoundary": "仅服务端角色可调用。业务员和组长必须同时是发件人和会话当前负责人，且所选认领在发件时和现在均有效。管理员与旧审批动作无写入权限。",
       "verification": [
         "按 docs/onboarding/sales-lead-sql-tests.md 在专用隔离库运行 supabase/tests/mail_lead_batch_review.sql"
       ],

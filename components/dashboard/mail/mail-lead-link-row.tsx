@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { useDashboardConfirm } from "@/components/dashboard/dashboard-confirm-provider";
+import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { Button } from "@/components/ui/button";
 import { ChoiceField, Input } from "@/components/ui/form-controls";
 import { Select } from "@/components/ui/select";
@@ -14,7 +14,6 @@ import type { useMailLeadLinks } from "./use-mail-lead-links";
 
 export function LeadLinkRow({
   item,
-  isAdmin,
   formatter,
   busy,
   checked,
@@ -24,7 +23,6 @@ export function LeadLinkRow({
   save,
 }: {
   item: MailLeadLinkItem;
-  isAdmin: boolean;
   formatter: Intl.DateTimeFormat;
   busy: boolean;
   checked: boolean;
@@ -34,10 +32,10 @@ export function LeadLinkRow({
   save: ReturnType<typeof useMailLeadLinks>["save"];
 }) {
   const t = useTranslations("MailWorkspace.leadLinks");
-  const confirm = useDashboardConfirm();
   const [choice, setChoice] = useState<{ item: MailLeadLinkItem; id: string } | null>(null);
+  const [confirming, setConfirming] = useState<typeof choice>(null);
   const [needle, setNeedle] = useState("");
-  const pending = item.status === "pending";
+  if (!item.isOwn) return null;
   const archived = item.status === "duplicate" || item.status === "ignored";
   const sentAt = formatter.format(new Date(item.sentAt));
   const filter = item.candidates.length > 8 ? needle.trim().toLowerCase() : "";
@@ -56,34 +54,16 @@ export function LeadLinkRow({
           (candidate.endedAt ? formatter.format(new Date(candidate.endedAt)) : t("ongoing")),
       ].join(" · "),
     }));
-  // 审核只能针对提交的认领。即使只有一条候选，也需要用户主动选择后再关联。
-  const requested = options.find((option) => option.value === item.selectedAssignmentId);
-  const selected = pending
-    ? requested
-    : options.find((option) => choice?.item === item && option.value === choice.id);
-  const decide = async (action: MailLeadLinkAction) => {
-    const assignmentId = action === "reject" && pending ? item.selectedAssignmentId : selected?.value;
-    if (!assignmentId || busy) return;
-    if (
-      action !== "submit" &&
-      !(await confirm({
-        title: t(action === "approve" ? "confirmApprove" : "confirmReject"),
-        description: t(action === "approve" ? "reviewApproval" : "reviewRejection", {
-          recipient: item.recipient,
-          sentAt,
-          lead: selected?.label ?? t("expired"),
-          sender: item.sender,
-        }),
-        confirmLabel: t(action),
-        tone: action === "reject" ? "danger" : "warning",
-      }))
-    )
-      return;
-    await save({
+  // 即使只有一条候选也不预选。刷新、切换候选或失去归属后，旧确认不能继续提交。
+  const selected = options.find((option) => choice?.item === item && option.value === choice.id);
+  const link = () => {
+    if (busy || !selected || confirming !== choice) return;
+    setConfirming(null);
+    void save({
       receiptId: item.receiptId,
       revision: item.revision,
-      assignmentId,
-      action,
+      assignmentId: selected.value,
+      action: "link",
     });
   };
 
@@ -105,7 +85,7 @@ export function LeadLinkRow({
               rootClassName="min-h-11 items-center gap-2 rounded-control-default px-2 py-1 sm:min-h-9"
             />
           )}
-          <StatusBadge tone={archived ? "neutral" : pending ? "info" : "warning"}>
+          <StatusBadge tone={archived ? "neutral" : "warning"}>
             {t(item.status)}
           </StatusBadge>
           <time className="text-xs text-content-muted" dateTime={item.sentAt}>
@@ -126,8 +106,6 @@ export function LeadLinkRow({
           <p className="text-sm text-content-muted">
             {t(item.status === "duplicate" ? "duplicateHint" : "ignoredHint")}
           </p>
-        ) : pending ? (
-          <p className="text-sm [overflow-wrap:anywhere]">{requested?.label ?? t("unavailable")}</p>
         ) : (
           <>
             {item.candidates.length > 8 && (
@@ -156,32 +134,48 @@ export function LeadLinkRow({
             {selected && (
               <p className="text-xs text-content-muted [overflow-wrap:anywhere]">{selected.label}</p>
             )}
-          </>
-        )}
-        {!archived && (isAdmin || !pending) && (
-          <div className="flex flex-wrap gap-2">
             <Button
+              data-testid={`mail-link-direct-${item.receiptId}`}
               disabled={busy || !selected}
-              loading={saving === "approve" || saving === "submit"}
-              onClick={() => void decide(isAdmin ? "approve" : "submit")}
+              loading={saving === "link"}
+              onClick={() => setConfirming(choice)}
               size="compact"
               type="button"
             >
-              {t(isAdmin ? (pending ? "approve" : "direct") : "submit")}
+              {t("link")}
             </Button>
-            {isAdmin && pending && (
-              <Button
-                disabled={busy || !item.selectedAssignmentId}
-                loading={saving === "reject"}
-                onClick={() => void decide("reject")}
-                size="compact"
-                type="button"
-                variant="danger"
+            {selected && confirming === choice && !busy && (
+              <DashboardDialog
+                actions={
+                  <>
+                    <Button onClick={() => setConfirming(null)} type="button" variant="outline">
+                      {t("batch.cancel")}
+                    </Button>
+                    <Button onClick={link} type="button">{t("link")}</Button>
+                  </>
+                }
+                description={t("linkEffect")}
+                onOpenChange={(open) => { if (!open) setConfirming(null); }}
+                open
+                title={t("confirmLink")}
               >
-                {t("reject")}
-              </Button>
+                <div className="space-y-3 text-sm [overflow-wrap:anywhere]">
+                  <div className="space-y-1">
+                    <p className="font-semibold">{item.subject || t("untitled")}</p>
+                    <p>{item.sender} → {t(item.recipientKind)} · {item.recipient}</p>
+                    <p className="text-content-muted">
+                      <time dateTime={item.sentAt}>{sentAt}</time>
+                      {item.refCode && <> · {t("reference", { code: item.refCode })}</>}
+                    </p>
+                  </div>
+                  <div className="space-y-1 border-t border-border-subtle pt-3">
+                    <p className="font-semibold">{t("selectedLead")}</p>
+                    <p>{selected.label}</p>
+                  </div>
+                </div>
+              </DashboardDialog>
             )}
-          </div>
+          </>
         )}
       </div>
     </article>

@@ -708,13 +708,13 @@
   },
   {
     "operationId": "mail-lead-link-review",
-    "trigger": "业务员提交发件关联，管理员核实发件、单条或批量审批、忽略未匹配记录或恢复已忽略记录",
-    "completionEvidence": "按收件记录及版本读回审核事件和状态，核对批量处理数与跳过数。批准后按原发信时间核对认领期和联系记录，重复申请、驳回、忽略与恢复不新增联系。",
+    "trigger": "发件人为自己的有效认领确认关联，也可批量忽略未匹配发件或恢复已忽略记录",
+    "completionEvidence": "按收件记录及版本读回发件人操作事件和状态，核对批量处理数与跳过数。确认关联后按原发信时间核对认领期和联系记录，重复操作、忽略与恢复不新增联系。",
     "timeoutSeconds": 30,
     "retryDelaysSeconds": [],
-    "idempotency": "逐项锁定并复查收件凭证、审核版本及认领归属。批量跳过已变化项，同封邮件对同一认领期仅计一次，响应丢失先读回。",
+    "idempotency": "逐项锁定并复查收件凭证、记录版本、会话和认领归属。批量跳过已变化项，同封邮件对同一认领期仅计一次，响应丢失先读回。",
     "failureMessage": "关联结果暂时无法确认，请刷新后核对。",
-    "ownerRole": "业务员和业务组长为本人当前认领提交，管理员核实、审批、忽略或恢复",
+    "ownerRole": "业务员和业务组长只管理本人发出且会话仍归本人的邮件，只能关联发信时已认领且仍由本人持有的线索",
     "sources": [
       "app/api/mail/lead-links/route.ts",
       "components/dashboard/mail/use-mail-lead-links.ts"

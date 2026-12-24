@@ -1111,17 +1111,18 @@
       "repo": "web",
       "file": "app/api/mail/lead-links/route.ts",
       "module": "mail",
-      "sha256": "5aeb7de8ea5ed799b96189b6b20e291f9e04fb8efdda967540c5b7953588110b",
-      "lines": 140,
+      "sha256": "eca7263f1dd238226a99c17944a16cfae2d04ca7fc160361c0d1a411b2248686",
+      "lines": 138,
       "longestLine": 124,
       "parseErrors": 0,
       "declarations": [
         "displayLink",
         "GET",
+        "senderOnly",
         "isCounter",
         "isAssignment",
         "validBatch",
-        "reviewBatch",
+        "updateBatch",
         "POST"
       ],
       "reviewKind": "static_structure_scan",
@@ -6544,8 +6545,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-lead-link-row.tsx",
       "module": "mail",
-      "sha256": "4b2e40248c0fa7721cac7032dc9e0a2e0f834bcf6b158872e43ff235581582cf",
-      "lines": 189,
+      "sha256": "2bcbfa4188aef541ced8f86850a140404bb35a40717de48531cb731f07ad25b0",
+      "lines": 183,
       "longestLine": 106,
       "parseErrors": 0,
       "declarations": [
@@ -6558,13 +6559,14 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-lead-links.tsx",
       "module": "mail",
-      "sha256": "1573e113790207435e7bc3c7a07c8fbce020505d205d7dc114805efdf78d1365",
-      "lines": 337,
-      "longestLine": 126,
+      "sha256": "2f07ac74b4fef8d37935c2c43329ddd8d9fffd8c2269ba748e94f16230475639",
+      "lines": 320,
+      "longestLine": 116,
       "parseErrors": 0,
       "declarations": [
         "isActive",
-        "MailLeadLinks"
+        "MailLeadLinks",
+        "MyMailLeadLinks"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -6760,9 +6762,9 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-lead-links.ts",
       "module": "mail",
-      "sha256": "15ed76dd8040e38f628d303b98e014c44f96d79e3cf7164865df23e4bb59b1b9",
-      "lines": 135,
-      "longestLine": 110,
+      "sha256": "6505f17ef9c9f5c1ca758049285012010d1d6599734cb0c9d8532409d8e41722",
+      "lines": 130,
+      "longestLine": 105,
       "parseErrors": 0,
       "declarations": [
         "useMailLeadLinks"
@@ -11924,8 +11926,8 @@
       "repo": "web",
       "file": "lib/mail/lead-link-types.ts",
       "module": "mail",
-      "sha256": "3935945244c2e16249fba2d167d97a461c5b158b1c6d27c84da2f0d77b43fed9",
-      "lines": 46,
+      "sha256": "892b8d05631dc0b6c63b12ed55af337c4507200b4f606bbfb2d6969cf3e4b5a9",
+      "lines": 45,
       "longestLine": 108,
       "parseErrors": 0,
       "declarations": [

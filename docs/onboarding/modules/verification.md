@@ -104,7 +104,7 @@
 | [scripts/learning/mail-boundary.test.mjs](../../../scripts/learning/mail-boundary.test.mjs) | 已审拆分：HTTP 失败与资源回收验证；Gmail/AI/飞书协议验证；OAuth 模式验证 |
 | [scripts/learning/mail-fixture-data.test.mjs](../../../scripts/learning/mail-fixture-data.test.mjs) | 已审拆分：邮箱与加密材料关联；人员及消息关系；清理顺序和失败停止 |
 | [scripts/learning/mail-fixture-records.test.mjs](../../../scripts/learning/mail-fixture-records.test.mjs) | 已审拆分：插入丢失或错误凭证检查；清理缺失影响数或残留检查；失败停止与cause检查 |
-| [scripts/learning/mail-lead-links.test.mjs](../../../scripts/learning/mail-lead-links.test.mjs) | 已审保留：验证未关联发件的接口权限、参数和结果校验；检查不同角色可见的收件地址与候选范围 |
+| [scripts/learning/mail-lead-links.test.mjs](../../../scripts/learning/mail-lead-links.test.mjs) | 已审保留：验证未关联发件接口的身份限制与收件地址隔离；验证直接关联、批量忽略恢复和旧审批动作拒绝 |
 | [scripts/learning/manual-review.mjs](../../../scripts/learning/manual-review.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/manual-review.test.mjs](../../../scripts/learning/manual-review.test.mjs) | 已审保留：人工审查摘要和完整性反例 |
 | [scripts/learning/module-definitions.mjs](../../../scripts/learning/module-definitions.mjs) | 已审保留：汇总模块事实和指南路径 |
@@ -189,12 +189,12 @@
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
 | [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表和未关联发件面板的浏览器测试入口及样式 |
-| [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：在受控浏览器挂载未关联发件面板与确认弹窗 |
+| [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：为未关联发件面板提供双语浏览器测试入口；标记真实组件首次挂载完成 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
 | [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载合成身份下的线索筛选与结果组件 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
-| [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对双语未关联发件面板的跨页选择和收件类型筛选；验证批量审核、忽略恢复、只读重复项和业务员权限 |
+| [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对本人发件的候选选择、二次确认和保存后重读；检查跨页忽略、恢复、重复项只读和管理员入口隐藏 |
 | [tests/contracts/playwright.config.ts](../../../tests/contracts/playwright.config.ts) | 已审保留：受控合同套件运行配置 |
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -698,7 +698,7 @@
 | [scripts/logistics-worker-scenario.mjs](../../../../PT5-dropshipping-supabase/scripts/logistics-worker-scenario.mjs) | 已审拆分：受限RPC适配和丢回执重放；原三页限流续跑场景；独立内容/检查点/分页凭证 |
 | [scripts/logistics-worker-session.mjs](../../../../PT5-dropshipping-supabase/scripts/logistics-worker-session.mjs) | 已审拆分：固定专属目标与单连接传输；串行查询及完整行凭证；有界收尾与独立恢复 |
 | [scripts/logistics-worker-source.mjs](../../../../PT5-dropshipping-supabase/scripts/logistics-worker-source.mjs) | 已审拆分：确定性来源与一次限流；请求/并发与错误观测；本机HTTP连接收尾 |
-| [scripts/mail-lead-review.test.mjs](../../../../PT5-dropshipping-supabase/scripts/mail-lead-review.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/mail-lead-review.test.mjs](../../../../PT5-dropshipping-supabase/scripts/mail-lead-review.test.mjs) | 已审保留：回放旧审批流程到发件人直接关联的迁移；检验个人关联、忽略恢复及跟进指标 |
 | [scripts/measure-logistics-undated-index.mjs](../../../../PT5-dropshipping-supabase/scripts/measure-logistics-undated-index.mjs) | 已审拆分：构造四组索引/日期写入与真实档案观测核对；检查二十个计时及索引指标并保存本次汇总 |
 | [scripts/migrate-local-docker.mjs](../../../../PT5-dropshipping-supabase/scripts/migrate-local-docker.mjs) | 已审拆分：本地目标及空闲核验；CLI数据库通道与生命周期 |
 | [scripts/nowapi-quotes.test.mjs](../../../../PT5-dropshipping-supabase/scripts/nowapi-quotes.test.mjs) | 已审保留：合成现价解析；日末历史完整性；时间单位及冲突拒绝 |
@@ -768,7 +768,7 @@
 | [supabase/tests/mail-workspace/threads.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/threads.sql) | 已审拆分：验证转交的真实负责人/版本及历史；验证隔离恢复的元数据/路由和审计；验证过期版本及整批失败保持完整状态 |
 | [supabase/tests/mail_inbound_atomic_recovery.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_atomic_recovery.sql) | 已审保留：入站事务原子失败和重试；永久拒绝凭证去重 |
 | [supabase/tests/mail_inbound_event_settlement.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_event_settlement.sql) | 已审拆分：准备和限定清理合成事件；验证领取竞争、事务回滚和执行权限 |
-| [supabase/tests/mail_lead_batch_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_lead_batch_review.sql) | 已审保留：验证重复申请、过期版本、忽略恢复与批量审核；检查审核事件、联系时间和异常回滚结果 |
+| [supabase/tests/mail_lead_batch_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_lead_batch_review.sql) | 已审保留：验证业务员与组长只能处理本人发件、本人当前认领；核对历史申请、重复收件人、批量忽略与恢复；检查事务回滚、原始发信时间和联系归属 |
 | [supabase/tests/mail_thread_pagination_and_report_metrics.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_thread_pagination_and_report_metrics.sql) | 已审拆分：未读筛选与分页 SQL 回归；完整报表统计校验 |
 | [supabase/tests/mail_workspace.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_workspace.sql) | 已审拆分：准备空基线/无密码身份和邮件上下文；逐项验证后台与浏览器数据库权限；调度三段相对包含及统一回滚/TAP终态 |
 | [supabase/tests/manual_media_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/manual_media_review.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
