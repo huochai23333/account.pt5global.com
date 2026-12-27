@@ -17,7 +17,7 @@ function loadWorker(dependencies, sourceName = 'mail-outbound-worker.ts') {
   vm.runInThisContext('(function(require,module,exports,fetch){' + output + '\n})', { filename })((name) => {
     if (Object.hasOwn(dependencies, name)) return dependencies[name];
     // 拆分后的真实内容与归档模块继续使用同一组隔离外部边界，不能用空实现替代业务逻辑。
-    if (['./mail-outbound-content', './mail-outbound-persistence', './mail-google-outbound', './mail-google-api', './mail-attachment-policy', './mail-lead-contacts'].includes(name)) {
+    if (['./mail-outbound-content', './mail-signature', './mail-outbound-persistence', './mail-google-outbound', './mail-google-api', './mail-attachment-policy', './mail-lead-contacts'].includes(name)) {
       return loadWorker(dependencies, name.slice(2) + '.ts');
     }
     throw new Error('未隔离的依赖：' + name);
@@ -141,7 +141,7 @@ const worker = loadWorker({
   '@/lib/supabase-admin-server': { getSupabaseServiceRoleClient: () => client },
   './mail-env': { getMailEnv: () => ({ contentKey: 'isolated-key', emailHashSecret: 'isolated-index' }) },
   './mail-security': { decryptMailValue: (value) => value, encryptMailValue: (value) => value, createBlindIndex: () => 'test-index' },
-  'sanitize-html': (value) => value,
+  'sanitize-html': require('sanitize-html'),
   'nodemailer/lib/mail-composer/index.js': Composer,
   'server-only': {},
   './mail-google-credentials': {

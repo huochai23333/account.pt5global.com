@@ -262,7 +262,7 @@
   {
     "operationId": "integrated-mail-workspace",
     "trigger": "业务员或管理员收取、发送、转交、修改状态、隔离、恢复、维护收件规则与人员配置、发送飞书提醒或删除系统副本",
-    "completionEvidence": "收件事件按领取次数核对回执，游标、回补审计和终态一起提交，较早事件不能退回游标；已读回执匹配实际打开的来信，按入库位置单向推进并返回是否仍有未读；成功发件的收件地址保存盲索引凭证；陌生来信只保存无正文审计；转交、状态、发件身份、隔离、恢复和规则修改返回递增版本或审计编号；转交后旧负责人明确失去访问权限时收起原会话和回复草稿；发件同时保存 Gmail message/thread ID 并独立确认 SENT；飞书保存 message_id；删除保存无正文审计并确认数据库记录消失",
+    "completionEvidence": "收件事件按领取次数核对回执，游标、回补审计和终态一起提交，较早事件不能退回游标。已读回执匹配实际打开的来信，按入库位置单向推进并返回是否仍有未读。成功发件的收件地址保存盲索引凭证，陌生来信只保存无正文审计。转交、状态、发件身份、隔离、恢复和规则修改返回递增版本或审计编号。保存签名后按发件人和版本重读多行文本，新建和回复预览本人签名。新任务入队固定签名，纯文本和 HTML 正文各追加一次。转交后旧负责人明确失去访问权限时收起原会话和回复草稿。发件同时保存 Gmail message/thread ID 并独立确认 SENT。飞书保存 message_id。删除保存无正文审计并确认数据库记录消失",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [
       60,
@@ -299,6 +299,7 @@
       "lib/mail/mail-maintenance.ts",
       "lib/mail/mail-notification-worker.ts",
       "lib/mail/mail-outbound-worker.ts",
+      "lib/mail/mail-outbound-content.ts",
       "lib/mail/mail-outbound-service.ts",
       "lib/mail/mail-recipient-maintenance.ts",
       "lib/mail/mail-recipient-service.ts",

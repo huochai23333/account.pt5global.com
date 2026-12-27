@@ -8,6 +8,7 @@ import { databaseError } from "./mail-thread-access";
 import { listActiveMailSenders } from "./mail-agent-directory";
 import { ensureMailAgentProfile, generatedIdentifiers, suggestIdentifiersFromProfiles } from "./mail-agent-provisioning";
 import { decryptMailValue, encryptMailValue } from "./mail-security";
+import { readMailSignature, storeMailSignature } from "./mail-signature";
 import type { MailAgentProfile, MailIdentity } from "./mail-types";
 
 function decryptContent(value: string) {
@@ -54,7 +55,7 @@ export async function listMailAgents(identity: MailIdentity) {
       senderDisplayName: profile
         ? decryptContent(String(profile.sender_display_name_enc))
         : sender.displayName,
-      signatureHtml: profile ? decryptContent(String(profile.signature_html_enc)) : "",
+      signatureHtml: profile ? readMailSignature(decryptContent(String(profile.signature_html_enc))).text : "",
       feishuBound: bound.has(sender.userId),
       enabled: Boolean(profile?.enabled),
       version: Number(profile.version),
@@ -86,7 +87,7 @@ export async function getMailAgentProfile(identity: MailIdentity, memberId = ide
     aliasLocalPart: String(profile.alias_local_part),
     refPrefix: String(profile.ref_prefix),
     senderDisplayName: decryptContent(String(profile.sender_display_name_enc)),
-    signatureHtml: decryptContent(String(profile.signature_html_enc)),
+    signatureHtml: readMailSignature(decryptContent(String(profile.signature_html_enc))).text,
     feishuBound: Boolean(binding.data),
     enabled: Boolean(profile.enabled),
     version: Number(profile.version),
@@ -119,6 +120,13 @@ export async function updateMailAgentProfile(
     .toUpperCase();
   if (!/^[a-z0-9][a-z0-9.-]{1,39}$/.test(alias)) throw new Error("邮箱别名格式不正确。");
   if (!/^[A-Z0-9]{2,16}$/.test(refPrefix)) throw new Error("Ref 前缀格式不正确。");
+  if (typeof profile.signatureHtml !== "string") throw new Error("邮件签名格式不正确。");
+  // 只更改别名、启用状态等设置时，保留历史富文本签名和原有链接。
+  const original = String(current.signature_html_enc);
+  const text = profile.signatureHtml.replace(/\r\n?/g, "\n");
+  const signature = readMailSignature(decryptContent(original)).text === text
+    ? original
+    : encryptMailValue(storeMailSignature(text), getMailEnv().contentKey);
   const update = {
     alias_local_part: alias,
     ref_prefix: refPrefix,
@@ -126,7 +134,7 @@ export async function updateMailAgentProfile(
       profile.senderDisplayName.trim(),
       getMailEnv().contentKey,
     ),
-    signature_html_enc: encryptMailValue(profile.signatureHtml, getMailEnv().contentKey),
+    signature_html_enc: signature,
     enabled: identity.role === "administrator" ? profile.enabled : Boolean(current.enabled),
     version: profile.version + 1,
     updated_at: new Date().toISOString(),

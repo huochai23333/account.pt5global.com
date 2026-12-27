@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, LoaderCircle, Send } from "lucide-react";
+import { Bot, LoaderCircle, Send, Signature } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { DashboardFilePicker } from "@/components/dashboard/dashboard-framework-primitives";
@@ -13,12 +13,11 @@ export function MailComposer(props: {
   value: ComposerState;
   busy: string | null;
   canSuggest: boolean;
-  /**
-   * 发信资格由服务端工作台概况决定。管理员虽然能查看和整理全部会话，
-   * 但只有已经启用发件资料的业务员才能真正提交发送任务。
-   */
+  /** 发信资格以服务端返回的当前用户 senderProfileReady 为准。 */
   canSend: boolean;
   pendingSend: boolean;
+  savedSignature: string | null;
+  senderSettingsLabel: string;
   aiDraft: string;
   onChange: (value: ComposerState) => void;
   onFiles: (files: File[]) => void;
@@ -34,7 +33,7 @@ export function MailComposer(props: {
     attachmentIds: props.value.attachmentIds.filter((item) => item !== id),
   });
   return (
-    <section className="border-t border-border-subtle p-3 sm:p-4" data-testid="mail-composer">
+    <section className="min-w-0 border-t border-border-subtle p-3 sm:p-4" data-testid="mail-composer">
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <Field label={t("recipient")}>
           <Input
@@ -75,6 +74,33 @@ export function MailComposer(props: {
           value={props.value.body}
         />
       </Field>
+      {/* 签名由服务端发送时追加。预览只展示纯文本，不写进草稿或正文。 */}
+      {props.savedSignature ? (
+        <figure className="mt-3 min-w-0 rounded-surface-inset bg-surface-inset px-3 py-2.5 sm:px-4">
+          <figcaption className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-content-muted">
+            <span className="inline-flex items-center gap-1.5 font-semibold">
+              <Signature aria-hidden="true" className="size-4" />
+              {t("signaturePreview")}
+            </span>
+            <span>{t("signatureAuto")}</span>
+          </figcaption>
+          <p
+            className="mt-1.5 max-h-60 overflow-y-auto text-sm leading-6 whitespace-pre-wrap text-content-strong [overflow-wrap:anywhere]"
+            data-testid="mail-signature-preview"
+          >
+            {props.savedSignature}
+          </p>
+        </figure>
+      ) : props.canSend ? (
+        <p
+          className="mt-2 px-1 text-xs leading-5 text-content-muted"
+          data-testid={props.savedSignature === null ? "mail-signature-unavailable" : "mail-signature-empty"}
+        >
+          {props.savedSignature === null
+            ? t("signatureUnavailable")
+            : t("signatureEmpty", { settings: props.senderSettingsLabel })}
+        </p>
+      ) : null}
       {props.value.attachments.length > 0 ? (
         <ul className="mt-3 space-y-1 text-xs text-content-muted">
           {props.value.attachments.map((item) => (
@@ -94,7 +120,7 @@ export function MailComposer(props: {
           ))}
         </ul>
       ) : null}
-      <div className="mt-4 flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="relative mt-4 flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <DashboardFilePicker
           disabled={props.busy !== null || !props.canSend}
           label={t("addAttachment")}

@@ -105,12 +105,14 @@
 | [scripts/learning/mail-fixture-data.test.mjs](../../../scripts/learning/mail-fixture-data.test.mjs) | 已审拆分：邮箱与加密材料关联；人员及消息关系；清理顺序和失败停止 |
 | [scripts/learning/mail-fixture-records.test.mjs](../../../scripts/learning/mail-fixture-records.test.mjs) | 已审拆分：插入丢失或错误凭证检查；清理缺失影响数或残留检查；失败停止与cause检查 |
 | [scripts/learning/mail-lead-links.test.mjs](../../../scripts/learning/mail-lead-links.test.mjs) | 已审保留：验证未关联发件接口的身份限制与收件地址隔离；验证直接关联、批量忽略恢复和旧审批动作拒绝 |
+| [scripts/learning/mail-signature-flow.test.mjs](../../../scripts/learning/mail-signature-flow.test.mjs) | 已审保留：验证设置保存、资料读取与加密任务入队；解析编译后的邮件并核对两种签名正文；验证签名版本、重试和账号隔离 |
+| [scripts/learning/mail-signature.test.mjs](../../../scripts/learning/mail-signature.test.mjs) | 已审保留：核对纯文本签名的换行和字符转义；验证旧版 HTML 的兼容读取与内容清理 |
 | [scripts/learning/manual-review.mjs](../../../scripts/learning/manual-review.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/manual-review.test.mjs](../../../scripts/learning/manual-review.test.mjs) | 已审保留：人工审查摘要和完整性反例 |
 | [scripts/learning/module-definitions.mjs](../../../scripts/learning/module-definitions.mjs) | 已审保留：汇总模块事实和指南路径 |
 | [scripts/learning/module-validation.mjs](../../../scripts/learning/module-validation.mjs) | 已审保留：模块路径与唯一归属验证；Markdown 本地链接验证 |
 | [scripts/learning/modules/business.mjs](../../../scripts/learning/modules/business.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [scripts/learning/modules/collaboration.mjs](../../../scripts/learning/modules/collaboration.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [scripts/learning/modules/collaboration.mjs](../../../scripts/learning/modules/collaboration.mjs) | 已审保留：维护文档、模板、邮件与协作模块的业务说明和验证入口 |
 | [scripts/learning/modules/maintenance.mjs](../../../scripts/learning/modules/maintenance.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/modules/platform.mjs](../../../scripts/learning/modules/platform.mjs) | 已审拆分：基础设施模块学习说明 |
 | [scripts/learning/monthly-settlement-lifecycle.test.mjs](../../../scripts/learning/monthly-settlement-lifecycle.test.mjs) | 已审拆分：实际SDK内存HTTP夹具；准备与清理风险反例；抽取原声明失败生命周期 |
@@ -158,7 +160,7 @@
 | [scripts/mail-google-push.test.cjs](../../../scripts/mail-google-push.test.cjs) | 已审保留：本机证书与签名夹具；真实官方验签及声明反例；测试服务与环境回收 |
 | [scripts/mail-inbound-recovery.test.cjs](../../../scripts/mail-inbound-recovery.test.cjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/mail-intake.test.mjs](../../../scripts/mail-intake.test.mjs) | 已审保留：稳定邮件别名规则；收件规则与收件人集合；已有负责人路由 |
-| [scripts/mail-outbound-reconciliation.test.cjs](../../../scripts/mail-outbound-reconciliation.test.cjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/mail-outbound-reconciliation.test.cjs](../../../scripts/mail-outbound-reconciliation.test.cjs) | 已审保留：验证供应商已发送但数据库回执失败后的恢复；检查附件归档和线索同步重试 |
 | [scripts/mail-routing-members.test.cjs](../../../scripts/mail-routing-members.test.cjs) | 已审保留：核对自动入站路由和手动负责人目录的岗位条件；验证业务员晋升、停用或目录读取失败时的分配结果 |
 | [scripts/mail-security.test.mjs](../../../scripts/mail-security.test.mjs) | 已审保留：邮件密文读取与格式；独立向量和篡改拒绝 |
 | [scripts/minimatch-security.test.cjs](../../../scripts/minimatch-security.test.cjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -188,13 +190,15 @@
 | [scripts/wholesale-order-fees.test.mjs](../../../scripts/wholesale-order-fees.test.mjs) | 已审保留：费用计算和舍入顺序检查 |
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
-| [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表和未关联发件面板的浏览器测试入口及样式 |
+| [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表、未关联发件和个人签名的浏览器测试入口及样式 |
 | [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：为未关联发件面板提供双语浏览器测试入口；标记真实组件首次挂载完成 |
+| [tests/contracts/helpers/mail-signature-screen.tsx](../../../tests/contracts/helpers/mail-signature-screen.tsx) | 已审保留：挂载真实邮件工作台并传入合成的初始资料 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
 | [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载合成身份下的线索筛选与结果组件 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
 | [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对本人发件的候选选择、二次确认和保存后重读；检查跨页忽略、恢复、重复项只读和管理员入口隐藏 |
+| [tests/contracts/mail-signature.spec.ts](../../../tests/contracts/mail-signature.spec.ts) | 已审保留：核对设置中直接按回车换行及保存后预览；验证新邮件和回复的签名不写进正文或草稿；检查签名清空、版本冲突和账号隔离 |
 | [tests/contracts/playwright.config.ts](../../../tests/contracts/playwright.config.ts) | 已审保留：受控合同套件运行配置 |
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |

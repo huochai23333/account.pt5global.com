@@ -8,11 +8,13 @@ export type MailSendFlowResult = "sent" | "partial_failed" | "pending";
 /** 同一草稿的查询、入队和结果轮询必须共用一个标识，断网时也不能生成第二个任务。 */
 export async function runMailSendFlow({
   draft,
+  signatureVersion,
   pendingIntent,
   saveIntent,
   viewerId,
 }: {
-  draft: Omit<OutboundMessageInput, "idempotencyKey">;
+  draft: Omit<OutboundMessageInput, "idempotencyKey" | "signatureVersion">;
+  signatureVersion?: number;
   pendingIntent: MailSendIntent | null;
   saveIntent: (intent: MailSendIntent | null) => void;
   viewerId: string;
@@ -33,7 +35,8 @@ export async function runMailSendFlow({
       if (intent.fingerprint !== fingerprint) {
         throw new Error("上一封邮件的发送结果尚未确认，请恢复原稿后继续核对。");
       }
-      const message: OutboundMessageInput = { ...draft, idempotencyKey: intent.key };
+      // 签名版本不写入草稿指纹。资料更新后仍可按原标识继续核对已有任务。
+      const message: OutboundMessageInput = { ...draft, signatureVersion, idempotencyKey: intent.key };
       let queued: { jobId: string };
       try {
         queued = await requestMailJson<{ jobId: string }>("/api/mail/outbound", {

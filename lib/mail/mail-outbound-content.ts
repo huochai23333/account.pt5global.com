@@ -5,6 +5,7 @@ import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 import { outboundAttachmentStatus } from "./mail-attachment-policy";
 import { getMailEnv } from "./mail-env";
 import { decryptMailValue } from "./mail-security";
+import { readMailSignature } from "./mail-signature";
 import { downloadEncryptedObject } from "./mail-storage";
 import type { OutboundMessageInput } from "./mail-types";
 import type { JobRow, Context, LoadedAttachment } from "./mail-outbound-types";
@@ -171,22 +172,24 @@ async function loadAttachments(job: JobRow, ids: string[]): Promise<LoadedAttach
   );
 }
 
-export async function buildMime(job: JobRow, payload: OutboundMessageInput, context: Context) {
-  const signature = cleanHtml(context.signatureHtml);
+export async function buildMime(
+  job: JobRow,
+  payload: OutboundMessageInput & { signatureSnapshot?: string },
+  context: Context,
+) {
+  // 只有升级前入队的旧任务没有快照。空字符串代表明确不带签名。
+  const signature = readMailSignature(payload.signatureSnapshot ?? context.signatureHtml);
   const refCode = context.refCode ?? createRef(context.refPrefix, job);
   const subject = context.threadSubject ?? payload.subject;
   const replyHeaders = await loadReplyHeaders(job.thread_id);
   const attachments = await loadAttachments(job, payload.attachmentIds);
-  const signatureText = signature
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const text = `${payload.textBody.trim()}\n\n${signatureText}\nRef: ${refCode}`.trim();
+  const signatureText = signature.text ? `${signature.text}\n` : "";
+  const text = `${payload.textBody.trim()}\n\n${signatureText}Ref: ${refCode}`.trim();
   const escaped = payload.textBody
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll("\n", "<br>");
-  const html = `${cleanHtml(payload.htmlBody || `<p>${escaped}</p>`)}<hr>${signature}<p>Ref: ${refCode}</p>`;
+  const html = `${cleanHtml(payload.htmlBody || `<p>${escaped}</p>`)}<hr>${signature.html}<p>Ref: ${refCode}</p>`;
   const stableMessageId = job.rfc_message_id ?? `<pt5-${job.id}@pt5china.com>`;
   const raw = (
     await new MailComposer({

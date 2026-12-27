@@ -11,9 +11,7 @@ type SetValue<T> = Dispatch<SetStateAction<T>>;
 
 /** 发件人设置和外部账号连接独立维护，生成建议由专用 Hook 处理。 */
 export function useMailWorkspaceServices(input: {
-  isAdmin: boolean;
-  setAgents: SetValue<MailAgentProfile[]>;
-  setOwnProfile: SetValue<MailAgentProfile | null>;
+  applyProfiles: (profiles: MailAgentProfile[]) => void;
   setBusy: SetValue<string | null>;
   setFeedback: SetValue<string | null>;
   refreshSummary: () => Promise<void>;
@@ -63,15 +61,16 @@ export function useMailWorkspaceServices(input: {
         ) {
           throw new Error(t("senderSaveUnconfirmed"));
         }
-        const result = await requestMailJson<{ agents: MailAgentProfile[] }>("/api/mail/agents");
+        const result = await requestMailJson<{ agents: MailAgentProfile[] }>("/api/mail/agents", { cache: "no-store" });
         const saved = result.agents.find((agent) => agent.memberId === receipt.memberId);
+        const expectedSignature = profile.signatureHtml.trim() ? profile.signatureHtml.replace(/\r\n?/g, "\n") : "";
         // 写入响应和重读必须指向同一版本。其他标签页已写入时，不能继续宣告本次结果。
         if (!saved || saved.version !== receipt.version || saved.enabled !== receipt.enabled ||
-            saved.aliasLocalPart !== receipt.aliasLocalPart || saved.refPrefix !== receipt.refPrefix) {
+            saved.aliasLocalPart !== receipt.aliasLocalPart || saved.refPrefix !== receipt.refPrefix ||
+            saved.signatureHtml !== expectedSignature) {
           throw new Error(t("senderSaveUnconfirmed"));
         }
-        if (input.isAdmin) input.setAgents(result.agents);
-        else input.setOwnProfile(saved);
+        input.applyProfiles(result.agents);
         await input.refreshSummary();
         input.setFeedback(t("senderSaved"));
       } catch (error) {

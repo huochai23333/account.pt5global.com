@@ -70,9 +70,9 @@ export function MailAgentProfileCard(props: {
           value={profile.senderDisplayName}
         />
       </Field>
-      <Field className="mt-3" label={t("signature")}>
+      <Field className="mt-3" hint={t("signatureHint")} label={t("signature")}>
         <Textarea
-          className="min-h-24"
+          className="h-36 leading-6 [overflow-wrap:anywhere]"
           onChange={(event) => props.onChange({ ...profile, signatureHtml: event.target.value })}
           value={profile.signatureHtml}
         />

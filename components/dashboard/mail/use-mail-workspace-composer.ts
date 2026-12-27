@@ -34,6 +34,7 @@ function fileToBase64(file: File) {
 /** 草稿、附件和发送标识共用一份撰写状态，失败时才能安全恢复原任务。 */
 export function useMailWorkspaceComposer(input: {
   viewerId: string;
+  signatureVersion?: number;
   selected: MailThreadDetail | null;
   setSelected: SetValue<MailThreadDetail | null>;
   filters: MailThreadQuery;
@@ -151,7 +152,10 @@ export function useMailWorkspaceComposer(input: {
         htmlBody: "",
         attachmentIds: composer.attachmentIds,
       };
-      const result = await runMailSendFlow({ draft, pendingIntent: pendingIntentRef.current, saveIntent: saveSendIntent, viewerId });
+      const result = await runMailSendFlow({
+        draft, signatureVersion: input.signatureVersion, pendingIntent: pendingIntentRef.current,
+        saveIntent: saveSendIntent, viewerId,
+      });
       if (result === "sent") {
         draftGuard.setDirty(false);
         setComposer(EMPTY_COMPOSER); setAiDraft("");
@@ -164,7 +168,7 @@ export function useMailWorkspaceComposer(input: {
       }
     } catch (error) { setFeedback(error instanceof Error ? error.message : "邮件没有发送完成。"); }
     finally { setBusy(null); }
-  }, [composer, draftGuard, filters, loadThreads, saveSendIntent, selected, setAiDraft, setBusy, setFeedback, viewerId]);
+  }, [composer, draftGuard, filters, input.signatureVersion, loadThreads, saveSendIntent, selected, setAiDraft, setBusy, setFeedback, viewerId]);
 
   const startNew = useCallback(async () => {
     if (!await draftGuard.canDiscard()) return false;

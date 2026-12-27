@@ -18,10 +18,24 @@
 | Gmail 通知接收 | [Gmail 推送入口](../../../app/api/mail/webhooks/gmail/route.ts)调用[推送服务](../../../lib/mail/mail-google-push.ts)验签并登记通知。重复通知要匹配原事件凭证，收件同步在后续任务执行。 |
 | 收件规则和隔离区 | [规则服务](../../../lib/mail/mail-intake-rules-service.ts)保存规则并为后台提供启用项。[隔离服务](../../../lib/mail/mail-quarantine-service.ts)负责列表、归属和批量移入。[恢复服务](../../../lib/mail/mail-quarantine-restore.ts)复查已联系名单和负责人。批量回执需逐条匹配原会话及其下一版本。 |
 | 发件人设置 | [人员目录](../../../lib/mail/mail-agent-directory.ts)区分可管理的发件人和可分配的业务员。[建档服务](../../../lib/mail/mail-agent-provisioning.ts)生成别名和引用前缀，[配置服务](../../../lib/mail/mail-agent-profile-service.ts)按本人或管理员权限读取并按版本保存。 |
+| 个人签名 | [设置卡片](../../../components/dashboard/mail/mail-agent-profile-card.tsx)接收多行文本。[工作台](../../../components/dashboard/mail/use-mail-workspace.ts)保留本人已保存的资料，[邮件编辑器](../../../components/dashboard/mail/mail-composer.tsx)在正文下方单独显示签名预览。 |
 | Gmail API 请求 | [访问凭据和 Watch](../../../lib/mail/mail-google-credentials.ts)、[收件读取](../../../lib/mail/mail-google-inbound.ts)、[发件与对账](../../../lib/mail/mail-google-outbound.ts)分别维护，共用 [Gmail 请求入口](../../../lib/mail/mail-google-api.ts)。发送后必须在 Gmail 读回同一编号的已发送标记。 |
 | 收件游标过期与 Watch 续订 | [收件 worker](../../../lib/mail/mail-inbound-worker.ts)按启用时间和上次同步时间确定回补范围，读完所有分页再处理来信。[后台维护](../../../lib/mail/mail-maintenance.ts)续订时只更新有效期，待处理历史仍由原游标继续。 |
 
 状态更新的凭证是 `mail_threads` 的会话编号、目标状态和递增版本。转交要同时核对当前负责人，以及 `mail_assignment_events` 中的操作者、新负责人和相同版本。已读、出站发送、隔离和副本删除都有独立的业务凭证。
+
+## 从设置到发信，签名使用哪个版本
+
+1. 在「我的发件设置」的签名框里按回车可以换行，连续按两次可以留一行空白。点击保存后，[设置服务](../../../components/dashboard/mail/use-mail-workspace-services.ts)重新读取并核对成员、版本和签名。只编辑未保存或核对失败时，新邮件和回复仍预览上一次确认的签名。
+2. 写信与回复共用本人签名。管理员修改其他人的设置时，自己的预览不会换成对方的签名。清空并保存后，后续新邮件不再带签名。资料读取失败时，界面会单独提示无法预览。
+3. [发送流程](../../../components/dashboard/mail/mail-send-flow.ts)将资料版本和正文分开提交。[入队服务](../../../lib/mail/mail-outbound-service.ts)发现预览版本过期时拒绝新任务，用户刷新后核对新签名再发送。入队成功时，服务端将当前发件人的签名与正文一起加密保存。之后再改设置，不影响这封邮件。
+4. [邮件构建器](../../../lib/mail/mail-outbound-content.ts)在正文和参考号之间追加签名。纯文本与 HTML 两种正文各保留一份。明确为空的签名保持为空，只有升级前缺少签名快照的任务才回退到发件人资料。
+
+[签名转换](../../../lib/mail/mail-signature.ts)将新输入当作纯文本。旧 HTML 签名在设置与预览中显示为文字。只改别名等其他设置时保留旧签名原值，邮件中仍可呈现经过清理的原有格式和链接。改动并保存签名文字后，后续邮件使用新的纯文本签名。
+
+## 验证入口
+
+运行 `npm run test:contracts -- mail-signature.spec.ts` 检查换行、保存、刷新、写信与回复预览。运行 `node --test scripts/learning/mail-signature.test.mjs scripts/learning/mail-signature-flow.test.mjs` 检查历史签名兼容、资料版本和实际构建出的两种邮件正文。测试使用合成数据，未向外部邮箱投递。
 
 使用 `npm run test:learning:browser -- mail-thread-workflow`。测试用两条合成会话核对未读筛选、旧请求重放、建议与草稿归属及后续转交。三份合成账号分别从管理员、旧负责人和新负责人的页面核对转交。默认仅在浏览器模拟生成结果和一次权限复查故障，其他会话业务使用真实本地服务。共享流读取器可用 `npm run test:assistant-stream` 验证。[后端数据库手册](../../../../PT5-dropshipping-supabase/docs/onboarding/database.md)
 

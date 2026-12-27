@@ -7,7 +7,10 @@ import tailwind from "@tailwindcss/postcss";
 // 用项目随附的编译器打包真实交互组件，避免启动共享 Next 开发服务或加载 .env。
 export async function compileSalesLeadScreen(
   output: string,
-  entry: "sales-lead-screen.tsx" | "mail-lead-links-screen.tsx" = "sales-lead-screen.tsx",
+  entry:
+    | "sales-lead-screen.tsx"
+    | "mail-lead-links-screen.tsx"
+    | "mail-signature-screen.tsx" = "sales-lead-screen.tsx",
 ) {
   const root = path.resolve(__dirname, "../../..");
   const local = createRequire(__filename);

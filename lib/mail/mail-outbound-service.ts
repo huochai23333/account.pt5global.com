@@ -3,7 +3,7 @@ import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 import { outboundAttachmentStatus } from "./mail-attachment-policy";
 import { getMailEnv } from "./mail-env";
 import { MailConfirmedRejection } from "./mail-confirmed-rejection";
-import { encryptMailValue } from "./mail-security";
+import { decryptMailValue, encryptMailValue } from "./mail-security";
 import { assertThreadAccess, databaseError } from "./mail-thread-access";
 import type { MailIdentity, OutboundJobReceipt, OutboundMessageInput } from "./mail-types";
 
@@ -32,7 +32,7 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
     supabase.from("mail_shared_mailboxes").select("id,status").eq("status", "active").maybeSingle(),
     supabase
       .from("mail_agent_profiles")
-      .select("user_id")
+      .select("user_id,signature_html_enc,version")
       .eq("user_id", identity.userId)
       .eq("enabled", true)
       .maybeSingle(),
@@ -57,6 +57,11 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
       created: false,
     };
 
+  // 已经入队的任务始终按原标识返回。只有新任务才需要核对编辑器看到的版本。
+  if (message.signatureVersion !== undefined &&
+      message.signatureVersion !== Number(profileResult.data.version)) {
+    throw new MailConfirmedRejection("发件设置已更新，请刷新页面，核对签名后再发送。");
+  }
   let totalBytes = 0;
   if (message.attachmentIds.length > 0) {
     const { data: uploads, error } = await supabase
@@ -82,7 +87,10 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
       throw new MailConfirmedRejection("附件合计不能超过 20 MiB。");
   }
 
-  const payload = { ...message, to, cc, bcc };
+  // 只使用当前登录人的已保存值，覆盖请求中可能夹带的同名字段。
+  // 签名和正文一起加密入队，随后修改设置不会改变待发、重试或归档的邮件。
+  const signatureSnapshot = decryptMailValue(String(profileResult.data.signature_html_enc), getMailEnv().contentKey);
+  const payload = { ...message, to, cc, bcc, signatureSnapshot };
   const { data, error } = await supabase
     .from("mail_outbound_jobs")
     .insert({

@@ -20712,39 +20712,60 @@
         "repo": "web",
         "file": "components/dashboard/mail/mail-agent-profile-card.tsx",
         "module": "mail",
+        "previousReview": {
+          "repo": "web",
+          "file": "components/dashboard/mail/mail-agent-profile-card.tsx",
+          "module": "mail",
+          "status": "retained",
+          "sha256": "9faea7880bf0107ccaeea23a016c662865c7fb34455a94acda8c9197d64ad29e",
+          "responsibilities": [
+            "呈现发件资料字段和即时预览",
+            "将编辑和保存意图交给工作台"
+          ],
+          "reason": "资料卡专注渲染字段与状态，提交由上层处理。",
+          "dataFlow": "当前配置 → 别名、引用、签名预览 → 保存或生成建议回调。",
+          "permissionBoundary": "显示开关由父组件决定，受限岗位是否能更新由服务端验证。",
+          "verification": [
+            "npm run test:learning:browser -- mail-oauth-failure"
+          ],
+          "unresolved": [
+            "资料修改、重复提交和版本冲突尚需专项页面验收。"
+          ],
+          "reviewer": "Codex",
+          "reviewMethod": "逐文件阅读与核对真实调用方，职责审查与外部系统验收分别记录。"
+        },
         "status": "retained",
-        "sha256": "9faea7880bf0107ccaeea23a016c662865c7fb34455a94acda8c9197d64ad29e",
+        "sha256": "392302e5654dce0ad2152810af0f1f90de664b458edb5c8e77806d91de3fe2d9",
         "responsibilities": [
-          "呈现发件资料字段和即时预览",
-          "将编辑和保存意图交给工作台"
+          "展示单一发件人的岗位、飞书绑定和回复标识预览，收集资料修改、保存或恢复建议值的操作。"
         ],
-        "reason": "资料卡专注渲染字段与状态，提交由上层处理。",
-        "dataFlow": "当前配置 → 别名、引用、签名预览 → 保存或生成建议回调。",
-        "permissionBoundary": "显示开关由父组件决定，受限岗位是否能更新由服务端验证。",
+        "reason": "MailAdminPanel 和 MailOwnSettingsPanel 复用同一受控表单。卡片按人员编号区分保存与重置按钮的等待状态，保存请求及版本复核由 useMailWorkspaceServices 承担。",
+        "dataFlow": "父面板传入 MailAgentProfile，业务员显示 salespersonRole，组长和管理员分别使用 managerRole 与 administratorRole。字段变化通过 onChange 回传，onSave 的布尔值区分保存和恢复标识。上层 PUT 后重新 GET /api/mail/agents 核对同一成员和版本。",
+        "permissionBoundary": "管理员面板传入 canToggle，个人面板关闭开关。updateMailAgentProfile 依据已验证身份和目标编号限制非管理员只能修改本人，且保留原 enabled。卡片不从表单提交角色或绑定状态。",
         "verification": [
-          "npm run test:learning:browser -- mail-oauth-failure"
+          "tests/learning/mail-sender-profile.spec.ts 核对同一成员、下一版本及读回的一致性。",
+          "tests/e2e/mail-sender-settings.spec.ts 检查个人保存、恢复和跨人拒绝。另按中英文检查组长岗位名、发件预览及个人页无启停开关。"
         ],
-        "unresolved": [
-          "资料修改、重复提交和版本冲突尚需专项页面验收。"
-        ],
+        "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "逐文件阅读与核对真实调用方，职责审查与外部系统验收分别记录。"
+        "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "392302e5654dce0ad2152810af0f1f90de664b458edb5c8e77806d91de3fe2d9",
+      "sha256": "81d4d6b9d2aaff9bbf80250c1a0360d57ca99c6d175ed185ba6a6b6560ead588",
       "responsibilities": [
-        "展示单一发件人的岗位、飞书绑定和回复标识预览，收集资料修改、保存或恢复建议值的操作。"
+        "编辑发件人的别名、显示名称和多行签名",
+        "显示启用权限及保存状态"
       ],
-      "reason": "MailAdminPanel 和 MailOwnSettingsPanel 复用同一受控表单。卡片按人员编号区分保存与重置按钮的等待状态，保存请求及版本复核由 useMailWorkspaceServices 承担。",
-      "dataFlow": "父面板传入 MailAgentProfile，业务员显示 salespersonRole，组长和管理员分别使用 managerRole 与 administratorRole。字段变化通过 onChange 回传，onSave 的布尔值区分保存和恢复标识。上层 PUT 后重新 GET /api/mail/agents 核对同一成员和版本。",
-      "permissionBoundary": "管理员面板传入 canToggle，个人面板关闭开关。updateMailAgentProfile 依据已验证身份和目标编号限制非管理员只能修改本人，且保留原 enabled。卡片不从表单提交角色或绑定状态。",
+      "reason": "发件人需要在设置里直接按回车换行，并能区分编辑中的内容和已保存的设置。",
+      "dataFlow": "多行输入框将原始文本交给上层草稿。保存和恢复建议值分别触发回调，并根据成员编号显示操作进度。",
+      "permissionBoundary": "启用开关由上层权限决定。卡片只修改草稿，成员权限和版本由服务端复核。",
       "verification": [
-        "tests/learning/mail-sender-profile.spec.ts 核对同一成员、下一版本及读回的一致性。",
-        "tests/e2e/mail-sender-settings.spec.ts 检查个人保存、恢复和跨人拒绝。另按中英文检查组长岗位名、发件预览及个人页无启停开关。"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-sender-profile"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -20791,16 +20812,22 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "0c25aabc2acd09608e06051bb6c17b31cee2db0a1677e65297cd901579a1e39b",
+      "responsibilities": [
+        "编辑收件人、正文和附件",
+        "独立预览本人已保存的多行签名",
+        "按发送状态提供发送或继续核对入口"
+      ],
+      "reason": "预览和正文分开可以保留签名的换行，也能防止发送时重复添加。",
+      "dataFlow": "在正文下方以纯文本显示已保存的签名。未设置与未读到资料分别提示，编辑正文或移除附件时保持签名独立。",
+      "permissionBoundary": "发送资格由工作台提供。只展示当前账号的保存结果，浏览器不把预览拼入正文。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21077,24 +21104,45 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-send-flow.ts",
       "module": "mail",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/mail/mail-send-flow.ts",
+        "module": "mail",
+        "status": "retained",
+        "sha256": "24cee8c20a1e2b1adc46671c608a0c7bf6ab69ab55a3abaaed471c360a83f69a",
+        "responsibilities": [
+          "发件意图恢复与入队",
+          "等待发送终态"
+        ],
+        "reason": "先查原编号，结果不明时保留原任务。确定未建任务时才允许修改后重试。",
+        "dataFlow": "草稿指纹 → 按原意图查询或入队 → 状态轮询",
+        "permissionBoundary": "任务创建和查询按服务端身份，最终发送由后台确认。",
+        "verification": [
+          "npm run test:mail-outbound-reconciliation",
+          "npm run typecheck"
+        ],
+        "unresolved": [
+          "页面轮询按任务地址发出请求，响应内任务编号与提供商凭证仍需独立强化。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "24cee8c20a1e2b1adc46671c608a0c7bf6ab69ab55a3abaaed471c360a83f69a",
+      "sha256": "d7cd01d79a82787b2c02477d4934c785762bfad5d464895a5b13b7d4a6685cf8",
       "responsibilities": [
-        "发件意图恢复与入队",
-        "等待发送终态"
+        "按账号和发送标识找回或创建邮件任务",
+        "轮询原任务的发送结果"
       ],
-      "reason": "先查原编号，结果不明时保留原任务。确定未建任务时才允许修改后重试。",
-      "dataFlow": "草稿指纹 → 按原意图查询或入队 → 状态轮询",
-      "permissionBoundary": "任务创建和查询按服务端身份，最终发送由后台确认。",
+      "reason": "发件资料发生变化时，用户仍须能找回原邮件。加入队列前校验预览版本，不能因更新签名另建重复任务。",
+      "dataFlow": "先按原标识查找任务。没有任务时核对草稿指纹，再附上预览的资料版本并请求入队。明确拒绝或确认终态后才清理发送意图。",
+      "permissionBoundary": "本地意图按用户区分。签名文本和资料版本不写入草稿指纹，实际发件人和签名由服务端判定。",
       "verification": [
-        "npm run test:mail-outbound-reconciliation",
-        "npm run typecheck"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "node --test scripts/learning/mail-signature-flow.test.mjs"
       ],
-      "unresolved": [
-        "页面轮询按任务地址发出请求，响应内任务编号与提供商凭证仍需独立强化。"
-      ],
+      "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21142,16 +21190,22 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "refactored",
+      "sha256": "86b43d4e05bc9b12a3cb1da27f8b37e40eec3c9f28bb0c7a778da61ee96a55bc",
+      "responsibilities": [
+        "展示会话历史、负责人和状态操作",
+        "为写信和回复提供同一套编辑器与签名预览"
+      ],
+      "reason": "切换新邮件和回复时应沿用发件人的个人签名，避免使用会话负责人的设置。",
+      "dataFlow": "会话详情为空时展示新邮件，打开会话时先呈现历史消息和附件。两条路径都把同一份已保存签名交给编辑器。",
+      "permissionBoundary": "负责人名单仅用于转交。删除按钮、发信资格和附件入口依赖服务端读取结果与权限。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-thread-workflow"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21179,21 +21233,22 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-workspace-client.tsx",
       "module": "mail",
-      "status": "pending",
-      "sha256": null,
+      "status": "retained",
+      "sha256": "7cb0fdc99ca826a611e849610308dafdc2f96b9feb9bd324033b4eb3f5bf40b9",
       "responsibilities": [
-        "组合工作台标签与面板",
-        "调度视图和局部交互"
+        "组织收件箱和个人或管理员设置",
+        "协调会话操作、资料加载与签名预览"
       ],
-      "reason": "保持 Client 入口只编排权限复查范围、状态及面板，数据访问由领域 Hooks 承担。",
-      "dataFlow": "收件箱标签可见 → 工作台启用已打开会话复查 → 详情和列表渲染最新状态。",
-      "permissionBoundary": "客户端标志仅控制何时复查；无法扩张服务器可见范围。",
+      "reason": "邮件工作台需要同时维护会话、设置草稿与已保存签名。展示编辑中的资料不能改变写信页面的预览。",
+      "dataFlow": "工作台调用会话和次要资料钩子，将设置草稿传给设置卡片，并把已保存的本人签名与设置入口名称传给会话详情。",
+      "permissionBoundary": "按角色展示管理入口，个人关联面板按当前账号隔离。发信资格使用服务端工作台结果。",
       "verification": [
-        "npm run test:learning:browser -- mail-thread-workflow"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-sender-profile"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件读取实现与实际调用方，核对权限和失败边界；业务实测范围以验证记录为准。"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21345,22 +21400,43 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-secondary-data.ts",
       "module": "mail",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/mail/use-mail-secondary-data.ts",
+        "module": "mail",
+        "status": "retained",
+        "sha256": "2be135a97aba1aeb264bcde537f00ea40d798f763058005178e622eec74267ce",
+        "responsibilities": [
+          "次要资料并发加载",
+          "独立重试状态"
+        ],
+        "reason": "核心列表已由首屏读取。设置、统计等可独立成功，失败项才需要重试。",
+        "dataFlow": "按角色并发读取 → 单项状态及面板反馈",
+        "permissionBoundary": "业务员只读取转交摘要，管理员才请求私有设置和隔离区。",
+        "verification": [
+          "npm run test:learning:browser -- mail-thread-workflow",
+          "npm run typecheck"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "2be135a97aba1aeb264bcde537f00ea40d798f763058005178e622eec74267ce",
+      "sha256": "7731b4cea7672a7a9f24e32409e5527f6ea5ef9f7273e11073169979ef6105c1",
       "responsibilities": [
-        "次要资料并发加载",
-        "独立重试状态"
+        "按角色加载人员及管理面板资料",
+        "独立管理超时、取消和失败重试"
       ],
-      "reason": "核心列表已由首屏读取。设置、统计等可独立成功，失败项才需要重试。",
-      "dataFlow": "按角色并发读取 → 单项状态及面板反馈",
-      "permissionBoundary": "业务员只读取转交摘要，管理员才请求私有设置和隔离区。",
+      "reason": "收件箱可分配人员名单和管理员完整发件资料用途不同。重读失败资源时要保留已经显示的会话和设置。",
+      "dataFlow": "首屏后并发请求各项资料。成功项交给对应回调，切页或卸载时撤销过期请求，重试跳过已加载项。",
+      "permissionBoundary": "管理员可取完整发件人资料。业务员和组长只取负责人编号与名称，补齐的空字段不能作为本人签名。",
       "verification": [
-        "npm run test:learning:browser -- mail-thread-workflow",
-        "npm run typecheck"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-sender-profile"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21452,37 +21528,65 @@
         "reviewer": "Codex",
         "reviewMethod": "逐文件读取实现与实际调用方，核对权限和失败边界；业务实测范围以验证记录为准。"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "9894e24ff23c8f56c7b895aab3c7610c98344ac8f13960c7eea6d60f2b0e173c",
+      "responsibilities": [
+        "管理新邮件和回复草稿",
+        "上传附件并恢复当前会话的编辑状态",
+        "按本人预览版本发起或继续核对邮件发送"
+      ],
+      "reason": "用户编辑的正文和个人签名分别维护，切换会话、恢复草稿或继续核对发送都不应把签名重复写入正文。",
+      "dataFlow": "按账号恢复草稿并复核会话访问。组装正文、收件人和附件后，将签名版本单独交给发送流程，确认已发送后清空草稿并刷新列表。",
+      "permissionBoundary": "恢复回复前先确认会话可见。切换会话后忽略迟到的附件，仅将预览资料版本交给发送逻辑，签名文本由服务端读取。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:mail-outbound-reconciliation"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-workspace-services.ts",
       "module": "mail",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/mail/use-mail-workspace-services.ts",
+        "module": "mail",
+        "status": "refactored",
+        "sha256": "67268156bdd3918110349856e8d9ec15adddbbc152a27f76eab5181cb7f7b672",
+        "responsibilities": [
+          "发件人设置",
+          "外部账号连接"
+        ],
+        "reason": "生成行为移到独立 Hook，个人设置和授权跳转各有入口。",
+        "dataFlow": "发件设置 → 同一成员和下一版本回执 → 重读相同版本后更新页面；外部连接跳转走本应用授权入口。",
+        "permissionBoundary": "服务端再次按管理员、发件身份和会话范围确认。",
+        "verification": [
+          "npm run test:learning:browser -- mail-sender-profile",
+          "npm run test:learning:browser -- mail-oauth-failure"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "refactored",
-      "sha256": "67268156bdd3918110349856e8d9ec15adddbbc152a27f76eab5181cb7f7b672",
+      "sha256": "3f3e5243230c254c64f35523427d2b79394f896cc0e51235a8b02c6bab6ca869",
       "responsibilities": [
-        "发件人设置",
-        "外部账号连接"
+        "保存并重读发件人设置",
+        "发起公司邮箱和飞书授权"
       ],
-      "reason": "生成行为移到独立 Hook，个人设置和授权跳转各有入口。",
-      "dataFlow": "发件设置 → 同一成员和下一版本回执 → 重读相同版本后更新页面；外部连接跳转走本应用授权入口。",
-      "permissionBoundary": "服务端再次按管理员、发件身份和会话范围确认。",
+      "reason": "设置草稿的签名只有在同一账号和版本的保存结果核对通过后，才可以出现在写信与回复预览中。",
+      "dataFlow": "阻止重复提交，核对保存回执后重新请求资料。比较版本、别名、前缀、启用状态和规范化后的签名文本，确认一致再应用已保存资料。",
+      "permissionBoundary": "保存权限由服务端复核，实际签名以读回值为准。外部账号连接使用服务端返回的授权入口。",
       "verification": [
-        "npm run test:learning:browser -- mail-sender-profile",
-        "npm run test:learning:browser -- mail-oauth-failure"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-sender-profile"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21492,42 +21596,64 @@
         "repo": "web",
         "file": "components/dashboard/mail/use-mail-workspace.ts",
         "module": "mail",
-        "status": "refactored",
-        "sha256": "7af958db8598463863ad15e9ac31073a0215ce49a7b2e09f94f68d67ca2e80b3",
+        "previousReview": {
+          "repo": "web",
+          "file": "components/dashboard/mail/use-mail-workspace.ts",
+          "module": "mail",
+          "status": "refactored",
+          "sha256": "7af958db8598463863ad15e9ac31073a0215ce49a7b2e09f94f68d67ca2e80b3",
+          "responsibilities": [
+            "组装工作台领域状态和 Hooks",
+            "协调摘要、列表和当前详情",
+            "发起管理员副本删除并刷新"
+          ],
+          "reason": "工作台协调跨面板状态；建议、转交写入、权限复查、草稿发送由专用 Hook 管理。",
+          "dataFlow": "收到访问拒绝 → 核对当前会话 → 取消在途打开和建议 → 清除对应草稿和列表项。",
+          "permissionBoundary": "业务员自己的已确认转交可以直接收起；其他会话使用服务端检查，管理员共享权限不变。",
+          "verification": [
+            "npm run test:learning:browser -- mail-thread-workflow"
+          ],
+          "unresolved": [
+            "从另一会话转交且权限暂查失败的分支已验证；业务员自身转交分支仍待独立页面验证。"
+          ],
+          "reviewer": "Codex",
+          "reviewMethod": "逐文件读取实现与实际调用方，核对权限和失败边界；业务实测范围以验证记录为准。"
+        },
+        "status": "retained",
+        "sha256": "a4c1c01f95a6fafd1fcfe3a03494c21c3438d1a24dee3e348f216d4af0f7d841",
         "responsibilities": [
-          "组装工作台领域状态和 Hooks",
-          "协调摘要、列表和当前详情",
-          "发起管理员副本删除并刷新"
+          "维护收件箱分页、摘要和当前会话的视图一致性。",
+          "协调选中会话与草稿、转交、移除及发件设置等子 Hook 的更新时机。"
         ],
-        "reason": "工作台协调跨面板状态；建议、转交写入、权限复查、草稿发送由专用 Hook 管理。",
-        "dataFlow": "收到访问拒绝 → 核对当前会话 → 取消在途打开和建议 → 清除对应草稿和列表项。",
-        "permissionBoundary": "业务员自己的已确认转交可以直接收起；其他会话使用服务端检查，管理员共享权限不变。",
+        "reason": "MailWorkspaceClient 的列表和详情共享请求序号、视图版本和未提交草稿。分页回退、转交后收起和迟到响应处理都依赖同一选择状态。编辑器、权限轮询、AI 和写请求已有独立实现。",
+        "dataFlow": "首屏数据初始化筛选和发件资料。loadThreads 经草稿确认请求 /api/mail/threads，末页越界时重读有效页，只有当前请求更新列表。useMailSecondaryData 补充人员，enabledAgents 筛选启用的销售岗位。转交回执或详情访问失效触发清理，删除须同时确认系统副本已删及 Gmail 原件保留。",
+        "permissionBoundary": "业务组长和业务员默认 mine，转给他人后收起原会话。管理员才请求统计。普通用户的候选名单只含编号和姓名，辅助 Hook 补出的角色和启用值仅供显示。服务端 queryMailThreads、assertThreadAccess、assign_mail_thread 和 deleteMailThread 分别检查范围、归属、接收资格和管理员权限。",
         "verification": [
-          "npm run test:learning:browser -- mail-thread-workflow"
+          "tests/learning/mail-thread-workflow.spec.ts 核对会话转交目标、版本及刷新可见范围。",
+          "tests/e2e/mail-numbered-pages.spec.ts 和 tests/e2e/mail-secondary-data.spec.ts 检查删空末页回退、名单失败重试。",
+          "tests/e2e/mail-permissions.spec.ts 核对组长不能查看他人会话或管理员收件规则。"
         ],
-        "unresolved": [
-          "从另一会话转交且权限暂查失败的分支已验证；业务员自身转交分支仍待独立页面验证。"
-        ],
+        "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "逐文件读取实现与实际调用方，核对权限和失败边界；业务实测范围以验证记录为准。"
+        "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "a4c1c01f95a6fafd1fcfe3a03494c21c3438d1a24dee3e348f216d4af0f7d841",
+      "sha256": "8e4498eff64d044ba13bfb7d9c056e6918741ef9face31ba5df54b9bc179e75c",
       "responsibilities": [
-        "维护收件箱分页、摘要和当前会话的视图一致性。",
-        "协调选中会话与草稿、转交、移除及发件设置等子 Hook 的更新时机。"
+        "管理会话选择、分页与权限变化",
+        "区分设置草稿和本人已保存资料",
+        "向邮件编辑器提供签名及对应版本"
       ],
-      "reason": "MailWorkspaceClient 的列表和详情共享请求序号、视图版本和未提交草稿。分页回退、转交后收起和迟到响应处理都依赖同一选择状态。编辑器、权限轮询、AI 和写请求已有独立实现。",
-      "dataFlow": "首屏数据初始化筛选和发件资料。loadThreads 经草稿确认请求 /api/mail/threads，末页越界时重读有效页，只有当前请求更新列表。useMailSecondaryData 补充人员，enabledAgents 筛选启用的销售岗位。转交回执或详情访问失效触发清理，删除须同时确认系统副本已删及 Gmail 原件保留。",
-      "permissionBoundary": "业务组长和业务员默认 mine，转给他人后收起原会话。管理员才请求统计。普通用户的候选名单只含编号和姓名，辅助 Hook 补出的角色和启用值仅供显示。服务端 queryMailThreads、assertThreadAccess、assign_mail_thread 和 deleteMailThread 分别检查范围、归属、接收资格和管理员权限。",
+      "reason": "管理员可能维护多名员工资料。预览要跟随登录人的保存结果，不能随未保存的设置或会话负责人变化。",
+      "dataFlow": "从本人初始资料建立保存状态，按登录账号匹配读回的资料，忽略旧版本。预览使用该签名，发送流程单独接收对应版本。",
+      "permissionBoundary": "仅使用与当前用户编号匹配的签名。失去会话权限时清理对应回复草稿，转交名单只包含已启用的业务员和组长。",
       "verification": [
-        "tests/learning/mail-thread-workflow.spec.ts 核对会话转交目标、版本及刷新可见范围。",
-        "tests/e2e/mail-numbered-pages.spec.ts 和 tests/e2e/mail-secondary-data.spec.ts 检查删空末页回退、名单失败重试。",
-        "tests/e2e/mail-permissions.spec.ts 核对组长不能查看他人会话或管理员收件规则。"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-thread-workflow"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -21674,24 +21800,45 @@
       "repo": "web",
       "file": "lib/mail/mail-agent-profile-service.ts",
       "module": "mail",
+      "previousReview": {
+        "repo": "web",
+        "file": "lib/mail/mail-agent-profile-service.ts",
+        "module": "mail",
+        "status": "refactored",
+        "sha256": "67abbfc58dbe14947f592d2d320039c4881cdaddaa8ee48ff1a8900fdfca69eb",
+        "responsibilities": [
+          "读取管理员发件配置列表",
+          "读取指定成员或本人的配置",
+          "按预期版本保存并核对回执"
+        ],
+        "reason": "保留同一业务实体的读取和写入，角色目录和默认建档独立。",
+        "dataFlow": "读取指定账号 → 校对权限和版本 → 写入允许字段 → 确认同一账号、别名、引用、启用和下一版。",
+        "permissionBoundary": "非管理员只能读写本人，启用值以原数据库行为准。",
+        "verification": [
+          "npm run test:learning:browser -- mail-sender-profile"
+        ],
+        "unresolved": [
+          "管理员改写启用和恢复生成值需要独立页面验收。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "逐文件核对实现、权限和实际调用方；端到端与外部验证范围另列。"
+      },
       "status": "refactored",
-      "sha256": "67abbfc58dbe14947f592d2d320039c4881cdaddaa8ee48ff1a8900fdfca69eb",
+      "sha256": "63063235bcbbf0fb870dd670a471a0f67b0ffc29076484a0e56eb93ad66f868e",
       "responsibilities": [
-        "读取管理员发件配置列表",
-        "读取指定成员或本人的配置",
-        "按预期版本保存并核对回执"
+        "读取本人或管理员可管理的发件资料",
+        "按成员和版本保存发件设置及签名"
       ],
-      "reason": "保留同一业务实体的读取和写入，角色目录和默认建档独立。",
-      "dataFlow": "读取指定账号 → 校对权限和版本 → 写入允许字段 → 确认同一账号、别名、引用、启用和下一版。",
-      "permissionBoundary": "非管理员只能读写本人，启用值以原数据库行为准。",
+      "reason": "设置页使用可编辑的多行文本。仅修改别名等其他字段时，应保留原有富文本签名和链接。",
+      "dataFlow": "解密后向设置页返回签名文本。核对成员和版本，比较签名文本，只在变化时重新编码加密。写入后核对成员、版本、别名、前缀和启用状态。",
+      "permissionBoundary": "仅管理员可读取完整人员列表和修改发信开关，其他发件人仅能读写本人资料。密钥保留在服务端。",
       "verification": [
+        "node --test scripts/learning/mail-signature-flow.test.mjs",
         "npm run test:learning:browser -- mail-sender-profile"
       ],
-      "unresolved": [
-        "管理员改写启用和恢复生成值需要独立页面验收。"
-      ],
+      "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件核对实现、权限和实际调用方；端到端与外部验证范围另列。"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -22490,16 +22637,23 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "e9e47067bd9bbf1d0bf3c415352695cf77d2620f8d35e407a375d60b5ac2fe9e",
+      "responsibilities": [
+        "读取发件上下文、回复头和附件",
+        "构建带签名的纯文本及 HTML 邮件"
+      ],
+      "reason": "同一任务的发送和恢复流程应使用入队时的签名。历史任务可能没有保存签名快照。",
+      "dataFlow": "优先读取任务中的签名，包括明确的空字符串。仅旧任务回退到发件资料。生成纯文本和 HTML 两个版本，在正文与参考号之间各插入一次签名。",
+      "permissionBoundary": "按发件人读取资料和附件，首次发送复核会话负责人及附件有效性。构建内容本身不确认邮件已发送。",
+      "verification": [
+        "npm run test:mail-outbound-reconciliation",
+        "npm run test:security-dependencies",
+        "node --test scripts/learning/mail-signature-flow.test.mjs"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -22550,16 +22704,22 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "6d9543b8f2d6abb76fcc9def45d00d6937f8abc75229e4fe4bf7500b4c328e94",
+      "responsibilities": [
+        "校验发送条件并创建加密任务",
+        "按发件人和发送标识查回原任务"
+      ],
+      "reason": "排队后修改个人设置不能影响已入队邮件。相同发送标识再次出现时应找回原任务。",
+      "dataFlow": "核对发件资料和已有任务。首次创建时比对请求携带的预览版本，将本人已保存签名与正文一起加密入队，再按任务编号或发送标识查询状态。",
+      "permissionBoundary": "签名只取自当前发件人的已启用资料，覆盖客户端夹带的内容。服务端校验会话权限、附件归属及状态查询范围。",
+      "verification": [
+        "node --test scripts/learning/mail-signature-flow.test.mjs",
+        "npm run test:mail-outbound-reconciliation"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -22968,6 +23128,27 @@
     },
     {
       "repo": "web",
+      "file": "lib/mail/mail-signature.ts",
+      "module": "mail",
+      "status": "retained",
+      "sha256": "95b71340bdf39d878b83a213e2ddec67aeec10596a5adba86ddb1aa410c37924",
+      "responsibilities": [
+        "保存多行纯文本签名",
+        "将历史 HTML 签名转换为预览文本和可发送内容"
+      ],
+      "reason": "用户输入的尖括号和实体应按原文显示。历史签名可能含有换行、段落和链接，读取时需要兼容。",
+      "dataFlow": "新内容统一换行，转义后带格式标记保存。读取时按标记还原纯文本，历史 HTML 先清理标签和链接再转换为文本和 HTML 两种格式。",
+      "permissionBoundary": "纯文本不执行标签，旧内容只保留允许的排版及链接。本模块不读写成员资料或访问邮件服务。",
+      "verification": [
+        "node --test scripts/learning/mail-signature.test.mjs",
+        "npm run test:mail-outbound-reconciliation"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
       "file": "lib/mail/mail-storage.ts",
       "module": "mail",
       "previousReview": {
@@ -23054,37 +23235,58 @@
         "repo": "web",
         "file": "lib/mail/mail-types.ts",
         "module": "mail",
-        "status": "refactored",
-        "sha256": "fb2a43d03a84a6046b6a6fd6f2a5fd8617763d91dba381c5c857e319297a01e3",
+        "previousReview": {
+          "repo": "web",
+          "file": "lib/mail/mail-types.ts",
+          "module": "mail",
+          "status": "refactored",
+          "sha256": "fb2a43d03a84a6046b6a6fd6f2a5fd8617763d91dba381c5c857e319297a01e3",
+          "responsibilities": [
+            "定义 MailIdentity、MailSenderRole 等18项同模块类型合同"
+          ],
+          "reason": "已阅读类型声明；运行时读取、写入和展示均不在此文件，保持领域类型集中可查，不改字段合同。",
+          "dataFlow": "所属模块的服务/组件通过 type import 使用 MailIdentity；编译后不执行运行逻辑。已读位置使用实际返回来信的入库顺序，结果保留同会话后续未读。",
+          "permissionBoundary": "类型本身不授予权限；实际服务与数据库继续校验身份和字段范围。",
+          "verification": [
+            "npm run typecheck"
+          ],
+          "unresolved": [],
+          "reviewer": "Codex",
+          "reviewMethod": "source_read_type_contract_structure",
+          "reviewedAt": "2026-11-03"
+        },
+        "status": "retained",
+        "sha256": "44cb41128bae79b87861b5eda4e1cfe39ab6818ff642b1729758c9d71f2ad1e2",
         "responsibilities": [
-          "定义 MailIdentity、MailSenderRole 等18项同模块类型合同"
+          "定义邮件工作台在服务端、路由和客户端间共享的身份、视图、请求与回执类型。"
         ],
-        "reason": "已阅读类型声明；运行时读取、写入和展示均不在此文件，保持领域类型集中可查，不改字段合同。",
-        "dataFlow": "所属模块的服务/组件通过 type import 使用 MailIdentity；编译后不执行运行逻辑。已读位置使用实际返回来信的入库顺序，结果保留同会话后续未读。",
-        "permissionBoundary": "类型本身不授予权限；实际服务与数据库继续校验身份和字段范围。",
+        "reason": "MailIdentity 和 MailAgentProfile 共用 MailSenderRole，MailThreadDetail 扩展列表行。集中声明可让岗位、已读位置、版本及任务状态在生产方与消费方使用同一字段约定。文件仅含类型依赖和声明。",
+        "dataFlow": "从 sales-staff-roles 引入 WholesaleSalesRole，与 administrator 组成发件岗位。mail-service 提供摘要及带 readMessageId 的会话详情，useMailThreadOpening 按该编号确认已读。发信表单传入含 idempotencyKey 的 OutboundMessageInput，mail-outbound-service 以 OutboundJobReceipt 返回任务状态。隔离操作另携带逐条更新版本及失败项。",
+        "permissionBoundary": "类型约束不授予运行权限。邮件身份由 requireMailIdentity 核实，个人会话和发件任务分别按负责人、操作人限制。MailAgentProfile 的岗位和启用字段由服务端控制，管理统计依赖 requireMailAdministrator。",
         "verification": [
-          "npm run typecheck"
+          "npm run typecheck 检查身份、发件设置、隔离回执、详情与发送任务的类型引用。",
+          "tests/learning/mail-thread-workflow.spec.ts 和 tests/learning/mail-quarantine-flow.spec.ts 检查会话编号、变更版本及部分失败。tests/e2e/mail-outbound.spec.ts 检查发送状态与提供商凭证。"
         ],
         "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "source_read_type_contract_structure",
-        "reviewedAt": "2026-11-03"
+        "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "44cb41128bae79b87861b5eda4e1cfe39ab6818ff642b1729758c9d71f2ad1e2",
+      "sha256": "1c23c2b0c6ad44d77cbaef425e24de8beeedf9ab85f4e01508ffc1589c11948e",
       "responsibilities": [
-        "定义邮件工作台在服务端、路由和客户端间共享的身份、视图、请求与回执类型。"
+        "定义邮件会话、发件资料和邮件任务数据",
+        "区分可编辑的多行签名与发送时携带的资料版本"
       ],
-      "reason": "MailIdentity 和 MailAgentProfile 共用 MailSenderRole，MailThreadDetail 扩展列表行。集中声明可让岗位、已读位置、版本及任务状态在生产方与消费方使用同一字段约定。文件仅含类型依赖和声明。",
-      "dataFlow": "从 sales-staff-roles 引入 WholesaleSalesRole，与 administrator 组成发件岗位。mail-service 提供摘要及带 readMessageId 的会话详情，useMailThreadOpening 按该编号确认已读。发信表单传入含 idempotencyKey 的 OutboundMessageInput，mail-outbound-service 以 OutboundJobReceipt 返回任务状态。隔离操作另携带逐条更新版本及失败项。",
-      "permissionBoundary": "类型约束不授予运行权限。邮件身份由 requireMailIdentity 核实，个人会话和发件任务分别按负责人、操作人限制。MailAgentProfile 的岗位和启用字段由服务端控制，管理统计依赖 requireMailAdministrator。",
+      "reason": "保留既有接口字段名可以兼容旧调用。发送请求只需传入预览对应的版本。",
+      "dataFlow": "设置和预览读取 signatureHtml 中的文本。发件任务输入可带 signatureVersion，服务端对照本人资料生成实际签名。",
+      "permissionBoundary": "类型定义不授予访问权限。身份、发信资格和签名内容由服务端确认。",
       "verification": [
-        "npm run typecheck 检查身份、发件设置、隔离回执、详情与发送任务的类型引用。",
-        "tests/learning/mail-thread-workflow.spec.ts 和 tests/learning/mail-quarantine-flow.spec.ts 检查会话编号、变更版本及部分失败。tests/e2e/mail-outbound.spec.ts 检查发送状态与提供商凭证。"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "node --test scripts/learning/mail-signature-flow.test.mjs"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -27340,6 +27542,47 @@
     },
     {
       "repo": "web",
+      "file": "scripts/learning/mail-signature-flow.test.mjs",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "ba47a4eecb01a84b9ce42eba8aae78b783fb367404d8fd71275b21608b0f158e",
+      "responsibilities": [
+        "验证设置保存、资料读取与加密任务入队",
+        "解析编译后的邮件并核对两种签名正文",
+        "验证签名版本、重试和账号隔离"
+      ],
+      "reason": "设置更新后新任务、已排队任务和旧任务可能使用不同版本，需要直接核对任务内容和最终邮件。",
+      "dataFlow": "在内存中模拟查询条件与返回字段，运行真实配置服务、发送服务和邮件构建器。解码纯文本与 HTML 正文，检查签名、换行、参考号和回复头。",
+      "permissionBoundary": "使用合成人员、临时密钥及内存表，不连接真实数据库和 Gmail。检查伪造签名、跨账号和会话权限限制。",
+      "verification": [
+        "node --test scripts/learning/mail-signature-flow.test.mjs"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
+      "file": "scripts/learning/mail-signature.test.mjs",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "29b84812241b7c9250f3855b69b4786709594447cbe2548e138cd6b88604f2fa",
+      "responsibilities": [
+        "核对纯文本签名的换行和字符转义",
+        "验证旧版 HTML 的兼容读取与内容清理"
+      ],
+      "reason": "新签名应原样保留用户输入的文字，旧签名仍要正确处理段落、链接和空行。",
+      "dataFlow": "用回车、空白行、邮箱、特殊字符与历史标签验证保存和读取结果，对照文本和 HTML 两种输出。",
+      "permissionBoundary": "所有签名均为合成字符串。验证脚本、外部资源和危险链接被移除，新输入的标签始终作为文字显示。",
+      "verification": [
+        "node --test scripts/learning/mail-signature.test.mjs"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
       "file": "scripts/learning/manual-review.mjs",
       "module": "verification",
       "previousReview": {
@@ -27501,16 +27744,21 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "012487456695ac053ea52d7aa76040036db6f5f9d139405b0e504e869f9c206f",
+      "responsibilities": [
+        "维护文档、模板、邮件与协作模块的业务说明和验证入口"
+      ],
+      "reason": "学习地图中的业务流程和权限需要与真实实现同步。由模块定义提供统一来源，避免再次生成地图时丢失更新。",
+      "dataFlow": "模块定义供源码扫描和指南生成器读取，生成各模块的业务入口、验证依据和维护指引。邮件部分记录保存后预览、发送版本及本人发件关联。",
+      "permissionBoundary": "仅维护静态说明，不参与权限判定、成员资料读取或邮件投递。",
+      "verification": [
+        "npm run check:learning",
+        "npm run test:learning"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -28659,16 +28907,21 @@
         "reviewer": "Codex",
         "reviewMethod": "逐文件核对实现、权限和实际调用方；端到端与外部验证范围另列。"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "04baa92493b3c5dc933fd187d224ae06515d4805dc23452fed8826f7dae76857",
+      "responsibilities": [
+        "验证供应商已发送但数据库回执失败后的恢复",
+        "检查附件归档和线索同步重试"
+      ],
+      "reason": "发信结果不确定时需要先核对原邮件。签名处理也要经过实际邮件构建代码。",
+      "dataFlow": "隔离加载发送任务、签名、归档和 Gmail 适配模块。模拟回执和线索同步失败，核对发送次数、原始标识、已发送状态与后续补记。",
+      "permissionBoundary": "供应商请求、数据库、附件存储和凭据均使用受控替身，不投递真实邮件。",
+      "verification": [
+        "npm run test:mail-outbound-reconciliation"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -29385,31 +29638,50 @@
         "repo": "web",
         "file": "tests/contracts/helpers/compile-sales-lead-screen.ts",
         "module": "verification",
-        "status": "retained",
-        "sha256": "d1f141cb7edac4cea70aa04b41ed0fa47e143d9119a0e0e0d8cefca759b485b3",
+        "previousReview": {
+          "repo": "web",
+          "file": "tests/contracts/helpers/compile-sales-lead-screen.ts",
+          "module": "verification",
+          "status": "retained",
+          "sha256": "d1f141cb7edac4cea70aa04b41ed0fa47e143d9119a0e0e0d8cefca759b485b3",
+          "responsibilities": [
+            "编译线索列表浏览器测试入口与样式"
+          ],
+          "reason": "将编译器依赖和合成连接参数放在测试入口之外，可复用真实页面组件，测试无需启动开发服务器。",
+          "dataFlow": "读取全局样式和线索测试入口，经项目内的 PostCSS 与 Next 编译器生成供浏览器夹具加载的 CSS 和 JS。",
+          "permissionBoundary": "只写 Playwright 测试输出目录，打包时固定回环地址和合成公钥。",
+          "verification": [
+            "npm run test:contracts -- sales-lead-email.spec.ts"
+          ],
+          "unresolved": [],
+          "reviewer": "Codex",
+          "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+        },
+        "status": "refactored",
+        "sha256": "7e8d13a5103fb5b8edf7a3117dbebaf829cd3379233745c15a83b264f8e191d9",
         "responsibilities": [
-          "编译线索列表浏览器测试入口与样式"
+          "编译线索列表和未关联发件面板的浏览器测试入口及样式"
         ],
-        "reason": "将编译器依赖和合成连接参数放在测试入口之外，可复用真实页面组件，测试无需启动开发服务器。",
-        "dataFlow": "读取全局样式和线索测试入口，经项目内的 PostCSS 与 Next 编译器生成供浏览器夹具加载的 CSS 和 JS。",
-        "permissionBoundary": "只写 Playwright 测试输出目录，打包时固定回环地址和合成公钥。",
+        "reason": "两种组件测试共用同一套样式处理和打包设置，显式限定可选择的两个入口，保留线索列表作为默认入口。",
+        "dataFlow": "由测试指定输出目录和入口，用项目内的 PostCSS 与 Next 编译器打包测试页，返回 CSS 和 JS 给受控路由。",
+        "permissionBoundary": "仅向测试输出目录写入，打包时固定回环地址和合成公钥，不加载生产页面。",
         "verification": [
-          "npm run test:contracts -- sales-lead-email.spec.ts"
+          "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts"
         ],
         "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+        "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
       },
       "status": "refactored",
-      "sha256": "7e8d13a5103fb5b8edf7a3117dbebaf829cd3379233745c15a83b264f8e191d9",
+      "sha256": "7456ecac1272458085bdf4e940c11c68e3b60e224a335579b29af7c3c4b0f2d6",
       "responsibilities": [
-        "编译线索列表和未关联发件面板的浏览器测试入口及样式"
+        "编译线索列表、未关联发件和个人签名的浏览器测试入口及样式"
       ],
-      "reason": "两种组件测试共用同一套样式处理和打包设置，显式限定可选择的两个入口，保留线索列表作为默认入口。",
-      "dataFlow": "由测试指定输出目录和入口，用项目内的 PostCSS 与 Next 编译器打包测试页，返回 CSS 和 JS 给受控路由。",
-      "permissionBoundary": "仅向测试输出目录写入，打包时固定回环地址和合成公钥，不加载生产页面。",
+      "reason": "三个受控页面使用一致的项目编译器和 CSS 处理流程，默认入口仍为线索列表。",
+      "dataFlow": "按有限的入口名称选择测试页，用 Next 编译器和项目 PostCSS 配置打包，向测试返回脚本和样式。",
+      "permissionBoundary": "仅写入测试输出目录。编译时使用固定的回环地址和合成公钥，无需加载真实环境变量。",
       "verification": [
-        "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts"
+        "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts mail-signature.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
@@ -29449,6 +29721,25 @@
       "permissionBoundary": "角色参数仅用于切换合成测试视图。测试不登录真实账号，不访问邮件服务。",
       "verification": [
         "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/helpers/mail-signature-screen.tsx",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "34ae39388f7aaeaed8196f02f53c5063a5fa3fd1383b320caaae08b33d1f9284",
+      "responsibilities": [
+        "挂载真实邮件工作台并传入合成的初始资料"
+      ],
+      "reason": "签名保存、设置切换和邮件草稿之间存在状态关联，需要使用完整工作台测试。",
+      "dataFlow": "读取测试页面语言和嵌入的初始资料，挂载双语提供器、确认对话框和 MailWorkspaceClient。",
+      "permissionBoundary": "该入口只在受控测试页面运行。初始资料来自合成快照，接口由浏览器夹具拦截。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
@@ -29572,6 +29863,27 @@
       "permissionBoundary": "仅使用合成数据，拦截全部网络请求。验证管理员加载及刷新都不读取个人列表，其他发件人的记录不能被选中。",
       "verification": [
         "npm run test:contracts -- mail-lead-links.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/mail-signature.spec.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "d256ce349e1eb9d9fd307c31840079ae582c6d906ab007a7c246e1bc8440c69d",
+      "responsibilities": [
+        "核对设置中直接按回车换行及保存后预览",
+        "验证新邮件和回复的签名不写进正文或草稿",
+        "检查签名清空、版本冲突和账号隔离"
+      ],
+      "reason": "保存前后、切换会话或刷新页面时都要呈现本人已确认的签名，不能把其他成员或未保存的内容带入发件。",
+      "dataFlow": "用双语工作台在桌面和手机宽度下操作设置、撰写和回复。检查签名及整页是否出现横向滚动，核对草稿、请求参数以及重读失败和版本冲突后的状态。",
+      "permissionBoundary": "拦截页面的全部接口并使用合成资料。验证管理员编辑其他成员后仍预览本人签名，不会产生真实发送任务。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",

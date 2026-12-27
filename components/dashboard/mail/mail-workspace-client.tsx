@@ -74,7 +74,7 @@ export function MailWorkspaceClient(props: {
   const secondary = useMailSecondaryData({
     isAdmin: props.isAdmin,
     view,
-    setAgents: state.setAgents,
+    setAgents: props.isAdmin ? state.applyProfiles : state.setAgents,
     setMetrics: state.setMetrics,
     setQuarantine: intake.setQuarantine,
     setRules: intake.setRules,
@@ -226,6 +226,8 @@ export function MailWorkspaceClient(props: {
             onState={(value) => void state.updateState(value)}
             onSuggest={() => void state.generateReply()}
             pendingSend={state.pendingSend}
+            savedSignature={state.savedSignature}
+            senderSettingsLabel={t(props.isAdmin ? "mailSettings" : "mySenderSettings")}
           />
         </div>
       ) : null}

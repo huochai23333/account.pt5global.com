@@ -15,7 +15,7 @@ type Setter<T> = Dispatch<SetStateAction<T>>;
  */
 export function useMailSecondaryData(input: {
   isAdmin: boolean; view: MailWorkspaceView;
-  setAgents: Setter<MailAgentProfile[]>; setMetrics: Setter<AdminMailMetrics | null>;
+  setAgents: (agents: MailAgentProfile[]) => void; setMetrics: Setter<AdminMailMetrics | null>;
   setQuarantine: (page: { items: MailQuarantineItem[]; totalCount: number }) => void; setRules: Setter<MailIntakeRule[]>;
 }) {
   const { isAdmin, view, setAgents, setMetrics, setQuarantine, setRules } = input;

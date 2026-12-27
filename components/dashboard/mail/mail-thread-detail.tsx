@@ -19,6 +19,8 @@ export function MailThreadDetailPanel(props: {
   agents: MailAgentProfile[];
   agentsReady: boolean;
   composer: ComposerState;
+  savedSignature: string | null;
+  senderSettingsLabel: string;
   busy: string | null;
   aiDraft: string;
   canSend: boolean;
@@ -34,6 +36,23 @@ export function MailThreadDetailPanel(props: {
   onQuarantine: () => void;
 }) {
   const t = useTranslations("MailWorkspace");
+  // 新建和回复都用当前发件人的已保存签名，与会话负责人及历史消息无关。
+  const composer = (
+    <MailComposer
+      aiDraft={props.aiDraft}
+      busy={props.busy}
+      canSend={props.canSend}
+      canSuggest={Boolean(props.detail)}
+      onChange={props.onComposer}
+      onFiles={props.onFiles}
+      onSend={props.onSend}
+      onSuggest={props.onSuggest}
+      pendingSend={props.pendingSend}
+      savedSignature={props.savedSignature}
+      senderSettingsLabel={props.senderSettingsLabel}
+      value={props.composer}
+    />
+  );
   const stateLabel = (state: MailThreadState) =>
     state === "waiting_pt5"
       ? t("waitingPt5")
@@ -60,18 +79,7 @@ export function MailThreadDetailPanel(props: {
             <p className="mt-0.5 text-sm leading-5">{t("newDescription")}</p>
           </div>
         </div>
-        <MailComposer
-          aiDraft={props.aiDraft}
-          busy={props.busy}
-          canSend={props.canSend}
-          canSuggest={false}
-          onChange={props.onComposer}
-          onFiles={props.onFiles}
-          onSend={props.onSend}
-          onSuggest={props.onSuggest}
-          pendingSend={props.pendingSend}
-          value={props.composer}
-        />
+        {composer}
       </Surface>
     );
   }
@@ -206,18 +214,7 @@ export function MailThreadDetailPanel(props: {
           </article>
         ))}
       </div>
-      <MailComposer
-        aiDraft={props.aiDraft}
-        busy={props.busy}
-        canSend={props.canSend}
-        canSuggest
-        onChange={props.onComposer}
-        onFiles={props.onFiles}
-        onSend={props.onSend}
-        onSuggest={props.onSuggest}
-        pendingSend={props.pendingSend}
-        value={props.composer}
-      />
+      {composer}
     </Surface>
   );
 }

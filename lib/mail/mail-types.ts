@@ -93,6 +93,7 @@ export type MailAgentProfile = {
   aliasLocalPart: string;
   refPrefix: string;
   senderDisplayName: string;
+  /** 保留接口字段名。设置页与撰写预览收到的都是可直接编辑的多行文本。 */
   signatureHtml: string;
   feishuBound: boolean;
   enabled: boolean;
@@ -132,6 +133,8 @@ export type MailQuarantineReceipt = {
 };
 
 export type OutboundMessageInput = {
+  /** 仅校对撰写时预览的发件资料版本，签名本身由服务端读取。 */
+  signatureVersion?: number;
   threadId?: string;
   to: string[];
   cc: string[];

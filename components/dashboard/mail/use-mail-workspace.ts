@@ -48,6 +48,18 @@ export function useMailWorkspace(input: {
   const threadRequestVersion = useRef(0);
   const [agents, setAgents] = useState(input.initialAgents);
   const [ownProfile, setOwnProfile] = useState(input.initialOwnProfile);
+  // 设置表单是草稿，只有服务端确认过的本人资料才能用于撰写和发送。
+  const [savedSender, setSavedSender] = useState(input.initialOwnProfile);
+  const sender = savedSender?.memberId === input.viewerId ? savedSender : null;
+  const applyProfiles = useCallback((profiles: MailAgentProfile[]) => {
+    if (input.isAdmin) setAgents(profiles);
+    const own = profiles.find((profile) => profile.memberId === input.viewerId);
+    if (!own) return;
+    if (!input.isAdmin) setOwnProfile(own);
+    setSavedSender((prev) =>
+      prev?.memberId === own.memberId && prev.version > own.version ? prev : own,
+    );
+  }, [input.isAdmin, input.viewerId]);
   const [metrics, setMetrics] = useState(input.initialMetrics);
   const [selected, setSelected] = useState<MailThreadDetail | null>(null);
   const [filters, setFilters] = useState<MailThreadQuery>({
@@ -132,6 +144,7 @@ export function useMailWorkspace(input: {
   const { composer, pendingSend, send, setComposer, startNew, updateComposer, uploadFiles, getDraftEditVersion, clearReply } =
     useMailWorkspaceComposer({
       viewerId: input.viewerId,
+      signatureVersion: sender?.version,
       selected,
       setSelected,
       filters,
@@ -196,8 +209,7 @@ export function useMailWorkspace(input: {
     setAiDraft, setReport, setBusy, setFeedback,
   });
   const { connectFeishu, connectMailbox, saveAgent } = useMailWorkspaceServices({
-    isAdmin: input.isAdmin,
-    setAgents, setOwnProfile, setBusy, setFeedback, refreshSummary,
+    applyProfiles, setBusy, setFeedback, refreshSummary,
   });
   const deleteSelected = useCallback(async () => {
     if (
@@ -241,6 +253,8 @@ export function useMailWorkspace(input: {
     pagination: getDashboardPaginationState(totalCount, filters.page ?? 1),
     agents,
     ownProfile,
+    savedSignature: sender?.signatureHtml ?? null,
+    applyProfiles,
     enabledAgents,
     metrics,
     selected,
