@@ -24,6 +24,16 @@
 
 状态更新的凭证是 `mail_threads` 的会话编号、目标状态和递增版本。转交要同时核对当前负责人，以及 `mail_assignment_events` 中的操作者、新负责人和相同版本。已读、出站发送、隔离和副本删除都有独立的业务凭证。
 
+## 新邮件和回复怎样处理收件地址
+
+新邮件和回复的地址栏默认只显示「收件人」，需要密送时展开「添加密送」。[草稿存储](../../../components/dashboard/mail/mail-draft-storage.ts)读取和保存时都只保留当前可编辑的字段。旧草稿里的抄送地址会被剔除，收件人、密送、正文和附件引用仍可恢复。
+
+旧草稿移除抄送后，如果上一封邮件还在等待确认，点击「继续核对发送结果」会[查询原任务](../../../components/dashboard/mail/mail-send-flow.ts)。找到任务就继续查看发送结果。服务端确认没有原任务时，页面会提示重新核对收件人，需再次点击「发送邮件」才会创建新任务。如果查询失败，仍保留原发送标识。
+
+[编辑器的发送逻辑](../../../components/dashboard/mail/use-mail-workspace-composer.ts)固定提交空抄送数组，兼容原先没有抄送的发送请求。[入队服务](../../../lib/mail/mail-outbound-service.ts)按当前发件人和发送标识查回已有任务。旧客户端新建任务时若仍提交抄送地址，接口会返回 `422 confirmed_rejection`，提示刷新后核对收件人。整封邮件都不会入队。
+
+已经入队的任务保留原收件范围。如果某封出站邮件有 `mail_message_cc_removed` 记录，[会话详情](../../../lib/mail/mail-service.ts)和[收件人回填](../../../lib/mail/mail-recipient-maintenance.ts)都会通过[收件人服务](../../../lib/mail/mail-recipient-service.ts)按邮件编号排除该封邮件的抄送地址。其他邮件即使抄送给同一地址也不受影响。原始加密归档、来信和密送保持不变。「未关联发件」中的抄送筛选仍可查看保留的历史收件凭证。
+
 ## 从设置到发信，签名使用哪个版本
 
 1. 在「我的发件设置」的签名框里按回车可以换行，连续按两次可以留一行空白。点击保存后，[设置服务](../../../components/dashboard/mail/use-mail-workspace-services.ts)重新读取并核对成员、版本和签名。只编辑未保存或核对失败时，新邮件和回复仍预览上一次确认的签名。
@@ -35,7 +45,9 @@
 
 ## 验证入口
 
-运行 `npm run test:contracts -- mail-signature.spec.ts` 检查换行、保存、刷新、写信与回复预览。运行 `node --test scripts/learning/mail-signature.test.mjs scripts/learning/mail-signature-flow.test.mjs` 检查历史签名兼容、资料版本和实际构建出的两种邮件正文。测试使用合成数据，未向外部邮箱投递。
+运行 `npm run test:contracts -- mail-signature.spec.ts` 检查换行、保存、刷新、写信与回复预览，并确认旧草稿恢复后移除抄送、保留密送。运行 `node --test scripts/learning/mail-signature.test.mjs scripts/learning/mail-signature-flow.test.mjs` 检查新任务的收件范围、历史签名兼容、资料版本和实际构建出的两种邮件正文。测试使用合成数据，未向外部邮箱投递。
+
+[收件人维护用例](../../../tests/e2e/mail-recipient-maintenance.spec.ts)会重建邮件测试数据，只在独立本地测试实例中运行。用例为同一会话准备两封收件地址相同的邮件，仅给其中一封添加抄送删除记录。连续回填两次后，核对会话详情、每封邮件的收件凭证及原始密文。
 
 使用 `npm run test:learning:browser -- mail-thread-workflow`。测试用两条合成会话核对未读筛选、旧请求重放、建议与草稿归属及后续转交。三份合成账号分别从管理员、旧负责人和新负责人的页面核对转交。默认仅在浏览器模拟生成结果和一次权限复查故障，其他会话业务使用真实本地服务。共享流读取器可用 `npm run test:assistant-stream` 验证。[后端数据库手册](../../../../PT5-dropshipping-supabase/docs/onboarding/database.md)
 

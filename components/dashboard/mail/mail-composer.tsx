@@ -34,22 +34,13 @@ export function MailComposer(props: {
   });
   return (
     <section className="min-w-0 border-t border-border-subtle p-3 sm:p-4" data-testid="mail-composer">
-      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-        <Field label={t("recipient")}>
-          <Input
-            onChange={(event) => set("to", event.target.value)}
-            placeholder={t("recipientPlaceholder")}
-            value={props.value.to}
-          />
-        </Field>
-        <Field label={t("cc")}>
-          <Input
-            onChange={(event) => set("cc", event.target.value)}
-            placeholder={t("multipleEmails")}
-            value={props.value.cc}
-          />
-        </Field>
-      </div>
+      <Field label={t("recipient")}>
+        <Input
+          onChange={(event) => set("to", event.target.value)}
+          placeholder={t("recipientPlaceholder")}
+          value={props.value.to}
+        />
+      </Field>
       <details className="mt-3 text-sm text-content-muted">
         <summary className="cursor-pointer font-semibold">{t("addBcc")}</summary>
         <Field className="mt-2" label={t("addBcc")} labelHidden>

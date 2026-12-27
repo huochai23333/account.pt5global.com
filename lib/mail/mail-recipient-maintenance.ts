@@ -1,12 +1,13 @@
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
 import { getMailEnv } from "./mail-env";
-import { recordSuccessfulOutboundRecipients } from "./mail-recipient-service";
+import { readMessagesWithCc, recordSuccessfulOutboundRecipients } from "./mail-recipient-service";
 import { decryptMailValue, sha256 } from "./mail-security";
 import { deleteEncryptedObjects } from "./mail-storage";
 
 type OutboundMessageRow = {
   id: string;
+  direction: "outbound";
   mailbox_id: string;
   thread_id: string;
   actor_user_id: string | null;
@@ -42,12 +43,12 @@ export async function backfillOutboundRecipientHistory() {
   let recipientRows = 0;
   while (true) {
     const { data, error } = await supabase.from("mail_messages")
-      .select("id,mailbox_id,thread_id,actor_user_id,to_enc,cc_enc,bcc_enc,occurred_at")
+      .select("id,direction,mailbox_id,thread_id,actor_user_id,to_enc,cc_enc,bcc_enc,occurred_at")
       .eq("direction", "outbound")
       .order("id", { ascending: true })
       .range(offset, offset + 199);
     if (error) throw new Error("历史已发送邮件暂时无法读取。", { cause: error });
-    const rows = (data ?? []) as OutboundMessageRow[];
+    const rows = await readMessagesWithCc((data ?? []) as OutboundMessageRow[]);
     for (const row of rows) {
       const mailboxEmail = mailboxEmails.get(row.mailbox_id);
       if (!mailboxEmail) throw new Error("历史邮件找不到对应的公司邮箱。");
@@ -58,7 +59,7 @@ export async function backfillOutboundRecipientHistory() {
         actorUserId: row.actor_user_id,
         mailboxEmail,
         to: decryptAddressList(row.to_enc),
-        cc: decryptAddressList(row.cc_enc),
+        cc: row.cc,
         bcc: decryptAddressList(row.bcc_enc),
         occurredAt: row.occurred_at,
       });

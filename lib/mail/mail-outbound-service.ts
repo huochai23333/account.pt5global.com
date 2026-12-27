@@ -1,3 +1,5 @@
+import { getLocale } from "next-intl/server";
+
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
 import { outboundAttachmentStatus } from "./mail-attachment-policy";
@@ -19,7 +21,6 @@ function normalizeAddressList(values: string[]) {
 
 export async function createOutboundMessage(identity: MailIdentity, message: OutboundMessageInput) {
   const to = normalizeAddressList(message.to);
-  const cc = normalizeAddressList(message.cc);
   const bcc = normalizeAddressList(message.bcc);
   if (to.length === 0) throw new MailConfirmedRejection("请至少填写一个收件人。");
   if (message.attachmentIds.length > 10)
@@ -57,7 +58,14 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
       created: false,
     };
 
-  // 已经入队的任务始终按原标识返回。只有新任务才需要核对编辑器看到的版本。
+  // 旧任务继续按原标识核对。旧页面新提交的抄送必须明确拒绝，不能静默漏发。
+  if (message.cc !== undefined && (!Array.isArray(message.cc) || message.cc.length !== 0)) {
+    throw new MailConfirmedRejection(
+      (await getLocale()) === "en"
+        ? "Cc is no longer available. Refresh the page and check the recipients before sending."
+        : "抄送功能已停用，请刷新页面，核对收件人后再发送。",
+    );
+  }
   if (message.signatureVersion !== undefined &&
       message.signatureVersion !== Number(profileResult.data.version)) {
     throw new MailConfirmedRejection("发件设置已更新，请刷新页面，核对签名后再发送。");
@@ -90,7 +98,7 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
   // 只使用当前登录人的已保存值，覆盖请求中可能夹带的同名字段。
   // 签名和正文一起加密入队，随后修改设置不会改变待发、重试或归档的邮件。
   const signatureSnapshot = decryptMailValue(String(profileResult.data.signature_html_enc), getMailEnv().contentKey);
-  const payload = { ...message, to, cc, bcc, signatureSnapshot };
+  const payload = { ...message, to, cc: [], bcc, signatureSnapshot };
   const { data, error } = await supabase
     .from("mail_outbound_jobs")
     .insert({

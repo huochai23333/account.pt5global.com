@@ -2,7 +2,36 @@ import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
 import { getMailEnv } from "./mail-env";
 import { buildOutboundRecipientAddresses } from "./mail-recipient-addresses";
-import { createBlindIndex } from "./mail-security";
+import { createBlindIndex, decryptMailValue } from "./mail-security";
+
+/** 删除出站抄送时保留原始发送凭证。会话读取和历史回填都遵守同一份按邮件记录的删除审计。 */
+export async function readMessagesWithCc<T extends { id: string; direction: string; cc_enc: string }>(rows: T[]) {
+  if (!rows.length) return [];
+  const { contentKey } = getMailEnv();
+  const messages = rows.map((row) => {
+    const cc: unknown = JSON.parse(decryptMailValue(row.cc_enc, contentKey));
+    if (!Array.isArray(cc) || cc.some((address) => typeof address !== "string")) {
+      throw new Error("邮件抄送地址格式无效。");
+    }
+    return { ...row, cc: cc as string[] };
+  });
+  const copied = messages.filter((row) => row.direction === "outbound" && row.cc.length > 0);
+  // 普通新邮件和来信无需查询。分批限制历史会话的查询 URL 长度。
+  for (let start = 0; start < copied.length; start += 75) {
+    const batch = copied.slice(start, start + 75);
+    const { data, error } = await getSupabaseServiceRoleClient().from("mail_audit_events")
+      .select("entity_id")
+      .eq("entity_type", "mail_message")
+      .eq("event_type", "mail_message_cc_removed")
+      .in("entity_id", batch.map((row) => row.id));
+    if (error || !data) throw new Error("无法核对历史抄送清理记录。", { cause: error });
+    const removed = new Set(data.map((event) => event.entity_id));
+    for (const row of batch) {
+      if (removed.has(row.id)) row.cc = [];
+    }
+  }
+  return messages;
+}
 
 export type InboundRecipientHistory = {
   known: boolean;

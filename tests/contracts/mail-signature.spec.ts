@@ -9,6 +9,7 @@ import type {
   OutboundMessageInput,
 } from "@/lib/mail/mail-types";
 import { compileSalesLeadScreen } from "./helpers/compile-sales-lead-screen";
+import { checkPendingCcDraft, restoreLegacyCcDraft } from "./helpers/mail-legacy-cc";
 
 let screen: Awaited<ReturnType<typeof compileSalesLeadScreen>>;
 test.beforeAll(async ({}, info) => {
@@ -208,7 +209,7 @@ async function saveSignature(page: Page, id = viewer) {
 
 for (const locale of ["zh", "en"]) {
   for (const width of [390, 1440]) {
-    test("签名换行保存，草稿、回复和新邮件只预览一次 " + locale + " " + width, async ({ page }, info) => {
+    test("新建和回复仅预览一次签名，旧草稿移除抄送并保留密送 " + locale + " " + width, async ({ page }, info) => {
       test.setTimeout(30_000);
       await page.setViewportSize({ width, height: 920 });
       const state = await workspace(page, locale);
@@ -241,9 +242,12 @@ for (const locale of ["zh", "en"]) {
       await tabs(page).first().click();
       await readSignature(page, signature);
       await expect(body(page)).toHaveValue("");
+      const cc = composer(page).getByText(/^(抄送|Cc)$/i);
+      await expect(cc).toHaveCount(0);
       await page.getByTestId("mail-thread-" + thread.id).click();
       await expect(page.getByTestId("mail-new-message-panel")).toHaveCount(0);
       await readSignature(page, signature);
+      await expect(cc).toHaveCount(0);
       const reply = width === 390;
       if (!reply) {
         await page.getByRole("button", { name: /^(新邮件|New email)$/ }).click();
@@ -254,12 +258,7 @@ for (const locale of ["zh", "en"]) {
           .fill(thread.subject);
       }
       const text = locale === "zh" ? "您好，\n请查收更新后的报价。" : "Hello,\nPlease see the updated offer.";
-      await body(page).fill(text);
-      const stored = await page.evaluate((id) => sessionStorage.getItem("pt5:mail-draft:" + id), viewer);
-      expect(JSON.parse(stored!).composer.body).toBe(text);
-      expect(stored).not.toContain(name);
-      await page.reload();
-      await expect(body(page)).toHaveValue(text);
+      await restoreLegacyCcDraft(page, viewer, text, name);
       await readSignature(page, signature);
       await composer(page).screenshot({
         path: info.outputPath(reply ? "reply.png" : "new.png"),
@@ -270,16 +269,28 @@ for (const locale of ["zh", "en"]) {
       expect(state.messages).toHaveLength(1);
       expect(state.messages[0]).toMatchObject({
         to: [thread.customerEmail],
+        bcc: ["private@example.invalid"],
         textBody: text,
         htmlBody: "",
         signatureVersion: 6,
       });
+      expect(state.messages[0].cc ?? []).toEqual([]);
+      expect(JSON.stringify(state.messages[0])).not.toContain("legacy@example.invalid");
       expect(state.messages[0].threadId).toBe(reply ? thread.id : undefined);
       expect(JSON.stringify(state.messages[0])).not.toContain(name);
       await readSignature(page, signature);
       expect(state.errors).toEqual([]);
     });
   }
+}
+
+for (const found of [true, false]) {
+  test("旧抄送草稿刷新两次后" + (found ? "核对原发送任务" : "确认任务不存在后等待手动发送"), async ({ page }) => {
+    test.setTimeout(30_000);
+    const state = await workspace(page, "zh");
+    await checkPendingCcDraft(page, viewer, state.messages, found);
+    expect(state.errors).toEqual([]);
+  });
 }
 
 for (const locale of ["zh", "en"]) {

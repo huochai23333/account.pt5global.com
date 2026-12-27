@@ -3,6 +3,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { compileFunction } from "node:vm";
+import { NextResponse } from "next/server.js";
 import MailComposer from "nodemailer/lib/mail-composer/index.js";
 import sanitizeHtml from "sanitize-html";
 import ts from "typescript";
@@ -12,10 +13,11 @@ import * as attachments from "../../lib/mail/mail-attachment-policy.ts";
 import * as rejection from "../../lib/mail/mail-confirmed-rejection.ts";
 import * as security from "../../lib/mail/mail-security.ts";
 import * as signature from "../../lib/mail/mail-signature.ts";
+import * as requestBody from "../../lib/server-request-body.ts";
 
-// 不加载工作进程、Gmail 适配器或真实数据库。只运行设置、入队、读取发件资料和构建 MIME 的业务代码。
-function compile(name) {
-  const file = new URL("../../lib/mail/" + name + ".ts", import.meta.url);
+// 运行真实设置、发件路由、入队和构建 MIME 代码，不加载工作进程、Gmail 适配器或真实数据库。
+function compile(name, directory = "lib/mail") {
+  const file = new URL("../../" + directory + "/" + name + ".ts", import.meta.url);
   const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
   });
@@ -35,6 +37,8 @@ const provisioning = compile("mail-agent-provisioning");
 const profileService = compile("mail-agent-profile-service");
 const outbound = compile("mail-outbound-service");
 const content = compile("mail-outbound-content");
+const shared = compile("_shared", "app/api/mail");
+const route = compile("outbound/route", "app/api/mail");
 const sender = { userId: "alice", role: "salesman", status: "active", displayName: "Alice" };
 const colleague = { userId: "bob", role: "manager", status: "active", displayName: "Bob" };
 const admin = { userId: "admin", role: "administrator", status: "active", displayName: "Admin" };
@@ -88,7 +92,7 @@ function database(tables) {
   };
 }
 
-function fixture(stored = "") {
+function fixture(stored = "", locale = "zh") {
   const contentKey = randomBytes(32).toString("hex");
   const encrypt = (text) => security.encryptMailValue(text, contentKey);
   const decrypt = (value) => security.decryptMailValue(value, contentKey);
@@ -114,6 +118,7 @@ function fixture(stored = "") {
   });
   const deps = {
     "server-only": {},
+    "next-intl/server": { getLocale: async () => locale },
     "nodemailer/lib/mail-composer/index.js": MailComposer,
     "sanitize-html": sanitizeHtml,
     "@/lib/supabase-admin-server": { getSupabaseServiceRoleClient: () => db },
@@ -130,11 +135,24 @@ function fixture(stored = "") {
   deps["./mail-thread-access"] = threadAccess(deps);
   deps["./mail-agent-provisioning"] = provisioning(deps);
   const settings = profileService(deps);
-  const { createOutboundMessage } = outbound(deps);
+  const service = outbound(deps);
   const { loadContext, buildMime } = content(deps);
+  const scheduled = [];
+  const api = {
+    "next/server": { NextResponse, after: (task) => scheduled.push(task) },
+    "@/lib/mail/mail-identity": { requireMailIdentity: async () => sender },
+    "@/lib/mail/mail-confirmed-rejection": rejection,
+    "@/lib/mail/mail-outbound-service": service,
+    "@/lib/mail/mail-outbound-worker": { processOutboundJobBatch: () => assert.fail("不应执行发件任务") },
+    "@/lib/server-request-body": requestBody,
+  };
+  const { POST } = route({ ...api, "../_shared": shared(api) });
+  const post = (changes) => POST(new Request("http://localhost/api/mail/outbound", {
+    method: "POST", body: JSON.stringify({ ...message, ...changes }),
+  }));
   async function queue(changes = {}, who = sender) {
     const input = { ...message, ...changes };
-    const result = await createOutboundMessage(who, input);
+    const result = await service.createOutboundMessage(who, input);
     const job = jobs.find((entry) => entry.id === result.jobId);
     assert.equal(job.actor_user_id, who.userId);
     return { result, job, payload: JSON.parse(decrypt(job.payload_enc)) };
@@ -145,11 +163,66 @@ function fixture(stored = "") {
     return settings.getMailAgentProfile(sender);
   }
   return {
-    ...settings, jobs, profiles, queue, save,
+    ...settings, jobs, profiles, queue, save, post, scheduled, encrypt,
     saved: () => decrypt(profiles[0].signature_html_enc),
     render: async ({ job, payload }) => buildMime(job, payload, await loadContext(job)),
   };
 }
+
+test("新建和回复拒绝旧客户端的抄送，明确提示刷新，不创建或调度任务", async () => {
+  for (const locale of ["zh", "en"]) {
+    const f = fixture("", locale);
+    for (const threadId of [undefined, "reply"]) {
+      for (const cc of [["copy@fixture.invalid"], [" "], "copy@fixture.invalid", null, { length: 0 }]) {
+        const response = await f.post({ threadId, cc });
+        assert.equal(response.status, 422);
+        const body = await response.json();
+        assert.equal(body.code, "confirmed_rejection");
+        assert.match(body.error, locale === "en" ? /Cc.*Refresh/ : /抄送.*刷新/);
+      }
+    }
+    assert.equal(f.jobs.length, 0);
+    assert.equal(f.scheduled.length, 0);
+  }
+});
+
+test("省略或传空抄送数组均可正常入队，保留主送和密送，邮件无抄送头", async () => {
+  for (const threadId of [undefined, "reply"]) {
+    for (const cc of [undefined, []]) {
+      const f = fixture();
+      const response = await f.post({ threadId, cc, bcc: [" Hidden@fixture.invalid "] });
+      assert.equal(response.status, 202);
+      const receipt = await response.json();
+      assert.equal(receipt.created, true);
+      const retry = await f.queue({ threadId, cc });
+      assert.equal(retry.result.jobId, receipt.jobId);
+      assert.deepEqual(retry.payload.to, message.to);
+      assert.deepEqual(retry.payload.cc, []);
+      assert.deepEqual(retry.payload.bcc, ["hidden@fixture.invalid"]);
+      assert.doesNotMatch((await f.render(retry)).raw, /^cc:/im);
+      assert.equal(f.jobs.length, 1);
+      assert.equal(f.scheduled.length, 1);
+    }
+  }
+});
+
+test("带抄送的旧任务重试只返回原编号，历史密文和 MIME 中的抄送保留", async () => {
+  const f = fixture();
+  const prior = { ...message, cc: ["copy@fixture.invalid"] };
+  const encrypted = f.encrypt(JSON.stringify(prior));
+  f.jobs.push({
+    id: "legacy-job", mailbox_id: "box", actor_user_id: sender.userId, status: "sent",
+    idempotency_key: prior.idempotencyKey, payload_enc: encrypted, created_at: "2026-12-02T00:00:00Z",
+  });
+  const response = await f.post(prior);
+  assert.equal(response.status, 202);
+  assert.deepEqual(await response.json(), { jobId: "legacy-job", status: "sent", created: false });
+  assert.equal(f.jobs.length, 1);
+  assert.equal(f.jobs[0].payload_enc, encrypted);
+  assert.equal(f.scheduled.length, 0);
+  assert.match((await f.render(await f.queue(prior))).raw, /^cc: copy@fixture\.invalid\r?$/im);
+  await assert.rejects(f.queue(prior, colleague), rejection.MailConfirmedRejection);
+});
 
 // 检查实际编译的 multipart/alternative，不只比较将要写入归档的两个字符串。
 function readPart(raw, kind) {

@@ -2,6 +2,7 @@ import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin-server";
 
 import { isAvailableAttachment } from "./mail-attachment-policy";
 import { getMailEnv } from "./mail-env";
+import { readMessagesWithCc } from "./mail-recipient-service";
 import { assertThreadAccess, databaseError } from "./mail-thread-access";
 import { createBlindIndex, decryptMailValue } from "./mail-security";
 import type {
@@ -168,7 +169,7 @@ export async function getMailThread(identity: MailIdentity, threadId: string, op
   if (threadResult.error || !threadResult.data) databaseError("邮件会话暂时无法读取。", threadResult.error);
   if (messagesResult.error) databaseError("邮件内容暂时无法读取。", messagesResult.error);
   const thread = threadResult.data as ThreadRow;
-  const messages = messagesResult.data ?? [];
+  const messages = await readMessagesWithCc(messagesResult.data ?? []);
   // 只从实际返回的正文挑选入库位置最大的来信。详情加载中后来入库的邮件不会被顺带标已读。
   let latestInbound: typeof messages[number] | null = null;
   for (const message of messages) {
@@ -200,7 +201,7 @@ export async function getMailThread(identity: MailIdentity, threadId: string, op
       direction: message.direction as "inbound" | "outbound",
       from: decryptContent(String(message.from_enc)),
       to: JSON.parse(decryptContent(String(message.to_enc))) as string[],
-      cc: JSON.parse(decryptContent(String(message.cc_enc))) as string[],
+      cc: message.cc,
       bcc: JSON.parse(decryptContent(String(message.bcc_enc))) as string[],
       subject: decryptContent(String(message.subject_enc)),
       textBody: decryptContent(String(message.text_body_enc)),

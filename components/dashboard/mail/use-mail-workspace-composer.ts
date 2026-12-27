@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { useTranslations } from "next-intl";
 
 import type { MailThreadDetail, MailThreadQuery, OutboundMessageInput } from "@/lib/mail/mail-types";
 
@@ -12,11 +13,11 @@ import type { useMailDraftGuard } from "./use-mail-draft-guard";
 
 export type ComposerState = {
   mode: "new" | "reply";
-  to: string; cc: string; bcc: string; subject: string; body: string;
+  to: string; bcc: string; subject: string; body: string;
   attachmentIds: string[]; attachments: Array<{ id: string; name: string }>;
 };
 
-export const EMPTY_COMPOSER: ComposerState = { mode: "new", to: "", cc: "", bcc: "", subject: "", body: "", attachmentIds: [], attachments: [] };
+export const EMPTY_COMPOSER: ComposerState = { mode: "new", to: "", bcc: "", subject: "", body: "", attachmentIds: [], attachments: [] };
 type SetValue<T> = Dispatch<SetStateAction<T>>;
 
 function fileToBase64(file: File) {
@@ -50,6 +51,7 @@ export function useMailWorkspaceComposer(input: {
 }) {
   const { draftGuard, filters, loadThreads, restoreThread, getViewVersion, onStartNew, onUnavailable, selected, setAiDraft, setBusy, setFeedback, setSelected, viewerId } = input;
   const { setDirty } = draftGuard;
+  const t = useTranslations("MailWorkspace");
   const [composer, setComposer] = useState<ComposerState>(EMPTY_COMPOSER);
   const [pendingSend, setPendingSend] = useState(false);
   const pendingIntentRef = useRef<MailSendIntent | null>(null);
@@ -68,13 +70,15 @@ export function useMailWorkspaceComposer(input: {
   }, [setAiDraft, setDirty, viewerId]);
 
   useEffect(() => {
-    // 刷新后继续查询同一个任务；不会把邮件正文存入持久数据库。
-    pendingIntentRef.current = readMailSendIntent(viewerId);
-    setPendingSend(Boolean(pendingIntentRef.current));
-  }, [viewerId]);
-
-  useEffect(() => {
     const saved = readMailDraft(viewerId);
+    const intent = readMailSendIntent(viewerId);
+    // 在草稿去掉旧地址前把标记绑定到原发送标识，刷新后仍须先核对该任务。
+    if (intent?.jobId === null && saved?.hadCc) {
+      intent.legacyCcRemoved = true;
+      writeMailSendIntent(viewerId, intent);
+    }
+    pendingIntentRef.current = intent;
+    setPendingSend(Boolean(intent));
     if (!saved) {
       setDraftReady(true);
       return;
@@ -145,7 +149,8 @@ export function useMailWorkspaceComposer(input: {
       const draft: Omit<OutboundMessageInput, "idempotencyKey"> = {
         threadId: composer.mode === "reply" ? selected?.id : undefined,
         to: composer.to.split(/[;,\n]/).map((item) => item.trim()).filter(Boolean),
-        cc: composer.cc.split(/[;,\n]/).map((item) => item.trim()).filter(Boolean),
+        // 保留空数组，让原本未抄送的待确认邮件仍可按原指纹核对。
+        cc: [],
         bcc: composer.bcc.split(/[;,\n]/).map((item) => item.trim()).filter(Boolean),
         subject: composer.subject,
         textBody: composer.body,
@@ -161,6 +166,8 @@ export function useMailWorkspaceComposer(input: {
         setComposer(EMPTY_COMPOSER); setAiDraft("");
         await loadThreads(filters, { skipDraftGuard: true });
         setFeedback("邮件已在公司邮箱的“已发送”中确认。");
+      } else if (result === "review_recipients") {
+        setFeedback(t("reviewRecipientsAfterCcRemoval"));
       } else if (result === "partial_failed") {
         setFeedback("公司邮箱的发送结果需要人工核对，请勿再次发送这封邮件。");
       } else {
@@ -168,7 +175,7 @@ export function useMailWorkspaceComposer(input: {
       }
     } catch (error) { setFeedback(error instanceof Error ? error.message : "邮件没有发送完成。"); }
     finally { setBusy(null); }
-  }, [composer, draftGuard, filters, input.signatureVersion, loadThreads, saveSendIntent, selected, setAiDraft, setBusy, setFeedback, viewerId]);
+  }, [composer, draftGuard, filters, input.signatureVersion, loadThreads, saveSendIntent, selected, setAiDraft, setBusy, setFeedback, t, viewerId]);
 
   const startNew = useCallback(async () => {
     if (!await draftGuard.canDiscard()) return false;

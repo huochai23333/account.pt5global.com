@@ -9,6 +9,7 @@ export type MailSendIntent = {
   key: string;
   fingerprint: string;
   jobId: string | null;
+  legacyCcRemoved?: true;
 };
 
 /** 只保存发送标识与内容指纹；邮件正文和地址不写入浏览器存储。 */
@@ -24,7 +25,10 @@ export function readMailSendIntent(userId: string): MailSendIntent | null {
     if (!raw) return null;
     const value = JSON.parse(raw) as Partial<MailSendIntent>;
     return typeof value.key === "string" && typeof value.fingerprint === "string"
-      ? { key: value.key, fingerprint: value.fingerprint, jobId: value.jobId ?? null }
+      ? {
+          key: value.key, fingerprint: value.fingerprint, jobId: value.jobId ?? null,
+          ...(!value.jobId && value.legacyCcRemoved === true ? { legacyCcRemoved: true as const } : {}),
+        }
       : null;
   } catch {
     return null;

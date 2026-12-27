@@ -105,7 +105,7 @@
 | [scripts/learning/mail-fixture-data.test.mjs](../../../scripts/learning/mail-fixture-data.test.mjs) | 已审拆分：邮箱与加密材料关联；人员及消息关系；清理顺序和失败停止 |
 | [scripts/learning/mail-fixture-records.test.mjs](../../../scripts/learning/mail-fixture-records.test.mjs) | 已审拆分：插入丢失或错误凭证检查；清理缺失影响数或残留检查；失败停止与cause检查 |
 | [scripts/learning/mail-lead-links.test.mjs](../../../scripts/learning/mail-lead-links.test.mjs) | 已审保留：验证未关联发件接口的身份限制与收件地址隔离；验证直接关联、批量忽略恢复和旧审批动作拒绝 |
-| [scripts/learning/mail-signature-flow.test.mjs](../../../scripts/learning/mail-signature-flow.test.mjs) | 已审保留：验证设置保存、资料读取与加密任务入队；解析编译后的邮件并核对两种签名正文；验证签名版本、重试和账号隔离 |
+| [scripts/learning/mail-signature-flow.test.mjs](../../../scripts/learning/mail-signature-flow.test.mjs) | 已审保留：核对发件设置、入队签名和邮件格式；验证新发件拒绝抄送、保留密送；检查历史任务重试和账号隔离 |
 | [scripts/learning/mail-signature.test.mjs](../../../scripts/learning/mail-signature.test.mjs) | 已审保留：核对纯文本签名的换行和字符转义；验证旧版 HTML 的兼容读取与内容清理 |
 | [scripts/learning/manual-review.mjs](../../../scripts/learning/manual-review.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/manual-review.test.mjs](../../../scripts/learning/manual-review.test.mjs) | 已审保留：人工审查摘要和完整性反例 |
@@ -192,13 +192,14 @@
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
 | [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表、未关联发件和个人签名的浏览器测试入口及样式 |
 | [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：为未关联发件面板提供双语浏览器测试入口；标记真实组件首次挂载完成 |
+| [tests/contracts/helpers/mail-legacy-cc.ts](../../../tests/contracts/helpers/mail-legacy-cc.ts) | 已审保留：构造旧版抄送草稿和原发送标识；检查刷新后查询错误、找到任务和查无任务三种结果 |
 | [tests/contracts/helpers/mail-signature-screen.tsx](../../../tests/contracts/helpers/mail-signature-screen.tsx) | 已审保留：挂载真实邮件工作台并传入合成的初始资料 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
 | [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载合成身份下的线索筛选与结果组件 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
 | [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对本人发件的候选选择、二次确认和保存后重读；检查跨页忽略、恢复、重复项只读和管理员入口隐藏 |
-| [tests/contracts/mail-signature.spec.ts](../../../tests/contracts/mail-signature.spec.ts) | 已审保留：核对设置中直接按回车换行及保存后预览；验证新邮件和回复的签名不写进正文或草稿；检查签名清空、版本冲突和账号隔离 |
+| [tests/contracts/mail-signature.spec.ts](../../../tests/contracts/mail-signature.spec.ts) | 已审保留：检查新邮件和回复的签名预览；验证旧草稿剔除抄送并保留密送；检查签名清空、版本冲突和账号隔离 |
 | [tests/contracts/playwright.config.ts](../../../tests/contracts/playwright.config.ts) | 已审保留：受控合同套件运行配置 |
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -402,7 +403,7 @@
 | [tests/e2e/mail-outbound.spec.ts](../../../tests/e2e/mail-outbound.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/mail-permissions.spec.ts](../../../tests/e2e/mail-permissions.spec.ts) | 已审保留：验证管理员、业务员和业务组长的邮件入口及会话可见范围；核对其他岗位的导航隐藏和邮件接口拒绝结果 |
 | [tests/e2e/mail-quarantine.spec.ts](../../../tests/e2e/mail-quarantine.spec.ts) | 已审拆分：隔离与恢复；收件规则；副本删除与零影响 |
-| [tests/e2e/mail-recipient-maintenance.spec.ts](../../../tests/e2e/mail-recipient-maintenance.spec.ts) | 已审保留：原管理员页面准备；维护任务请求；陌生会话清理凭证旅程 |
+| [tests/e2e/mail-recipient-maintenance.spec.ts](../../../tests/e2e/mail-recipient-maintenance.spec.ts) | 已审保留：核对会话内单封邮件的抄送清理；验证重复回填和原始密文；验证陌生会话清理授权与失败凭证 |
 | [tests/e2e/mail-secondary-data.spec.ts](../../../tests/e2e/mail-secondary-data.spec.ts) | 已审拆分：人员资料失败与转交恢复；统计延迟与重试 |
 | [tests/e2e/mail-sender-settings.spec.ts](../../../tests/e2e/mail-sender-settings.spec.ts) | 已审拆分：本人设置与越权拒绝；管理员管理发件资料 |
 | [tests/e2e/mail-workspace-actions.spec.ts](../../../tests/e2e/mail-workspace-actions.spec.ts) | 已审拆分：核心输入区域布局；负责人转交；管理员分析与副本删除 |

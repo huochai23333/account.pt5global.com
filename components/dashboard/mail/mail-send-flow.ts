@@ -3,7 +3,7 @@ import type { OutboundMessageInput } from "@/lib/mail/mail-types";
 import { fingerprintMailMessage, readMailSendIntent, type MailSendIntent } from "./mail-send-intent";
 import { MailWorkspaceRequestError, requestMailJson } from "./mail-workspace-request";
 
-export type MailSendFlowResult = "sent" | "partial_failed" | "pending";
+export type MailSendFlowResult = "sent" | "partial_failed" | "pending" | "review_recipients";
 
 /** 同一草稿的查询、入队和结果轮询必须共用一个标识，断网时也不能生成第二个任务。 */
 export async function runMailSendFlow({
@@ -27,11 +27,19 @@ export async function runMailSendFlow({
   }
   if (!intent.jobId) {
     // 服务端可能已经建好任务，但浏览器丢失了响应；先按原标识查找。
-    const found = await requestMailJson<{ jobId: string | null }>(`/api/mail/outbound?key=${encodeURIComponent(intent.key)}`);
-    if (found.jobId) {
-      intent = { ...intent, jobId: found.jobId };
+    const found = await requestMailJson<{ jobId?: unknown; error?: unknown }>(`/api/mail/outbound?key=${encodeURIComponent(intent.key)}`);
+    if (found.error != null || (found.jobId !== null && (typeof found.jobId !== "string" || !found.jobId.trim()))) {
+      throw new Error("发送状态暂时无法确认，请继续核对原任务。");
+    }
+    if (found.jobId !== null) {
+      intent = { key: intent.key, fingerprint: intent.fingerprint, jobId: found.jobId };
       saveIntent(intent);
     } else {
+      // 明确查无任务才解除旧意图。收件人已变，本次核对不能顺带提交新任务。
+      if (intent.legacyCcRemoved) {
+        saveIntent(null);
+        return "review_recipients";
+      }
       if (intent.fingerprint !== fingerprint) {
         throw new Error("上一封邮件的发送结果尚未确认，请恢复原稿后继续核对。");
       }
