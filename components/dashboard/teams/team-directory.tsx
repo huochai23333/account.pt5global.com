@@ -143,20 +143,12 @@ type PeopleProps = {
 export function TeamPeople({ board, people, team, query, onEdit, onDetail }: PeopleProps) {
   const t = useTranslations("Teams.ui");
   const { money, date } = useTeamFormats();
-  const pending = new Set(
-    board.requests.filter((row) => row.status === "pending").map((row) => row.member_id),
-  );
   const visible = people
     .filter((person) => teamSearch(query, person.name, person.email))
     .sort((a, b) => Number(b.role === "manager") - Number(a.role === "manager"));
 
   function actions(person: TeamPerson) {
     const id = person.user_id;
-    const removalPending =
-      !board.is_admin &&
-      board.requests.some(
-        (request) => request.member_id === id && request.status === "pending" && !request.to_team_id,
-      );
     return (
       <div className="flex min-w-0 flex-wrap gap-2">
         {person.stats && (
@@ -178,17 +170,16 @@ export function TeamPeople({ board, people, team, query, onEdit, onDetail }: Peo
                 size="compact"
                 variant="outline"
               >
-                {t(board.is_admin ? "transfer" : "requestTransfer")}
+                {t("transfer")}
               </Button>
             )}
             <Button
               data-testid={`team-remove-${id}`}
-              disabled={removalPending}
               onClick={() => onEdit({ kind: "remove", person })}
               size="compact"
               variant="danger"
             >
-              {t(board.is_admin ? "remove" : "requestRemoval")}
+              {t("remove")}
             </Button>
           </>
         )}
@@ -235,9 +226,6 @@ export function TeamPeople({ board, people, team, query, onEdit, onDetail }: Peo
                       <StatusBadge tone={person.role === "manager" ? "info" : "neutral"}>
                         {t(person.role)}
                       </StatusBadge>
-                      {pending.has(person.user_id) && (
-                        <StatusBadge tone="warning">{t("pending")}</StatusBadge>
-                      )}
                       {person.status !== "active" && <StatusBadge tone="danger">{t("inactive")}</StatusBadge>}
                     </div>
                     <p className="text-xs leading-5 text-content-muted">

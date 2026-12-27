@@ -34,7 +34,7 @@ export type TeamPerson = {
   role: "salesman" | "manager";
   team_id: string | null;
   joined_at: string | null;
-  // 可申请调入的候选人只带识别信息，未获批准前不能预览其业绩。
+  // 组长只能查看当前组员的业绩，其他候选人只带识别信息。
   stats: TeamStats | null;
 };
 
@@ -110,7 +110,7 @@ export type TeamAction = { request_id: string } & (
       version: string;
     }
   | {
-      action: "request" | "move";
+      action: "move";
       member_id: string;
       from_team_id: string | null;
       to_team_id: string | null;
@@ -131,7 +131,6 @@ export const teamErrors = [
   "team_conflict",
   "team_invalid",
   "team_leader_required",
-  "team_pending",
   "team_name_taken",
   "team_not_found",
   "team_handover_required",

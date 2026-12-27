@@ -1,14 +1,16 @@
 [
   {
     "operationId": "wholesale-team-management",
-    "trigger": "管理员建组、编辑、调组、交接、停用或解散，业务组长修改本组资料或申请成员变更",
-    "completionEvidence": "按请求号核对数据库回执，重新读取在任组长、成员、申请或归档后的可见范围。交接和解散同时写入账号审计，登录信息未同步时保留账号管理重试入口",
+    "trigger": "管理员建组、编辑、调组、交接、停用或解散。业务组长可通过 edit 修改本组名称和简介，通过 move 直接添加、移除业务员或在本组与其他组之间调动业务员，无需审批",
+    "completionEvidence": "核对请求号、操作和账号同步名单，调动还要核对成员编号和变动类型。重读看板确认名称与简介或成员归属。核查涉及团队的变更记录和明细可见范围，确认没有新审批申请。交接和解散另核对在任组长、归档范围及账号审计，登录信息未同步时保留账号管理重试入口",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
-    "idempotency": "操作者与请求号唯一，同一载荷重试返回原回执。保存时再次核对当前岗位、原团队和负责人",
+    "idempotency": "按操作者与请求号核对，权限仍有效且载荷相同才返回原回执。编辑时核对团队版本。调动只能针对业务员，须明确传入原组和目标组，未分组用 null。写入时复核岗位和实际归属，组长操作须涉及本组",
     "failureMessage": "暂时无法确认保存结果，请刷新核对或重试本次操作。",
     "ownerRole": "administrator / manager",
     "sources": [
+      "components/dashboard/teams/team-dialog.tsx",
+      "components/dashboard/teams/team-move-dialog.tsx",
       "components/dashboard/teams/use-team-board.ts",
       "lib/wholesale-team-client.ts",
       "app/api/wholesale/teams/route.ts",
@@ -18,8 +20,8 @@
   },
   {
     "operationId": "wholesale-team-review",
-    "trigger": "管理员在审核中心通过或驳回入组、退组和调组申请",
-    "completionEvidence": "审核后独立读取团队申请，核对申请编号、审核人、成员、原组、目标组、结果和审核时间。获批变动在同一事务更新成员归属并使冲突申请失效",
+    "trigger": "管理员在审核中心处理旧版遗留的待审入组、退组和调组申请。历史记录保留，禁止通过 request 新建申请",
+    "completionEvidence": "审核后独立读取历史申请，核对申请编号、审核人、成员、原组、目标组、结果和审核时间。获批变动在同一事务更新成员归属并使冲突申请失效，已失效的申请不能再次执行",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
     "idempotency": "审核操作使用唯一请求号，再次审批必须处于待处理状态且原归属仍有效",

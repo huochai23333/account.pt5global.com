@@ -1,21 +1,54 @@
 import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
+import type { Page, TestInfo } from "@playwright/test";
 import {
   createLearningUser,
   executeLearningSql as query,
+  loginLearningUser,
 } from "../../scripts/learning/local-fixture-session.mjs";
 import { expect, test as base } from "./fixtures";
 
 export type Person = Awaited<ReturnType<typeof createLearningUser>>;
+export const app = "http://localhost:3000";
+
+export async function login(page: Page, actor: Person, locale: "zh" | "en", errors: string[]) {
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (event) => {
+    if (event.type() === "error" && /hydration|react error|missing_message|intl_error/i.test(event.text())) {
+      errors.push(event.text());
+    }
+  });
+  await page.setViewportSize({ width: locale === "zh" ? 1440 : 390, height: 900 });
+  await page.context().addCookies([{ name: "bs-locale", value: locale, url: app }]);
+  await loginLearningUser(page, actor);
+  await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }),
+    async () => { await page.keyboard.press("Escape"); });
+  await expect(page.locator("html")).toHaveAttribute("lang", locale === "zh" ? "zh-CN" : "en");
+}
+
+export async function layout(page: Page, info: TestInfo, name: string) {
+  await expect(page.locator("nextjs-portal [data-nextjs-dialog-overlay]")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  for (const dialog of await page.getByRole("dialog").all()) {
+    await expect(dialog).toHaveCSS("opacity", "1");
+    expect(await dialog.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.x >= -1 && rect.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
+    })).toBe(true);
+  }
+  // 首屏可能仍在水合，截图时保留输入框原有样式，避免给每个字段写入临时内联属性。
+  await page.screenshot({ path: info.outputPath(name + ".png"), animations: "disabled", caret: "initial" });
+}
 
 function businessRecords(admin: Person, first: Person, second: Person, seller: Person) {
   const run = admin.runId.slice(0, 12);
   const names = [`North ${run}`, `South ${run}`];
+  const renamed = `North revised ${run}`;
   const people = [first.id, second.id, seller.id];
   const participants = [admin.id, ...people].map((id) => `'${id}'`).join(",");
   const staff = people.map((id) => `'${id}'`).join(",");
   const teams = `select id from private.wholesale_teams
-      where name in ('${names[0]}','${names[1]}') and leader_id in (${staff})`;
+      where name in ('${names[0]}','${names[1]}','${renamed}') and leader_id in (${staff})`;
   const customer = randomUUID();
   const customerName = `Customer ${run}`;
   const order = randomUUID();
@@ -43,6 +76,21 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
       commit;`);
   }
 
+  // 旧版待审申请只能由隔离的本机夹具预置，目标团队也限定为本用例刚创建的团队。
+  function legacyRequest(path: "north" | "south" | "transfer" | "remove") {
+    const id = randomUUID();
+    const currentTeam = (leader: Person) =>
+      `(select id from private.wholesale_teams where id in (${teams}) and leader_id='${leader.id}' and archived_at is null)`;
+    const from = path === "transfer" ? currentTeam(first) : path === "remove" ? currentTeam(second) : "null";
+    const to = path === "remove" ? "null" : currentTeam(path === "north" ? first : second);
+    const kind = from === "null" ? "add" : path;
+    const actor = path === "north" ? first : second;
+    const reason = `Legacy ${id}`;
+    query(`insert into private.wholesale_team_requests(id,kind,member_id,from_team_id,to_team_id,requested_by,reason)
+      values ('${id}','${kind}','${seller.id}',${from},${to},'${actor.id}','${reason}');`);
+    return { id, reason };
+  }
+
   // 所有终态都直接读本机表，避免用团队页自己的视图作为正确性基准。
   function read() {
     return JSON.parse(query(`select json_build_object(
@@ -58,6 +106,10 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
         select id,kind,status,from_team_id,to_team_id,requested_by,reviewed_by,reason,created_at
         from private.wholesale_team_requests where member_id='${seller.id}'
       ) t),
+      'moves', (select coalesce(json_agg(t order by created_at),'[]') from (
+        select team_id,actor_id,kind,request_id,details,created_at from private.wholesale_team_events
+        where member_id='${seller.id}' and team_id in (${teams}) and kind in ('add','remove','transfer')
+      ) t),
       'leadOwners', (select json_object_agg(id,current_assignee_user_id) from public.sales_leads where id in (${leadIds})),
       'contacts', (select coalesce(json_agg(note),'[]') from public.sales_lead_contact_notes where lead_id='${lead}'),
       'earnings', (select json_build_object('sales',o.sales_user_id,'orderVersion',o.xmin::text,'commission',c.id,
@@ -65,6 +117,21 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
         from public.wholesale_orders o join public.wholesale_commissions c on c.order_id=o.id
         where o.id='${order}' and c.beneficiary_user_id='${seller.id}')
     );`));
+  }
+
+  function verifyMove(actor: Person, from: string | null, to: string | null) {
+    const snapshot = read();
+    expect(snapshot.requests).toEqual([]);
+    expect(snapshot.accounts[seller.id]).toMatchObject({ team: to, role: "salesman", auth: "salesman" });
+    const touched = [from, to].filter(Boolean);
+    // 调组时两边的操作历史都要指向同一个组长，不能写成管理员审批。
+    expect(snapshot.moves.slice(-touched.length)).toEqual(expect.arrayContaining(touched.map((id) =>
+      expect.objectContaining({
+        team_id: id, actor_id: actor.id, request_id: null, kind: !from ? "add" : to ? "transfer" : "remove",
+        details: expect.objectContaining({ from_team_id: from, to_team_id: to }),
+      }),
+    )));
+    return snapshot;
   }
 
   // 仅允许删除本次用户、组名和业务编号共同限定的资料；陌生人加入时保留现场。
@@ -110,8 +177,8 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
   }
 
   return {
-    names, lead, ownLead, number, order, customer, customerName,
-    admin, first, second, seller, prepare, read, cleanup,
+    names, renamed, lead, ownLead, number, order, customer, customerName,
+    admin, first, second, seller, prepare, read, cleanup, legacyRequest, verifyMove,
   };
 }
 
@@ -120,7 +187,7 @@ export type TeamCase = ReturnType<typeof businessRecords>;
 // 先回收业务、审核和关联记录，再由各自账号夹具清理用户。即使正文超时也保留独立清理预算。
 export const test = base.extend<{ team: TeamCase }>({
   team: [async ({ learningUser, learningStaff, learningNextStaff, baseURL }, provide, info) => {
-    expect(baseURL).toBe("http://localhost:3000");
+    expect(baseURL).toBe(app);
     const second = await createLearningUser("manager");
     try {
       const team = businessRecords(learningUser, learningStaff, second, learningNextStaff);

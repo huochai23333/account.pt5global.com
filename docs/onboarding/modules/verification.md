@@ -530,8 +530,8 @@
 | [tests/learning/wholesale-settlement-release-append.spec.ts](../../../tests/learning/wholesale-settlement-release-append.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-settlement-release-clear-recovery.spec.ts](../../../tests/learning/wholesale-settlement-release-clear-recovery.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-settlement-release-publication-recovery.spec.ts](../../../tests/learning/wholesale-settlement-release-publication-recovery.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/learning/wholesale-teams-fixture.ts](../../../tests/learning/wholesale-teams-fixture.ts) | 已审保留：管理批发团队测试专属账号及业务记录的生命周期；为浏览器用例提供独立的数据库核对结果 |
-| [tests/learning/wholesale-teams.spec.ts](../../../tests/learning/wholesale-teams.spec.ts) | 已审保留：验证团队成员变动后线索、历史订单和提成的可见范围；验证管理员直接调动、岗位升任和交接停用约束 |
+| [tests/learning/wholesale-teams-fixture.ts](../../../tests/learning/wholesale-teams-fixture.ts) | 已审保留：准备隔离团队、业务资料和历史申请；从底表核对归属与两侧变更记录；检查页面布局并清理专用数据 |
+| [tests/learning/wholesale-teams.spec.ts](../../../tests/learning/wholesale-teams.spec.ts) | 已审保留：验证组长改名、双向调动、移除和冲突提示；核对调组前后的业务明细访问权限；覆盖管理员处理旧申请、交接和解散 |
 | [tests/learning/wholesale-vip-access-fixture.ts](../../../tests/learning/wholesale-vip-access-fixture.ts) | 已审拆分：准备两个专属客户并保留本人关联档案；读取会员、收费、权限和实际日历年凭证；锁住准确范围、比较整行版本并限定回收 |
 | [tests/learning/wholesale-vip-access.spec.ts](../../../tests/learning/wholesale-vip-access.spec.ts) | 已审保留：区分 VIP 管理页面、原生读取与开通续费的岗位范围；验证重复确认后的收费笔数、会员有效期及刷新结果 |
 | [tests/learning/workspace-notice.spec.ts](../../../tests/learning/workspace-notice.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -822,7 +822,7 @@
 | [supabase/tests/wholesale_order_settlement_idempotency.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_order_settlement_idempotency.sql) | 已审拆分：重试、冲突和终态验证；授权与无汇率负例 |
 | [supabase/tests/wholesale_salesman_collaboration.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_salesman_collaboration.sql) | 已审保留：验证业务员跨档案协作；核对归属修改、清单登记和变更日志；验证佣金和非成员的可见范围 |
 | [supabase/tests/wholesale_settlement_releases.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_settlement_releases.sql) | 已审拆分：核对专属身份/订单并提供财务凭证断言；调度三个职责段共享事务与状态快照；验证客户/匿名权限及最终不变状态 |
-| [supabase/tests/wholesale_team_views.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_team_views.sql) | 已审保留：验证团队查询的当前归属与隐私范围；核对线索、订单和提成统计与明细 |
-| [supabase/tests/wholesale_teams.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_teams.sql) | 已审保留：验证团队管理和人员改岗的事务约束；检查调动、交接与解散后的归属、审计和财务凭证 |
+| [supabase/tests/wholesale_team_views.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_team_views.sql) | 已审保留：核对组外候选人的隐私和团队明细范围；检查调动前后原组和新组的访问权限；验证线索、订单和提成统计 |
+| [supabase/tests/wholesale_teams.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_teams.sql) | 已审保留：验证改名、直接调入调出、移除及重试；核对旧审批失效与管理员处理；检查交接、停用和解散后的账号与业绩 |
 | [supabase/tests/wholesale_vip_receipts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_vip_receipts.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/workspace_navigation_preferences.sql](../../../../PT5-dropshipping-supabase/supabase/tests/workspace_navigation_preferences.sql) | 已审拆分：真实活跃/停用客户与业务状态准入及原偏好夹具；保存返回值、本人真实行和失败保留核对；跨账号RLS、停用/匿名拒绝及事务恢复 |

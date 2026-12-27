@@ -17,20 +17,13 @@ export function TeamMoveDialog({ board, editor, ...props }: EditorProps) {
   // 从团队添加时选人，从名单调出时选团队。两个方向都把原归属交给服务端校验。
   const incoming = editor.kind === "add";
   const removing = editor.kind === "remove";
-  // 同一人同一路径的重复申请需要排除，其他目标仍可提交给管理员比较。
-  const pending = board.is_admin ? [] : board.requests.filter((request) => request.status === "pending");
-  const pendingMembers = new Set(
-    pending
-      .filter((request) => incoming && request.to_team_id === editor.team.id)
-      .map((request) => request.member_id),
-  );
   const eligible = incoming
     ? board.people.filter(
         (person) =>
           person.status === "active" &&
           person.role === "salesman" &&
           person.team_id !== editor.team.id &&
-          (board.is_admin || !pendingMembers.has(person.user_id)),
+          (person.team_id === null || teams.has(person.team_id)),
       )
     : [];
   const person = incoming
@@ -40,23 +33,24 @@ export function TeamMoveDialog({ board, editor, ...props }: EditorProps) {
       : undefined;
   const from = person?.team_id ?? null;
   const to = incoming ? editor.team.id : removing ? null : selectedId;
-  const pendingTargets = new Set(
-    pending
-      .filter((request) => request.member_id === person?.user_id && request.from_team_id === from)
-      .map((request) => request.to_team_id),
-  );
   const options = incoming
     ? eligible.map((option) => ({
         id: option.user_id,
         name: option.name,
-        description: [teamName(option.team_id), option.email].filter(Boolean).join(" · "),
+        description: [t("currentTeam", { team: teamName(option.team_id) }), option.email]
+          .filter(Boolean)
+          .join(" · "),
       }))
-    : board.destinations.filter((team) => team.id !== from && !pendingTargets.has(team.id));
+    : board.destinations.filter((team) => team.id !== from);
 
+  // 组长从本组调出或往本组调入，不能代替两个无关团队调整名单。
+  const canMove =
+    board.is_admin ||
+    board.teams.some((team) => team.leader_id === board.viewer_id && (team.id === from || team.id === to));
   const draft: TeamDraft | null =
-    person && (removing || to) && to !== from && !pendingTargets.has(to)
+    person?.role === "salesman" && canMove && (removing || (to && teams.has(to))) && to !== from
       ? {
-          action: board.is_admin ? "move" : "request",
+          action: "move",
           member_id: person.user_id,
           from_team_id: from,
           to_team_id: to,
@@ -68,11 +62,11 @@ export function TeamMoveDialog({ board, editor, ...props }: EditorProps) {
     <TeamDialogFrame
       {...props}
       draft={draft}
-      danger={removing && board.is_admin}
+      danger={removing}
       title={t(incoming ? "add" : removing ? "remove" : editor.kind === "assign" ? "assign" : "transfer")}
-      submit={board.is_admin ? t(action) : t("request")}
+      submit={t(action)}
     >
-      <p>{t(board.is_admin ? "directMove" : "approvalRequired")}</p>
+      <p>{t("directMove")}</p>
       {incoming ? (
         <p className="font-semibold text-content-strong">{t("incomingTeam", { team: editor.team.name })}</p>
       ) : (
@@ -95,7 +89,7 @@ export function TeamMoveDialog({ board, editor, ...props }: EditorProps) {
           <span>{teamName(to)}</span>
         </p>
       )}
-      <p>{t("movesWithPerson")}</p>
+      <p>{t("movesWithPerson", { action: draft ? action : "other" })}</p>
       <DashboardFormField label={t("reason")}>
         <DashboardFormTextarea
           data-testid="team-reason"

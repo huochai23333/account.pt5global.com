@@ -6,7 +6,7 @@ import type { DashboardActionFeedback } from "../dashboard-page-shell";
 import type { TeamDraft, TeamEditor } from "./team-dialog-frame";
 import type { TeamDates } from "./team-display";
 
-// 写入响应之后重新读取当前权限下的状态，再确认目标。若期间已被其他管理员修改，提示核对。
+// 写入后按当前权限重新读取名单，识别其他人在此期间做出的调整。
 export function matchesTeamChange(board: TeamBoard, action: TeamAction, result: TeamResult) {
   const teamId = "team_id" in action ? action.team_id : result.team_id;
   const team = board.teams.find((row) => row.id === teamId);
@@ -41,18 +41,14 @@ export function matchesTeamChange(board: TeamBoard, action: TeamAction, result: 
     }
     case "move": {
       const member = person(action.member_id);
+      if (!board.is_admin) {
+        // 组长调出后只可读到候选人信息。失去带队权限或成员不可见时不能把名单缺失当作成功。
+        const own = board.teams.find((row) => row.leader_id === board.viewer_id);
+        if (!own || !member || (own.id !== action.from_team_id && own.id !== action.to_team_id)) return false;
+      }
       // 已停用的员工移出后不再列入可分配人员。
       return member ? member.team_id === action.to_team_id : action.to_team_id === null;
     }
-    case "request":
-      return board.requests.some(
-        (row) =>
-          row.id === result.id &&
-          row.requested_by === board.viewer_id &&
-          row.member_id === action.member_id &&
-          row.from_team_id === action.from_team_id &&
-          row.to_team_id === action.to_team_id,
-      );
     default:
       return false;
   }
@@ -132,7 +128,7 @@ export function useTeamBoard(
     setBusy(true);
     setError("");
     try {
-      // 超时和断线时沿用原请求号，以免重复发起同一申请。调整目标或内容才使用新号。
+      // 超时和断线时沿用原请求号，避免重复调组。调整目标或内容才使用新号。
       const key = JSON.stringify(draft);
       if (attempt.current?.key !== key) attempt.current = { key, id: crypto.randomUUID() };
       const action = { ...draft, request_id: attempt.current.id };
@@ -144,11 +140,7 @@ export function useTeamBoard(
         const next = await load(dates);
         const matches = matchesTeamChange(next, action, result);
         if (matches) onChange(action, result);
-        const message = !matches
-          ? t("changedAgain")
-          : action.action === "request"
-            ? t("submitted")
-            : t("saved");
+        const message = matches ? t("saved") : t("changedAgain");
         setFeedback({
           message: result.sync_pending ? t("syncPending", { message }) : message,
           tone: !matches || result.sync_pending ? "info" : "success",

@@ -30,6 +30,10 @@ async function handleTeamRequest(request: Request) {
       return failure("team_invalid", 400);
     const input = await readLimitedJsonBody(request, 16_384);
     if (!isTeamAction(input)) return failure("team_invalid", 400);
+    // 旧申请仅供管理员处理。成员岗位、原归属及组长是否带领其中一组由事务按最新名单核对。
+    if (role === "manager" && input.action !== "move" && input.action !== "edit") {
+      return failure("team_forbidden", 403);
+    }
     return Response.json(await saveTeamChange(supabase, input), { headers });
   } catch (error) {
     if (error instanceof RequestBodyTooLargeError) return failure("team_invalid", 413);

@@ -10939,23 +10939,44 @@
       "repo": "web",
       "file": "app/api/wholesale/teams/route.ts",
       "module": "wholesale-teams",
+      "previousReview": {
+        "repo": "web",
+        "file": "app/api/wholesale/teams/route.ts",
+        "module": "wholesale-teams",
+        "status": "retained",
+        "sha256": "9884337d229747aec7ddcf26b82cdfa73a34a8f10884a8604785e9c307d4995d",
+        "responsibilities": [
+          "团队查询与变更的 HTTP 入口",
+          "错误状态与私有缓存策略"
+        ],
+        "reason": "查询与提交共用会话及错误处理，输入校验和业务写入分别由服务模块与数据库执行。",
+        "dataFlow": "团队客户端传成员、线索、日期或变更载荷，路由读取当前身份后返回只读数据或事务回执。",
+        "permissionBoundary": "只接受在职管理员与业务组长。关闭响应缓存，限制 JSON 大小，未向调用者返回数据库原始错误。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- wholesale-teams",
+          "npm run check:operation-contracts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "9884337d229747aec7ddcf26b82cdfa73a34a8f10884a8604785e9c307d4995d",
+      "sha256": "e3c1ba1a0c90ce1df8c123b90c545fb6140df6be6ae73577943390f685c08786",
       "responsibilities": [
-        "团队查询与变更的 HTTP 入口",
-        "错误状态与私有缓存策略"
+        "核对团队接口身份、岗位和可用操作",
+        "校验请求格式并返回私有响应"
       ],
-      "reason": "查询与提交共用会话及错误处理，输入校验和业务写入分别由服务模块与数据库执行。",
-      "dataFlow": "团队客户端传成员、线索、日期或变更载荷，路由读取当前身份后返回只读数据或事务回执。",
-      "permissionBoundary": "只接受在职管理员与业务组长。关闭响应缓存，限制 JSON 大小，未向调用者返回数据库原始错误。",
+      "reason": "团队操作影响当前成员和可见业务资料。路由要先约束可用动作，再由数据库核对实时归属。",
+      "dataFlow": "读取会话后将查询交给团队视图。限制变更请求的来源、格式和大小，校验操作后调用保存服务，区分权限不足、格式错误和归属冲突。",
+      "permissionBoundary": "仅在职管理员或业务组长可访问。组长仅可编辑和调动，不能交接或审批。所有响应均禁止缓存。",
       "verification": [
-        "npm run typecheck",
         "npm run test:learning:browser -- wholesale-teams",
         "npm run check:operation-contracts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -11205,22 +11226,44 @@
       "repo": "web",
       "file": "components/dashboard/teams/team-directory.tsx",
       "module": "wholesale-teams",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/teams/team-directory.tsx",
+        "module": "wholesale-teams",
+        "status": "retained",
+        "sha256": "08c5355b022c338240c2c1e6b2cc57b52002d661903b24e9a8871091152a8a87",
+        "responsibilities": [
+          "展示当前团队目录、成员名单和对应业绩摘要。",
+          "按成员状态展示详情与人事操作入口。"
+        ],
+        "reason": "目录与名单共享同一份筛选后的展示数据、指标含义和分页控件。这里只组成可见卡片并发送选择事件，统计算法、写入和成员明细均分开维护。",
+        "dataFlow": "TeamsWorkspace 传入 board、名单和检索词。TeamDirectory 借助 getTeamDirectory 生成团队卡片，TeamSummary 汇总完整名单，TeamPeople 按姓名和邮箱搜索、组长优先排列，经 DashboardPagedRecords 分页，操作回传成员编号或 TeamEditor。",
+        "permissionBoundary": "只有携带 stats 的人员显示业绩和详情。未分组建组或分配入口只给管理员，组长没有移除组长的入口。成员操作按管理员或申请人身份区分，后端复核当前人员归属。",
+        "verification": [
+          "tests/learning/wholesale-teams.spec.ts 核对调组前后 team-detail 条目的变化及管理员直接分配、调出入口。",
+          "搜索成员并翻页，核对摘要仍按完整名单统计，待移除申请不能重复发起。"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "08c5355b022c338240c2c1e6b2cc57b52002d661903b24e9a8871091152a8a87",
+      "sha256": "63c725819413b13b15c6cc6298291a0914a263f6c5e3d8c09f135fcb836b29e2",
       "responsibilities": [
-        "展示当前团队目录、成员名单和对应业绩摘要。",
-        "按成员状态展示详情与人事操作入口。"
+        "检索并分页展示团队和成员",
+        "汇总当前可见业绩",
+        "提供业务员调组及移除入口"
       ],
-      "reason": "目录与名单共享同一份筛选后的展示数据、指标含义和分页控件。这里只组成可见卡片并发送选择事件，统计算法、写入和成员明细均分开维护。",
-      "dataFlow": "TeamsWorkspace 传入 board、名单和检索词。TeamDirectory 借助 getTeamDirectory 生成团队卡片，TeamSummary 汇总完整名单，TeamPeople 按姓名和邮箱搜索、组长优先排列，经 DashboardPagedRecords 分页，操作回传成员编号或 TeamEditor。",
-      "permissionBoundary": "只有携带 stats 的人员显示业绩和详情。未分组建组或分配入口只给管理员，组长没有移除组长的入口。成员操作按管理员或申请人身份区分，后端复核当前人员归属。",
+      "reason": "直接调动不依赖旧申请。历史待审记录不能占用当前操作入口，候选人员也不能显示本组之外的业务明细。",
+      "dataFlow": "根据检索条件筛选团队或人员，按当前名单汇总指标。成员卡片按岗位和状态提供调动、移除、分配或查看入口。",
+      "permissionBoundary": "业务明细按钮要求已获授权的统计数据。只有管理员可从未分组人员中建组或分配成员，组长使用本组操作入口。",
       "verification": [
-        "tests/learning/wholesale-teams.spec.ts 核对调组前后 team-detail 条目的变化及管理员直接分配、调出入口。",
-        "搜索成员并翻页，核对摘要仍按完整名单统计，待移除申请不能重复发起。"
+        "npm run test:learning:browser -- wholesale-teams",
+        "npm run check:operation-contracts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -11303,21 +11346,43 @@
       "repo": "web",
       "file": "components/dashboard/teams/team-move-dialog.tsx",
       "module": "wholesale-teams",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/teams/team-move-dialog.tsx",
+        "module": "wholesale-teams",
+        "status": "retained",
+        "sha256": "8191285c607e674ed9fc24a32b28203457f5d3eb59727861630427bb0193e812",
+        "responsibilities": [
+          "从添加、调入、调出、分配和移出入口生成带原归属与目标归属的变动草稿。"
+        ],
+        "reason": "各入口共用 from_team_id 与 to_team_id 表达同一项成员归属变更。集中处理方向、空目标和重复申请，可避免各按钮分别构造不同的调组语义。",
+        "dataFlow": "TeamEditorDialog 将成员或当前团队传入。TeamMoveDialog 按方向筛选可选人员或目标团队，经 TeamCandidatePicker 确认选择，预览调动路径并将理由、成员和两端编号交给 TeamDialogFrame。",
+        "permissionBoundary": "管理员生成 move，组长生成 request。调入候选只含其他组或未分组的在职业务员，同一路径待审申请会被排除。服务端复核成员原归属、申请人所带团队和审批权限。",
+        "verification": [
+          "tests/learning/wholesale-teams.spec.ts 覆盖两个组长申请同一成员、跨组审批、移除驳回及管理员直接调组。",
+          "核对申请前后原组与目标组可见范围，以及管理员直接调组不创建待审记录。"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "8191285c607e674ed9fc24a32b28203457f5d3eb59727861630427bb0193e812",
+      "sha256": "fab9b63aeb5c31e88713b2ced36aa629dc70b49f327d4d4622481691fd4243f3",
       "responsibilities": [
-        "从添加、调入、调出、分配和移出入口生成带原归属与目标归属的变动草稿。"
+        "选择在职业务员或目标团队",
+        "显示原组、目标组和调动后的权限变化",
+        "提交直接调动"
       ],
-      "reason": "各入口共用 from_team_id 与 to_team_id 表达同一项成员归属变更。集中处理方向、空目标和重复申请，可避免各按钮分别构造不同的调组语义。",
-      "dataFlow": "TeamEditorDialog 将成员或当前团队传入。TeamMoveDialog 按方向筛选可选人员或目标团队，经 TeamCandidatePicker 确认选择，预览调动路径并将理由、成员和两端编号交给 TeamDialogFrame。",
-      "permissionBoundary": "管理员生成 move，组长生成 request。调入候选只含其他组或未分组的在职业务员，同一路径待审申请会被排除。服务端复核成员原归属、申请人所带团队和审批权限。",
+      "reason": "组长与管理员均可直接调动。明确展示成员的当前归属和去向，避免误把跨组调动当成未分组人员入组。",
+      "dataFlow": "添加时从合格业务员中选人，移除时目标组为空，调出时选择其他团队。核对变动路径后把成员、来源、目标及说明交给编辑框提交。",
+      "permissionBoundary": "组长管理的团队必须是原组或目标组。组长岗位不列为可移动成员，最终权限由数据库控制。",
       "verification": [
-        "tests/learning/wholesale-teams.spec.ts 覆盖两个组长申请同一成员、跨组审批、移除驳回及管理员直接调组。",
-        "核对申请前后原组与目标组可见范围，以及管理员直接调组不创建待审记录。"
+        "npm run test:learning:browser -- wholesale-teams",
+        "npm run check:operation-contracts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -11344,16 +11409,23 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "32f25d6773c43b6137b09cc08cae105f6c7afa4b9d99763ea240633536808303",
+      "responsibilities": [
+        "切换团队目录和本组成员视图",
+        "组织直接人员变更、编辑与历史申请入口",
+        "处理账号切换及成员详情"
+      ],
+      "reason": "同一工作台服务于管理员和组长。组长调动后仍需看到更新后的名单，历史申请另行查阅。",
+      "dataFlow": "按登录身份确定所带团队或管理员选择的团队，结合日期和关键词展示成员与变更历史。保存后更新选择，仅向管理员显示待处理数量。",
+      "permissionBoundary": "账号不匹配时隐藏页面并重读。仅管理员可建组、交接、解散，组长未带队时不能查看成员业务。",
+      "verification": [
+        "npm run test:learning:browser -- wholesale-teams",
+        "npm run check:operation-contracts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -11380,16 +11452,23 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "278168624bffc89b39760d3adab2c89b70d4505e4a235886d95bf2a489ef815d",
+      "responsibilities": [
+        "管理团队看板加载和编辑状态",
+        "用原请求号重试并重读最新名单",
+        "核对团队名称、成员归属和交接结果"
+      ],
+      "reason": "人员可能被另一位组长同时调动。提交成功后要以当前会话重新读取名单，不能用人员消失推定组长已经成功调出。",
+      "dataFlow": "为同一草稿复用请求号，收到回执后重读看板。比较本组、原组、目标组和实际成员归属。读取失败提供重读入口，窗口重新激活时检查最新名单。",
+      "permissionBoundary": "重读时核对查看账号，组长操作要求当前仍带领相关团队并看得到该成员。读取失败时隐藏旧业绩。",
+      "verification": [
+        "npm run test:learning:browser -- wholesale-teams",
+        "npm run check:operation-contracts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -11417,46 +11496,90 @@
       "repo": "web",
       "file": "lib/wholesale-team-server.ts",
       "module": "wholesale-teams",
+      "previousReview": {
+        "repo": "web",
+        "file": "lib/wholesale-team-server.ts",
+        "module": "wholesale-teams",
+        "status": "retained",
+        "sha256": "d8bd1d1d51233f76c28db5151136cabc4f41272d560eb67a0919b9a5fe057213",
+        "responsibilities": [
+          "检查日期范围和动作字段",
+          "按当前会话查询团队数据",
+          "核对写入回执并补偿账号同步"
+        ],
+        "reason": "保留服务端入口与客户端的隔离。角色同步只消费已验证的回执，组织关系由数据库事务维护。",
+        "dataFlow": "服务端首屏和 API 调用团队 RPC，写入后逐项核对动作、请求号和待同步人员，登录元数据补偿未完成时返回提示。",
+        "permissionBoundary": "查询均以当前会话发起，每个读取函数核对实际归属。客户端不能指定待同步人员。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- wholesale-teams",
+          "npm run check:operation-contracts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "d8bd1d1d51233f76c28db5151136cabc4f41272d560eb67a0919b9a5fe057213",
+      "sha256": "e191182422ef58a436dc8bfb0b839ea1cee00d02eacba020d3396daca05aa715",
       "responsibilities": [
-        "检查日期范围和动作字段",
-        "按当前会话查询团队数据",
-        "核对写入回执并补偿账号同步"
+        "校验查询范围和团队操作参数",
+        "核对成员编号、变动类型和写入回执",
+        "同步交接后的账号信息"
       ],
-      "reason": "保留服务端入口与客户端的隔离。角色同步只消费已验证的回执，组织关系由数据库事务维护。",
-      "dataFlow": "服务端首屏和 API 调用团队 RPC，写入后逐项核对动作、请求号和待同步人员，登录元数据补偿未完成时返回提示。",
-      "permissionBoundary": "查询均以当前会话发起，每个读取函数核对实际归属。客户端不能指定待同步人员。",
+      "reason": "仅验证请求号无法确定实际变动对象。后端回执必须对应原操作和成员，移除时须明确传递空目标组。",
+      "dataFlow": "根据参数读取看板、成员或线索，拒绝新建申请。调用 change_wholesale_team 后校对请求号、操作和同步名单。调动按原组及目标组核对入组、退组或跨组类型。",
+      "permissionBoundary": "使用当前会话访问数据库。只对事务回执提供的账号同步登录信息，回执不一致时报告未确认。",
       "verification": [
-        "npm run typecheck",
         "npm run test:learning:browser -- wholesale-teams",
         "npm run check:operation-contracts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
       "file": "lib/wholesale-teams.ts",
       "module": "wholesale-teams",
+      "previousReview": {
+        "repo": "web",
+        "file": "lib/wholesale-teams.ts",
+        "module": "wholesale-teams",
+        "status": "retained",
+        "sha256": "f623401f02c6e5d6e018a15a5e8296dd14260d248ecbccaf61b7f504719599c2",
+        "responsibilities": [
+          "团队数据合同",
+          "可提交动作和公开错误码"
+        ],
+        "reason": "联合类型区分建组、交接、解散、审核与调动，个人订单和提成沿用批发字段，避免两个页面各自定义金额。",
+        "dataFlow": "服务端、浏览器请求和团队组件共享数据类型，跨组候选人的统计与邮箱允许为空。",
+        "permissionBoundary": "类型不授予访问权。菜单、接口与数据库各自执行准入检查。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- wholesale-teams",
+          "npm run check:operation-contracts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "f623401f02c6e5d6e018a15a5e8296dd14260d248ecbccaf61b7f504719599c2",
+      "sha256": "fb4f1d78402d304b179ef4a40d34d1d4c8ab123f5b9881faabf803f482f3ece4",
       "responsibilities": [
-        "团队数据合同",
-        "可提交动作和公开错误码"
+        "定义团队、成员、历史审批及业绩字段",
+        "区分直接调动和旧申请审核",
+        "列出业务错误码"
       ],
-      "reason": "联合类型区分建组、交接、解散、审核与调动，个人订单和提成沿用批发字段，避免两个页面各自定义金额。",
-      "dataFlow": "服务端、浏览器请求和团队组件共享数据类型，跨组候选人的统计与邮箱允许为空。",
-      "permissionBoundary": "类型不授予访问权。菜单、接口与数据库各自执行准入检查。",
+      "reason": "移除新申请入口后仍需显示过去的申请、审核人与处理结果。岗位和可见性对应不同的成员资料。",
+      "dataFlow": "团队看板提供当前名单、可选团队和历史记录。调动携带成员、原组、目标组及说明，历史审批携带申请编号与决定。",
+      "permissionBoundary": "组外候选人的业绩和邮箱允许为空。类型限定可提交的操作集合，身份与归属由后端复核。",
       "verification": [
-        "npm run typecheck",
         "npm run test:learning:browser -- wholesale-teams",
         "npm run check:operation-contracts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -39610,22 +39733,43 @@
       "repo": "web",
       "file": "tests/learning/wholesale-teams-fixture.ts",
       "module": "verification",
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/learning/wholesale-teams-fixture.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "af141917a8bd0a0cc57aa350eadd82f5a643817f784f684522ad312f9d288503",
+        "responsibilities": [
+          "管理批发团队测试专属账号及业务记录的生命周期",
+          "为浏览器用例提供独立的数据库核对结果"
+        ],
+        "reason": "两份团队场景共用四个账号和同一批随机业务编号。准备、读回及逆序清理使用相同归属条件，在夹具中集中维护可防止页面测试超时后账号早于业务关系被清理。",
+        "dataFlow": "扩展 fixtures.ts 的管理员、员工与业务员夹具，再由 createLearningUser 创建第二位业务组长。准备客户、结汇订单及两条国际站线索，由数据库生成提成。read 对照当前成员、Auth、申请、认领人、订单与提成版本。provide 结束后按外键顺序清理，输出 teams-cleanup.json 再归还账号。",
+        "permissionBoundary": "限定 localhost:3000 和 local-fixture-session.mjs 认可的隔离实例。SQL 仅用于构造合成业务、核对结果和定向回收，清理前检查组员、事件操作者和线索归属，发现无关人员或已转客户的线索时中止。",
+        "verification": [
+          "npm run test:learning:browser -- wholesale-teams.spec.ts",
+          "核对 teams-cleanup.json 的 remaining 为零，并检查账号夹具清理结果"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "af141917a8bd0a0cc57aa350eadd82f5a643817f784f684522ad312f9d288503",
+      "sha256": "0e865e8c9121d7bce7ec832bfdbcb53164b5620e7c35792397c64a60c5a7d4b2",
       "responsibilities": [
-        "管理批发团队测试专属账号及业务记录的生命周期",
-        "为浏览器用例提供独立的数据库核对结果"
+        "准备隔离团队、业务资料和历史申请",
+        "从底表核对归属与两侧变更记录",
+        "检查页面布局并清理专用数据"
       ],
-      "reason": "两份团队场景共用四个账号和同一批随机业务编号。准备、读回及逆序清理使用相同归属条件，在夹具中集中维护可防止页面测试超时后账号早于业务关系被清理。",
-      "dataFlow": "扩展 fixtures.ts 的管理员、员工与业务员夹具，再由 createLearningUser 创建第二位业务组长。准备客户、结汇订单及两条国际站线索，由数据库生成提成。read 对照当前成员、Auth、申请、认领人、订单与提成版本。provide 结束后按外键顺序清理，输出 teams-cleanup.json 再归还账号。",
-      "permissionBoundary": "限定 localhost:3000 和 local-fixture-session.mjs 认可的隔离实例。SQL 仅用于构造合成业务、核对结果和定向回收，清理前检查组员、事件操作者和线索归属，发现无关人员或已转客户的线索时中止。",
+      "reason": "角色、成员、订单及提成需要独立于页面的核验依据。旧申请只能在本地夹具中预置。",
+      "dataFlow": "用测试账号和随机编号准备认领线索、客户和结汇订单。读取岗位、成员、历史申请与调动事件，核对操作者和归属。检查双语页面宽度，并在结束时核对剩余记录。",
+      "permissionBoundary": "限定本机测试地址与本轮人员、团队及业务编号。发现非测试成员或意外归属时中止清理。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams.spec.ts",
-        "核对 teams-cleanup.json 的 remaining 为零，并检查账号夹具清理结果"
+        "npm run test:learning:browser -- wholesale-teams"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -39652,16 +39796,22 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "ee6862a030127c76ab0dc5bf7b025f053d5f1aff8b6e23e8eb2554d3a69f6f40",
+      "responsibilities": [
+        "验证组长改名、双向调动、移除和冲突提示",
+        "核对调组前后的业务明细访问权限",
+        "覆盖管理员处理旧申请、交接和解散"
+      ],
+      "reason": "新增人员无需审批时仍要验证两位组长同时选中同一人的冲突，避免刷新后继续展示已离组成员的资料。",
+      "dataFlow": "在中英文工作台验证改名、重复名称、直接调动和并发冲突。刷新双方名单并重访原成员链接，对照底表和原订单提成。另检查管理员处理遗留申请及岗位变更。",
+      "permissionBoundary": "仅使用本机隔离账号。分别登录管理员、组长和业务员，验证普通业务员无团队接口权限，组外成员明细不可读。",
+      "verification": [
+        "npm run test:learning:browser -- wholesale-teams"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "web",
@@ -46704,43 +46854,85 @@
       "repo": "supabase",
       "file": "supabase/tests/wholesale_team_views.sql",
       "module": "verification",
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/tests/wholesale_team_views.sql",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "61869875a936bb9513a507c5fc3853c8e8286dfb45e7ab7a422c77da975595df",
+        "responsibilities": [
+          "验证团队查询的当前归属与隐私范围",
+          "核对线索、订单和提成统计与明细"
+        ],
+        "reason": "九个隔离账号、两轮认领和跨上海日界的四笔订单构成同一数据样本。审批前后保留相同的成员及线索编号，才能验证旧链接失效、新组接手历史数据，同时对照底层提成凭证。",
+        "dataFlow": "本地 psql 脚本通过注册触发器建立模拟账号，准备线索、联系记录和结汇样本。通过团队 RPC 建立两组并调动成员，分别读取看板、成员详情、线索详情、申请和人员目录，回滚后按原账号编号统计残留。",
+        "permissionBoundary": "准备夹具及读取金额基准使用本机数据库维护身份。业务断言切到 authenticated 并轮换账号，覆盖停用账号、未带队组长、其他岗位及外组成员的访问拒绝，同时检查普通账号无法直接读取团队表和他人线索原表。",
+        "verification": [
+          "在具备批发参数及注册触发器的本机 Global 库用 psql -X -v ON_ERROR_STOP=1 执行 supabase/tests/wholesale_team_views.sql",
+          "核对同日订单金额、毛利和提成断言，确认 post-rollback 账号计数为 0"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "61869875a936bb9513a507c5fc3853c8e8286dfb45e7ab7a422c77da975595df",
+      "sha256": "abf0b6477d56cc9b1e2adfc2c56d801a6dd705fecfc9eed99c71cf840370ad74",
       "responsibilities": [
-        "验证团队查询的当前归属与隐私范围",
-        "核对线索、订单和提成统计与明细"
+        "核对组外候选人的隐私和团队明细范围",
+        "检查调动前后原组和新组的访问权限",
+        "验证线索、订单和提成统计"
       ],
-      "reason": "九个隔离账号、两轮认领和跨上海日界的四笔订单构成同一数据样本。审批前后保留相同的成员及线索编号，才能验证旧链接失效、新组接手历史数据，同时对照底层提成凭证。",
-      "dataFlow": "本地 psql 脚本通过注册触发器建立模拟账号，准备线索、联系记录和结汇样本。通过团队 RPC 建立两组并调动成员，分别读取看板、成员详情、线索详情、申请和人员目录，回滚后按原账号编号统计残留。",
-      "permissionBoundary": "准备夹具及读取金额基准使用本机数据库维护身份。业务断言切到 authenticated 并轮换账号，覆盖停用账号、未带队组长、其他岗位及外组成员的访问拒绝，同时检查普通账号无法直接读取团队表和他人线索原表。",
+      "reason": "仅比较成员名单不能证明原组已失去明细权限。必须用不同身份重读原线索、联系人、订单和提成。",
+      "dataFlow": "以合成成员和跨日订单建立金额基准。按不同身份查询看板和明细，验证旧申请获批和组长直接调动后原链接不可用、新组能读取历史业绩。",
+      "permissionBoundary": "在本机事务中创建随机测试身份并回滚。覆盖未带队、停用、无关第三组及非管理岗位，核对底表权限和回滚后的账号数量。",
       "verification": [
-        "在具备批发参数及注册触发器的本机 Global 库用 psql -X -v ON_ERROR_STOP=1 执行 supabase/tests/wholesale_team_views.sql",
-        "核对同日订单金额、毛利和提成断言，确认 post-rollback 账号计数为 0"
+        "本机隔离事务内执行 supabase/tests/wholesale_team_views.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "supabase",
       "file": "supabase/tests/wholesale_teams.sql",
       "module": "verification",
+      "previousReview": {
+        "repo": "supabase",
+        "file": "supabase/tests/wholesale_teams.sql",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "eb3fe664d77967122810033b93e5560ee55d5dda376490f2f474cff864e828ec",
+        "responsibilities": [
+          "验证团队管理和人员改岗的事务约束",
+          "检查调动、交接与解散后的归属、审计和财务凭证"
+        ],
+        "reason": "两支团队争取同一成员、管理员直接调动、跨组接任和解散构成连续的状态变化。复用前一步的版本、申请编号和变动前业务快照，能够发现旧审批覆盖新归属或原订单与提成被改写的问题。",
+        "dataFlow": "脚本首先验证固定本地种子岗位及空归属。临时函数以实际账号调用 change_wholesale_team 和人员账号事务，重置数据库角色后核对私有表、岗位、变更日志、Auth 待同步记录，最后逐项比较原订单和提成快照并回滚。",
+        "permissionBoundary": "匿名用户不得调用团队写入，普通登录用户不得直改私有表或执行内部改岗函数。脚本逐项检查在任组长未交接时的改岗拒绝、遗漏或过期的版本、接任人归属缺失或变化，以及组长越权与冲突审批。",
+        "verification": [
+          "在成员尚未入组的标准 Global 本地种子库执行 supabase/tests/wholesale_teams.sql",
+          "核对申请竞争失效，交接与解散使用最新的 updated_at，接任人未分组时显式传 null 成功、漏传则拒绝。确认原业务快照未变且事务回滚。"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
       "status": "retained",
-      "sha256": "eb3fe664d77967122810033b93e5560ee55d5dda376490f2f474cff864e828ec",
+      "sha256": "a42c1c2ec46cc370ed93fd83109561ed6a9b49699f8165b8bb63f8585b82974a",
       "responsibilities": [
-        "验证团队管理和人员改岗的事务约束",
-        "检查调动、交接与解散后的归属、审计和财务凭证"
+        "验证改名、直接调入调出、移除及重试",
+        "核对旧审批失效与管理员处理",
+        "检查交接、停用和解散后的账号与业绩"
       ],
-      "reason": "两支团队争取同一成员、管理员直接调动、跨组接任和解散构成连续的状态变化。复用前一步的版本、申请编号和变动前业务快照，能够发现旧审批覆盖新归属或原订单与提成被改写的问题。",
-      "dataFlow": "脚本首先验证固定本地种子岗位及空归属。临时函数以实际账号调用 change_wholesale_team 和人员账号事务，重置数据库角色后核对私有表、岗位、变更日志、Auth 待同步记录，最后逐项比较原订单和提成快照并回滚。",
-      "permissionBoundary": "匿名用户不得调用团队写入，普通登录用户不得直改私有表或执行内部改岗函数。脚本逐项检查在任组长未交接时的改岗拒绝、遗漏或过期的版本、接任人归属缺失或变化，以及组长越权与冲突审批。",
+      "reason": "直接调动必须改变唯一归属并留下事件。其他管理员或组长的过期操作不能再次覆盖成员归属。",
+      "dataFlow": "使用本机测试身份调用公开入口，检查请求回执、团队版本、两侧事件及无新申请。预置旧申请核对审批、拒绝及失效，交接和解散后比较岗位与订单提成原记录。",
+      "permissionBoundary": "依赖专门的本机种子身份。切换到登录角色执行业务操作，恢复测试角色后检查底表，事务结束回滚。",
       "verification": [
-        "在成员尚未入组的标准 Global 本地种子库执行 supabase/tests/wholesale_teams.sql",
-        "核对申请竞争失效，交接与解散使用最新的 updated_at，接任人未分组时显式传 null 成功、漏传则拒绝。确认原业务快照未变且事务回滚。"
+        "本机种子库事务内执行 supabase/tests/wholesale_teams.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
     },
     {
       "repo": "supabase",
@@ -52737,6 +52929,28 @@
       "permissionBoundary": "仅服务端角色可调用。业务员和组长必须同时是发件人和会话当前负责人，且所选认领在发件时和现在均有效。管理员与旧审批动作无写入权限。",
       "verification": [
         "按 docs/onboarding/sales-lead-sql-tests.md 在专用隔离库运行 supabase/tests/mail_lead_batch_review.sql"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261227074232_wholesale_team_manager_direct_moves.sql",
+      "module": "database-history",
+      "status": "retained",
+      "sha256": "0ad725e5116d374bdcc62ef2d4811de6061632cd0c9e2afa8769618c5ca88607",
+      "responsibilities": [
+        "限制组长只能修改本组资料和直接调动相关业务员",
+        "拒绝新申请并保留管理员处理旧申请的能力",
+        "在同一事务核对归属、变更历史及幂等回执"
+      ],
+      "reason": "人员和团队权限直接关联。只允许当前组长调整涉及本组的业务员，保留历史审批结果，并阻止旧请求覆盖新归属。",
+      "dataFlow": "锁定团队操作后以当前账号和岗位核实带队范围。编辑时检查版本和重名。调动时核对原组、目标组及业务员岗位，更新成员关系、使冲突申请失效并登记两侧事件。按操作者和请求号记录回执。",
+      "permissionBoundary": "旧 request 操作被拒绝，仅管理员能审核已有待审申请。禁止组长跨两个外组调人、移动组长或办理交接。内部人员变更函数不对登录角色开放。",
+      "verification": [
+        "本机种子库事务内执行 supabase/tests/wholesale_teams.sql",
+        "本机隔离事务内执行 supabase/tests/wholesale_team_views.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",

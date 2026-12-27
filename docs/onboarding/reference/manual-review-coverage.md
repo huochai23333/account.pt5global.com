@@ -15,7 +15,7 @@
 | [汇率与金额换算](../modules/exchange-rates.md) | 41 | 8 | 0 | 49 |
 | [线索大厅](../modules/sales-leads.md) | 4 | 37 | 0 | 41 |
 | [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 15 | 11 | 0 | 26 |
-| [批发团队管理](../modules/wholesale-teams.md) | 18 | 4 | 0 | 22 |
+| [批发团队管理](../modules/wholesale-teams.md) | 20 | 2 | 0 | 22 |
 | [批发订单与费用](../modules/wholesale-orders.md) | 47 | 31 | 0 | 78 |
 | [库存订单与专属信贷](../modules/inventory.md) | 23 | 7 | 0 | 30 |
 | [物流同步与档案](../modules/logistics.md) | 17 | 3 | 0 | 20 |
@@ -33,9 +33,9 @@
 | [账号、人员档案与私有备注](../modules/accounts.md) | 26 | 5 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 654 | 126 | 2 | 782 |
-| [数据库迁移与回滚资料](../modules/database-history.md) | 251 | 21 | 0 | 272 |
-| **总计** | 1620 | 445 | 2 | 2067 |
+| [测试、合同与维护脚本](../modules/verification.md) | 655 | 125 | 2 | 782 |
+| [数据库迁移与回滚资料](../modules/database-history.md) | 252 | 21 | 0 | 273 |
+| **总计** | 1624 | 442 | 2 | 2068 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 

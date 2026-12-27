@@ -36,7 +36,9 @@ PT5 工作台的网页、交互与服务端接口。基于 Next.js 16.4.6、Reac
 - [架构与数据流](docs/onboarding/explanation/architecture.md)、[术语表](docs/onboarding/reference/glossary.md)。
 - [共享控件维护入口](docs/onboarding/explanation/shared-ui-flow.md)，包含日期输入、弹窗焦点和响应式列表。
 - [共享读取与请求边界](docs/onboarding/explanation/shared-read-and-request-flow.md)，包含分页、恢复和服务端输入检查。
-- [批发团队管理](docs/onboarding/modules/wholesale-teams.md)涵盖管理员手动建组、组长交接与审核中心的人员审批。业务组长使用原 `manager` 身份，保留个人批发功能，带队后可只读查看本组当前成员的完整历史业绩和提成。
+- 在[批发团队管理](docs/onboarding/modules/wholesale-teams.md)中，组长可点「编辑团队」修改本组名称和简介，点「添加或调入」选择未分组或其他组的业务员。对本组业务员，可点「调组」送往其他组，或点「移出团队」让其回到未分组。确认后立即生效，无需审批。组长不能调动自己、其他组长或在两个外组之间调人。
+- 管理员可直接调组，并负责建组、组长交接和解散。审核中心的「团队历史申请」保留原审批记录，管理员仍可处理有效的旧待审申请。
+- 业务组长保留 `manager` 身份和个人批发功能，可只读查看本组当前成员的完整历史业绩和提成。调组后，原组长失去该成员的业务明细访问权，客户负责人、订单业务员和提成受益人保持不变。
 - [线索数据流](docs/onboarding/explanation/sales-lead-flow.md)涵盖合作伙伴、Discord 社群、国际站三类线索的认领权限、联系、退回、审核和转客户。发布顺序、双仓同步与国际站私有导入见[后端说明](../PT5-dropshipping-supabase/docs/onboarding/functions.md#线索同步示例)。
 - [线索每日上限测试](docs/onboarding/explanation/sales-lead-flow.md#怎样维护每日认领上限测试)，要求专属身份当天零认领，使用六个随机编号，按完整记录和行版本核对第5次成功/第6次拒绝，原页面验收另列。
 - [线索数据库阅读路线](../PT5-dropshipping-supabase/docs/onboarding/sales-lead-hall-history.md)，区分来源、领取周期、联系记录及历史状态。

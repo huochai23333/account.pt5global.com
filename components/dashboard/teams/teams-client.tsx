@@ -92,7 +92,6 @@ function TeamsWorkspace({ initialData, initialDates }: TeamsProps) {
   const view = useTeamBoard(initialData, initialDates, (action, result) => {
     if (action.action === "create" && result.team_id) selectTeam(result.team_id);
     else if (action.action === "dissolve") selectTeam(null);
-    else if (action.action === "request") selectTab("requests");
     else setQuery("");
   });
   const { board, busy, dates, editor, edit } = view;
@@ -142,7 +141,7 @@ function TeamsWorkspace({ initialData, initialDates }: TeamsProps) {
     {
       key: "requests",
       label: t("requests"),
-      badge: pending || undefined,
+      badge: admin && pending ? pending : undefined,
       icon: <ClipboardList className="size-4" />,
     },
     { key: "history", label: t("history"), icon: <History className="size-4" /> },
@@ -294,7 +293,7 @@ function TeamHeader({
               size="compact"
             >
               <Plus />
-              {t(board.is_admin ? "add" : "requestAdd")}
+              {t("add")}
             </Button>
             <Button
               data-testid="team-edit"

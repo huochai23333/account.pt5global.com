@@ -43,7 +43,6 @@ export function isTeamAction(value: unknown): value is TeamAction {
         typeof row.version === "string"
       );
     case "move":
-    case "request":
       // 两侧必须显式填写。漏传目的地不能被解释成退组。
       return (
         isId(row.member_id) &&
@@ -108,6 +107,10 @@ export async function saveTeamChange(supabase: SupabaseClient, input: TeamAction
     !Array.isArray(data.sync_user_ids)
   ) {
     throw new Error("team_unconfirmed");
+  }
+  if (input.action === "move") {
+    const kind = !input.from_team_id ? "add" : !input.to_team_id ? "remove" : "transfer";
+    if (data.member_id !== input.member_id || data.kind !== kind) throw new Error("team_unconfirmed");
   }
   // 仅使用事务回执中的人员做 Auth 补偿。业务权限立即以数据库为准，失败可从账号管理重试。
   const synced = await Promise.all(data.sync_user_ids.map(syncPendingTargetAuthMetadata));

@@ -1,46 +1,16 @@
 import { writeFile } from "node:fs/promises";
 import { expect, type Page, type TestInfo } from "@playwright/test";
 import zh from "../../messages/zh.json" with { type: "json" };
-import { loginLearningUser } from "../../scripts/learning/local-fixture-session.mjs";
+import en from "../../messages/en.json" with { type: "json" };
 import type { TeamBoard } from "../../lib/wholesale-teams";
-import { test, type Person, type TeamCase } from "./wholesale-teams-fixture";
+import { app, layout, login, test, type Person, type TeamCase } from "./wholesale-teams-fixture";
 
-const app = "http://localhost:3000";
 const adminPage = "/admin/wholesale/team";
 const leadPage = "/manager/wholesale/team";
 const endpoint = "/api/wholesale/teams";
 
 test.use({ learningStaffRole: "manager", actionTimeout: 20_000 });
 test.setTimeout(240_000);
-
-async function login(page: Page, actor: Person, locale: "zh" | "en", errors: string[]) {
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (event) => {
-    if (event.type() === "error" && /hydration|react error|missing_message|intl_error/i.test(event.text())) {
-      errors.push(event.text());
-    }
-  });
-  await page.setViewportSize({ width: locale === "zh" ? 1440 : 390, height: 900 });
-  await page.context().addCookies([{ name: "bs-locale", value: locale, url: app }]);
-  await loginLearningUser(page, actor);
-  await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }),
-    async () => { await page.keyboard.press("Escape"); });
-  await expect(page.locator("html")).toHaveAttribute("lang", locale === "zh" ? "zh-CN" : "en");
-}
-
-async function layout(page: Page, info: TestInfo, name: string) {
-  await expect(page.locator("nextjs-portal [data-nextjs-dialog-overlay]")).toHaveCount(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-  for (const dialog of await page.getByRole("dialog").all()) {
-    await expect(dialog).toHaveCSS("opacity", "1");
-    expect(await dialog.evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      return rect.x >= -1 && rect.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
-    })).toBe(true);
-  }
-  // 首屏可能仍在水合，截图时保留输入框原有样式，避免给每个字段写入临时内联属性。
-  await page.screenshot({ path: info.outputPath(name + ".png"), animations: "disabled", caret: "initial" });
-}
 
 async function claim(page: Page, person: "manager" | "salesman", id: string) {
   const en = person === "salesman";
@@ -87,17 +57,7 @@ async function create(page: Page, name: string, leader: Person, seller: Person) 
   await expect(page.getByTestId("team-detail-" + leader.id)).toBeVisible();
 }
 
-async function apply(page: Page, seller: Person, reason: string) {
-  await page.goto(leadPage);
-  await page.getByTestId("team-add").click();
-  await choose(page, seller.runId);
-  await page.getByTestId("team-reason").fill(reason);
-  await submit(page);
-  await expect(page.locator("[data-request-id]").filter({ hasText: reason })).toBeVisible();
-  await expect(page.getByTestId("team-detail-" + seller.id)).toHaveCount(0);
-}
-
-async function review(page: Page, id: string, reason: string, action: "通过" | "驳回") {
+async function review(page: Page, { id, reason }: { id: string; reason: string }, action: "通过" | "驳回") {
   await page.goto("/admin/reviews?tab=teams");
   const item = page.locator(`[data-request-id="${id}"]`);
   await expect(item).toContainText(reason);
@@ -171,7 +131,7 @@ async function member(page: Page, team: TeamCase, commission: string, locale: "z
   await expect(dialog).toHaveCount(0);
 }
 
-test("团队申请、跨组、组长交接和解散后，权限与历史业绩按当前名单生效", async ({ browser, page, team }, info) => {
+test("组长直接改名、管理成员和调组，交接与解散后权限及业绩按当前名单生效", async ({ browser, page, team }, info) => {
   const { admin, first, second, seller, names } = team;
   const before = team.read();
   expect(before.teams).toEqual([]);
@@ -207,41 +167,61 @@ test("团队申请、跨组、组长交接和解散后，权限与历史业绩�
     await expect(page.getByTestId("team-open-" + b.id)).toBeVisible();
     await layout(page, info, "admin-teams");
 
-    await test.step("两个组长同时申请同一人，首份通过后另一份失效", async () => {
+    async function roster(actor: Person, from: string | null, to: string | null) {
+      const snapshot = team.verifyMove(actor, from, to);
+      expect(snapshot.earnings).toEqual(before.earnings);
+      for (const [view, group] of [[north, a], [south, b]] as const) {
+        await view.reload();
+        await expect(view.getByTestId("team-detail-" + group.leader_id)).toBeVisible();
+        await expect(view.getByTestId("team-detail-" + seller.id)).toHaveCount(group.id === to ? 1 : 0);
+        if (group.id !== to) await denied(view, team);
+      }
+    }
+
+    await test.step("组长改名，重复名称被拒且原团队保留", async () => {
       await login(south, second, "en", errors);
-      await apply(north, seller, "Join North");
-      await apply(south, seller, "Join South");
-      const pending = team.read();
-      expect(pending.requests).toMatchObject([
-        { kind: "add", status: "pending", to_team_id: a.id, requested_by: first.id },
-        { kind: "add", status: "pending", to_team_id: b.id, requested_by: second.id },
-      ]);
-      expect(pending.accounts[seller.id].team).toBeNull();
+      for (const view of [north, south]) await view.goto(leadPage);
+      await expect(north.getByTestId("team-handover")).toHaveCount(0);
+      await expect(north.getByTestId("team-dissolve")).toHaveCount(0);
+      await north.getByTestId("team-edit").click();
+      await north.getByTestId("team-name").fill(b.name);
+      await north.getByTestId("team-submit").click();
+      await expect(north.getByRole("dialog")).toContainText(zh.Teams.errors.team_name_taken);
+      expect(team.read().teams).toEqual(created.teams);
+      await north.getByTestId("team-name").fill(team.renamed);
+      await submit(north);
+      await north.reload();
+      await expect(north.getByText(team.renamed, { exact: true }).first()).toBeVisible();
+      expect(team.read().teams[0]).toMatchObject({ id: a.id, name: team.renamed, leader_id: first.id });
+      await page.reload();
+      await expect(page.getByTestId("team-open-" + a.id)).toBeVisible();
+      await expect(page.getByText(team.renamed, { exact: true }).first()).toBeVisible();
+    });
+
+    await test.step("两组长同时选人，先提交直接加入，过时提交不能抢走成员", async () => {
       expect(await sellerOnBoard(north, team)).toMatchObject({ stats: null, email: null });
-      await denied(north, team);
-      await review(page, pending.requests[0].id, "Join North", "通过");
-      const joined = team.read();
-      expect(joined.requests).toMatchObject([{ status: "approved", reviewed_by: admin.id }, { status: "invalidated" }]);
-      expect(joined.accounts[seller.id].team).toBe(a.id);
+      for (const view of [north, south]) {
+        await view.getByTestId("team-add").click();
+        await choose(view, seller.runId);
+      }
+      await submit(north);
+      await expect(north.getByTestId("team-detail-" + seller.id)).toBeVisible();
+      await south.getByTestId("team-submit").click();
+      await expect(south.getByRole("dialog")).toContainText(en.Teams.errors.team_conflict);
+      await south.keyboard.press("Escape");
+      await roster(first, null, a.id);
       expect((await sellerOnBoard(north, team))?.stats).toMatchObject({
         orders: 1, leads: 1, sales_rmb: 10_000, commission_rmb: before.earnings.amount,
       });
-      await denied(south, team);
       await member(north, team, before.earnings.commission, "zh", info);
     });
 
-    await test.step("调入审批前旧组保留权限，审批后仅新组查看原订单、联系方式、提成", async () => {
-      await apply(south, seller, "Move South");
-      const transfer = team.read();
-      const move = transfer.requests[2];
-      expect(move).toMatchObject({ kind: "transfer", status: "pending", from_team_id: a.id, to_team_id: b.id });
-      expect(transfer.accounts[seller.id].team).toBe(a.id);
-      await denied(south, team);
-      expect((await north.request.get(endpoint + "?member=" + seller.id)).status()).toBe(200);
-      await review(page, move.id, "Move South", "通过");
-      const moved = team.read();
-      expect(moved.accounts[seller.id].team).toBe(b.id);
-      expect(moved.earnings).toEqual(before.earnings);
+    await test.step("组长从外组调入后仅新团队能看原订单、联系方式及提成", async () => {
+      await south.getByTestId("team-add").click();
+      await choose(south, seller.runId);
+      await expect(south.getByRole("dialog")).toContainText(team.renamed);
+      await submit(south);
+      await roster(second, a.id, b.id);
       expect(await sellerOnBoard(north, team)).toMatchObject({ team_id: b.id, stats: null, email: null });
       expect((await sellerOnBoard(south, team))?.stats).toMatchObject({
         orders: 1, leads: 1, sales_rmb: 10_000, commission_rmb: before.earnings.amount,
@@ -249,27 +229,21 @@ test("团队申请、跨组、组长交接和解散后，权限与历史业绩�
       expect((await sellerOnBoard(south, team, "?end=2000-12-31"))?.stats).toMatchObject({
         orders: 0, leads: 1, sales_rmb: 0, commission_rmb: 0,
       });
-      await denied(north, team);
-      await north.reload();
-      await expect(north.getByTestId("team-detail-" + first.id)).toBeVisible();
-      await expect(north.getByTestId("team-detail-" + seller.id)).toHaveCount(0);
       await member(south, team, before.earnings.commission, "en", info);
     });
 
-    await test.step("移除申请被驳回，原成员及访问权限都保留", async () => {
-      await south.getByTestId("team-remove-" + seller.id).click();
-      await south.getByTestId("team-reason").fill("Remove from South");
+    await test.step("组长向外调出，接收方移出成员后另一组可直接添加", async () => {
+      await south.getByTestId("team-transfer-" + seller.id).click();
+      await choose(south, team.renamed);
       await submit(south);
-      await expect(south.locator("[data-request-id]").filter({ hasText: "Remove from South" })).toBeVisible();
-      const pending = team.read();
-      expect(pending.requests[3]).toMatchObject({ kind: "remove", status: "pending", requested_by: second.id });
-      expect(pending.accounts[seller.id].team).toBe(b.id);
-      await review(page, pending.requests[3].id, "Remove from South", "驳回");
-      const rejected = team.read();
-      expect(rejected.requests[3]).toMatchObject({ status: "rejected", reviewed_by: admin.id });
-      expect(rejected.accounts[seller.id].team).toBe(b.id);
-      await south.reload();
-      await expect(south.getByTestId("team-detail-" + seller.id)).toBeVisible();
+      await roster(second, b.id, a.id);
+      await north.getByTestId("team-remove-" + seller.id).click();
+      await submit(north);
+      await roster(first, a.id, null);
+      await south.getByTestId("team-add").click();
+      await choose(south, seller.runId);
+      await submit(south);
+      await roster(second, null, b.id);
     });
 
     await test.step("从外组接任，原组长降为组员，继任者仍能查本人提成", async () => {
@@ -327,6 +301,28 @@ test("团队申请、跨组、组长交接和解散后，权限与历史业绩�
   } finally {
     await Promise.all([north.close(), south.close(), rep.close()]);
   }
+});
+
+test("管理员仍能处理旧版待审申请，通过后失效冲突项，驳回后归属不变", async ({ page, team }) => {
+  const { admin, first, second, seller, names } = team;
+  const errors: string[] = [];
+  await login(page, admin, "zh", errors);
+  await create(page, names[0], first, seller);
+  await create(page, names[1], second, seller);
+  const [a, b] = team.read().teams;
+  const north = team.legacyRequest("north");
+  team.legacyRequest("south");
+  await review(page, north, "通过");
+  const joined = team.read();
+  expect(joined.requests).toMatchObject([{ status: "approved", reviewed_by: admin.id }, { status: "invalidated" }]);
+  expect(joined.accounts[seller.id].team).toBe(a.id);
+  await review(page, team.legacyRequest("transfer"), "通过");
+  expect(team.read().accounts[seller.id].team).toBe(b.id);
+  await review(page, team.legacyRequest("remove"), "驳回");
+  const rejected = team.read();
+  expect(rejected.requests[3]).toMatchObject({ status: "rejected", reviewed_by: admin.id });
+  expect(rejected.accounts[seller.id].team).toBe(b.id);
+  expect(errors).toEqual([]);
 });
 
 test("管理员直接调组、升任退出原团队和账号页交接保护", async ({ page, team }, info) => {
