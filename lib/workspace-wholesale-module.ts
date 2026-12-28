@@ -19,7 +19,6 @@ const adminNavItems = createNavItems([
   ["vip", "vip"],
   ["referrals", "referrals"],
   ["commission", "wholesaleCommission"],
-  ["settings", "businessSettings"],
 ]);
 const salesNavItems = createNavItems([
   ["orders", "wholesaleOrders"],
@@ -94,7 +93,8 @@ export const wholesaleWorkspaceBusinessModule: WorkspaceBusinessModule = {
     titleKey: "tabs.wholesale.title",
   },
   wholesalePageVariantsByRouteSegment: {
-    admin: createPageVariants(adminNavItems),
+    // 旧书签沿用管理员的路由权限，侧栏只展示全局的系统设置。
+    admin: { ...createPageVariants(adminNavItems), settings: true },
     client: createPageVariants(clientNavItems),
     finance: createPageVariants(financeNavItems),
     manager: createPageVariants(managerNavItems),

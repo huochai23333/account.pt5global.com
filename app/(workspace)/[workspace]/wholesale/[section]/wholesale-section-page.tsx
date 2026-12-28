@@ -1,9 +1,8 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import dynamic from "next/dynamic";
 
 import { ScopedIntlProvider } from "@/components/i18n/scoped-intl-provider";
 import { getBusinessVipPageData } from "@/lib/business-vip-management";
-import { getBusinessSettingsPageData } from "@/lib/business-settings";
 import { getCustomerInventoryPageData } from "@/lib/customer-inventory";
 import { getDefaultOrderDateRange } from "@/lib/order-date-range";
 import { getSalesLeadPageData } from "@/lib/sales-leads";
@@ -34,12 +33,6 @@ const TeamsClient = dynamic(() =>
 const BusinessVipClient = dynamic(() =>
   import("@/components/dashboard/business-vip/business-vip-client").then(
     (mod) => mod.BusinessVipClient,
-  ),
-);
-
-const BusinessSettingsClient = dynamic(() =>
-  import("@/components/dashboard/business-settings/business-settings-client").then(
-    (mod) => mod.BusinessSettingsClient,
   ),
 );
 
@@ -75,6 +68,10 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
     notFound();
   }
 
+  if (wholesaleSection === "settings") {
+    redirect(`${config.basePath}/settings?tab=business`);
+  }
+
   const supabase = await getServerSupabaseClient();
 
   if (wholesaleSection === "team") {
@@ -100,25 +97,6 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
     return (
       <ScopedIntlProvider namespaces={["BusinessVip", "DashboardShared"]}>
         <BusinessVipClient initialData={initialData} />
-      </ScopedIntlProvider>
-    );
-  }
-
-  if (wholesaleSection === "settings") {
-    const initialData = await getBusinessSettingsPageData(
-      supabase,
-      "wholesale",
-    );
-
-    return (
-      <ScopedIntlProvider
-        namespaces={[
-          "Commission",
-          "DashboardShared",
-          "SystemSettings",
-        ]}
-      >
-        <BusinessSettingsClient initialData={initialData} />
       </ScopedIntlProvider>
     );
   }

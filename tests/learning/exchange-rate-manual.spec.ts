@@ -40,7 +40,7 @@ for (const [locale, width, currency, messages] of [
       await expect(announcement).toBeHidden();
     }
     await page.goto("/admin/settings");
-    await expect(page.getByRole("heading", { name: messages.SystemSettings.header.title, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: messages.SystemSettings.metadata.adminTitle, exact: true })).toBeVisible();
 
     try {
       await page.getByRole("button", { name: copy.actions.create, exact: true }).click();

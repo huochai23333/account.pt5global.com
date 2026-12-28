@@ -214,9 +214,18 @@ test.describe("workspace entrypoint regression", () => {
     page,
   }) => {
     await loginAs(page, "administrator");
-    await page.goto("/admin/wholesale/settings");
+    await page.locator("aside").first().getByRole("link", { name: "系统设置", exact: true }).click();
+    await expect(page).toHaveURL("/admin/settings");
     await expectWorkspaceShell(page);
     await expectNotForbiddenPage(page);
+    await expect(page.getByRole("heading", { name: "最新汇率", exact: true })).toBeVisible();
+    const businessTab = page.getByRole("button", { name: "业务设置", exact: true });
+    await businessTab.click();
+    await expect(page).toHaveURL("/admin/settings?tab=business");
+    await expect(businessTab).toHaveAttribute("aria-pressed", "true");
+    await expect(visibleExactText(page, "批发订单业务员佣金")).toHaveCount(1);
+    await page.reload();
+    await expect(businessTab).toHaveAttribute("aria-pressed", "true");
 
     await expect(page.getByRole("heading", { name: "订单修改规则" })).toHaveCount(0);
     await expect(page.getByLabel("可直接修改天数")).toHaveCount(0);
@@ -239,7 +248,11 @@ test.describe("workspace entrypoint regression", () => {
     await page.keyboard.press("Escape");
     await page.setViewportSize({ height: 844, width: 390 });
 
+    // 旧书签在手机上也应直接进入统一设置的业务页签。
     await page.goto("/admin/wholesale/settings");
+    await expect(page).toHaveURL("/admin/settings?tab=business");
+    await expect(businessTab).toHaveAttribute("aria-pressed", "true");
+    await expect(visibleExactText(page, "批发订单业务员佣金")).toHaveCount(1);
     await expect(page.getByRole("heading", { name: "订单修改规则" })).toHaveCount(0);
     await expect(page.getByLabel("可直接修改天数")).toHaveCount(0);
     await expect(page.getByRole("button", { name: /编辑|修改/ }).first()).toBeVisible();

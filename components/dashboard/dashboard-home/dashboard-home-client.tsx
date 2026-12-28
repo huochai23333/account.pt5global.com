@@ -8,6 +8,7 @@ import { useLocale } from "@/components/i18n/locale-provider";
 import type { DashboardHomePageData } from "@/lib/dashboard-home";
 
 import { DashboardHomeCustomizer } from "./dashboard-home-customizer";
+import { DashboardHomeExchangeRates } from "./dashboard-home-exchange-rates";
 import { DashboardHomeRoleTasks } from "./dashboard-home-role-tasks";
 import { createHomeTodoCopy } from "./dashboard-home-todo-copy";
 
@@ -155,15 +156,18 @@ export function DashboardHomeClient({ initialData }: DashboardHomeClientProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* 窄屏先显示用户自选组件与公告；宽屏将真实待处理工作置顶。 */}
-      <div className="order-2 xl:order-1">
+      {/* 汇率独立于个人保存的组件布局，窄屏仍将自选组件排在常用工作之前。 */}
+      <div className="order-3 xl:order-1">
         <DashboardHomeRoleTasks
           role={initialData.role}
           roleTaskCounts={initialData.roleTaskCounts}
           workspaceBusinessAccess={initialData.workspaceBusinessAccess}
         />
       </div>
-      <div className="order-1 xl:order-2">
+      {initialData.exchangeRates && (
+        <DashboardHomeExchangeRates rates={initialData.exchangeRates} role={initialData.role} />
+      )}
+      <div className="order-2 xl:order-3">
         <DashboardHomeCustomizer
           copy={widgetCopy}
           customizerCopy={customizerCopy}

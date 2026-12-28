@@ -1896,6 +1896,14 @@
     }
   },
   "DashboardHome": {
+    "exchangeRates": {
+      "title": "最新汇率",
+      "all": "全部汇率",
+      "buying": "现汇买入价",
+      "company": "公司成交汇率",
+      "empty": "暂无报价",
+      "unavailable": "暂时无法读取报价"
+    },
     "roleTasks": {
       "title": "常用工作",
       "description": "选择一项工作直接进入对应页面。",
@@ -2349,7 +2357,8 @@
       "adminBadge": "管理员",
       "badge": "汇率",
       "title": "汇率",
-      "manageDescription": "管理汇率和线索领取上限。批发规则在批发业务参数中心维护。",
+      "manageDescription": "管理汇率、线索领取上限和批发佣金与奖励规则。",
+      "ratesAndLimitsDescription": "管理汇率和线索领取上限。",
       "readonlyDescription": "查看当前汇率和历史记录，需要调整或补充时请联系管理员。"
     },
     "leadLimits": {
@@ -2371,9 +2380,11 @@
       "conflict": "设置已被其他人修改。请重新加载后再试。"
     },
     "businessHeader": {
-      "badge": "业务设置",
       "title": "业务设置",
-      "description": "在当前业务内维护价格、佣金和相关规则。"
+      "loading": "正在读取批发业务参数…",
+      "loadError": "暂时无法读取批发业务参数，请重试。",
+      "noPermission": "当前账号不能查看批发业务参数。",
+      "retry": "重新加载"
     },
     "tabs": {
       "wholesale": {

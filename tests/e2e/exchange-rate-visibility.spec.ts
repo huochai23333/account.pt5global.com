@@ -79,7 +79,8 @@ test.describe("汇率展示权限", () => {
   test("财务账号在移动端只查看汇率并能使用完整导航", async ({ page }) => {
     await page.setViewportSize({ height: 844, width: 390 });
     await loginAs(page, "finance");
-    await page.goto("/finance/settings");
+    // 手工指定管理员的页签也只能打开财务自己的只读汇率页。
+    await page.goto("/finance/settings?tab=business");
 
     const mobileHeader = page.locator("header").first();
     await mobileHeader
@@ -132,6 +133,8 @@ test.describe("汇率展示权限", () => {
 async function expectManagementActionsHidden(page: Page) {
   // 隐藏管理控件只证明页面展示；数据库行权和直接写入拒绝必须由独立权限场景核对。
   for (const actionName of [
+    "业务设置",
+    "线索领取上限",
     "新增汇率",
     "立即获取",
     "按日期补充",
@@ -144,6 +147,7 @@ async function expectManagementActionsHidden(page: Page) {
       page.getByRole("button", { exact: true, name: actionName }),
     ).toHaveCount(0);
   }
+  await expect(page.locator('[data-testid^="business-parameter-"]')).toHaveCount(0);
 
   await expect(page.getByText("自动获取当日汇率", { exact: true })).toHaveCount(
     0,

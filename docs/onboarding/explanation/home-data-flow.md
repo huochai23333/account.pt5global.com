@@ -6,6 +6,8 @@
 
 ## 岗位入口、公告和邀请链接
 
+启用的内部账号在首页直接查看 USD/CNY 和 EUR/CNY。服务端先检查 `canReadExchangeRatesByRole`，再由 `getHomeExchangeRates` 分币种读取截至北京当天的最近一条报价。每条显示实际报价时间或业务日期，缺价和查询失败分别提示。这个区块独立于个人布局，跳转地址由岗位决定。[汇率及换算](exchange-rate-flow.md)
+
 首页服务按当前身份并行读取本人资料、可见公告、个人待办、保存布局、邀请业务、工作台范围和待处理数量。`dashboard-home-role-tasks.tsx` 依岗位与业务范围选择可进入的页面，有实际计数的链接优先。`lib/dashboard-home-role-task-counts.ts` 计算的是业务待处理数；读取失败时省略数字。邮件计数的服务端权限必须再按岗位和业务员归属收窄。首页的个人待办数量来自另一张表，不能用来代替业务计数。
 
 `dashboard-home-widget-content.tsx` 按卡片类型和尺寸选择紧凑或完整展示。公告卡只消费已读的可见公告；服务端和 RLS 决定范围。邀请码卡的业务链接从服务端已允许的岗位、启用业务和当前账号权限取交集；链接构造与剪贴板放在 `dashboard-home-invite-links.ts`。业务邀请仍需实际注册入口验证，复制成功只代表写入剪贴板。

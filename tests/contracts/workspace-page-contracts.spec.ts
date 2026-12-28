@@ -7,7 +7,7 @@ const fixtures = [
   ["accounts", "账号管理", "<label>搜索账号<input></label>"],
   ["announcements", "公告管理", "<button>新建公告</button>"],
   ["reviews", "审核中心", "<button>资料修改 0</button>"],
-  ["settings", "汇率", "<label>原始货币<input></label>"],
+  ["settings", "系统设置", "<label>原始货币<input></label>"],
   ["company-expenses", "公司费用", "<label>所属月份<input></label>"],
   ["wholesale/orders", "批发订单", "<label>搜索订单<input></label>"],
   ["wholesale/settlement-releases", "结汇发布", "<label>搜索收款<input></label>"],

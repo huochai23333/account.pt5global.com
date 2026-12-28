@@ -486,6 +486,7 @@
 | [tests/learning/exchange-rate-manual.spec.ts](../../../tests/learning/exchange-rate-manual.spec.ts) | 已审拆分：通过页面维护专属报价；独立核对目标与数值；验证异常并清理夹具 |
 | [tests/learning/exchange-rate-sync-receipt.spec.ts](../../../tests/learning/exchange-rate-sync-receipt.spec.ts) | 已审拆分：核对财务只读入口；从页面触发当天及历史回执；独立核对和清理合成报价 |
 | [tests/learning/fixtures.ts](../../../tests/learning/fixtures.ts) | 已审拆分：按角色提供本地专属身份；独立清理并核对账号与关联记录 |
+| [tests/learning/home-exchange-rates.spec.ts](../../../tests/learning/home-exchange-rates.spec.ts) | 已审保留：独立核对首页报价和换算；检查中英文桌面与手机设置标签和旧链接；验证客户不可见与加载失败重试 |
 | [tests/learning/mail-oauth-failure.spec.ts](../../../tests/learning/mail-oauth-failure.spec.ts) | 已审拆分：驱动真实页面发起授权与失败回跳；独立核对一次领取、零邮箱修改及拒绝未验证推送；清理专属授权和本机供应商进程 |
 | [tests/learning/mail-quarantine-flow.spec.ts](../../../tests/learning/mail-quarantine-flow.spec.ts) | 已审拆分：创建专属会话与联系凭证；从真实页面核对隔离、恢复与失败场景；独立查询并限定清理 |
 | [tests/learning/mail-reply-draft-verification.ts](../../../tests/learning/mail-reply-draft-verification.ts) | 已审拆分：建议迟到与人工编辑回归；本地供应商模拟和账本核对 |

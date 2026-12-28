@@ -5,6 +5,8 @@ import {
   type AnnouncementRow,
 } from "./announcements";
 import { withRequestTimeout } from "./request-timeout";
+import { canReadExchangeRatesByRole } from "./exchange-rate-permissions";
+import { getHomeExchangeRates } from "./exchange-rate-queries";
 import {
   getCurrentSessionContext,
   type AppRole,
@@ -37,6 +39,7 @@ export type DashboardHomePageData = {
   announcements: AnnouncementRow[];
   businessBoards: SalesmanBusinessBoard[];
   displayName: string | null;
+  exchangeRates: Awaited<ReturnType<typeof getHomeExchangeRates>> | null;
   greetingPeriod: DashboardHomeGreetingPeriod;
   homeWidgetLayout: DashboardHomeWidgetLayoutItem[] | null;
   layoutScope: string;
@@ -69,7 +72,7 @@ export async function getDashboardHomePageData(
     isWholesaleSalesRole(role) && status === "active"
       ? getVisibleHomeBusinessBoards(supabase)
       : Promise.resolve([]);
-  const [profile, announcements, todos, homeLayout, businessBoards, workspaceBusinessAccess, roleTaskCounts] =
+  const [profile, announcements, todos, homeLayout, businessBoards, workspaceBusinessAccess, roleTaskCounts, exchangeRates] =
     await Promise.all([
       getHomeProfile(supabase, user.id),
       getVisibleAnnouncements(supabase, undefined, { role, status }),
@@ -82,6 +85,7 @@ export async function getDashboardHomePageData(
       businessBoardsPromise,
       getCurrentWorkspaceBusinessAccess(supabase),
       getDashboardHomeRoleTaskCounts(supabase, { role, status, userId: user.id }),
+      canReadExchangeRatesByRole(role, status) ? getHomeExchangeRates(supabase) : null,
     ]);
 
   return {
@@ -94,6 +98,7 @@ export async function getDashboardHomePageData(
       user.email ||
       user.phone ||
       null,
+    exchangeRates,
     greetingPeriod: getShanghaiGreetingPeriod(),
     homeWidgetLayout: homeLayout?.widgets ?? null,
     layoutScope,

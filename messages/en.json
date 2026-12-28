@@ -1896,6 +1896,14 @@
     }
   },
   "DashboardHome": {
+    "exchangeRates": {
+      "title": "Latest rates",
+      "all": "All rates",
+      "buying": "Spot buying rate",
+      "company": "Company rate",
+      "empty": "No quotes yet",
+      "unavailable": "Quote unavailable"
+    },
     "roleTasks": {
       "title": "Common tasks",
       "description": "Choose a task to open its page.",
@@ -2349,7 +2357,8 @@
       "adminBadge": "Administrator",
       "badge": "Exchange Rates",
       "title": "Exchange Rates",
-      "manageDescription": "Manage exchange rates and lead claim limits. Wholesale rules are in the Wholesale Parameter Center.",
+      "manageDescription": "Manage exchange rates, lead claim limits, wholesale commissions and rewards.",
+      "ratesAndLimitsDescription": "Manage exchange rates and lead claim limits.",
       "readonlyDescription": "View current exchange rates and history. Contact an administrator when a rate needs to be changed or added."
     },
     "leadLimits": {
@@ -2371,9 +2380,11 @@
       "conflict": "Someone else changed these limits. Reload before trying again."
     },
     "businessHeader": {
-      "badge": "Business Settings",
       "title": "Business Settings",
-      "description": "Manage prices, commission, and related rules inside the current business."
+      "loading": "Loading wholesale parameters…",
+      "loadError": "Could not load wholesale parameters. Please try again.",
+      "noPermission": "This account cannot view wholesale parameters.",
+      "retry": "Reload"
     },
     "tabs": {
       "wholesale": {

@@ -28,16 +28,20 @@ test.describe("财务汇率权限", () => {
   test("财务只能查看汇率，刷新后仍无维护操作", async ({ page, learningUser }) => {
     await page.context().addCookies([{ name: "bs-locale", value: "zh", url: origin }]);
     await loginLearningUser(page, learningUser);
-    await page.goto("/finance/settings");
+    await page.getByRole("link", { name: zh.DashboardHome.exchangeRates.all, exact: true }).click();
     const copy = zh.ExchangeRates;
     const assertReadOnly = async () => {
-      await expect(page).toHaveURL(/\/finance\/settings$/);
+      await expect(page).toHaveURL(/\/finance\/settings(\?tab=business)?$/);
+      await expect(page.getByRole("button", { name: zh.SystemSettings.businessHeader.title, exact: true })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: zh.SystemSettings.leadLimits.title, exact: true })).toHaveCount(0);
+      await expect(page.locator('[data-testid^="business-parameter-"]')).toHaveCount(0);
       await expect(page.getByRole("heading", { name: copy.history.title, exact: true })).toBeVisible();
       await expect(page.getByRole("button", { name: copy.actions.create, exact: true })).toHaveCount(0);
       await expect(page.getByRole("button", { name: copy.sync.fetchNow, exact: true })).toHaveCount(0);
       await expect(page.getByRole("button", { name: copy.sync.fetchHistorical, exact: true })).toHaveCount(0);
     };
     await assertReadOnly();
+    await page.goto("/finance/settings?tab=business");
     await page.reload();
     await assertReadOnly();
   });
@@ -76,7 +80,7 @@ test("历史补充拒绝盘中报价凭证，并可核对刷新后的日末报�
     await dismissFixtureAnnouncement(page, en);
     await loginLearningUser(page, learningUser);
     await page.goto("/admin/settings");
-    await expect(page.getByRole("heading", { name: en.SystemSettings.header.title, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: en.SystemSettings.metadata.adminTitle, exact: true })).toBeVisible();
     await page.getByRole("button", { name: copy.sync.fetchHistorical, exact: true }).click();
     const history = page.getByRole("dialog", { name: copy.historicalFetch.title });
     const currencies = history.getByPlaceholder(copy.historicalFetch.currencyPlaceholder);
@@ -153,7 +157,7 @@ for (const [locale, width, baseCurrency, messages] of [
       if (locale === "en") await dismissFixtureAnnouncement(page, messages);
       await loginLearningUser(page, learningUser);
       await page.goto("/admin/settings");
-      await expect(page.getByRole("heading", { name: messages.SystemSettings.header.title, exact: true })).toBeVisible();
+      await expect(page.getByRole("heading", { name: messages.SystemSettings.metadata.adminTitle, exact: true })).toBeVisible();
       const manual = page.getByText(copy.sync.manualTitle, { exact: true }).locator("xpath=../..");
       const currencies = manual.getByPlaceholder(copy.sync.currencyPlaceholder);
       const fetchNow = manual.getByRole("button", { name: copy.sync.fetchNow, exact: true });

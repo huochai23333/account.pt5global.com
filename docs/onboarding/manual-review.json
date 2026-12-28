@@ -1158,21 +1158,21 @@
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
       "status": "retained",
-      "sha256": "106983cedcbdc2e8624098d2d0fb06ac3def4941a142ef5c49eaf75e4741afe1",
+      "sha256": "28dd41dec048d8456e8e2f8fc4834e46dd96403ea8853f0cb04823a0a449fb18",
       "responsibilities": [
         "配置各角色的批发侧栏顺序和可用页面",
         "登记批发设置页的提成与推荐奖励规则"
       ],
-      "reason": "createPageVariants 直接使用侧栏条目生成页面清单。组长复用业务员条目并增加团队入口，两处使用同一份配置可以防止菜单与页面范围偏离。",
-      "dataFlow": "workspace-business-modules.ts 注册 wholesaleWorkspaceBusinessModule，workspace-config.ts 用路由段读取导航组和页面变体。设置页从 settings.sections 读取三项规则代码。",
+      "reason": "侧栏只保留全局系统设置。管理员旧业务设置路径单独保留页面权限以便跳转，其他批发页面仍按各岗位导航生成。",
+      "dataFlow": "批发模块注册 → 各岗位菜单及页面能力 → 旧设置链接校验权限后跳转，业务设置面板继续读取原有三项规则。",
       "permissionBoundary": "只有 admin 和 manager 的配置声明 team。路由配置决定页面入口，具体成员、客户和提成仍须由服务端按真实身份校验。",
       "verification": [
-        "scripts/wholesale-commission-state.test.mjs 中核对组长与业务员的页面差异及全部角色的 team 标记",
-        "在 lib/workspace-config.ts 对照 admin 和 manager 路由的导航与页面变体"
+        "npm run test:learning:browser -- home-exchange-rates.spec.ts",
+        "node --test scripts/wholesale-commission-state.test.mjs"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -7789,6 +7789,26 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/dashboard-home/dashboard-home-exchange-rates.tsx",
+      "module": "exchange-rates",
+      "status": "retained",
+      "sha256": "1d37a47552240f05041358d32eab37d6355b13b42bf9c2ca73413dceeb7c6d99",
+      "responsibilities": [
+        "展示美元和欧元报价、日期及成交汇率",
+        "链接到当前岗位的汇率记录"
+      ],
+      "reason": "摘要复用汇率目录的格式化和公司成交价函数，保持独立只读。个人卡片增删与排序无需改变。",
+      "dataFlow": "首页按账号权限取得报价 → 按币种显示买入价、成交价和时间，空记录和请求失败分开提示 → 全部汇率。",
+      "permissionBoundary": "服务端决定是否读取并传入汇率，入口按实际岗位构造，详情页和数据库再次校验。",
+      "verification": [
+        "npm run test:learning:browser -- home-exchange-rates.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/exchange-rates/exchange-rate-form.ts",
       "module": "exchange-rates",
       "previousReview": {
@@ -8064,20 +8084,21 @@
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
       "status": "retained",
-      "sha256": "e4cc4f73ba629705da1186c540fa2cf1ecdf9630156cd44dc8c76a29e66f324f",
+      "sha256": "0f27723f164ece73553a12fce712e7bc094d35870a1ec64f31499d081c20cbe7",
       "responsibilities": [
         "按岗位组装系统设置和只读汇率页",
-        "切换汇率与线索领取上限"
+        "按网址切换汇率、领取上限和业务设置"
       ],
-      "reason": "保留原汇率入口和状态，单独挂载领取设置，表单读写留在各自模块。",
-      "dataFlow": "workspace-global-pages 传入服务端模式，管理模式展示两个选项，默认显示原汇率内容。",
-      "permissionBoundary": "仅启用的管理员进入编辑界面，写入仍受数据库行权限约束。",
+      "reason": "汇率保留挂载以维持查询和同步，业务参数按需加载。浏览器历史负责标签的刷新和前进后退。",
+      "dataFlow": "服务端管理模式及批发能力 → 校验 tab 参数 → 展示已授权标签和对应区块。",
+      "permissionBoundary": "只读模式忽略管理标签。业务标签还需服务端批发访问权限，参数 RPC 独立校验。",
       "verification": [
+        "npm run test:learning:browser -- home-exchange-rates.spec.ts",
         "sales-lead-limits-settings.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件核对源码、直接调用方与权限边界"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -8427,16 +8448,17 @@
       "file": "lib/exchange-rate-queries.ts",
       "module": "exchange-rates",
       "status": "retained",
-      "sha256": "fea6cac37806a106e141971c9290d94bcafee13a7b2e7c372484c13d24c46787",
+      "sha256": "b0fe000c2a4883017c40927ebbf4c998e7523d077b827b784c4651826eab2a5e",
       "responsibilities": [
         "取得页面权限与初始数据",
-        "读取历史和当天报价",
+        "读取历史、当天及首页最新报价",
         "读取管理员同步配置"
       ],
-      "reason": "目录分页与配置各有读取入口，保留原请求顺序和结果。",
-      "dataFlow": "当前会话 → 目录或按日期查询 → 页面数据。",
-      "permissionBoundary": "页面及数据库两处核验，管理模式的状态刷新留待专项。",
+      "reason": "首页按币种单独查询一条记录，限制业务日期并独立处理超时。保留汇率目录和库存订单原有查询范围。",
+      "dataFlow": "首页在校验后请求 USD 和 EUR 兑 CNY，各按业务日期和报价时间倒序取一条。其他调用方继续使用原目录、当天报价和同步查询。",
+      "permissionBoundary": "首页服务先核验启用的内部岗位，查询使用当前会话和行权限，首页不查询同步配置。",
       "verification": [
+        "npm run test:learning:browser -- home-exchange-rates.spec.ts",
         "npm run test:learning:browser -- exchange-rate-manual"
       ],
       "unresolved": [
@@ -15825,18 +15847,18 @@
       "file": "components/dashboard/commission/admin-commission-settings-ui.tsx",
       "module": "business-settings",
       "status": "retained",
-      "sha256": "72c9a3c9927ff3486e586bae1ba9ace127d74fcf96c8b89e4877ccc4d5b9eb38",
+      "sha256": "c1c7a9af99ce8e76f8cda6fc273a02334f1d157a89e9beb61c3e974ffeb89d29",
       "responsibilities": [
         "呈现桌面表格和移动卡片",
         "显示版本、规则及字段值",
         "发出编辑、历史和取消意图"
       ],
-      "reason": "布局与复用的字段显示同域，实际更改与预约判断不在表格。",
+      "reason": "按容器宽度分配四列，小屏使用卡片，长字段和值可换行。表格保留原操作回调和版本展示。",
       "dataFlow": "当前、预约和历史数据 → 条目和状态 → 将编号交给外部动作。",
       "permissionBoundary": "控件仅出现在已授权区块，后端决定操作。",
       "verification": [
-        "npm run test:learning:browser -- business-parameter-percent",
-        "隔离实例 business_parameter_versions.sql"
+        "npm run test:learning:browser -- home-exchange-rates.spec.ts",
+        "npm run test:learning:browser -- business-parameter-percent"
       ],
       "unresolved": [],
       "reviewer": "Codex",
@@ -28179,21 +28201,19 @@
       "file": "scripts/learning/modules/platform.mjs",
       "module": "verification",
       "status": "refactored",
-      "sha256": "ea437428b52d8a28242be38b6b0c1c5bbed9f3af67f076ebfe1600abe66e3be0",
+      "sha256": "c74742bc8e4b8a86dcc46b27f78fd0d35b939cb302c0220694f05d7614c729bb",
       "responsibilities": [
         "基础设施模块学习说明"
       ],
-      "reason": "Auth指南的验证入口补充真实本机SMTP恢复与改密专属套件；既有数据驱动模块定义保留。",
+      "reason": "首页说明同步到内部报价与布局的分工，保留现有模块定义结构。",
       "dataFlow": "维护者业务说明→模块清单生成→指南维护/验证入口。",
       "permissionBoundary": "清楚区分真实本机链路与原受限套件，不将独立夹具当原套件通过。",
       "verification": [
-        "npm run test:learning",
-        "npm run check:learning",
-        "docs/onboarding/reference/verification-2026-11-11-password-maintenance.md"
+        "npm run check:learning"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_and_call_chain_read_owned_smtp_browser_and_independent_auth_receipts"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -30424,13 +30444,13 @@
       "file": "tests/contracts/workspace-page-contracts.spec.ts",
       "module": "verification",
       "status": "refactored",
-      "sha256": "84fbb091d119e151b70aaafbed2706667774d4aeef1709b0148e17b347683a09",
+      "sha256": "a513b5db175e47bd6cf868d51b87ef42673b1cf89e7b1baa03940411e9809293",
       "responsibilities": [
         "十三页正文正反例",
         "错误页与结构故障",
         "双宽度刷新和手机筛选"
       ],
-      "reason": "夹具与实际约定表独立，逐项断言错误类型，中文说明受控网络边界。",
+      "reason": "手写管理员系统设置标题和货币控件夹具，仍用独立反例拦截缺失控件和错误页。",
       "dataFlow": "虚拟 URL 和固定 HTML → 真实检查函数 → 目标错误拒绝与可见手机展开。",
       "permissionBoundary": "所有网络由测试提供文档，不能冒充真实业务岗位和加载状态验收。",
       "verification": [
@@ -32580,12 +32600,12 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "010b1bc8157b25279b06de1cbba40d73d0b995ad922d47c7f32200e72291459e",
+      "sha256": "429123ddb552249dca02baa526db4be836d9e5ddb6b44a3999a6a21c4d5d1a38",
       "responsibilities": [
         "检查各岗位汇率入口及可见操作",
         "核对移动端导航和受限账号落点"
       ],
-      "reason": "保留角色矩阵，管理员入口改名为系统设置，授权的其他内部岗位仍以汇率进入。",
+      "reason": "财务直接指定业务设置标签时核对只读页面、管理按钮和业务参数均未暴露，保留原岗位范围。",
       "dataFlow": "通过岗位登录和侧栏进入 settings，检查报价、历史和维护操作。",
       "permissionBoundary": "页面只读断言不代替数据库授权验证。",
       "verification": [
@@ -32595,7 +32615,7 @@
         "本轮仅通过专项设置用例实测管理员和业务员，未重跑全部汇率岗位。"
       ],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件核对源码、直接调用方与权限边界"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -35742,13 +35762,13 @@
       "file": "tests/e2e/helpers/workspace-page-contracts.ts",
       "module": "verification",
       "status": "retained",
-      "sha256": "e8d0729ff322437dc8f4473994adf7bfef9c487d55fe12cfffc30dd1ce217ba5",
+      "sha256": "24c01dc5a1906239b28874fd8a26af700f7dd889a5054c4cc239ba73927fd9c7",
       "responsibilities": [
         "固定业务标题与控件约定",
         "正文与错误状态检查",
         "手机共享筛选区展开"
       ],
-      "reason": "固定期望不复用产品翻译，控件限定 main 内，自动展开只适用于明确的手机折叠区。",
+      "reason": "管理员设置按系统设置标题及原始货币筛选确认正文。标题预期与翻译独立，移动端仅展开共享筛选。",
       "dataFlow": "目标 URL → 单 main 与业务正文 → 必要手机点击 → 失败页和覆盖层检查。",
       "permissionBoundary": "只能证明正文约定，具体数据、权限和写入终态仍需业务用例独立核对。",
       "verification": [
@@ -36611,13 +36631,13 @@
       "file": "tests/e2e/removed-admin-panels.spec.ts",
       "module": "verification",
       "status": "refactored",
-      "sha256": "336439ace40abc13715a004882fe43dad0782fdb711fba6c9b6cca8d7a9f72f7",
+      "sha256": "2dce28bae6f0279a0f776374224d8d99f210bad4684fd7a01292f3a634a96ec0",
       "responsibilities": [
         "保留导航与助手入口检查",
         "移除入口/读取及原地址合同",
         "双语多宽度证据记录"
       ],
-      "reason": "三个岗位语言组合共用同一保留入口/移除入口场景，83行职责清楚；只修复截图固定路径覆盖并补证据归属说明。",
+      "reason": "区分管理员系统设置和财务汇率的标题与业务设置权限，保留刷新、助手及已移除入口检查。",
       "dataFlow": "原auth登录→桌面设置/助手及手机菜单→不存在页面刷新→受控错误分类与截图",
       "permissionBoundary": "管理员中文/英文、财务中文；助手仅开关，不发内容。无旧读取/页面不存在不等于全部API权限验收。",
       "verification": [
@@ -38134,12 +38154,12 @@
       "file": "tests/learning/business-parameter-percent.spec.ts",
       "module": "verification",
       "status": "retained",
-      "sha256": "a95dc83a7e1bca26c1c9c410f5ca417cdb019f2c97f99829f00512ab0083b0f5",
+      "sha256": "279ba5cd0a7048754d69912c1a9c1629a58eb646ee7479cbc77e2db6973947d4",
       "responsibilities": [
         "从真实双语页面校验输入与预览",
         "拦截共享库写请求并核对载荷和原始摘要"
       ],
-      "reason": "真实页面触发发布。全局写入交给隔离环境验证，普通学习套件不修改共享规则。",
+      "reason": "从合并后的业务设置入口检查百分数。登录夹具统一确认公告，拦截全局参数写请求并用版本摘要复查。",
       "dataFlow": "真实管理员 → 输入与错误 → 拦截请求 → 独立 SQL 摘要 → 刷新。",
       "permissionBoundary": "独立管理员，仅允许专属账号准备和只读摘要；页面规则写入均被拦截。",
       "verification": [
@@ -38580,13 +38600,13 @@
       "file": "tests/learning/exchange-rate-manual.spec.ts",
       "module": "verification",
       "status": "refactored",
-      "sha256": "9118c5e116b0708a197ab64d927215aa339229e3fa456ad3961e7520e51b4b73",
+      "sha256": "ef913ca996ad439a7fafad7329d0b0f446e0c0d226875fe650b337f624e7c253",
       "responsibilities": [
         "通过页面维护专属报价",
         "独立核对目标与数值",
         "验证异常并清理夹具"
       ],
-      "reason": "真实保存前用旧报价验证页面拒绝，原编号、版本和刷新可复查。 登录后在首页确认公告，避免公告与报价弹窗同时打开。",
+      "reason": "真实页面通过管理员系统设置标题定位，保留手工报价的保存、独立核对、刷新与清理边界。",
       "dataFlow": "测试管理员 → 界面 CRUD → SQL 核对 → 限定清理。",
       "permissionBoundary": "只使用专属测试账号和已确认空白的测试币种。",
       "verification": [
@@ -38601,13 +38621,13 @@
       "file": "tests/learning/exchange-rate-sync-receipt.spec.ts",
       "module": "verification",
       "status": "refactored",
-      "sha256": "4dbd27581f4baf91e07f924a7365384fdc341159a0bf1b97b96438a25ecb3639",
+      "sha256": "37290fd312f51e939be2740b8d90e5d8e2787847c61d8c8abb59789a6d8204dc",
       "responsibilities": [
         "核对财务只读入口",
         "从页面触发当天及历史回执",
         "独立核对和清理合成报价"
       ],
-      "reason": "用真实页面和数据库保留错误、部分完成、同轮重复点击及日末边界证据。",
+      "reason": "财务从首页进入完整汇率并验证手工指定业务标签也只有读取能力，管理员同步测试按新标题进入原汇率功能。",
       "dataFlow": "专属账号和测试币种 → 页面发起 → 模拟函数回执 → SQL 读取版本、刷新和清理。",
       "permissionBoundary": "只连接本地项目，合成行按本次唯一编号清理。",
       "verification": [
@@ -38638,6 +38658,27 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "逐文件读取实现和调用方，核对权限、状态与测试覆盖范围。"
+    },
+    {
+      "repo": "web",
+      "file": "tests/learning/home-exchange-rates.spec.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "91888a047131ae85a27db4150628bfd35d567c84d5097eaef5c05b3c55d77150",
+      "responsibilities": [
+        "独立核对首页报价和换算",
+        "检查中英文桌面与手机设置标签和旧链接",
+        "验证客户不可见与加载失败重试"
+      ],
+      "reason": "同一条从首页进入设置的路径覆盖导航与只读展示，重试用例只模拟读取失败。",
+      "dataFlow": "本地临时账号登录 → SQL 单独读取报价并计算成交值 → 对比首页和设置标签 → 前进、后退与刷新。",
+      "permissionBoundary": "仅使用本地个人夹具。客户检查页面是否暴露报价，写入权限另由数据库测试覆盖。",
+      "verification": [
+        "npm run test:learning:browser -- home-exchange-rates.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",

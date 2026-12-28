@@ -64,7 +64,7 @@ const NAV_ENTRY_DESCRIPTIONS = {
     "查看客户库存采购订单、Order List、专属信贷、延期和还款",
   customers: "按当前业务查看和维护客户资料、客户标记或客户归属",
   exchangeRates: "查看币种汇率和历史记录；管理员还可以维护汇率和获取设置",
-  home: "查看问候、公告和当前提醒",
+  home: "查看问候、公告和当前提醒，已启用的内部账号还可以查看美元、欧元兑人民币的最新报价",
   wholesaleCommission: "在同一页面查看有权访问的业务员提成及结算状态、客户推荐佣金；客户只查看推荐佣金",
   logistics: "查看店小秘物流永久档案、店铺历史归属、缺失运费和分币种运费汇总",
   mail: "处理本人负责的客户邮件；管理员还可以分配会话、维护人员设置和查看运行状态",
@@ -76,7 +76,7 @@ const NAV_ENTRY_DESCRIPTIONS = {
   referrals: "按当前可见业务板块查看推荐关系和邀请码线索",
   reviews: "处理资料、媒体和团队成员变动申请",
   settlementReleases: "发布和认领批发客户结汇收款，并匹配到对应订单",
-  settings: "查看汇率；管理员还可以维护汇率和获取设置",
+  settings: "维护汇率、线索领取上限和已授权的批发业务参数",
   tasks: "查看、领取、提交或管理任务",
   team: "查看批发业务团队、业务组长和成员",
   vip: "在对应业务内处理VIP申请、收款确认、充值记录和有效期调整",
@@ -266,7 +266,7 @@ function buildPageVariantGuide(pageVariants: WorkspacePageVariants) {
       ? getCommissionGuide(pageVariants.commission)
       : null,
     pageVariants.settings
-      ? "业务设置在对应业务侧栏内维护；外侧汇率页供内部账号查看，只有管理员可以维护和获取汇率。"
+      ? "管理员在“系统设置”中维护汇率和线索领取上限，有批发权限时还可在“业务设置”标签中维护佣金与奖励规则。其他内部账号只能查看汇率。"
       : null,
     pageVariants.companyExpenses
       ? "管理员和财务在公司费用中为自己或其他员工登记报销，按员工和周期核对后确认。"
@@ -284,7 +284,7 @@ function buildPageVariantGuide(pageVariants: WorkspacePageVariants) {
 
 function getOrdersGuide(mode: WorkspacePageVariants["orders"]) {
   if (mode === "admin") {
-    return "管理员订单页用于订单处理，汇率在汇率设置中维护。";
+    return "管理员订单页用于订单处理，汇率在系统设置中维护。";
   }
 
   if (mode === "salesman") {

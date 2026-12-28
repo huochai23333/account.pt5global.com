@@ -30,8 +30,9 @@
 | conversion | R3 | /@/wholesale/leads /@/wholesale/customers | 两名业务员竞争认领再转客户 | 唯一负责人、额度变化、来源和客户档案关联正确 | 重试不新建第二个客户 | sales-lead-conversion |
 | expenses | R3 | /@/company-expenses | 从原始金额、日期和币种新增费用 | 刷新后费用明细与当期合计增量符合独立计算 | 跨月筛选或重复提交不串账 | company-expenses |
 | claims | R3 | /@/company-expenses | 从报销原单批量确认 | 同批状态和按分计算的合计一致 | 批中失败整批回滚，已确认不可重写 | company-claims |
-| rates | R3 | /@/settings | 按来源日期和牌价更新汇率 | 历史和有效汇率符合单位换算和精度 | 旧日期不得覆盖新值，非管理员不可改 | exchange-rate-history |
-| parameters | R3 | /@/wholesale/settings | 变更生效参数后新建订单 | 新单使用新参数，锁定旧单数值保留 | 非管理员调用写入接口失败 | business-parameter-order-lock |
+| navigation | R1 | /@/wholesale/team /@/settings /@/wholesale/settings | 对照管理员和业务员的桌面及手机菜单 | 管理员保留团队入口和一个全局系统设置入口，业务员保留只读汇率入口 | 批发菜单不重复展示设置，业务员看不到团队入口 | wholesale-navigation-order |
+| rates | R3 | /@/home /@/settings | 核对首页与完整汇率，按来源日期和牌价更新汇率 | 历史和有效汇率符合单位换算和精度 | 旧日期不得覆盖新值，非管理员不可改 | exchange-rate-history |
+| parameters | R3 | /@/settings /@/wholesale/settings | 在系统设置的业务设置标签变更生效参数后新建订单，旧路径跳转到该标签 | 新单使用新参数，锁定旧单数值保留 | 非管理员调用写入接口失败 | business-parameter-order-lock |
 | orders | R3 | /@/wholesale/orders | 按客户和原始金额创建订单 | 订单、客户视图和月度统计仅增加一次 | 提交超时重试不产生重复单 | wholesale-order-creation-idempotency |
 | inventory | R3 | /@/wholesale/inventory-orders | 按客户原有信贷和本次库存订单核算 | 关联客户、余额变化及明细方向一致 | 非法金额和无权限操作不改余额 | customer-inventory-orders |
 | settlement | R3 | /@/wholesale/settlement-releases /@/wholesale/orders | 按原收款、分配明细和汇率独立计算 | 有效分配加未分配等于收款，逐单与月度汇总一致 | 撤回后排除冲销记录，拒绝超额分配 | wholesale-order-settlements |

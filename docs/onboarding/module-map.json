@@ -654,12 +654,12 @@
       "id": "home",
       "title": "首页与布局",
       "status": "共享",
-      "purpose": "展示各岗位待办、可见业务入口和用户自己的卡片布局。",
-      "flow": "home/page → getDashboardHomePageData 聚合本人资料、公告、待办、布局和岗位业务 → RoleTasks 与 Customizer；布局走 layout/persistence → save_user_home_widget_layout；待办走 todo-list/todos → user-todos 服务 → 本人记录与刷新",
-      "permissions": "待办与入口只取当前账号可见集合，布局归属于当前用户和工作范围。",
+      "purpose": "展示各岗位待办、可见业务入口、内部汇率摘要和用户自己的卡片布局。",
+      "flow": "home/page → getDashboardHomePageData 聚合本人资料、公告、待办、布局、岗位业务和汇率 → RoleTasks、DashboardHomeExchangeRates 与 Customizer。布局走 layout/persistence → save_user_home_widget_layout。待办走 todo-list/todos → user-todos 服务 → 本人记录与刷新",
+      "permissions": "待办与入口只取当前账号可见集合，布局归属于当前用户和工作范围。启用的内部账号可查看美元和欧元兑人民币的最新报价。",
       "evidence": "相同卡片编号的位置和尺寸被保存，刷新与独立布局记录一致。",
       "maintenance": "先读 explanation/home-data-flow.md。卡片内容与布局交互分开；待办文案、纯转换、列表读取、表单与写入各有入口。修改尺寸同时核对拖动、缩放与移动端。",
-      "verification": "npm run test:learning:browser -- dashboard-home-layout.spec.ts dashboard-home-todo.spec.ts；原 dashboard-home-* 套件按各自准入单独执行",
+      "verification": "npm run test:learning:browser -- dashboard-home-layout.spec.ts dashboard-home-todo.spec.ts home-exchange-rates.spec.ts。原 dashboard-home-* 套件按各自准入单独执行",
       "guide": "docs/onboarding/modules/home.md",
       "sources": {
         "web": [
@@ -1159,7 +1159,7 @@
       "id": "exchange-rates",
       "title": "汇率与金额换算",
       "status": "共享",
-      "purpose": "在全局汇率页查报价与历史。管理员可人工维护当天报价、同步指定币种、补历史和预览重新核算。",
+      "purpose": "在首页查看美元和欧元的最新报价，在全部汇率中查其他币种与历史。管理员可在系统设置中人工维护当天报价、同步指定币种、补历史和预览重新核算。",
       "flow": "汇率页 → 人工报价写入或 Edge 同步 → 核对币种、业务日期与报价凭证 → 订单及收款按相应业务日换算",
       "permissions": "管理员维护，获授权内部岗位只读；客户不进入全局汇率页。",
       "evidence": "人工报价核对同一编号、本次提交和独立读回；同步逐项核对目标、计数和运行状态，历史补充还核对日末报价；没有目标时记为跳过。",
@@ -1169,6 +1169,7 @@
       "sources": {
         "web": [
           "app/(workspace)/[workspace]/settings/page.tsx",
+          "components/dashboard/dashboard-home/dashboard-home-exchange-rates.tsx",
           "components/dashboard/exchange-rates/exchange-rate-form.ts",
           "components/dashboard/exchange-rates/exchange-rate-history-fetch-dialog.tsx",
           "components/dashboard/exchange-rates/exchange-rate-recalculation-items.tsx",
@@ -1233,7 +1234,8 @@
           "tests/e2e/exchange-rate-visibility.spec.ts",
           "tests/e2e/helpers/current-exchange-rate-fixture.ts",
           "tests/learning/exchange-rate-manual.spec.ts",
-          "tests/learning/exchange-rate-sync-receipt.spec.ts"
+          "tests/learning/exchange-rate-sync-receipt.spec.ts",
+          "tests/learning/home-exchange-rates.spec.ts"
         ],
         "supabase": [
           "scripts/exchange-rate-current-run.test.mjs",
@@ -2120,7 +2122,7 @@
       "title": "批发业务参数",
       "status": "启用",
       "purpose": "维护提成、佣金及奖励参数的生效版本。",
-      "flow": "参数页面 → 设置服务 → 发布/预约 → 不可变版本 → 订单引用快照",
+      "flow": "系统设置 → 业务设置 → 设置服务 → 发布/预约 → 不可变版本 → 订单引用快照",
       "permissions": "只有获授权管理员维护；页面不能随意新增参数种类。",
       "evidence": "新参数版本、生效时间和操作者记录可读回，旧订单引用保持正确。",
       "maintenance": "见[参数版本与订单链路](../explanation/business-parameter-flow.md)。恢复旧值也建立新版本；表单百分数使用统一换算。",
@@ -3759,6 +3761,7 @@
           "tests/learning/exchange-rate-manual.spec.ts",
           "tests/learning/exchange-rate-sync-receipt.spec.ts",
           "tests/learning/fixtures.ts",
+          "tests/learning/home-exchange-rates.spec.ts",
           "tests/learning/mail-oauth-failure.spec.ts",
           "tests/learning/mail-quarantine-flow.spec.ts",
           "tests/learning/mail-reply-draft-verification.ts",

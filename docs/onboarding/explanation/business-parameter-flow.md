@@ -1,10 +1,10 @@
 # 批发业务参数与订单引用
 
-有权限的在职管理员从 `/admin/wholesale/settings` 查看业务员提成、推荐订单金额佣金和推荐运单奖励的当前、预约及历史版本。页面按工作台配置加载设置区块，服务端先查当前用户、岗位和账号状态。数据库在发布、取消和读取设置时再次执行权限判断。
+有批发权限的在职管理员从「系统设置 → 业务设置」进入 `/admin/settings?tab=business`，查看业务员提成、推荐订单金额佣金和推荐运单奖励的当前、预约及历史版本。服务端核对岗位、账号状态和批发权限，打开标签时再读取完整参数历史。数据库在发布、取消和读取设置时再次执行权限判断。
 
 | 维护任务 | 阅读入口 |
 | --- | --- |
-| 定位设置页 | [设置读取](../../../lib/business-settings.ts)与[页面组装](../../../components/dashboard/business-settings/business-settings-client.tsx) |
+| 定位设置页 | [标签切换](../../../components/dashboard/exchange-rates/exchange-rates-page-client.tsx)、[设置读取](../../../lib/business-settings.ts)与[业务面板](../../../components/dashboard/business-settings/business-settings-client.tsx) |
 | 调整字段或校验 | [字段定义与显示](../../../components/dashboard/commission/commission-settings-display.ts)、[表单草稿与转换](../../../components/dashboard/commission/business-parameter-draft.ts) |
 | 修改发布或取消流程 | [表单及发布调度](../../../components/dashboard/commission/use-business-parameter-settings-view-model.ts)、[数据库回执](../../../lib/commission-settings.ts) |
 | 核对旧版本或恢复旧值 | [历史弹窗](../../../components/dashboard/commission/business-parameter-history-dialog.tsx)及[后端版本规则](../../../../PT5-dropshipping-supabase/docs/onboarding/database.md) |

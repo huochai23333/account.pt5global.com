@@ -33,12 +33,20 @@ for (const scenario of [
     await expect(removedLinks).toHaveCount(0);
     await expect(submitFeedback).toHaveCount(0);
 
-    // 保留的汇率入口通过菜单点击打开，刷新后仍显示真实业务页面。
+    // 管理员从系统设置进入汇率，财务保留只读的汇率页。
+    const title = scenario.role === "administrator"
+      ? (scenario.locale === "zh" ? "系统设置" : "System Settings")
+      : "汇率";
+    const heading = page.getByRole("heading", { name: title, exact: true });
     await page.locator("aside").first().locator(`a[href="${account.workspacePath}/settings"]`).click();
-    await expect(page.getByRole("heading", { name: scenario.locale === "zh" ? "汇率" : "Exchange Rates", exact: true })).toBeVisible();
+    await expect(heading).toBeVisible();
     await page.reload();
     await expect(removedLinks).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: scenario.locale === "zh" ? "汇率" : "Exchange Rates", exact: true })).toBeVisible();
+    await expect(heading).toBeVisible();
+    await expect(page.getByRole("heading", { name: scenario.locale === "zh" ? "最新汇率" : "Latest FX Rates", exact: true })).toBeVisible();
+    const businessTab = page.getByRole("button", { name: scenario.locale === "zh" ? "业务设置" : "Business Settings", exact: true });
+    if (scenario.role === "administrator") await expect(businessTab).toBeVisible();
+    else await expect(businessTab).toHaveCount(0);
 
     await page.getByTestId("ai-assistant-launcher").click();
     await expect(page.locator("#ai-assistant-input")).toBeVisible();

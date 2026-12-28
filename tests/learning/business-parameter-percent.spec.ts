@@ -19,12 +19,10 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       await route.abort("blockedbyclient");
     });
     await page.setViewportSize({ width, height: 900 });
-    await page.addLocatorHandler(page.getByRole("dialog").filter({ hasText: "这是一条面向所有角色的本地测试公告" }), async () => {
-      await page.keyboard.press("Escape");
-    });
-    await loginLearningUser(page, learningUser);
     await page.context().addCookies([{ name: "bs-locale", value: locale, url: "http://localhost:3000" }]);
-    await page.goto("/admin/wholesale/settings");
+    // 登录夹具按页面语言确认公告，额外的 Escape 处理器会抢先关闭同一个弹窗。
+    await loginLearningUser(page, learningUser);
+    await page.goto("/admin/settings?tab=business");
     const record = page.getByTestId(`business-parameter-${width === 1440 ? "row" : "card"}-${parameter}`);
     await record.getByRole("button", { name: copy.actions.edit, exact: true }).click();
     const input = page.getByTestId("business-parameter-input-rate");

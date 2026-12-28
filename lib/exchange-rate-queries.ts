@@ -82,6 +82,34 @@ export async function getTodayCnyExchangeRates(supabase: SupabaseClient) {
   return data ?? [];
 }
 
+/** 首页只取两个常用币种各自最新的一条报价，避免补录的旧报价或尚未到期的价格覆盖当前值。 */
+export async function getHomeExchangeRates(supabase: SupabaseClient) {
+  const today = getBeijingDateString();
+  return Promise.all(["USD", "EUR"].map(async (currency) => {
+    try {
+      const { data, error } = await withRequestTimeout(
+        supabase.from("exchange_rate")
+          .select("rate_date,provider_updated_at,daily_exchange_rate")
+          .eq("target_currency", "CNY")
+          .eq("original_currency", currency)
+          .lte("rate_date", today)
+          .order("rate_date", { ascending: false })
+          .order("provider_updated_at", { ascending: false, nullsFirst: false })
+          .order("fetched_at", { ascending: false, nullsFirst: false })
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .limit(1)
+          .maybeSingle<Pick<ExchangeRateRow, "rate_date" | "provider_updated_at" | "daily_exchange_rate">>(),
+        { timeoutMs: 3000 },
+      );
+      return { currency, quote: data, failed: !!error };
+    } catch {
+      // 单个币种读取失败不影响另一个币种和首页待办。
+      return { currency, quote: null, failed: true };
+    }
+  }));
+}
+
 export async function getLatestCnyExchangeRates(
   supabase: SupabaseClient,
   limit = MAX_DASHBOARD_QUERY_ROWS,

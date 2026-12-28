@@ -499,8 +499,8 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/wholesale/[section]/wholesale-section-page.tsx",
       "module": "wholesale-orders",
-      "sha256": "4358640e46e08c2f974478c6e2b8e477cc6ac0e0706b24c36c7262f03d33d2ed",
-      "lines": 191,
+      "sha256": "8e199e3afaffcae3304c76da0793b59bb71dc6ab05e55259ef7f263f4da7afaa",
+      "lines": 169,
       "longestLine": 141,
       "parseErrors": 0,
       "declarations": [
@@ -525,8 +525,8 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/workspace-global-pages.tsx",
       "module": "workspace",
-      "sha256": "50035c44c9ea63567a369279f4611e05285250caa76c82477b17d1bd18551b33",
-      "lines": 180,
+      "sha256": "1f3f8a842768611bddf35c407f2dfa375b886084fdd69cfcb2a4a653d6c2dfa9",
+      "lines": 191,
       "longestLine": 114,
       "parseErrors": 0,
       "declarations": [
@@ -2979,9 +2979,9 @@
       "repo": "web",
       "file": "components/dashboard/business-settings/business-settings-client.tsx",
       "module": "business-settings",
-      "sha256": "4cfae9eb7d30c732ae5a8ed2695569e6d3be36f0141018c99279a7257e67dc5c",
-      "lines": 65,
-      "longestLine": 116,
+      "sha256": "56ed213386a7054a1df6efd59fc1b06deac8a5906083f00081c8671a4308a2e3",
+      "lines": 60,
+      "longestLine": 103,
       "parseErrors": 0,
       "declarations": [
         "BusinessSettingsClient"
@@ -3196,8 +3196,8 @@
       "repo": "web",
       "file": "components/dashboard/commission/admin-commission-settings-ui.tsx",
       "module": "business-settings",
-      "sha256": "72c9a3c9927ff3486e586bae1ba9ace127d74fcf96c8b89e4877ccc4d5b9eb38",
-      "lines": 342,
+      "sha256": "c1c7a9af99ce8e76f8cda6fc273a02334f1d157a89e9beb61c3e974ffeb89d29",
+      "lines": 343,
       "longestLine": 136,
       "parseErrors": 0,
       "declarations": [
@@ -4524,9 +4524,9 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-home/dashboard-home-client.tsx",
       "module": "home",
-      "sha256": "dc7623888714fd00ab41e2d99d9f2cbfc609f1813e435604d4aeaeea07cd595e",
-      "lines": 177,
-      "longestLine": 80,
+      "sha256": "d0bdc472bb3bc85fae9a34ebc1e69bc82fcf1bba7c5fdb36049b22b363e8fa66",
+      "lines": 181,
+      "longestLine": 96,
       "parseErrors": 0,
       "declarations": [
         "DashboardHomeClient"
@@ -4596,6 +4596,20 @@
       "declarations": [
         "formatHomeAnnouncementDate",
         "getHomeDisplayName"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/dashboard-home/dashboard-home-exchange-rates.tsx",
+      "module": "exchange-rates",
+      "sha256": "1d37a47552240f05041358d32eab37d6355b13b42bf9c2ca73413dceeb7c6d99",
+      "lines": 82,
+      "longestLine": 128,
+      "parseErrors": 0,
+      "declarations": [
+        "DashboardHomeExchangeRates"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -6255,8 +6269,8 @@
       "repo": "web",
       "file": "components/dashboard/exchange-rates/exchange-rates-page-client.tsx",
       "module": "exchange-rates",
-      "sha256": "e4cc4f73ba629705da1186c540fa2cf1ecdf9630156cd44dc8c76a29e66f324f",
-      "lines": 82,
+      "sha256": "0f27723f164ece73553a12fce712e7bc094d35870a1ec64f31499d081c20cbe7",
+      "lines": 106,
       "longestLine": 102,
       "parseErrors": 0,
       "declarations": [
@@ -10059,7 +10073,7 @@
       "repo": "web",
       "file": "lib/ai-assistant/assistant-workspace-context.ts",
       "module": "assistant",
-      "sha256": "7539c306284ee4ef8f04b0341283ae6ceb3b89dfcf1930a6fd112ec3e191fbe6",
+      "sha256": "1c42d46f55b4a3246d400f0bc87fc54467503d9e9ba6abca0af2667fbe5f2ca6",
       "lines": 335,
       "longestLine": 166,
       "parseErrors": 0,
@@ -11261,9 +11275,9 @@
       "repo": "web",
       "file": "lib/dashboard-home.ts",
       "module": "home",
-      "sha256": "7fbc3844bb4974373eaa4a8711bd33a67f33b335840647282cd587d84f6c9db3",
-      "lines": 163,
-      "longestLine": 110,
+      "sha256": "22677a227d758381ba0a3df6962fe5d64f8de84717bf9ef371384d124404b49f",
+      "lines": 168,
+      "longestLine": 125,
       "parseErrors": 0,
       "declarations": [
         "getDashboardHomePageData",
@@ -11699,14 +11713,15 @@
       "repo": "web",
       "file": "lib/exchange-rate-queries.ts",
       "module": "exchange-rates",
-      "sha256": "fea6cac37806a106e141971c9290d94bcafee13a7b2e7c372484c13d24c46787",
-      "lines": 146,
-      "longestLine": 89,
+      "sha256": "b0fe000c2a4883017c40927ebbf4c998e7523d077b827b784c4651826eab2a5e",
+      "lines": 174,
+      "longestLine": 109,
       "parseErrors": 0,
       "declarations": [
         "getExchangeRatesPageData",
         "getExchangeRates",
         "getTodayCnyExchangeRates",
+        "getHomeExchangeRates",
         "getLatestCnyExchangeRates",
         "getExchangeRateSyncState"
       ],
@@ -14662,7 +14677,7 @@
       "repo": "web",
       "file": "lib/workspace-wholesale-module.ts",
       "module": "workspace",
-      "sha256": "106983cedcbdc2e8624098d2d0fb06ac3def4941a142ef5c49eaf75e4741afe1",
+      "sha256": "28dd41dec048d8456e8e2f8fc4834e46dd96403ea8853f0cb04823a0a449fb18",
       "lines": 124,
       "longestLine": 85,
       "parseErrors": 0,

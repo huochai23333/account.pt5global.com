@@ -45,9 +45,10 @@ export function BusinessParameterSettingsTable({
 
   return (
     <ResponsiveDataView
+      breakpoint="lg"
       desktop={
         <DashboardTableFrame>
-          <table className="w-full min-w-[1040px] table-fixed border-collapse">
+          <table className="w-full table-fixed border-collapse">
             <thead className="bg-surface-inset">
               <tr className="border-b border-border-subtle">
                 <HeaderCell className="w-[24%]">{t("table.rule")}</HeaderCell>
@@ -67,17 +68,17 @@ export function BusinessParameterSettingsTable({
                   data-testid={`business-parameter-row-${setting.parameterCode}`}
                   key={setting.parameterCode}
                 >
-                  <td className="px-5 py-5">
+                  <td className="px-3 py-5">
                     <RuleIdentity definition={definition} />
                   </td>
-                  <td className="px-5 py-5">
+                  <td className="px-3 py-5">
                     <VersionSummary
                       definition={definition}
                       locale={locale}
                       version={setting.currentVersion}
                     />
                   </td>
-                  <td className="px-5 py-5">
+                  <td className="px-3 py-5">
                     {setting.scheduledVersion ? (
                       <VersionSummary
                         definition={definition}
@@ -90,7 +91,7 @@ export function BusinessParameterSettingsTable({
                       </span>
                     )}
                   </td>
-                  <td className="px-5 py-5">
+                  <td className="px-3 py-5">
                     <RuleActions
                       hasSchedule={Boolean(setting.scheduledVersion)}
                       onCancelSchedule={() => onCancelSchedule(setting)}
@@ -167,7 +168,7 @@ export function ParameterValueList({
         const value = getRuleConfigValue(config, field.configKey);
         return (
           <div
-            className="flex min-w-0 justify-between gap-3"
+            className="flex min-w-0 flex-wrap justify-between gap-x-3"
             key={field.configKey}
           >
             <span className="break-words text-xs font-semibold text-content-muted">
@@ -326,7 +327,7 @@ function HeaderCell({
 }) {
   return (
     <th
-      className={`px-5 py-4 text-left font-label text-[11px] font-semibold tracking-[0.18em] text-content-muted uppercase ${className}`}
+      className={`px-3 py-4 text-left font-label text-[11px] font-semibold tracking-[0.18em] text-content-muted uppercase ${className}`}
     >
       {children}
     </th>

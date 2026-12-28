@@ -4,7 +4,7 @@
 
 ## 业务与阅读顺序
 
-在全局汇率页查报价与历史。管理员可人工维护当天报价、同步指定币种、补历史和预览重新核算。
+在首页查看美元和欧元的最新报价，在全部汇率中查其他币种与历史。管理员可在系统设置中人工维护当天报价、同步指定币种、补历史和预览重新核算。
 
 数据流：汇率页 → 人工报价写入或 Edge 同步 → 核对币种、业务日期与报价凭证 → 订单及收款按相应业务日换算。
 
@@ -41,6 +41,7 @@
 - [web: tests/e2e/helpers/current-exchange-rate-fixture.ts](../../../tests/e2e/helpers/current-exchange-rate-fixture.ts)
 - [web: tests/learning/exchange-rate-manual.spec.ts](../../../tests/learning/exchange-rate-manual.spec.ts)
 - [web: tests/learning/exchange-rate-sync-receipt.spec.ts](../../../tests/learning/exchange-rate-sync-receipt.spec.ts)
+- [web: tests/learning/home-exchange-rates.spec.ts](../../../tests/learning/home-exchange-rates.spec.ts)
 - [supabase: scripts/exchange-rate-current-run.test.mjs](../../../../PT5-dropshipping-supabase/scripts/exchange-rate-current-run.test.mjs)
 - [supabase: supabase/tests/boc_exchange_rate_historical_backfill.sql](../../../../PT5-dropshipping-supabase/supabase/tests/boc_exchange_rate_historical_backfill.sql)
 - [supabase: supabase/tests/boc_exchange_rate_recalculation.sql](../../../../PT5-dropshipping-supabase/supabase/tests/boc_exchange_rate_recalculation.sql)
@@ -56,6 +57,7 @@
 | 文件 | 阅读重点 |
 | --- | --- |
 | [app/(workspace)/[workspace]/settings/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/settings/page.tsx) | 已审保留：转发全局汇率页面与元数据入口 |
+| [components/dashboard/dashboard-home/dashboard-home-exchange-rates.tsx](../../../components/dashboard/dashboard-home/dashboard-home-exchange-rates.tsx) | 已审保留：展示美元和欧元报价、日期及成交汇率；链接到当前岗位的汇率记录 |
 | [components/dashboard/exchange-rates/exchange-rate-form.ts](../../../components/dashboard/exchange-rates/exchange-rate-form.ts) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/exchange-rates/exchange-rate-history-fetch-dialog.tsx](../../../components/dashboard/exchange-rates/exchange-rate-history-fetch-dialog.tsx) | 已审保留：展示日期及币种输入；展示请求范围估计；呈现完成和缺失明细 |
 | [components/dashboard/exchange-rates/exchange-rate-recalculation-items.tsx](../../../components/dashboard/exchange-rates/exchange-rate-recalculation-items.tsx) | 已审保留：展示订单金额变动；展示引用报价与佣金快照；展示已知失败原因 |
@@ -65,7 +67,7 @@
 | [components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx](../../../components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/exchange-rates/exchange-rates-history-section.tsx](../../../components/dashboard/exchange-rates/exchange-rates-history-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/exchange-rates/exchange-rates-latest-card.tsx](../../../components/dashboard/exchange-rates/exchange-rates-latest-card.tsx) | 已审保留：呈现最新原始价和成交价 |
-| [components/dashboard/exchange-rates/exchange-rates-page-client.tsx](../../../components/dashboard/exchange-rates/exchange-rates-page-client.tsx) | 已审保留：按岗位组装系统设置和只读汇率页；切换汇率与线索领取上限 |
+| [components/dashboard/exchange-rates/exchange-rates-page-client.tsx](../../../components/dashboard/exchange-rates/exchange-rates-page-client.tsx) | 已审保留：按岗位组装系统设置和只读汇率页；按网址切换汇率、领取上限和业务设置 |
 | [components/dashboard/exchange-rates/exchange-rates-sections.tsx](../../../components/dashboard/exchange-rates/exchange-rates-sections.tsx) | 已审保留：渲染汇率页头；渲染最新价网格及空状态 |
 | [components/dashboard/exchange-rates/exchange-rates-utils.ts](../../../components/dashboard/exchange-rates/exchange-rates-utils.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/exchange-rates/use-exchange-rate-current-fetch.ts](../../../components/dashboard/exchange-rates/use-exchange-rate-current-fetch.ts) | 已审拆分：管理当天表单币种；提交当天获取；发布结果并刷新目录 |
@@ -80,7 +82,7 @@
 | [lib/exchange-rate-manual-mutations.ts](../../../lib/exchange-rate-manual-mutations.ts) | 已审拆分：构造人工报价写入字段；创建、更新或删除原记录；独立读回本次报价 |
 | [lib/exchange-rate-mutations.ts](../../../lib/exchange-rate-mutations.ts) | 已审拆分：保存自动获取配置；触发当天获取并校验；触发历史补充并校验 |
 | [lib/exchange-rate-permissions.ts](../../../lib/exchange-rate-permissions.ts) | 已审拆分：读取当前身份；判断查看与管理范围 |
-| [lib/exchange-rate-queries.ts](../../../lib/exchange-rate-queries.ts) | 已审保留：取得页面权限与初始数据；读取历史和当天报价；读取管理员同步配置 |
+| [lib/exchange-rate-queries.ts](../../../lib/exchange-rate-queries.ts) | 已审保留：取得页面权限与初始数据；读取历史、当天及首页最新报价；读取管理员同步配置 |
 | [lib/exchange-rate-recalculation-failures.ts](../../../lib/exchange-rate-recalculation-failures.ts) | 已审保留：映射核算失败原因 |
 | [lib/exchange-rate-recalculation.ts](../../../lib/exchange-rate-recalculation.ts) | 已审保留：读取运行和报价核对条件；请求并读回预览；执行并交叉核对终态 |
 | [lib/exchange-rate-receipts.ts](../../../lib/exchange-rate-receipts.ts) | 已审拆分：分段读取权威报价；核对预期价格、日期、来源及日末标记 |

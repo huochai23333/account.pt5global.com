@@ -39,13 +39,13 @@ export const platformModules = [
     id: "home",
     title: "首页与布局",
     status: "共享",
-    purpose: "展示各岗位待办、可见业务入口和用户自己的卡片布局。",
-    flow: "home/page → getDashboardHomePageData 聚合本人资料、公告、待办、布局和岗位业务 → RoleTasks 与 Customizer；布局走 layout/persistence → save_user_home_widget_layout；待办走 todo-list/todos → user-todos 服务 → 本人记录与刷新",
-    permissions: "待办与入口只取当前账号可见集合，布局归属于当前用户和工作范围。",
+    purpose: "展示各岗位待办、可见业务入口、内部汇率摘要和用户自己的卡片布局。",
+    flow: "home/page → getDashboardHomePageData 聚合本人资料、公告、待办、布局、岗位业务和汇率 → RoleTasks、DashboardHomeExchangeRates 与 Customizer。布局走 layout/persistence → save_user_home_widget_layout。待办走 todo-list/todos → user-todos 服务 → 本人记录与刷新",
+    permissions: "待办与入口只取当前账号可见集合，布局归属于当前用户和工作范围。启用的内部账号可查看美元和欧元兑人民币的最新报价。",
     evidence: "相同卡片编号的位置和尺寸被保存，刷新与独立布局记录一致。",
     maintenance: "先读 explanation/home-data-flow.md。卡片内容与布局交互分开；待办文案、纯转换、列表读取、表单与写入各有入口。修改尺寸同时核对拖动、缩放与移动端。",
     verification:
-      "npm run test:learning:browser -- dashboard-home-layout.spec.ts dashboard-home-todo.spec.ts；原 dashboard-home-* 套件按各自准入单独执行",
+      "npm run test:learning:browser -- dashboard-home-layout.spec.ts dashboard-home-todo.spec.ts home-exchange-rates.spec.ts。原 dashboard-home-* 套件按各自准入单独执行",
   },
   {
     id: "design-system",

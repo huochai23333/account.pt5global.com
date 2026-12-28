@@ -244,7 +244,7 @@ test("旧旅游地址显示找不到页面，批发订单仍能打开", async ({
   await page.goto("/admin/tourism/settings");
   await expect(page.getByRole("heading", { name: "你访问的页面不存在", exact: true })).toBeVisible();
   await page.goto("/admin/wholesale/settings");
-  await expect(page).toHaveURL(/\/admin\/wholesale\/settings$/);
+  await expect(page).toHaveURL(/\/admin\/settings\?tab=business$/);
   await expect(page.getByTestId("business-parameter-card-wholesale_referral_order_amount_rate")).toBeVisible();
   await expect(page.getByRole("heading", { name: /^(服务价格|服务订单折扣|零售服务费设置)$/ })).toHaveCount(0);
 

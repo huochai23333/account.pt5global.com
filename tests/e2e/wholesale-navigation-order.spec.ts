@@ -11,7 +11,7 @@ for (const role of ["administrator", "salesman"] as const) {
     const expected = [
       "leads", "customers", "orders", "inventory-orders", "logistics", "vip", "referrals",
       "settlement-releases", "commission",
-      ...(role === "administrator" ? ["people", "team", "settings"] : []),
+      ...(role === "administrator" ? ["people", "team"] : []),
     ];
 
     for (const locale of ["zh", "en"] as const) {
@@ -36,6 +36,7 @@ for (const role of ["administrator", "salesman"] as const) {
         "leads", "customers", "orders", ...(role === "salesman" ? ["inventory-orders"] : []),
       ]);
       await expect(desktopLinks).toHaveCount(expected.length);
+      await expect(aside.locator(`nav a[href="/${workspace}/settings"]`)).toHaveCount(1);
       await expect(desktopLinks.first()).toBeVisible();
       await expect(desktopLinks.last()).toBeVisible();
       expect(await desktopLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")?.split("/").pop()))).toEqual(expected);
@@ -61,6 +62,7 @@ for (const role of ["administrator", "salesman"] as const) {
       await menu.click();
       const mobileLinks = header.locator(`nav[aria-hidden="false"] a[href^="${prefix}"]`);
       await expect(mobileLinks).toHaveCount(expected.length);
+      await expect(header.locator(`nav[aria-hidden="false"] a[href="/${workspace}/settings"]`)).toHaveCount(1);
       expect(await mobileLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")?.split("/").pop()))).toEqual(expected);
       await mobileLinks.nth(2).scrollIntoViewIfNeeded();
       for (const index of [0, 1, 2]) await expect(mobileLinks.nth(index)).toBeInViewport();

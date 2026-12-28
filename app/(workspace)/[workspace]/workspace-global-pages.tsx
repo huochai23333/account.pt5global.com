@@ -12,6 +12,10 @@ import { getExchangeRatesWorkspacePageData } from "@/lib/exchange-rates-page";
 import { getServerSupabaseClient } from "@/lib/supabase-server";
 import { redirectToWorkspaceAccessLimited } from "@/lib/server-auth";
 import {
+  getCurrentWorkspaceBusinessAccess,
+  workspaceBusinessAccessIncludes,
+} from "@/lib/workspace-business-access";
+import {
   getWorkspaceConfigByRouteSegment,
   type WorkspaceRouteConfig,
 } from "@/lib/workspace-config";
@@ -148,17 +152,24 @@ export async function renderWorkspaceSettingsPage({
 
   const supabase = await getServerSupabaseClient();
   const initialData = await getExchangeRatesWorkspacePageData(supabase);
+  // 全局设置独立于业务授权，只有原来能进入批发设置的管理员才显示业务参数。
+  const canManageBusiness = initialData.mode === "manage" &&
+    initialData.exchangeRates.hasPermission &&
+    !!config.wholesalePageVariants?.settings &&
+    workspaceBusinessAccessIncludes(await getCurrentWorkspaceBusinessAccess(supabase), "wholesale");
 
   return (
     <ScopedIntlProvider
       namespaces={[
         "Commission",
         "DashboardPagination",
+        "DashboardShared",
         "ExchangeRates",
         "SystemSettings",
       ]}
     >
       <ExchangeRatesPageClient
+        canManageBusiness={canManageBusiness}
         homeHref={`${config.basePath}/home`}
         initialData={initialData}
       />
