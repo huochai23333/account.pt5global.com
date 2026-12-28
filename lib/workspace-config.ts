@@ -95,7 +95,7 @@ const adminGlobalNavItems = [
   { segment: "accounts", labelKey: "accounts" },
   { segment: "announcements", labelKey: "announcements" },
   { segment: "company-expenses", labelKey: "companyExpenses" },
-  { segment: "settings", labelKey: "exchangeRates" },
+  { segment: "settings", labelKey: "settings" },
 ] as const satisfies readonly WorkspaceNavItem[];
 
 const financeGlobalNavItems = [

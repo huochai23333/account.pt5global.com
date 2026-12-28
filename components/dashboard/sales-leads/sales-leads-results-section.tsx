@@ -66,7 +66,7 @@ export function SalesLeadsResultsSection({
               stage={view.customerStage}
               onStage={view.setStage}
             />
-            <SalesLeadRules />
+            <SalesLeadRules limits={view.data.dailyLimits} />
           </div>
           <DashboardSegmentedTabs
             compact

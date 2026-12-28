@@ -10,6 +10,7 @@ import {
   createSalesLeadConversionManifest,
 } from "../test-support/sales-lead-conversion-proof";
 import { readLocalSalesLeadCustomerProof as proof } from "../test-support/sales-lead-conversion-store";
+import { localSqlValue as quote, readLocalPostgresRows } from "./helpers/local-postgres-query";
 import { chooseSelectOption } from "./helpers/select-control";
 
 // 用独立生产构建指向同一个本机 Supabase。PLAYWRIGHT_SKIP_WEB_SERVER=1，PLAYWRIGHT_BASE_URL 为该构建地址。
@@ -125,6 +126,16 @@ async function claim(page: Page, lead: SourceCase, owner: string) {
   return claimed;
 }
 
+async function returnToHall(page: Page, lead: SourceCase) {
+  const detail = await openDetail(page, lead, true);
+  await detail.getByRole("button", { name: "退回大厅" }).click();
+  await page.getByTestId("sales-lead-action-note").fill("测试退回");
+  await page.getByTestId("submit-lead-return").click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(row(page, lead)).toHaveCount(0);
+  expect(proof(lead.id)).toMatchObject({ status: "hall", assignment_id: null, lead_owner: null, customer_id: null });
+}
+
 async function convert(page: Page, lead: SourceCase, owner: string, duplicate?: string) {
   await page.reload();
   const claimed = await claim(page, lead, owner);
@@ -197,13 +208,7 @@ test("三类线索按权限显示，认领后通过客户表单绑定，退回�
       await peer.getByTestId("claim-lead-" + partner.id).click();
       await expect(peer.getByText("这条线索刚刚已被其他业务员认领。")).toBeVisible();
       expect(proof(partner.id)).toEqual(claimed);
-      const detail = await openDetail(sale, partner, true);
-      await detail.getByRole("button", { name: "退回大厅" }).click();
-      await sale.getByTestId("sales-lead-action-note").fill("测试退回");
-      await sale.getByTestId("submit-lead-return").click();
-      await expect(sale.getByRole("dialog")).toHaveCount(0);
-      await expect(row(sale, partner)).toHaveCount(0);
-      expect(proof(partner.id).status).toBe("hall");
+      await returnToHall(sale, partner);
       await sale.reload();
       await openDetail(sale, partner, false);
       await closeDetail(sale);
@@ -233,7 +238,7 @@ test("三类线索按权限显示，认领后通过客户表单绑定，退回�
       await openDetail(peer, inquiry, true);
       await closeDetail(peer);
     });
-    await test.step("三来源共用每日五条额度，到期撤销详情及客户表单权限", async () => {
+    await test.step("到期撤销详情及客户表单权限，跨来源累计超过五条仍能领取国际站线索", async () => {
       await sale.reload();
       const fifth = await claim(sale, sample, first.id);
       await sale.getByTestId("convert-lead-" + sample.id).click();
@@ -244,10 +249,58 @@ test("三类线索按权限显示，认领后通过客户表单绑定，退回�
       await sale.getByRole("button", { name: /^线索大厅/ }).click();
       await openDetail(sale, sample, false);
       await closeDetail(sale);
-      await sale.getByTestId("claim-lead-" + purchased.id).click();
-      await expect(sale.getByText("你今天已领取 5 条线索，请明天再领取。")).toBeVisible();
-      expect(proof(purchased.id)).toMatchObject({ status: "hall", assignment_id: null, customer_id: null });
+      await claim(sale, purchased, first.id);
     });
     expect(errors).toEqual([]);
+  });
+});
+
+// 独立读取所有周期（含退回、转派和到期），避免用当前持有量代替当日计数。
+function readDailyClaims(owner: string) {
+  return readLocalPostgresRows<{ id: string; source_kind: SourceCase["kind"]; ended_reason: string | null }>(`
+    select a.id, l.source_kind, a.ended_reason from public.sales_lead_assignments a
+    join public.sales_leads l on l.id=a.lead_id
+    where a.assignee_user_id=${quote(owner)}
+      and a.claimed_at >= (date_trunc('day',now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')
+      and a.claimed_at < ((date_trunc('day',now() at time zone 'Asia/Shanghai')+interval '1 day') at time zone 'Asia/Shanghai')
+    order by a.claimed_at, a.id`);
+}
+
+test("同一业务员按来源独立领取到每日上限，退回后无法超额再领", async ({ browser, baseURL }) => {
+  test.setTimeout(420_000);
+  expect(readLocalPostgresRows("select discord, legacy, partner from public.sales_lead_daily_limits"),
+    "此用例要求专属测试库保留三类来源的默认限额").toEqual([{ discord: 1, legacy: 5, partner: 5 }]);
+  await withLeadSources(browser, baseURL, async ({ first, leads, pageFor }) => {
+    const page = await pageFor(first);
+    const [partner, discord, ...international] = leads;
+    const expected: ReturnType<typeof readDailyClaims> = [];
+    // Discord 先用满。国际站五个阶段共用一个额度，合作伙伴重复认领同一条也要计五次。
+    for (const batch of [[discord], international, Array<SourceCase>(5).fill(partner)]) {
+      const target = batch[0];
+      await test.step(target.kind, async () => {
+        for (const lead of batch) {
+          const claimed = await claim(page, lead, first.id);
+          expect(claimed.assignment_id).toBeTruthy();
+          await returnToHall(page, lead);
+          expected.push({ id: claimed.assignment_id!, source_kind: lead.kind, ended_reason: "voluntary_return" });
+          await page.getByRole("button", { name: /^线索大厅/ }).click();
+        }
+        expect(readDailyClaims(first.id)).toEqual(expected);
+        const before = proof(target.id);
+        const response = page.waitForResponse(res => res.url().endsWith("/rpc/claim_sales_lead")
+          && res.request().method() === "POST" && res.request().postDataJSON().p_lead_id === target.id);
+        await page.getByTestId("claim-lead-" + target.id).click();
+        const rejected = await response;
+        expect(rejected.ok()).toBe(false);
+        expect(await rejected.json()).toMatchObject({ message: "sales_lead_daily_limit_reached" });
+        await expect(page.getByText("该负责人今天已达到此来源的领取上限，请明天再试。")).toBeVisible();
+        await page.reload();
+        await source(page, target).click();
+        await expect(page.getByTestId("claim-lead-" + target.id)).toBeVisible();
+        expect(proof(target.id)).toEqual(before);
+        expect(readDailyClaims(first.id)).toEqual(expected);
+      });
+    }
+    expect(expected).toHaveLength(11);
   });
 });

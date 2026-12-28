@@ -13,6 +13,7 @@ const locale = query.get("locale") === "zh" ? "zh" : "en";
 function Screen() {
   const view = useSalesLeadsPage({
     viewerId: "sales-a",
+    dailyLimits: { discord: 1, legacy: 5, partner: 5 },
     canManage: query.has("admin"),
     hasPermission: true,
     sourceKind: "partner",

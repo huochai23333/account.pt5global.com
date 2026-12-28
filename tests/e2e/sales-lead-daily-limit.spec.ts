@@ -16,9 +16,11 @@ test.beforeEach(({ baseURL }) => {
     execFileSync("docker", args, { encoding: "utf8", timeout: 12000, windowsHide: true }).trim());
 });
 
-test.describe("sales lead daily claim limit", () => {
+test.describe("partner lead daily claim limit", () => {
   test.setTimeout(120_000);
   test("the fifth lead succeeds and every later page attempt keeps the database at five", async ({ page }) => {
+    expect(readLocalPostgresRows("select partner from public.sales_lead_daily_limits"),
+      "此用例要求专属测试库的合作伙伴上限为 5 条").toEqual([{ partner: 5 }]);
     const account = await loginAs(page, "salesman");
     await withDailyLimitFixture(page, account.email, async fixture => {
       const fifth = fixture.leads[4], sixth = fixture.leads[5];
@@ -26,7 +28,7 @@ test.describe("sales lead daily claim limit", () => {
       await page.goto("/salesman/wholesale/leads");
       // 默认摘要提示额度，实际限制仍独立核对数据库和拒绝提示。
       const rules = page.getByTestId("sales-lead-rules");
-      await expect(rules.locator("summary")).toContainText(/5\s*条/);
+      await expect(rules.locator("summary")).toContainText("合作伙伴 5 条");
       await rules.locator("summary").click();
       await expect(rules.locator("dt")).toBeVisible();
       await expect(rules.locator("dt")).toHaveText(["30天内成为客户"]);
@@ -36,7 +38,7 @@ test.describe("sales lead daily claim limit", () => {
       const fifthLead = getLeadRow(page, fifth.name);
       await expect(fifthLead).toBeVisible();
       const fifthResponse = page.waitForResponse(response => response.url().endsWith("/rpc/claim_sales_lead") && response.request().method() === "POST");
-      // 第五次必须由原页面发起；独立读回实际负责人、唯一周期和全天总数才算完成。
+      // 第五次必须由原页面发起；独立读回实际负责人、唯一周期和合作伙伴当天总数。
       await fifthLead.getByRole("button", { name: "认领线索" }).click();
       expect((await fifthResponse).ok()).toBe(true);
       await expect.poll(() => readDailyLimitProof(fixture.actorId, fifth.id).daily_claims).toBe(5);
@@ -60,7 +62,7 @@ test.describe("sales lead daily claim limit", () => {
       const rejected = await sixthResponse;
       expect(rejected.ok()).toBe(false);
       expect(await rejected.json()).toMatchObject({ message: "sales_lead_daily_limit_reached" });
-      await expect(page.getByText("你今天已领取 5 条线索，请明天再领取。")).toBeVisible();
+      await expect(page.getByText("该负责人今天已达到此来源的领取上限，请明天再试。")).toBeVisible();
       // 拒绝不能新增周期或改写任何已有字段/版本，两条目标均独立保持。
       expect(readDailyLimitProof(fixture.actorId, sixth.id)).toEqual(unclaimed);
       expect(readDailyLimitProof(fixture.actorId, fifth.id)).toEqual(claimed);
@@ -82,7 +84,7 @@ test.describe("sales lead daily claim limit", () => {
         const response = page.waitForResponse(item => item.url().endsWith("/rpc/claim_sales_lead") && item.request().method() === "POST");
         await getLeadRow(page, sixth.name).getByRole("button", { name: "Claim lead" }).click();
         expect((await response).ok()).toBe(false);
-        await expect(page.getByText("You have already received 5 leads today. Please continue tomorrow.")).toBeVisible();
+        await expect(page.getByText("This person has reached the daily limit for this source. Please try again tomorrow.")).toBeVisible();
         expect(readDailyLimitProof(fixture.actorId, sixth.id)).toEqual(unclaimed);
         expect(readDailyLimitProof(fixture.actorId, fifth.id)).toEqual(claimed);
         await expectNoHorizontalOverflow(page);
@@ -97,10 +99,12 @@ type DailyProof = { id: string; status: string; daily_claims: number; current_as
   current_assignment_id: string | null; history: Record<string, unknown>[]; contacts: Record<string, unknown>[] };
 
 /** 上下界都先在上海取自然日，再转换为时刻，结果不依赖连接时区。 */
-function dailyCountSql(actorId: string) {
-  return `(select count(*)::integer from public.sales_lead_assignments where assignee_user_id=${quote(actorId)}
-    and claimed_at >= (date_trunc('day',now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')
-    and claimed_at < ((date_trunc('day',now() at time zone 'Asia/Shanghai')+interval '1 day') at time zone 'Asia/Shanghai'))`;
+function dailyCountSql(actorId: string, partnerOnly = false) {
+  return `(select count(*)::integer from public.sales_lead_assignments a
+    join public.sales_leads s on s.id=a.lead_id
+    where a.assignee_user_id=${quote(actorId)} ${partnerOnly ? "and s.source_kind='partner'" : ""}
+    and a.claimed_at >= (date_trunc('day',now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')
+    and a.claimed_at < ((date_trunc('day',now() at time zone 'Asia/Shanghai')+interval '1 day') at time zone 'Asia/Shanghai'))`;
 }
 function readDailyCount(actorId: string) {
   const rows = readLocalPostgresRows<{ count: number }>(`select ${dailyCountSql(actorId)} as count`);
@@ -109,7 +113,7 @@ function readDailyCount(actorId: string) {
   return rows[0].count;
 }
 function readDailyLimitProof(actorId: string, id: string) {
-  const rows = readLocalPostgresRows<DailyProof>(`select l.*,l.xmin::text as row_version,${dailyCountSql(actorId)} as daily_claims,
+  const rows = readLocalPostgresRows<DailyProof>(`select l.*,l.xmin::text as row_version,${dailyCountSql(actorId, true)} as daily_claims,
     (select coalesce(jsonb_agg(to_jsonb(a)||jsonb_build_object('row_version',a.xmin::text)order by a.claimed_at,a.id),'[]'::jsonb)
       from public.sales_lead_assignments a where a.lead_id=l.id) as history,
     (select coalesce(jsonb_agg(to_jsonb(n)||jsonb_build_object('row_version',n.xmin::text)order by n.created_at,n.id),'[]'::jsonb)

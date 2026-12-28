@@ -1,9 +1,12 @@
 "use client";
 
-import { ArrowLeftRight } from "lucide-react";
+import { ArrowLeftRight, Settings } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { DashboardSectionHeader } from "@/components/dashboard/dashboard-section-header";
+import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segmented-tabs";
+import { SalesLeadLimitSettings } from "@/components/dashboard/sales-leads/sales-lead-limit-settings";
 import {
   DashboardAccessState,
   DashboardPageShell,
@@ -22,13 +25,16 @@ export function ExchangeRatesPageClient({
   const t = useTranslations("SystemSettings");
   const isManageMode = initialData.mode === "manage";
 
-  // 页面组件只根据服务端已经确认的模式组装页头和汇率内容。
+  const [tab, setTab] = useState<"rates" | "limits">("rates");
+  const showLimits = isManageMode && tab === "limits";
+  const Icon = isManageMode ? Settings : ArrowLeftRight;
+
   return (
     <DashboardPageShell
       header={
         <DashboardSectionHeader
-          badge={t("header.badge")}
-          badgeIcon={<ArrowLeftRight className="size-3.5" />}
+          badge={t(isManageMode ? "header.adminBadge" : "header.badge")}
+          badgeIcon={<Icon className="size-3.5" />}
           contentClassName="max-w-3xl"
           description={t(
             isManageMode
@@ -36,7 +42,7 @@ export function ExchangeRatesPageClient({
               : "header.readonlyDescription",
           )}
           presentation="overview"
-          title={t("header.title")}
+          title={t(isManageMode ? "metadata.adminTitle" : "header.title")}
         />
       }
     >
@@ -47,12 +53,29 @@ export function ExchangeRatesPageClient({
           title={t("states.noPermissionTitle")}
         />
       ) : (
-        <ExchangeRatesClient
-          embedded
-          homeHref={homeHref}
-          initialData={initialData.exchangeRates}
-          mode={initialData.mode}
-        />
+        <>
+          {isManageMode && (
+            <DashboardSegmentedTabs<"rates" | "limits">
+              compact
+              onChange={setTab}
+              options={[
+                { key: "rates", label: t("tabs.exchangeRates.title") },
+                { key: "limits", label: t("leadLimits.title") },
+              ]}
+              value={tab}
+            />
+          )}
+          {/* 切换设置时保留汇率查询条件和正在进行的同步。 */}
+          <div hidden={showLimits}>
+            <ExchangeRatesClient
+              embedded
+              homeHref={homeHref}
+              initialData={initialData.exchangeRates}
+              mode={initialData.mode}
+            />
+          </div>
+          {showLimits && <SalesLeadLimitSettings />}
+        </>
       )}
     </DashboardPageShell>
   );

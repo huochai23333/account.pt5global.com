@@ -38,7 +38,7 @@ test.describe("汇率展示权限", () => {
       const sidebar = page.locator("aside").first();
       const exchangeRateLink = sidebar.getByRole("link", {
         exact: true,
-        name: "汇率",
+        name: viewer.role === "administrator" ? "系统设置" : "汇率",
       });
       await expect(exchangeRateLink).toHaveAttribute(
         "href",

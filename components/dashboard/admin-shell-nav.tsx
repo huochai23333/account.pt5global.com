@@ -34,8 +34,8 @@ function getSectionKey(item: AdminShellNavLink): SectionKey {
     case "company-expenses":
       return "finance";
     case "settings":
-      // 汇率和业务设置的末级地址相同，需要按业务归属区分。
-      return item.groupKey ? "management" : "finance";
+      // 管理员维护全局设置，其他岗位的同名路径只提供汇率查询。
+      return item.groupKey || item.isSystemSettings ? "management" : "finance";
     case "company-templates":
     case "documents":
       return "documents";

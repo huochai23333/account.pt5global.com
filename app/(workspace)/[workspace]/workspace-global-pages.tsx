@@ -70,11 +70,11 @@ export async function generateWorkspaceCompanyExpensesMetadata(): Promise<Metada
   };
 }
 
-export async function generateWorkspaceSettingsMetadata(): Promise<Metadata> {
+export async function generateWorkspaceSettingsMetadata({ params }: WorkspaceGlobalPageProps): Promise<Metadata> {
   const t = await getTranslations("SystemSettings.metadata");
 
   return {
-    title: t("title"),
+    title: t((await params).workspace === "admin" ? "adminTitle" : "title"),
   };
 }
 

@@ -1,6 +1,7 @@
 export type SalesLeadBoard = "hall" | "mine" | "converted" | "all_claimed" | "pending";
 export type SalesLeadStatus = "hall" | "claimed" | "converted" | "pending" | "deleted";
 export type SalesLeadSource = "partner" | "discord" | "legacy";
+export type DailyLimits = Record<SalesLeadSource, number>;
 export type SalesLeadChannel = "email" | "phone" | "whatsapp" | "website_url" | "public_contact" | "community_url" | "source_url";
 export type SalesLeadStage = "未分组" | "询盘客户" | "样单客户" | "成交客户" | "复购客户";
 
@@ -91,6 +92,7 @@ export type SalesLeadPerson = { user_id: string; name: string };
 
 export type SalesLeadPageData = {
   viewerId: string | null;
+  dailyLimits: DailyLimits | null;
   sourceKind: SalesLeadSource;
   customerStage: SalesLeadStage | null;
   board: SalesLeadBoard;

@@ -77,6 +77,7 @@ async function openBoard(page: Page, locale: "zh" | "en", admin: boolean) {
         );
         return route.fulfill({
           json: {
+            dailyLimits: { discord: 2, legacy: 1, partner: 7 },
             offset: q.p_offset,
             limit: q.p_limit,
             totalCount: filtered.length,
@@ -110,6 +111,16 @@ for (const locale of ["zh", "en"] as const) {
       const zh = locale === "zh";
       await page.setViewportSize({ width, height: 920 });
       const { leads, calls, failures } = await openBoard(page, locale, true);
+      // 首屏夹具为默认上限，后续列表回执必须替换为管理员最新保存的三个值。
+      const rules = page.getByTestId("sales-lead-rules");
+      await expect(rules.locator("summary")).toContainText(zh
+        ? "每日限领 Discord 2 条、国际站 1 条、合作伙伴 7 条"
+        : "Daily limits: 2 Discord, 1 International Site and 7 Partner leads");
+      await rules.locator("summary").click();
+      await expect(rules.locator("p")).toContainText(zh
+        ? "每人每天可领取 Discord 2 条、国际站 1 条、合作伙伴 7 条"
+        : "Each person can claim 2 Discord leads, 1 International Site lead and 7 Partner leads per day");
+      await rules.locator("summary").click();
       const pending = page.getByRole("checkbox", { name: zh ? "只看待发" : "Pending emails only" });
       const mine = page.getByRole("button", { name: zh ? /^我的线索/ : /^My Leads/ });
       await expect(pending).toHaveCount(0);

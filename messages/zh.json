@@ -2342,13 +2342,33 @@
   },
   "SystemSettings": {
     "metadata": {
+      "adminTitle": "系统设置",
       "title": "汇率"
     },
     "header": {
+      "adminBadge": "管理员",
       "badge": "汇率",
       "title": "汇率",
-      "manageDescription": "查看并维护币种汇率、自动获取和历史记录。批发规则在批发业务参数中心维护。",
+      "manageDescription": "管理汇率和线索领取上限。批发规则在批发业务参数中心维护。",
       "readonlyDescription": "查看当前汇率和历史记录，需要调整或补充时请联系管理员。"
+    },
+    "leadLimits": {
+      "title": "线索领取上限",
+      "description": "设置每人每天可领取的线索条数。三个来源单独计数，每天北京时间 0 点重置。",
+      "discord": "Discord",
+      "legacy": "国际站",
+      "partner": "合作伙伴",
+      "hint": "填 0 可暂停该来源的领取。保存后立即生效，今天已领取的条数仍计入额度，已领取的线索不会被收回。",
+      "loading": "正在读取领取上限…",
+      "save": "保存上限",
+      "saving": "正在保存…",
+      "saved": "领取上限已保存。",
+      "invalid": "请输入 0 或正整数。",
+      "tooLarge": "上限不能超过 2,147,483,647 条。",
+      "reload": "重新加载",
+      "loadError": "未能读取领取上限，请重新加载。",
+      "saveError": "无法确认保存结果，请重新加载并核对当前上限。",
+      "conflict": "设置已被其他人修改。请重新加载后再试。"
     },
     "businessHeader": {
       "badge": "业务设置",
@@ -3464,12 +3484,14 @@
     },
     "rules": {
       "title": "认领与跟进规则",
-      "summary": "每天最多 5 条，30 天内转客户",
+      "summary": "每日限领 Discord {discord} 条、国际站 {legacy} 条、合作伙伴 {partner} 条，30 天内转客户",
+      "unavailable": "暂时无法读取领取上限，请刷新页面。",
+      "daily": "每人每天可领取 Discord {discord} 条、国际站 {legacy} 条、合作伙伴 {partner} 条。",
       "claimPeriod": {
         "title": "30天内成为客户",
         "description": "本次认领满30天仍未添加为客户，线索会自动退回大厅。记录联系不会延长期限。"
       },
-      "shared": "三类来源共用每日额度。管理员、业务组长和业务员每人每天最多领取 5 条。安排、转派、退回后重新领取均计入当天额度，并开始新的 30 天周期。认领后可查看联系方式和此前的联系记录。"
+      "shared": "各来源单独计数，每天北京时间 0 点重置。管理员、业务组长和业务员适用相同规则。安排、转派、退回后重新领取均计入新负责人当天的对应来源额度，并开始新的 30 天周期。认领后可查看联系方式和此前的联系记录。"
     },
     "header": {
       "title": "线索大厅"
@@ -3700,7 +3722,9 @@
       "sales_lead_already_claimed": "这条线索刚刚已被其他业务员认领。",
       "sales_lead_source_kind_invalid": "线索来源与筛选条件不一致，请重新加载。",
       "sales_lead_email_status_invalid": "邮件发送状态无法确认，请重新加载列表。",
-      "sales_lead_daily_limit_reached": "你今天已领取 5 条线索，请明天再领取。",
+      "sales_lead_daily_limit_reached": "该负责人今天已达到此来源的领取上限，请明天再试。",
+      "sales_lead_claims_paused": "管理员已暂停此来源的线索领取。",
+      "sales_lead_daily_limits_unavailable": "暂时无法读取领取上限，请联系管理员。",
       "sales_lead_not_active": "这条线索已更新、过期或转交，请重新打开详情核对。",
       "sales_lead_contact_not_owned": "只能为自己当前认领的线索记录联系。",
       "sales_lead_return_not_owned": "只能退回自己当前认领的线索。",

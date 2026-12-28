@@ -12,7 +12,7 @@
 
 ## 权限与完成凭证
 
-管理员可见完整联系方式。在个人线索页，业务员和业务组长仅可读取本人有效认领或本人已转客户的完整资料。三类来源共用每人每天 5 条的领取额度，认领满 30 天仍未转为客户的线索退回大厅。组长在团队管理中另按当前成员归属查阅跟进记录。同步入口另核验管理员或计划任务。
+管理员可见完整联系方式，并在系统设置调整分来源的每人每日上限。默认 Discord 1 条、国际站 5 条、合作伙伴 5 条。业务员和业务组长仅可读取本人有效认领或本人已转客户的完整资料。认领满 30 天仍未转为客户的线索退回大厅。组长在团队管理中另按当前成员归属查阅跟进记录。同步入口另核验管理员或计划任务。
 
 完成依据：按线索编号读回认领周期、负责人、联系记录、结束原因及关联客户。跟进工作台按上海日期计算提醒，按认领月份统计首次联系效率和转化率。导入按来源路径与 SHA 核对终态、计数及冲突。
 
@@ -26,7 +26,7 @@
 
 源码中直接调用的数据库函数：`claim_sales_lead_sync`、`convert_sales_lead_to_customer`、`current_user_can_manage_sales_lead_sync`、`decide_sales_lead_review`、`finish_sales_lead_sync`、`get_sales_lead_detail`、`get_sales_lead_followup`、`get_sales_lead_page`、`import_discord_lead_batch`、`import_sales_lead_batch`、`record_sales_lead_import_failure`、`renew_sales_lead_sync`、`request_sales_lead_sync`、`submit_sales_lead_review`。
 
-源码中直接引用的数据表/存储桶：`internal_job_request_secrets`、`mail_shared_mailboxes`、`mail_threads`、`sales_lead_import_runs`、`wholesale_customers`。
+源码中直接引用的数据表/存储桶：`internal_job_request_secrets`、`mail_shared_mailboxes`、`mail_threads`、`sales_lead_daily_limits`、`sales_lead_import_runs`、`wholesale_customers`。
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
@@ -41,6 +41,7 @@
 - [web: tests/e2e/sales-lead-conversion.spec.ts](../../../tests/e2e/sales-lead-conversion.spec.ts)
 - [web: tests/e2e/sales-lead-daily-limit.spec.ts](../../../tests/e2e/sales-lead-daily-limit.spec.ts)
 - [web: tests/e2e/sales-lead-details.spec.ts](../../../tests/e2e/sales-lead-details.spec.ts)
+- [web: tests/e2e/sales-lead-limits-settings.spec.ts](../../../tests/e2e/sales-lead-limits-settings.spec.ts)
 - [web: tests/e2e/sales-lead-sources.spec.ts](../../../tests/e2e/sales-lead-sources.spec.ts)
 - [web: tests/e2e/sales-lead-views.spec.ts](../../../tests/e2e/sales-lead-views.spec.ts)
 - [web: tests/e2e/sales-leads.spec.ts](../../../tests/e2e/sales-leads.spec.ts)
@@ -83,11 +84,12 @@
 | [components/dashboard/sales-leads/sales-lead-detail-dialog.tsx](../../../components/dashboard/sales-leads/sales-lead-detail-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/sales-leads/sales-lead-followup-panel.tsx](../../../components/dashboard/sales-leads/sales-lead-followup-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-lead-history-section.tsx](../../../components/dashboard/sales-leads/sales-lead-history-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/sales-leads/sales-lead-limit-settings.tsx](../../../components/dashboard/sales-leads/sales-lead-limit-settings.tsx) | 已审保留：维护三个来源的额度草稿；校验非负整数并显示保存结果 |
 | [components/dashboard/sales-leads/sales-lead-list-row.tsx](../../../components/dashboard/sales-leads/sales-lead-list-row.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/sales-leads/sales-lead-list.tsx](../../../components/dashboard/sales-leads/sales-lead-list.tsx) | 已审保留：线索表格布局 |
 | [components/dashboard/sales-leads/sales-lead-progress-section.tsx](../../../components/dashboard/sales-leads/sales-lead-progress-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-lead-public-info.tsx](../../../components/dashboard/sales-leads/sales-lead-public-info.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [components/dashboard/sales-leads/sales-lead-rules.tsx](../../../components/dashboard/sales-leads/sales-lead-rules.tsx) | 已审保留：规则文案呈现 |
+| [components/dashboard/sales-leads/sales-lead-rules.tsx](../../../components/dashboard/sales-leads/sales-lead-rules.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-lead-source.tsx](../../../components/dashboard/sales-leads/sales-lead-source.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-lead-value.tsx](../../../components/dashboard/sales-leads/sales-lead-value.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/sales-leads/sales-leads-client.tsx](../../../components/dashboard/sales-leads/sales-leads-client.tsx) | 待审候选：页面组装或客户端交互入口 |
@@ -102,6 +104,7 @@
 | [components/dashboard/sales-leads/use-sales-leads-list.ts](../../../components/dashboard/sales-leads/use-sales-leads-list.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/sales-leads/use-sales-leads-page.ts](../../../components/dashboard/sales-leads/use-sales-leads-page.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [lib/sales-lead-customer.ts](../../../lib/sales-lead-customer.ts) | 已审拆分：客户转化请求；独立读回 |
+| [lib/sales-lead-daily-limits.ts](../../../lib/sales-lead-daily-limits.ts) | 已审保留：校验分来源上限；按版本更新配置并核验回执 |
 | [lib/sales-lead-email.ts](../../../lib/sales-lead-email.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/sales-lead-followup.ts](../../../lib/sales-lead-followup.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/sales-lead-write.ts](../../../lib/sales-lead-write.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

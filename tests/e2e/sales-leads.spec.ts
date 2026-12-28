@@ -201,15 +201,19 @@ async function finishLeadTest(errors: unknown[], steps: (() => Promise<unknown>)
 }
 
 function readActorQuota(column: "email" | "user_id", value: string, needsClaimRoom = true) {
-  const rows = readLocalPostgresRows<{ user_id: string; claim_count: number }>(`select p.user_id,
-    (select count(*)::integer from public.sales_lead_assignments a where a.assignee_user_id=p.user_id
+  const rows = readLocalPostgresRows<{ user_id: string; claim_count: number; claim_limit: number }>(`
+    select p.user_id, limits.partner as claim_limit,
+    (select count(*)::integer from public.sales_lead_assignments a
+      join public.sales_leads l on l.id=a.lead_id
+      where a.assignee_user_id=p.user_id and l.source_kind='partner'
       and a.claimed_at >= (date_trunc('day',now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')
       and a.claimed_at < ((date_trunc('day',now() at time zone 'Asia/Shanghai')+interval '1 day') at time zone 'Asia/Shanghai')) as claim_count
-    from public.user_profiles p where p.${column}=${localSqlValue(value)}`);
+    from public.user_profiles p cross join public.sales_lead_daily_limits limits
+    where p.${column}=${localSqlValue(value)}`);
   expect(rows).toHaveLength(1);
   expect(rows[0].user_id).toMatch(/^[a-f0-9-]{36}$/i);
-  // 固定角色须留有当天额度；准备不足就失败，不改已有claimed_at来腾额度。
-  if (needsClaimRoom) expect(rows[0].claim_count, "专属账号当天认领额度不足，请准备可重建夹具").toBeLessThan(5);
+  // 夹具是合作伙伴线索，只核对这个来源的剩余额度，保留各来源的已有历史。
+  if (needsClaimRoom) expect(rows[0].claim_count, "专属账号当天合作伙伴认领额度不足").toBeLessThan(rows[0].claim_limit);
   return rows[0];
 }
 

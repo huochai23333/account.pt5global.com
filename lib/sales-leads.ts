@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getCurrentSessionContext } from "./current-session-context";
+import { isDailyLimits } from "./sales-lead-daily-limits";
 import { isWholesaleSalesRole } from "./sales-staff-roles";
 import type {
   SalesLeadBoard,
@@ -24,6 +25,7 @@ export async function getSalesLeadPageData(
   if (!hasPermission || !session.user) {
     return {
       viewerId: null,
+      dailyLimits: null,
       sourceKind: "partner",
       customerStage: null,
       board,
@@ -125,6 +127,7 @@ export async function fetchSalesLeadPage(
 
   return {
     viewerId: input.viewerId,
+    dailyLimits: isDailyLimits(value.dailyLimits) ? value.dailyLimits : null,
     sourceKind,
     customerStage,
     board: input.board,

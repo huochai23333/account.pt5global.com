@@ -62,7 +62,7 @@ const ADMIN_NAV_ICONS: Record<WorkspaceNavSegment, LucideIcon> = {
 };
 
 export function AdminNavIcon({ item, className }: { item: AdminShellNavLink; className: string }) {
-  const Icon = item.icon === "settings" && item.groupKey ? Settings : ADMIN_NAV_ICONS[item.icon];
+  const Icon = item.icon === "settings" && (item.groupKey || item.isSystemSettings) ? Settings : ADMIN_NAV_ICONS[item.icon];
   return <Icon aria-hidden="true" className={className} />;
 }
 

@@ -195,7 +195,7 @@
 | [tests/contracts/helpers/mail-legacy-cc.ts](../../../tests/contracts/helpers/mail-legacy-cc.ts) | 已审保留：构造旧版抄送草稿和原发送标识；检查刷新后查询错误、找到任务和查无任务三种结果 |
 | [tests/contracts/helpers/mail-signature-screen.tsx](../../../tests/contracts/helpers/mail-signature-screen.tsx) | 已审保留：挂载真实邮件工作台并传入合成的初始资料 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
-| [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载合成身份下的线索筛选与结果组件 |
+| [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载双语线索列表和查询状态 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
 | [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对本人发件的候选选择、二次确认和保存后重读；检查跨页忽略、恢复、重复项只读和管理员入口隐藏 |
@@ -203,7 +203,7 @@
 | [tests/contracts/playwright.config.ts](../../../tests/contracts/playwright.config.ts) | 已审保留：受控合同套件运行配置 |
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/contracts/sales-lead-email.spec.ts](../../../tests/contracts/sales-lead-email.spec.ts) | 已审保留：验证认领列表的邮件筛选和分页；验证发件状态变化及错误恢复 |
+| [tests/contracts/sales-lead-email.spec.ts](../../../tests/contracts/sales-lead-email.spec.ts) | 已审保留：验证认领列表排序和发信状态；核对列表回执中的实时领取规则 |
 | [tests/contracts/workspace-page-contracts.spec.ts](../../../tests/contracts/workspace-page-contracts.spec.ts) | 已审拆分：十三页正文正反例；错误页与结构故障；双宽度刷新和手机筛选 |
 | [tests/e2e/account-switcher.spec.ts](../../../tests/e2e/account-switcher.spec.ts) | 已审拆分：账号切换生命周期用例；身份与刷新终态核对 |
 | [tests/e2e/admin-auth-sync-recovery.spec.ts](../../../tests/e2e/admin-auth-sync-recovery.spec.ts) | 已审保留：旧 Auth 同步补偿场景；种子状态快照与恢复 |
@@ -274,7 +274,7 @@
 | [tests/e2e/document-windows.spec.ts](../../../tests/e2e/document-windows.spec.ts) | 已审拆分：入口/行内命名/输入法与冲突场景；公共协作/移动复制与读取权限；布局/分页及限定资源回收 |
 | [tests/e2e/exchange-rate-boc.spec.ts](../../../tests/e2e/exchange-rate-boc.spec.ts) | 已审拆分：三场景串行调度；原页面动作与独立结果断言；每次运行的四张截图 |
 | [tests/e2e/exchange-rate-history.spec.ts](../../../tests/e2e/exchange-rate-history.spec.ts) | 已审拆分：专属报价前提与生命周期；历史补取及响应式场景；报价和运行尝试独立核对 |
-| [tests/e2e/exchange-rate-visibility.spec.ts](../../../tests/e2e/exchange-rate-visibility.spec.ts) | 已审保留：按业务开通状态和岗位验证汇率页入口及管理按钮；检查财务移动导航与页面横向溢出 |
+| [tests/e2e/exchange-rate-visibility.spec.ts](../../../tests/e2e/exchange-rate-visibility.spec.ts) | 已审保留：检查各岗位汇率入口及可见操作；核对移动端导航和受限账号落点 |
 | [tests/e2e/finance-business-access.spec.ts](../../../tests/e2e/finance-business-access.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/forgot-password.spec.ts](../../../tests/e2e/forgot-password.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/helpers/account-switcher-storage.ts](../../../tests/e2e/helpers/account-switcher-storage.ts) | 已审拆分：存储过期和无效令牌注入；脱敏存储摘要 |
@@ -418,13 +418,14 @@
 | [tests/e2e/registration-wizard.spec.ts](../../../tests/e2e/registration-wizard.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/removed-admin-panels.spec.ts](../../../tests/e2e/removed-admin-panels.spec.ts) | 已审拆分：保留导航与助手入口检查；移除入口/读取及原地址合同；双语多宽度证据记录 |
 | [tests/e2e/review-center-entrypoint.spec.ts](../../../tests/e2e/review-center-entrypoint.spec.ts) | 已审保留：管理员全局导航和页面入口；桌面/手机布局断言 |
-| [tests/e2e/sales-lead-admin-claim.spec.ts](../../../tests/e2e/sales-lead-admin-claim.spec.ts) | 已审拆分：原规则和页面业务场景；专属自有数据与完整凭证；上下文及数据错误收尾 |
+| [tests/e2e/sales-lead-admin-claim.spec.ts](../../../tests/e2e/sales-lead-admin-claim.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/sales-lead-conversion.spec.ts](../../../tests/e2e/sales-lead-conversion.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/e2e/sales-lead-daily-limit.spec.ts](../../../tests/e2e/sales-lead-daily-limit.spec.ts) | 已审拆分：原页面第5/6次及双语响应场景；随机六条准备与独立完整凭证；页面关闭及逆序回收错误保留 |
+| [tests/e2e/sales-lead-daily-limit.spec.ts](../../../tests/e2e/sales-lead-daily-limit.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/sales-lead-details.spec.ts](../../../tests/e2e/sales-lead-details.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/sales-lead-limits-settings.spec.ts](../../../tests/e2e/sales-lead-limits-settings.spec.ts) | 已审保留：核验额度保存和版本冲突；核验业务员领取限制及数据库终态；按版本恢复专属配置 |
 | [tests/e2e/sales-lead-sources.spec.ts](../../../tests/e2e/sales-lead-sources.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/sales-lead-views.spec.ts](../../../tests/e2e/sales-lead-views.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/e2e/sales-leads.spec.ts](../../../tests/e2e/sales-leads.spec.ts) | 已审拆分：专属准入与本次线索生命周期；原页面场景与独立完整凭证；上下文和数据收尾错误保留 |
+| [tests/e2e/sales-leads.spec.ts](../../../tests/e2e/sales-leads.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/select-control.spec.ts](../../../tests/e2e/select-control.spec.ts) | 已审保留：键盘/弹窗分层焦点交互；手机选项触控和溢出；共用Select公开值合同 |
 | [tests/e2e/settlement-rate-repair-receipts.spec.ts](../../../tests/e2e/settlement-rate-repair-receipts.spec.ts) | 已审拆分：原管理员两场景调度；分配重试及刷新断言 |
 | [tests/e2e/stale-navigation-recovery.spec.ts](../../../tests/e2e/stale-navigation-recovery.spec.ts) | 已审保留：正常与闲置导航方式；桌面/手机文档请求及溢出 |

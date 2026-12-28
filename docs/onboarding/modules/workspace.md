@@ -63,7 +63,7 @@
 | [components/dashboard/admin-shell-mobile-nav.tsx](../../../components/dashboard/admin-shell-mobile-nav.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/admin-shell-nav-links.tsx](../../../components/dashboard/admin-shell-nav-links.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/admin-shell-nav-search.tsx](../../../components/dashboard/admin-shell-nav-search.tsx) | 已审保留：导航搜索框与清空交互 |
-| [components/dashboard/admin-shell-nav-types.ts](../../../components/dashboard/admin-shell-nav-types.ts) | 已审保留：定义 AdminShellNavLink、AdminShellNavGroup 等2项同模块类型合同 |
+| [components/dashboard/admin-shell-nav-types.ts](../../../components/dashboard/admin-shell-nav-types.ts) | 待审候选：数据形状与输入输出类型 |
 | [components/dashboard/admin-shell-nav.tsx](../../../components/dashboard/admin-shell-nav.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/admin-shell.tsx](../../../components/dashboard/admin-shell.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/use-admin-shell-nav-search.ts](../../../components/dashboard/use-admin-shell-nav-search.ts) | 已审保留：已授权导航筛选状态 |

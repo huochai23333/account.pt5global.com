@@ -199,6 +199,7 @@ function getWorkspaceConfig(
     globalNavItems: globalNavItems.map((item) => ({
       href: getWorkspaceNavHref(config, item.segment),
       icon: item.segment,
+      isSystemSettings: item.labelKey === "settings",
       label: t(`nav.${item.labelKey}`),
     })),
     initials: config.initials,

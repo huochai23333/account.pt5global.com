@@ -20,6 +20,12 @@ test.describe("lead rules and administrator claims", () => {
   });
 
   test("both roles see complete rules above the boards in Chinese and English", async ({ browser, baseURL }, testInfo) => {
+    const limits = readLocalPostgresRows<{ discord: number; legacy: number; partner: number }>(
+      "select discord, legacy, partner from public.sales_lead_daily_limits",
+    );
+    expect(limits).toHaveLength(1);
+    const { discord, legacy, partner } = limits[0];
+    const leadCount = (count: number, source: string) => `${count} ${source} ${count === 1 ? "lead" : "leads"}`;
     for (const role of ["administrator", "salesman"] as const) {
       const context = await browser.newContext({ baseURL }), errors: unknown[] = [];
       try {
@@ -32,7 +38,9 @@ test.describe("lead rules and administrator claims", () => {
           const summary = rules.locator("summary");
           await expect(rules).toHaveJSProperty("open", false);
           await expect(summary).toBeVisible();
-          await expect(summary).toContainText(locale === "zh" ? "每天最多 5 条" : "Up to 5 per day");
+          await expect(summary).toContainText(locale === "zh"
+            ? `每日限领 Discord ${discord} 条、国际站 ${legacy} 条、合作伙伴 ${partner} 条`
+            : `Daily limits: ${discord} Discord, ${legacy} International Site and ${partner} Partner leads`);
           await expect(summary).toContainText(locale === "zh" ? "30 天内转客户" : "Convert within 30 days");
           await expect(rules.locator("dd")).toBeHidden();
           await summary.click();
@@ -40,8 +48,8 @@ test.describe("lead rules and administrator claims", () => {
             ? ["30天内成为客户"] : ["Convert within 30 days"]);
           await expect(rules.locator("dd").last()).toContainText(locale === "zh" ? "记录联系不会延长期限" : "Contact records do not extend");
           await expect(rules.locator("p")).toContainText(locale === "zh"
-            ? "管理员、业务组长和业务员每人每天最多领取 5 条"
-            : "Administrators, sales team leads and salespeople can claim up to 5 leads per person per day");
+            ? `每人每天可领取 Discord ${discord} 条、国际站 ${legacy} 条、合作伙伴 ${partner} 条`
+            : `Each person can claim ${leadCount(discord, "Discord")}, ${leadCount(legacy, "International Site")} and ${leadCount(partner, "Partner")} per day`);
           for (const width of [1440, 375, 390]) {
             await page.setViewportSize({ width, height: 900 });
             // 桌面和手机共用同一处规则，调整窗口不能丢失已展开的内容。
@@ -77,7 +85,7 @@ test.describe("lead rules and administrator claims", () => {
       const page = await fixture.openPage(browser), account = await loginAs(page, "administrator");
       const actor = readActorQuota("email", account.email);
       // 本例自己领取两次；额度不足时明确失败，不改历史claimed_at为测试腾位置。
-      expect(actor.claim_count).toBeLessThanOrEqual(3);
+      expect(actor.claim_limit - actor.claim_count).toBeGreaterThanOrEqual(2);
       const contactNote = `管理员已联系客户，等待确认采购清单 ${fixture.id}`;
       await page.goto("/admin/wholesale/leads");
       await page.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
@@ -229,15 +237,19 @@ async function finishLeadTest(errors: unknown[], steps: (() => Promise<unknown>)
 }
 
 function readActorQuota(column: "email" | "user_id", value: string, needsClaimRoom = true) {
-  const rows = readLocalPostgresRows<{ user_id: string; claim_count: number }>(`select p.user_id,
-    (select count(*)::integer from public.sales_lead_assignments a where a.assignee_user_id=p.user_id
+  const rows = readLocalPostgresRows<{ user_id: string; claim_count: number; claim_limit: number }>(`
+    select p.user_id, limits.partner as claim_limit,
+    (select count(*)::integer from public.sales_lead_assignments a
+      join public.sales_leads l on l.id=a.lead_id
+      where a.assignee_user_id=p.user_id and l.source_kind='partner'
       and a.claimed_at >= (date_trunc('day',now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')
       and a.claimed_at < ((date_trunc('day',now() at time zone 'Asia/Shanghai')+interval '1 day') at time zone 'Asia/Shanghai')) as claim_count
-    from public.user_profiles p where p.${column}=${localSqlValue(value)}`);
+    from public.user_profiles p cross join public.sales_lead_daily_limits limits
+    where p.${column}=${localSqlValue(value)}`);
   expect(rows).toHaveLength(1);
   expect(rows[0].user_id).toMatch(/^[a-f0-9-]{36}$/i);
-  // 固定角色须留有当天额度；准备不足就失败，不改已有claimed_at来腾额度。
-  if (needsClaimRoom) expect(rows[0].claim_count, "专属账号当天认领额度不足，请准备可重建夹具").toBeLessThan(5);
+  // 夹具是合作伙伴线索，只核对这个来源的剩余额度，保留各来源的已有历史。
+  if (needsClaimRoom) expect(rows[0].claim_count, "专属账号当天合作伙伴认领额度不足").toBeLessThan(rows[0].claim_limit);
   return rows[0];
 }
 

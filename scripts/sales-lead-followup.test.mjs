@@ -18,7 +18,7 @@ const hook = registerHooks({
     if (specifier === "./current-session-context") {
       return next("data:text/javascript,export const getCurrentSessionContext = undefined", context);
     }
-    return next(specifier === "./sales-staff-roles" ? specifier + ".ts" : specifier, context);
+    return next(["./sales-staff-roles", "./sales-lead-daily-limits"].includes(specifier) ? specifier + ".ts" : specifier, context);
   },
 });
 const { fetchSalesLeadPage } = await import("../lib/sales-leads.ts");
@@ -37,6 +37,15 @@ function leadPageClient(items = []) {
 }
 
 const mine = { viewerId: "owner", board: "mine", canManage: false };
+test("列表展示实时上限，0 表示暂停，配置缺失或损坏时不猜测默认值", async () => {
+  const read = (dailyLimits) => fetchSalesLeadPage({ rpc: () => ({ data: { dailyLimits } }) }, mine);
+  const live = { discord: 0, legacy: 13, partner: 2 };
+  assert.deepEqual((await read(live)).dailyLimits, live);
+  for (const bad of [null, undefined, {}, { ...live, discord: -1 }, { ...live, legacy: 1.5 }, { ...live, partner: "2" }]) {
+    assert.equal((await read(bad)).dailyLimits, null);
+  }
+});
+
 const pendingLead = {
   status: "claimed", current_assignee_user_id: "owner", contacts_visible: true,
   expires_at: "2099-12-31T16:00:00Z", has_sent_email: false, contact_count: 3,

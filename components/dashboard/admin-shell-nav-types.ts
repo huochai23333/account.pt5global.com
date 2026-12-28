@@ -5,6 +5,7 @@ import type {
 
 export type AdminShellNavLink = {
   badgeCount?: number;
+  isSystemSettings?: boolean;
   groupKey?: WorkspaceBusinessKey;
   groupLabel?: string;
   href: string;

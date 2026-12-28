@@ -65,7 +65,7 @@
 | [components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx](../../../components/dashboard/exchange-rates/exchange-rates-form-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/exchange-rates/exchange-rates-history-section.tsx](../../../components/dashboard/exchange-rates/exchange-rates-history-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/exchange-rates/exchange-rates-latest-card.tsx](../../../components/dashboard/exchange-rates/exchange-rates-latest-card.tsx) | 已审保留：呈现最新原始价和成交价 |
-| [components/dashboard/exchange-rates/exchange-rates-page-client.tsx](../../../components/dashboard/exchange-rates/exchange-rates-page-client.tsx) | 已审保留：呈现全局页头和权限状态；按服务器模式组合汇率区块 |
+| [components/dashboard/exchange-rates/exchange-rates-page-client.tsx](../../../components/dashboard/exchange-rates/exchange-rates-page-client.tsx) | 已审保留：按岗位组装系统设置和只读汇率页；切换汇率与线索领取上限 |
 | [components/dashboard/exchange-rates/exchange-rates-sections.tsx](../../../components/dashboard/exchange-rates/exchange-rates-sections.tsx) | 已审保留：渲染汇率页头；渲染最新价网格及空状态 |
 | [components/dashboard/exchange-rates/exchange-rates-utils.ts](../../../components/dashboard/exchange-rates/exchange-rates-utils.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/exchange-rates/use-exchange-rate-current-fetch.ts](../../../components/dashboard/exchange-rates/use-exchange-rate-current-fetch.ts) | 已审拆分：管理当天表单币种；提交当天获取；发布结果并刷新目录 |
