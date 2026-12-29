@@ -176,6 +176,8 @@ function writeError(error: { code: string; message: string }): never {
 
 export async function saveMailDraft(identity: MailIdentity, input: unknown) {
   const value = (input ?? {}) as Record<string, unknown>;
+  // 同一浏览器的另一页可能已切换账号。旧标签页不能把自动保存的内容写入新账号。
+  if (value.viewerId !== undefined && value.viewerId !== identity.userId) throw new MailDraftError("draft_unavailable");
   const id = uuid(value.id);
   const expected = revision(value.revision, true);
   const threadId = value.threadId === null ? null : uuid(value.threadId);

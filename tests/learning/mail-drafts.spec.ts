@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import type { APIResponse, Page } from "@playwright/test";
+import type { APIResponse, BrowserContext, Page, Response } from "@playwright/test";
 
 import type { MailDraftContent, MailDraftDetail } from "../../lib/mail/mail-draft-types";
 import en from "../../messages/en.json" with { type: "json" };
@@ -12,6 +12,7 @@ import { expect, test } from "./fixtures";
 
 const origin = "http://localhost:3000";
 const endpoint = origin + "/api/mail/drafts";
+const latestSave = new WeakMap<Page, Response>();
 const { createBlindIndex, decryptMailValue, encryptMailValue } = createRequire(import.meta.url)("../../lib/mail/mail-security.ts") as typeof import("../../lib/mail/mail-security");
 type DraftRow = { id: string; revision: number; thread_id: string | null; content_enc: string; send_key: string };
 
@@ -27,7 +28,7 @@ function readDrafts(owner: string): DraftRow[] {
     select coalesce(json_agg(d order by d.id),'[]') from public.mail_drafts d where owner_id='${owner}';`));
 }
 
-async function blockOutbound(...pages: Page[]) {
+async function blockOutbound(...pages: (Page | BrowserContext)[]) {
   let attempts = 0;
   for (const session of pages) {
     await session.route("**/api/mail/outbound**", route => {
@@ -40,6 +41,10 @@ async function blockOutbound(...pages: Page[]) {
 
 async function openMail(page: Page, locale: "zh" | "en", reload = false) {
   if (!reload) {
+    // 停笔自动保存可能先于手动点击。编辑器清空时核对最近的真实回执，不要求额外写一版。
+    page.on("response", response => {
+      if (response.url() === endpoint && response.request().method() === "POST") latestSave.set(page, response);
+    });
     for (const { DashboardShell: { announcements } } of [zh, en]) {
       const notice = page.getByRole("dialog", { name: announcements.newTitle, exact: true });
       await page.addLocatorHandler(notice, () =>
@@ -56,14 +61,12 @@ async function openMail(page: Page, locale: "zh" | "en", reload = false) {
 }
 
 async function saveFromComposer(page: Page): Promise<MailDraftDetail> {
-  const [response] = await Promise.all([
-    page.waitForResponse(r => r.url() === endpoint && r.request().method() === "POST"),
-    page.getByTestId("mail-save-draft").click(),
-  ]);
-  expect(response.status()).toBe(200);
+  await page.getByTestId("mail-save-draft").click();
   await expect(page.getByTestId("mail-composer").locator("textarea")).toHaveValue("");
   await expect(page.getByTestId("mail-drafts-tab")).toHaveAttribute("aria-pressed", "false");
-  return (await response.json()).draft;
+  const response = latestSave.get(page);
+  expect(response?.status()).toBe(200);
+  return (await response!.json()).draft;
 }
 
 async function rejected(response: APIResponse, status: 404 | 409) {
@@ -193,6 +196,87 @@ test("业务员的邮件草稿加密保存，仅本人可读写，旧版本不�
     expect(outboundAttempts()).toBe(0);
   }
 });
+
+for (const offline of [false, true]) {
+  test(offline ? "离线输入后关闭标签，联网重开恢复正文并自动保存" : "停笔自动保存不清空编辑器，继续编辑同一草稿后可跨标签重开",
+    async ({ page, context, learningStaff }, info) => {
+      test.setTimeout(90_000);
+      const { key } = await mailKeys();
+      const owner = learningStaff.id;
+      const blocked = await blockOutbound(context);
+      const body = (tab: Page) => tab.getByTestId("mail-composer").locator("textarea");
+      const status = (tab: Page) => tab.getByTestId("mail-draft-autosave");
+      const initial = "临时邮件 " + learningStaff.runId;
+      const latest = offline ? initial + " 离线编辑" : initial + " 第二次编辑";
+      const errors: string[] = [];
+      context.on("weberror", event => errors.push(event.error().name));
+      async function saved(tab: Page, text: string, revision: number) {
+        await expect(status(tab)).toHaveAttribute("data-state", "saved", { timeout: 20_000 });
+        await expect(body(tab)).toHaveValue(text);
+        const rows = readDrafts(owner);
+        expect(rows).toHaveLength(1);
+        expect(rows[0]).toMatchObject({ thread_id: null, revision });
+        expect(JSON.parse(decryptMailValue(rows[0].content_enc, key))).toMatchObject({ mode: "new", body: text });
+        return rows[0];
+      }
+      let reopened: Page | undefined;
+      try {
+        await loginLearningUser(page, learningStaff);
+        await openMail(page, "zh");
+        expect(readDrafts(owner)).toEqual([]);
+        let recorded: DraftRow | undefined;
+        if (offline) {
+          await context.setOffline(true);
+          await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
+          await body(page).fill(latest);
+          // 断网标记可能立即出现。跨过 1.2 秒停笔窗口，再确认没有云端记录。
+          await page.waitForTimeout(1_400);
+          await expect(status(page)).toHaveAttribute("data-state", "offline", { timeout: 10_000 });
+          await expect(body(page)).toHaveValue(latest);
+          expect(readDrafts(owner)).toEqual([]);
+        } else {
+          for (const [index, text] of [initial, latest].entries()) {
+            const started = performance.now();
+            await Promise.all([
+              page.waitForRequest(r => r.url() === endpoint && r.method() === "POST", { timeout: 10_000 }),
+              body(page).fill(text),
+            ]);
+            // 请求应在停笔窗口后才发出，不能等待上一版的 saved 状态来判断下一版已落库。
+            expect(performance.now() - started).toBeGreaterThanOrEqual(1_100);
+            const current = await saved(page, text, index + 1);
+            if (recorded) expect(current.id).toBe(recorded.id);
+            recorded = current;
+          }
+        }
+        // 保留同一登录上下文，关闭原标签后才恢复网络。新标签不继承原标签的会话存储。
+        await page.close({ runBeforeUnload: false });
+        await context.setOffline(false);
+        reopened = await context.newPage();
+        await openMail(reopened, "en");
+        if (recorded) {
+          await reopened.getByTestId("mail-drafts-tab").click();
+          await reopened.getByTestId("mail-draft-open-" + recorded.id).click();
+          await expect(body(reopened)).toHaveValue(latest);
+          expect(readDrafts(owner)).toEqual([recorded]);
+        } else {
+          await expect(body(reopened)).toHaveValue(latest, { timeout: 10_000 });
+          recorded = await saved(reopened, latest, 1);
+        }
+        await reopened.getByTestId("mail-composer").screenshot({ path: info.outputPath("autosave-reopened.png") });
+        await info.attach("autosave", { contentType: "application/json",
+          body: JSON.stringify({ offline, id: recorded.id, revision: recorded.revision }) });
+        expect(errors).toEqual([]);
+      } finally {
+        if (!page.isClosed()) await page.close({ runBeforeUnload: false });
+        await reopened?.close();
+        await context.setOffline(false);
+        executeLearningSql(`delete from public.mail_drafts where owner_id='${owner}';`);
+        expect(readDrafts(owner)).toEqual([]);
+        expect(executeLearningSql(`select count(*) from public.mail_outbound_jobs where actor_user_id='${owner}';`)).toBe("0");
+        expect(blocked()).toBe(0);
+      }
+    });
+}
 
 test("新邮件和回复草稿同列，转交后原负责人失去回复权限，新负责人看不到私稿", async ({
   page, browser, learningStaff, learningNextStaff,

@@ -42,13 +42,12 @@ export async function layout(page: Page, info: TestInfo, name: string) {
 
 function businessRecords(admin: Person, first: Person, second: Person, seller: Person) {
   const run = admin.runId.slice(0, 12);
-  const names = [`North ${run}`, `South ${run}`];
-  const renamed = `North revised ${run}`;
+  const names = [first, second, seller].map(person => `学习验收 ${person.runId}团队`);
+  const description = `团队简介 ${run}`;
   const people = [first.id, second.id, seller.id];
   const participants = [admin.id, ...people].map((id) => `'${id}'`).join(",");
   const staff = people.map((id) => `'${id}'`).join(",");
-  const teams = `select id from private.wholesale_teams
-      where name in ('${names[0]}','${names[1]}','${renamed}') and leader_id in (${staff})`;
+  const teams = `select id from private.wholesale_teams where leader_id in (${staff})`;
   const customer = randomUUID();
   const customerName = `Customer ${run}`;
   const order = randomUUID();
@@ -58,9 +57,17 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
   const leads = [lead, ownLead];
   const leadIds = leads.map((id) => `'${id}'`).join(",");
 
+  function setSecondProfileName(duplicate: boolean) {
+    const [from, to] = duplicate ? [second, first] : [first, second];
+    expect(query(`update public.user_profiles set name='学习验收 ${to.runId}'
+      where user_id='${second.id}' and name='学习验收 ${from.runId}' returning user_id;`)).toBe(second.id);
+  }
+
   // 分组前已有一笔结汇订单。提成由正式触发器生成，不在测试中伪造金额。
   function prepare() {
     query(`begin;
+      -- 特意保留首尾空格，验证团队名称拼接前会去空格，组长档案不随之被改写。
+      update public.user_profiles set name='  学习验收 ${first.runId}  ' where user_id='${first.id}';
       insert into public.wholesale_customers(id,unique_name,created_by_user_id,assigned_sales_user_id,salesman_commission_cohort)
         values ('${customer}','${customerName}','${admin.id}','${seller.id}','new');
       set local request.jwt.claim.sub='${admin.id}';
@@ -94,9 +101,10 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
   // 所有终态都直接读本机表，避免用团队页自己的视图作为正确性基准。
   function read() {
     return JSON.parse(query(`select json_build_object(
-      'teams', (select coalesce(json_agg(t order by name),'[]') from (
-        select id,name,leader_id,archived_at from private.wholesale_teams where id in (${teams})
+      'teams', (select coalesce(json_agg(t order by created_at,id),'[]') from (
+        select id,name,description,leader_id,created_at,archived_at from private.wholesale_teams where id in (${teams})
       ) t),
+      'leaderProfile', (select name from public.user_profiles where user_id='${first.id}'),
       'accounts', (select json_object_agg(p.user_id,json_build_object('team',m.team_id,'role',r.role,
           'status',p.status,'auth',u.raw_app_meta_data->>'role','authStatus',u.raw_app_meta_data->>'status'))
         from public.user_profiles p join auth.users u on u.id=p.user_id
@@ -134,12 +142,14 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
     return snapshot;
   }
 
-  // 仅允许删除本次用户、组名和业务编号共同限定的资料；陌生人加入时保留现场。
+  // 交接会改变团队名称。清理前核对本次管理员的创建记录及所有参与人，遇到外来资料保留现场。
   function cleanup() {
     query(`begin;
       set local lock_timeout='4s';
       do $$ begin
-        if exists(select 1 from private.wholesale_team_members where team_id in (${teams}) and user_id not in (${staff}))
+        if exists(select 1 from private.wholesale_teams t where t.id in (${teams}) and not exists (
+             select 1 from private.wholesale_team_events e where e.team_id=t.id and e.kind='create' and e.actor_id='${admin.id}'))
+          or exists(select 1 from private.wholesale_team_members where team_id in (${teams}) and user_id not in (${staff}))
           or exists(select 1 from private.wholesale_team_events where team_id in (${teams}) and actor_id not in (${participants}))
           or exists(select 1 from public.sales_leads where id in (${leadIds}) and
             (primary_source_lead_id<>'TEAM-'||id or current_assignee_user_id not in (${staff}) or customer_id is not null)) then
@@ -177,8 +187,8 @@ function businessRecords(admin: Person, first: Person, second: Person, seller: P
   }
 
   return {
-    names, renamed, lead, ownLead, number, order, customer, customerName,
-    admin, first, second, seller, prepare, read, cleanup, legacyRequest, verifyMove,
+    names, description, lead, ownLead, number, order, customer, customerName,
+    admin, first, second, seller, prepare, read, cleanup, legacyRequest, verifyMove, setSecondProfileName,
   };
 }
 

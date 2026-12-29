@@ -37,6 +37,7 @@ export function useMailWorkspace(input: {
   initialError: string | null;
   isAdmin: boolean;
   viewerId: string;
+  recoveryKey?: string;
   watchOpenThread: boolean;
 }) {
   const confirm = useDashboardConfirm();
@@ -146,9 +147,10 @@ export function useMailWorkspace(input: {
 
   const { composer, pendingSend, send, setComposer, startNew, updateComposer, uploadFiles,
     getDraftEditVersion, clearReply, canSaveDraft, saveDraft, openDraft, onDraftDeleted,
-    returnPendingToFolder, unavailableAttachmentIds } =
+    returnPendingToFolder, unavailableAttachmentIds, autoSaveStatus, flushBeforeListing } =
     useMailWorkspaceComposer({
       viewerId: input.viewerId,
+      recoveryKey: input.recoveryKey,
       signatureVersion: sender?.version,
       selected,
       setSelected,
@@ -275,6 +277,8 @@ export function useMailWorkspace(input: {
     openDraft,
     onDraftDeleted,
     returnPendingToFolder,
+    autoSaveStatus,
+    flushBeforeListing,
     unavailableAttachmentIds,
     setComposer: updateComposer,
     setAgents,

@@ -1,13 +1,41 @@
 "use client";
 
-import { Bot, LoaderCircle, Save, Send, Signature } from "lucide-react";
+import { Bot, CircleAlert, CloudCheck, LoaderCircle, Save, Send, Signature } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { DashboardFilePicker } from "@/components/dashboard/dashboard-framework-primitives";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/form-controls";
+import { cn } from "@/lib/utils";
 
+import type { MailAutoSaveStatus } from "./mail-draft-autosave";
 import type { ComposerState } from "./use-mail-workspace";
+
+function DraftAutoSaveStatus({ status }: { status: MailAutoSaveStatus }) {
+  const t = useTranslations("MailWorkspace.draftAutoSave");
+  if (status === "idle") return null;
+  const warning = status !== "pending" && status !== "saving" && status !== "saved";
+  return (
+    <p
+      className={cn(
+        "mt-2 flex items-start gap-1.5 px-1 text-xs leading-5",
+        warning ? "text-status-warning" : "text-content-muted",
+      )}
+      data-state={status}
+      data-testid="mail-draft-autosave"
+      role="status"
+    >
+      {status === "saving" ? (
+        <LoaderCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+      ) : status === "saved" ? (
+        <CloudCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      ) : warning ? (
+        <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      ) : null}
+      {t(status)}
+    </p>
+  );
+}
 
 export function MailComposer(props: {
   value: ComposerState;
@@ -18,6 +46,7 @@ export function MailComposer(props: {
   pendingSend: boolean;
   onSaveDraft?: () => void;
   canSaveDraft?: boolean;
+  autoSaveStatus?: MailAutoSaveStatus;
   unavailableAttachmentIds?: string[];
   draftLocked?: boolean;
   savedSignature: string | null;
@@ -207,6 +236,10 @@ export function MailComposer(props: {
               : t("sendMail")}
         </Button>
       </div>
+      {/* 发送任务待确认时只显示发送进度，避免把草稿保存误认为已发出。 */}
+      {props.autoSaveStatus && !props.pendingSend && props.busy !== "send" ? (
+        <DraftAutoSaveStatus status={props.autoSaveStatus} />
+      ) : null}
       {!props.canSend && !checking ? (
         <p
           className="mt-3 text-xs leading-5 text-content-muted"

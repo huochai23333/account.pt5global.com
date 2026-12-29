@@ -11044,21 +11044,21 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "e3c1ba1a0c90ce1df8c123b90c545fb6140df6be6ae73577943390f685c08786",
+      "sha256": "0d1f3415ebdb311313dc29291831f393eb91c4eb1cc12926c672dc5d19a2de9d",
       "responsibilities": [
         "核对团队接口身份、岗位和可用操作",
         "校验请求格式并返回私有响应"
       ],
-      "reason": "团队操作影响当前成员和可见业务资料。路由要先约束可用动作，再由数据库核对实时归属。",
-      "dataFlow": "读取会话后将查询交给团队视图。限制变更请求的来源、格式和大小，校验操作后调用保存服务，区分权限不足、格式错误和归属冲突。",
+      "reason": "在已验证身份和请求体积之后统一拒绝自定义名称，旧表单收到可处理的错误，操作权限与组织关系仍由事务复核。",
+      "dataFlow": "当前会话校验岗位，识别包含 name 的写入并返回 400，其余请求经字段校验进入团队 RPC，按错误码返回结果。",
       "permissionBoundary": "仅在职管理员或业务组长可访问。组长仅可编辑和调动，不能交接或审批。所有响应均禁止缓存。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams",
-        "npm run check:operation-contracts"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_teams.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -11272,37 +11272,21 @@
       "repo": "web",
       "file": "components/dashboard/teams/team-dialog.tsx",
       "module": "wholesale-teams",
-      "previousReview": {
-        "repo": "web",
-        "file": "components/dashboard/teams/team-dialog.tsx",
-        "module": "wholesale-teams",
-        "status": "retained",
-        "sha256": "4e71ac4fab765d741197a178e40a31cd18ddabc6b1c0774c4c775db27a8edf93",
-        "responsibilities": [
-          "生成建组和修改团队资料的草稿。",
-          "展示组长交接、停用、解散的影响范围并收集确认。"
-        ],
-        "reason": "两个表单都以当前团队资料及人员快照为输入，各自维护独立表单状态。保留统一分派入口能清楚区分建组与接任资格，成员调动已委托给 TeamMoveDialog。",
-        "dataFlow": "TeamsWorkspace 传入 TeamEditor。TeamProfileDialog 修剪名称和简介，编辑带 updated_at 版本。TeamLeadershipDialog 从看板收集成员与待审申请，交接带原组长、接任者及其原团队、版本和停用标志，解散须显式确认，草稿统一交给 TeamDialogFrame。",
-        "permissionBoundary": "建组仅列在职且未带队的 manager，接任仅列在职 salesman。管理员入口由 TeamsWorkspace 控制，组长只能修改本组资料。服务端复核身份、团队版本和接任人的原归属。",
-        "verification": [
-          "tests/learning/wholesale-teams.spec.ts 覆盖普通业务员不能建组、跨组接任、交接并停用和最终解散。",
-          "对比编辑前后团队版本，核查解散弹窗受影响人员、失效申请及过期提交冲突。"
-        ],
-        "unresolved": [],
-        "reviewer": "Codex",
-        "reviewMethod": "source_read"
-      },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "d2e4d51a1e9c1fff76e18c78551701c3b8da20bd5728f876e4b11db48fc8e2c9",
+      "responsibilities": [
+        "按候选组长只读预览名称并收集可选简介",
+        "交接、停用及解散前展示当前名单和影响范围"
+      ],
+      "reason": "建组和交接复用同一预览。团队资料表单不再保留名称输入或可写的名称字段，成员调动继续单独处理。",
+      "dataFlow": "建组选择未带队组长，交接选择业务员，两者均按人名预览。编辑只提交简介、团队编号和当前版本，提交标识由公共对话框补齐。",
+      "permissionBoundary": "管理员建组、交接或解散，组长只编辑本组简介。人员资格及派生名称由数据库决定。",
+      "verification": [
+        "npm run test:learning:browser -- wholesale-teams.spec.ts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -11330,43 +11314,42 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "63c725819413b13b15c6cc6298291a0914a263f6c5e3d8c09f135fcb836b29e2",
+      "sha256": "37a4585a447eebacc02d69d470d112168fd7749f6a021775f0c515055392dbd9",
       "responsibilities": [
         "检索并分页展示团队和成员",
         "汇总当前可见业绩",
         "提供业务员调组及移除入口"
       ],
-      "reason": "直接调动不依赖旧申请。历史待审记录不能占用当前操作入口，候选人员也不能显示本组之外的业务明细。",
-      "dataFlow": "根据检索条件筛选团队或人员，按当前名单汇总指标。成员卡片按岗位和状态提供调动、移除、分配或查看入口。",
+      "reason": "目录和搜索均用当前可见名单。重复的名称单独列出团队编号及可见邮箱，便于选择正确团队。",
+      "dataFlow": "按团队编号汇总名单和业绩，结合受限的目标组列表识别重名。按名称、编号或成员检索后展示并按团队编号打开详情。",
       "permissionBoundary": "业务明细按钮要求已获授权的统计数据。只有管理员可从未分组人员中建组或分配成员，组长使用本组操作入口。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams",
-        "npm run check:operation-contracts"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
       "file": "components/dashboard/teams/team-display.ts",
       "module": "wholesale-teams",
       "status": "retained",
-      "sha256": "424ac04d5c2e664052e5b1dd043b6c3e46f87d9a0eb04f595e8bbd4792e55d5e",
+      "sha256": "aa88c7abbc6a1ce8079899e335321320dbe9a230789363c764f3e05c79b4f49f",
       "responsibilities": [
         "把已裁剪的人员数据按当前团队分组并汇总指标。",
         "为团队目录、申请和审核列表提供一致的文本匹配及本地化格式。"
       ],
-      "reason": "汇总与显示转换都基于现有看板数据，保留在独立文件可直接用合成名单核对调组口径，也让审核列表与团队页使用一致的匹配规则。",
-      "dataFlow": "getTeamDirectory 建立 team_id 到成员的索引，仅遍历 board.teams 输出。summarizePeople 累加非空 stats。team-directory.tsx 使用人民币和上海日期格式，team-history.tsx 与 review-list.tsx 复用 teamSearch，TeamDates 供筛选和看板读取共享。",
+      "reason": "为目录、详情与调动对话框提供一致的重名识别。短号冲突时显示完整编号，不改变团队名称与统计口径。",
+      "dataFlow": "按可见目标组名称计数，生成仅重名组所需的编号映射。按团队主键分组并汇总当前可见成员的指标。",
       "permissionBoundary": "仅处理已经下发的记录，stats 为空的候选不计入业绩，未分组人员不进入现有团队。文件不读取订单、改写提成或扩充查询范围。",
       "verification": [
-        "定向内存测试核对调组后原团队订单与销售额减少、无统计候选被跳过，以及姓名搜索忽略大小写和首尾空格。",
-        "tests/learning/wholesale-teams.spec.ts 核对调组后的既有订单与个人提成。"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_team_views.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -11449,22 +11432,22 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "fab9b63aeb5c31e88713b2ced36aa629dc70b49f327d4d4622481691fd4243f3",
+      "sha256": "9fdf65d952da54a2c01861fe54b00d4a96ef5d6e59309b939e045f204e3d68ec",
       "responsibilities": [
         "选择在职业务员或目标团队",
         "显示原组、目标组和调动后的权限变化",
         "提交直接调动"
       ],
-      "reason": "组长与管理员均可直接调动。明确展示成员的当前归属和去向，避免误把跨组调动当成未分组人员入组。",
-      "dataFlow": "添加时从合格业务员中选人，移除时目标组为空，调出时选择其他团队。核对变动路径后把成员、来源、目标及说明交给编辑框提交。",
+      "reason": "在提交前展示原团队和目标团队的名称与消歧编号。实际调动继续传完整团队编号，避免同名误调。",
+      "dataFlow": "从看板的成员和目标组筛选可选项，确认调入、调出或移除，向统一表单交付成员编号与两端归属。",
       "permissionBoundary": "组长管理的团队必须是原组或目标组。组长岗位不列为可移动成员，最终权限由数据库控制。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams",
-        "npm run check:operation-contracts"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_teams.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -11492,22 +11475,21 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "32f25d6773c43b6137b09cc08cae105f6c7afa4b9d99763ea240633536808303",
+      "sha256": "5c9eccc9e26579a39b67cec0362cf400efae7040bcd4ff8b6f8970bc4f80a6f1",
       "responsibilities": [
         "切换团队目录和本组成员视图",
         "组织直接人员变更、编辑与历史申请入口",
         "处理账号切换及成员详情"
       ],
-      "reason": "同一工作台服务于管理员和组长。组长调动后仍需看到更新后的名单，历史申请另行查阅。",
+      "reason": "详情标题和目录使用一致的同名提示，单独标注编号。保留团队选择、列表与弹窗状态在客户端入口协调。",
       "dataFlow": "按登录身份确定所带团队或管理员选择的团队，结合日期和关键词展示成员与变更历史。保存后更新选择，仅向管理员显示待处理数量。",
       "permissionBoundary": "账号不匹配时隐藏页面并重读。仅管理员可建组、交接、解散，组长未带队时不能查看成员业务。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams",
-        "npm run check:operation-contracts"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -11535,22 +11517,22 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "278168624bffc89b39760d3adab2c89b70d4505e4a235886d95bf2a489ef815d",
+      "sha256": "3734cf7927306dd6c3b00fa686ea4e8943babad316719f8d4390ad6fb16be61e",
       "responsibilities": [
         "管理团队看板加载和编辑状态",
         "用原请求号重试并重读最新名单",
         "核对团队名称、成员归属和交接结果"
       ],
-      "reason": "人员可能被另一位组长同时调动。提交成功后要以当前会话重新读取名单，不能用人员消失推定组长已经成功调出。",
-      "dataFlow": "为同一草稿复用请求号，收到回执后重读看板。比较本组、原组、目标组和实际成员归属。读取失败提供重读入口，窗口重新激活时检查最新名单。",
+      "reason": "写后回读用当前组长资料推导预期团队名并核对归属和简介，避免将成功提示绑定到过时的输入。",
+      "dataFlow": "提交操作后重新读取看板，按回执团队编号查找名单、组长及岗位，建组、编辑和交接同时核对派生名称，再显示结果。",
       "permissionBoundary": "重读时核对查看账号，组长操作要求当前仍带领相关团队并看得到该成员。读取失败时隐藏旧业绩。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams",
-        "npm run check:operation-contracts"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_team_views.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -11602,22 +11584,21 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "e191182422ef58a436dc8bfb0b839ea1cee00d02eacba020d3396daca05aa715",
+      "sha256": "f2269052f7e4d586afe708e0682f9d7c56309e1f4c01fbac4b746d5ea42cf019",
       "responsibilities": [
-        "校验查询范围和团队操作参数",
-        "核对成员编号、变动类型和写入回执",
-        "同步交接后的账号信息"
+        "校验团队查询与操作字段",
+        "调用事务并核对写入回执和待同步人员"
       ],
-      "reason": "仅验证请求号无法确定实际变动对象。后端回执必须对应原操作和成员，移除时须明确传递空目标组。",
-      "dataFlow": "根据参数读取看板、成员或线索，拒绝新建申请。调用 change_wholesale_team 后校对请求号、操作和同步名单。调动按原组及目标组核对入组、退组或跨组类型。",
+      "reason": "把服务端参数白名单和回执核对留在 RPC 边界。建组、简介编辑均拒绝多余字段及名称，防止夹带交接信息。",
+      "dataFlow": "校验当前请求、日期和人员编号，按会话调用团队事务，核对动作、请求号与团队及组长编号，仅对回执中的目标补偿授权资料。",
       "permissionBoundary": "使用当前会话访问数据库。只对事务回执提供的账号同步登录信息，回执不一致时报告未确认。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams",
-        "npm run check:operation-contracts"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_teams.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -11646,22 +11627,22 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "fb4f1d78402d304b179ef4a40d34d1d4c8ab123f5b9881faabf803f482f3ece4",
+      "sha256": "ad520816a367ffd340953bed49c997080c139da20d60d7ee85d2837141e9657d",
       "responsibilities": [
         "定义团队、成员、历史审批及业绩字段",
         "区分直接调动和旧申请审核",
         "列出业务错误码"
       ],
-      "reason": "移除新申请入口后仍需显示过去的申请、审核人与处理结果。岗位和可见性对应不同的成员资料。",
-      "dataFlow": "团队看板提供当前名单、可选团队和历史记录。调动携带成员、原组、目标组及说明，历史审批携带申请编号与决定。",
+      "reason": "客户端和服务端共用无自定义名称的动作类型。按姓名追加固定后缀的纯函数仅用于预览与回读，持久化由数据库派生。",
+      "dataFlow": "看板提供成员名及编号，预览使用去掉首尾空白的姓名或编号前八位。建组传组长和可选简介，编辑传团队、版本和简介，固定命名错误由双方共用。",
       "permissionBoundary": "组外候选人的业绩和邮箱允许为空。类型限定可提交的操作集合，身份与归属由后端复核。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams",
-        "npm run check:operation-contracts"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_teams.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -20198,21 +20179,21 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/mail/page.tsx",
       "module": "mail",
-      "status": "pending",
-      "sha256": null,
+      "status": "retained",
+      "sha256": "f58cccf5ad08e3c4b57db54cae4add32d20aa0bae57b1e5433614d958878146d",
       "responsibilities": [
         "角色路由与首屏组装"
       ],
-      "reason": "页面只验证工作区，编排首屏、回跳提示和翻译范围。",
-      "dataFlow": "workspace → 当前角色 → 首屏和连接提示 → 客户端",
-      "permissionBoundary": "仅管理员与业务员可进入自己的邮件工作台。",
+      "reason": "身份校验、首屏与回跳信息由服务端编排，恢复密钥只按已验证登录人派生。",
+      "dataFlow": "校验工作区与邮件身份后并行读取首屏、连接反馈，向客户端传入本人标识和专用恢复密钥。",
+      "permissionBoundary": "管理员、业务组长及业务员仅能进入匹配身份的工作区。邮件主密钥留在服务端。",
       "verification": [
-        "npm run test:learning:browser -- mail-thread-workflow",
-        "npm run typecheck"
+        "npm run test:learning:browser -- mail-drafts.spec.ts",
+        "npm run test:learning:browser -- mail-thread-workflow.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -21059,14 +21040,14 @@
         "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
       },
       "status": "retained",
-      "sha256": "61d9e86d93f2537c009c7612fc55b20c8d1cce5e0e42be961e5b4b475bf5ea3d",
+      "sha256": "c96f3c088203a97258b668359286f25dbc49b00e9b7113d6cf6efa5397614e44",
       "responsibilities": [
         "编辑收件人、密送、正文和附件",
         "独立预览本人已保存的多行签名",
         "按发送状态提供发送或继续核对入口"
       ],
-      "reason": "新建和回复共用保存按钮、密送提示和附件失效提醒，保存可以早于发件资料完善。发送待确认时只允许继续核对。",
-      "dataFlow": "编辑状态和已保存签名预览 → 编辑、移除失效附件、保存或提交 → 上层处理回执。",
+      "reason": "发送、保存与状态提示共用编辑区。状态作为无障碍提示展示，不抢焦点，核对发件时隐藏自动保存提示。",
+      "dataFlow": "接收输入、附件、发送锁与存稿状态，按当前语言渲染状态和可用操作，输入及动作回传给撰写钩子。",
       "permissionBoundary": "不再提供抄送输入框。发信资格由服务端工作台确认，签名预览不拼入正文。",
       "verification": [
         "npm run test:contracts -- mail-signature.spec.ts",
@@ -21133,6 +21114,28 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/mail/mail-draft-autosave.ts",
+      "module": "mail",
+      "status": "retained",
+      "sha256": "12af98700ca0a4f1e294095e27ac8cd27b0c1abb32ccd94788a5d046eddbfcb0",
+      "responsibilities": [
+        "为当前编辑器安排延迟保存、离页提交与重试",
+        "在连续编辑、手动保存和发件之间协调同一草稿的版本"
+      ],
+      "reason": "计时器、网络事件与写入回执共用一份版本状态。保持同稿串行提交，迟到回执只推进已确认版本，不替换编辑中的正文。",
+      "dataFlow": "接收最新编辑快照并更新本地副本。停笔、连续输入到期、隐藏或重连时调用保存接口。回执丢失时按编号、版本和已提交快照恢复，确认最新稿后清理副本。",
+      "permissionBoundary": "保存附带当前用户标识，服务端复核账号和回复权限。冲突或无权时不覆盖远端，待核对的发送期间暂停改版。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-drafts.spec.ts",
+        "npm run test:learning:browser -- mail-thread-workflow.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/mail/mail-draft-folder.tsx",
       "module": "mail",
       "status": "retained",
@@ -21175,20 +21178,42 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/mail/mail-draft-recovery.ts",
+      "module": "mail",
+      "status": "retained",
+      "sha256": "5eb4f6e63a097b31b3f05b4ceec4f47f5b9aeb27ed6d1cbf5663528d1f0a7b3f",
+      "responsibilities": [
+        "加密暂存和恢复未同步的草稿快照",
+        "按用户及编辑窗口协调副本占用和清理"
+      ],
+      "reason": "长期浏览器存储与当前标签页备份分开。认证密文、时效检查和标签页占用由一个模块维护，避免未完成的加密回写已清理副本。",
+      "dataFlow": "校验编辑字段、版本和附件标识，用每次生成的随机向量加密并绑定账号槽位和时间。重开时读取 24 小时内未被占用的最新有效副本。",
+      "permissionBoundary": "只使用当前登录人专用密钥。持久存储不可用时不降级写入明文，恢复回复前由工作台再次确认会话访问权。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-drafts.spec.ts",
+        "npm run test:learning:browser -- mail-thread-workflow.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/mail/mail-draft-requests.ts",
       "module": "mail",
       "status": "retained",
-      "sha256": "a882054f7ce8b4ad16bdd7b5b135472cb98afbefe9751a1a6291c2aa7491b16c",
+      "sha256": "8df79065f5430c4b72d571df9c21ae5298ec0b3328b45bcfa782e75872585e2a",
       "responsibilities": [
         "封装草稿详情、保存和删除请求",
         "校验保存身份与版本回执并翻译服务错误"
       ],
-      "reason": "发送前保存与手动保存共用回执校验。缺少编号、版本或内容不匹配时不能推进编辑器。",
-      "dataFlow": "编辑字段和当前版本 → 草稿 API → 校验下一版本、会话和内容 → 返回引用。",
+      "reason": "集中收敛草稿接口的身份、版本、内容与附件顺序校验。网络与冲突处理可复用同一份匹配逻辑。",
+      "dataFlow": "发送用户标识、草稿编号和预期版本。小请求允许离页后继续，按编号、版本、会话、发送键和全部可编辑字段验收。",
       "permissionBoundary": "从登录会话取得身份。成功回执仅限同一封草稿，失权与记录不存在使用相同提示。",
       "verification": [
-        "npm run test:learning:browser -- mail-drafts.spec.ts",
-        "npm run test:contracts -- mail-signature.spec.ts"
+        "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-drafts.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
@@ -21219,13 +21244,13 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "b127dd2d138eb3f934653fc457ad9cfce97f6c1fec8f710ba69603c84d96edf5",
+      "sha256": "c5b2144c36730511635c156f4fe0a19c47815924b64eaad56d3045b67fd7fd04",
       "responsibilities": [
         "按账号在当前标签页保存和恢复邮件草稿",
         "从旧草稿中剔除抄送字段"
       ],
-      "reason": "保留当前标签页的修改和服务端版本引用，刷新后仍可更新同一封，恢复旧稿时去除抄送。",
-      "dataFlow": "可编辑字段、关联会话和可选版本引用 → 按当前账号写入 sessionStorage → 恢复时仅拾取允许字段。",
+      "reason": "同一标签页可以直接取回编辑内容与最后尝试提交的快照，旧稿移除抄送。跨标签恢复由单独的加密模块负责。",
+      "dataFlow": "按登录人读写 sessionStorage，保留允许的编辑字段、草稿引用、确认标记与恢复编号。结束编辑时移除当前账号的副本。",
       "permissionBoundary": "浏览器会话存储按账号分开。草稿不含抄送和附件正文，存储不可用时由页面保留当前编辑内容。",
       "verification": [
         "npm run test:contracts -- mail-signature.spec.ts",
@@ -21565,12 +21590,12 @@
         "reviewMethod": "source_read"
       },
       "status": "refactored",
-      "sha256": "3b6f4605ef4d39871b9b8428ea06783dc207091e05bcb1b650b9c1fd76c66d2a",
+      "sha256": "efd017d7749e9d6064f3dcc750ff00d1ceb16f92463f0ef9c4975f47e4fac697",
       "responsibilities": [
         "展示会话历史、负责人和状态操作",
         "为写信和回复提供同一套编辑器与签名预览"
       ],
-      "reason": "新邮件和会话详情复用同一编辑器，统一传入保存权限、编辑锁和附件失效清单。详情不单独维护草稿。",
+      "reason": "回复和新建邮件共用编辑器。详情仅传递当前回复的保存状态与操作，保持会话详情和草稿版本管理分离。",
       "dataFlow": "会话详情为空时展示新邮件，打开会话时先呈现历史消息和附件。两条路径都把同一份已保存签名交给编辑器。",
       "permissionBoundary": "负责人名单仅用于转交。删除按钮、发信资格和附件入口依赖服务端读取结果与权限。",
       "verification": [
@@ -21608,18 +21633,17 @@
       "file": "components/dashboard/mail/mail-workspace-client.tsx",
       "module": "mail",
       "status": "retained",
-      "sha256": "36886abb911ff61a2e43903b59a28ef6bca992b566d4a6dfde26fd9ae9349018",
+      "sha256": "2188feb9b511f37b7624dcb3570ec0fd369145f5e42872145c314387ca47a751",
       "responsibilities": [
         "组织收件箱和个人或管理员设置",
         "协调会话操作、资料加载与签名预览"
       ],
-      "reason": "按账号重新挂载工作台，打开草稿后回到对应撰写区。选择草稿箱时可离开已确认入队的原任务。",
-      "dataFlow": "账号和初始列表 → 工作台状态 → 收件箱或个人草稿箱 → 继续撰写、保存或核对。",
+      "reason": "在同一入口协调列表、草稿箱及正在撰写的邮件。切入草稿箱时尝试提交最近修改，最新版本确认后重读列表。",
+      "dataFlow": "以当前用户挂载工作台，把自动保存状态传给编辑器与会话详情，进入草稿箱时保留未决任务的原有核对规则。",
       "permissionBoundary": "按角色展示管理入口，个人关联面板按当前账号隔离。发信资格使用服务端工作台结果。",
       "verification": [
         "npm run test:contracts -- mail-signature.spec.ts",
-        "npm run test:learning:browser -- mail-drafts.spec.ts",
-        "npm run test:learning:browser -- mail-thread-workflow.spec.ts"
+        "npm run test:learning:browser -- mail-drafts.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
@@ -21927,18 +21951,17 @@
         "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
       },
       "status": "retained",
-      "sha256": "1664d118b4a511e988256c5f54189a5032cf5db56f94f4957a8663e1092ac6f3",
+      "sha256": "c2252d07ee4d7cdd764006977a34daf1566b157e80b570d3352291e9817aa3e3",
       "responsibilities": [
-        "管理新邮件和回复草稿",
-        "恢复可访问的会话和上传附件",
-        "以空抄送列表和已保存的签名版本提交邮件"
+        "控制撰写、附件、草稿恢复和编辑切换",
+        "在发送前取得已确认版本并保持原发件标识"
       ],
-      "reason": "页面临时恢复、保存和发送依赖同一个版本引用，服务端请求校验和发送轮询分别交给独立模块。",
-      "dataFlow": "已有草稿或标签页备份 → 校验会话 → 恢复可编辑字段 → 保存并核对版本 → 按版本发送或继续查询。确认发送后清空编辑器。",
-      "permissionBoundary": "未验证回复归属前不显示内容。失权清除临时稿，发送待确认时锁定当前版本，签名由发件服务决定。",
+      "reason": "草稿与发件共用同一编辑状态。计时和版本推进委托自动保存模块，恢复、放弃和发送都校验当前视图，避免迟到响应把旧内容放回编辑器。",
+      "dataFlow": "优先恢复本标签页草稿，再检查跨标签加密副本。回复恢复需等待会话校验。编辑后调度保存，手动保存或发送前等待最新版本，发送未决时仅核对原任务。",
+      "permissionBoundary": "发送和恢复受当前会话权限与用户身份约束。放弃、失权或发送成功清理对应副本，处理中不能另开第二个发送任务。",
       "verification": [
-        "npm run test:learning:browser -- mail-drafts.spec.ts",
         "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-drafts.spec.ts",
         "npm run test:learning:browser -- mail-thread-workflow.spec.ts"
       ],
       "unresolved": [],
@@ -22037,18 +22060,18 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "f9b470ad7f3386f5be5188dbf0b4dbf0f6278e753a683ff8c2d3ddb97ea23a27",
+      "sha256": "4cf29c772a2a54c583907f771f9d695189b4df582d1ab86b70ea1d047050bef6",
       "responsibilities": [
         "管理会话选择、分页与权限变化",
         "区分设置草稿和本人已保存资料",
         "向邮件编辑器提供签名及对应版本"
       ],
-      "reason": "协调当前会话与草稿引用。切换、失权、删除和过滤列表时一并清理旧编辑器，防止复用其他邮件的版本。",
+      "reason": "工作台聚合会话和撰写状态，按当前用户传递恢复密钥与保存进度。列表切换无需复制草稿版本状态。",
       "dataFlow": "从本人初始资料建立保存状态，按登录账号匹配读回的资料，忽略旧版本。预览使用该签名，发送流程单独接收对应版本。",
       "permissionBoundary": "仅使用与当前用户编号匹配的签名。失去会话权限时清理对应回复草稿，转交名单只包含已启用的业务员和组长。",
       "verification": [
-        "npm run test:learning:browser -- mail-drafts.spec.ts",
         "npm run test:contracts -- mail-signature.spec.ts",
+        "npm run test:learning:browser -- mail-drafts.spec.ts",
         "npm run test:learning:browser -- mail-thread-workflow.spec.ts"
       ],
       "unresolved": [],
@@ -22467,6 +22490,26 @@
     },
     {
       "repo": "web",
+      "file": "lib/mail/mail-draft-recovery-key.ts",
+      "module": "mail",
+      "status": "retained",
+      "sha256": "0f58d3d665a0a1a65beb3f09954003ebd71bb1d6f9515d035707f51016759d3b",
+      "responsibilities": [
+        "按已验证账号派生浏览器草稿恢复密钥"
+      ],
+      "reason": "集中隔离服务端配置读取与特定用途的密钥派生，配置缺失时保留邮件页其余功能。",
+      "dataFlow": "邮件服务端页面传入登录人编号，结合固定用途前缀和服务端密钥生成该账号的恢复密钥。配置异常时返回空值。",
+      "permissionBoundary": "仅服务端可导入。用户编号取自服务端登录身份，主密钥不传至客户端。",
+      "verification": [
+        "npm run test:learning:browser -- mail-drafts.spec.ts",
+        "npm run test:mail-security"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
       "file": "lib/mail/mail-draft-types.ts",
       "module": "mail",
       "status": "retained",
@@ -22490,14 +22533,14 @@
       "file": "lib/mail/mail-drafts.ts",
       "module": "mail",
       "status": "retained",
-      "sha256": "9b8d6c7d7ad5a64633e3d071bc37f925bba79c00ab171b7e1b8cc26499badf4c",
+      "sha256": "6ea3a47636e24f29fec262cc528c4fd5bb65bfa6bdbc663d99ffcdb69ccd0959",
       "responsibilities": [
         "按本人和会话权限查询、保存及删除加密草稿",
         "核对附件与发送状态"
       ],
-      "reason": "统一过滤后再分页统计。保存时比较版本并独立读回，内容相同的重试可恢复原回执。越界页重新查询可见总数。",
+      "reason": "在草稿业务入口额外校验页面声明的用户与实际登录人，避免其他标签切换账号后把内容写给错误账号。",
       "dataFlow": "身份、编辑字段 → 核对会话和附件 → 加密版本写入 → 独立读回本人下一版 → 返回可编辑稿或列表摘要。",
-      "permissionBoundary": "只用当前账号约束服务角色查询。新邮件和有效回复分别过滤，其他人的附件和会话不可借用。",
+      "permissionBoundary": "实际归属由服务端身份决定。携带的 viewerId 只能用于比较，禁止跨账号、失权回复或错版本写入。",
       "verification": [
         "npm run test:learning:browser -- mail-drafts.spec.ts",
         "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/mail_drafts.sql"
@@ -27967,25 +28010,21 @@
       "file": "scripts/learning/mail-fixture-data.test.mjs",
       "module": "verification",
       "status": "refactored",
-      "sha256": "bf0156d0ddd42073750e38abbec65eef84bcc6187ced13795827ecf4ac35be0c",
+      "sha256": "3067a05e7dfad2b822c641a03c4572fccb242125bf757673d5f982e3eca3b422",
       "responsibilities": [
         "邮箱与加密材料关联",
         "人员及消息关系",
         "清理顺序和失败停止"
       ],
-      "reason": "五项检查核对密文用途、邮箱/人员/会话关联、历史收件凭证和十九表范围；明确只属内存传输。",
+      "reason": "用模拟表验证测试环境清理顺序，覆盖独立草稿和任务清理失败时的中止路径，避免残留记录影响下一例。",
       "dataFlow": "纯准备函数 → 实际SDK发出的数据 → 解密与关系/时间检查。",
       "permissionBoundary": "独立内存HTTP传输检查，不连接 Auth/数据库/Storage，不替代原套件。",
       "verification": [
-        "npm run typecheck",
-        "定向 eslint",
-        "npm run test:learning",
-        "npm run test:e2e-fixture-policy",
-        "原端到端按完整隔离实例及既有入口准入执行，本轮 not_run"
+        "node --test scripts/learning/mail-fixture-data.test.mjs"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "full_source_read_direct_call_chain_and_ast_or_real_sdk_mock_transport_checks"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -28218,39 +28257,22 @@
       "repo": "web",
       "file": "scripts/learning/modules/business.mjs",
       "module": "verification",
-      "previousReview": {
-        "repo": "web",
-        "file": "scripts/learning/modules/business.mjs",
-        "module": "verification",
-        "status": "refactored",
-        "sha256": "1a03fb5053f08a3faa2cea6428e7ea97965b3de8629f3dacacb6966b535cd275",
-        "responsibilities": [
-          "登记主要业务模块的学习入口",
-          "声明已核对的权限来源、完成凭证和验收命令"
-        ],
-        "reason": "VIP明确区分栏目入口、数据库目录和收费写入，补八岗位命令；没有修改现行岗位或业务启用规则。",
-        "dataFlow": "实际页面与数据库链路 → 明确模块声明 → 学习地图和模块指南。",
-        "permissionBoundary": "声明仅帮助定位和验收，实际权限仍由工作台、当前账号和数据库函数决定。",
-        "verification": [
-          "npm run test:learning:browser -- wholesale-vip-access",
-          "本批定向TypeScript与ESLint",
-          "独立会员/收费/佣金/日历年及页面刷新凭证",
-          "npm run check:learning"
-        ],
-        "unresolved": [],
-        "reviewer": "Codex",
-        "reviewMethod": "source_delta_read_and_direct_call_chain_inspection"
-      },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "refactored",
+      "sha256": "ad12c28526bc3cd0a7b1ebd675a355602e09ff021d88bbb3469be68040669a71",
+      "responsibilities": [
+        "登记主要业务模块的学习入口",
+        "声明已核对的权限来源、完成凭证和验收命令"
+      ],
+      "reason": "集中登记业务模块说明与验收入口。团队章节记录姓名同步、按编号区分以及简介编辑，与团队事务和显示组件一致。",
+      "dataFlow": "业务登记信息经学习地图生成器写入模块页，团队验收从浏览器流程追溯到写入和视图两个回滚脚本。",
+      "permissionBoundary": "声明仅帮助定位和验收，实际权限仍由工作台、当前账号和数据库函数决定。",
+      "verification": [
+        "npm run check:learning",
+        "npm run test:learning:browser -- wholesale-teams.spec.ts"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -30220,16 +30242,36 @@
     },
     {
       "repo": "web",
+      "file": "tests/contracts/helpers/mail-autosave.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "cdbd6428f35708ed08174a07b3d4ffa38ccc2144927124130ec28d6aed682133",
+      "responsibilities": [
+        "模拟输入、离页、断网和重开后的存稿行为",
+        "检验慢回执、冲突、附件失效和发件之间的顺序"
+      ],
+      "reason": "使用可控时钟和浏览器路由区分输入快照、写入回执和发件任务。用同一模拟存储对比编号与版本，覆盖迟到失败和确认丢失。",
+      "dataFlow": "工作台模拟页注入输入与网络事件，记录每次存稿和发送请求，按内容、版本、时间和状态校验，检查加密副本恢复和清理。",
+      "permissionBoundary": "只处理测试账号和模拟路由，不连接真实发件服务。",
+      "verification": [
+        "npm run test:contracts -- mail-signature.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
       "file": "tests/contracts/helpers/mail-drafts.ts",
       "module": "verification",
       "status": "retained",
-      "sha256": "20026ae753f63bef71dfa84455ab21a99243ba29fe0d6a40bb49fa27347e48e0",
+      "sha256": "60485c91c0c999db859213b4ea45c903ea26a52f9d58d05f0fa42633cf20c7fa",
       "responsibilities": [
         "模拟本人草稿记录、版本回执和删除",
         "验证中英文及两种宽度下的编辑、冲突和发送状态"
       ],
-      "reason": "模拟数据保存在用例内存，浏览器可复现失效附件、转交失权和未决任务。加密与权限另用本地服务核对。",
-      "dataFlow": "拦截请求 → 内存版本与发送状态 → 页面操作 → 检查按钮、表单、请求次数和保留的记录。",
+      "reason": "草稿模拟存储遵循同账号、同版本及同内容的重放规则，手动操作场景用可控时钟区分自动保存和明确提交。",
+      "dataFlow": "捕获草稿操作，按版本读写模拟记录。可模拟写入后丢失响应，保留手工存稿、删除、冲突和发件结果断言。",
       "permissionBoundary": "合成地址和临时记录。外部发件请求由测试拦截。",
       "verification": [
         "npm run test:contracts -- mail-signature.spec.ts"
@@ -30484,13 +30526,13 @@
         "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
       },
       "status": "retained",
-      "sha256": "dff86d55382fc480a3702f399c440e4f13001351167e302d4b1e8a4eb47a0d98",
+      "sha256": "89ad6daed60fbb46441fc243a705ac8417d3ceb4ccf0e4d975253ce9353217d0",
       "responsibilities": [
         "检查新邮件和回复的签名预览",
         "验证旧草稿剔除抄送并保留密送",
         "检查签名清空、版本冲突和账号隔离"
       ],
-      "reason": "原工作台拦截器增加私稿与权限检查，模拟发送回执按发送标识移除对应记录，保留旧草稿和签名回归。",
+      "reason": "共用已隔离的邮件工作台模拟入口。新增按账号传入的测试恢复密钥与草稿场景，仍验证签名只在发送时应用一次。",
       "dataFlow": "在双语桌面和手机工作台检查整页与预览宽度。刷新旧版草稿后对比密送、提交内容和签名版本。另核对任务查询失败、找到原任务和手动重发三种结果。",
       "permissionBoundary": "拦截全部请求并使用合成资料。验证管理员编辑其他成员后仍预览本人签名，测试不会投递邮件。",
       "verification": [
@@ -34804,25 +34846,21 @@
       "file": "tests/e2e/helpers/mail-fixture-reset.ts",
       "module": "verification",
       "status": "refactored",
-      "sha256": "06327deced6a3b1b5dc71a501edc82d205678626d44bd4d740af6ae9460a1724",
+      "sha256": "e0e106c21c57d345cf115d30d3cc8c13f369a6114a64e7987d37725db70fc5fc",
       "responsibilities": [
         "十九张邮件表的有序清理"
       ],
-      "reason": "原表顺序及六个非 id 字段 AST 一致，使用独立影响数/空表凭证；任一失败停止后续表。",
-      "dataFlow": "固定子到父列表 → 每表删除与独立核对；不处理其他业务表。",
+      "reason": "按依赖顺序先清理测试发件任务，再清理并确认草稿为空，最后清理会话，覆盖没有会话关联的新邮件。",
+      "dataFlow": "本地邮件夹具调用重置函数，在受限测试环境依序删除和核对邮件夹具，遇到错误停止。",
       "permissionBoundary": "固定账号及整表操作只在可重建完整实例；原受限账号/管理链未读取或运行。",
       "verification": [
-        "npm run typecheck",
-        "定向 eslint",
-        "npm run test:learning",
-        "npm run test:e2e-fixture-policy",
-        "原端到端按完整隔离实例及既有入口准入执行，本轮 not_run"
+        "node --test scripts/learning/mail-fixture-data.test.mjs"
       ],
       "unresolved": [
         "真实数据库/Storage、页面刷新及完整实例回收未执行；SDK内存传输检查不算端到端通过。"
       ],
       "reviewer": "Codex",
-      "reviewMethod": "full_source_read_direct_call_chain_and_ast_or_real_sdk_mock_transport_checks"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -36462,13 +36500,13 @@
       "file": "tests/e2e/mail.spec.ts",
       "module": "verification",
       "status": "refactored",
-      "sha256": "0bcf63a794b4e73e09eaa2af64e971ef7cbfe874c31f04dc0397b626270f10f1",
+      "sha256": "31bab3e7e328197d4bde18f1a57c62ebb131cec947df2cc38c8280365071df95",
       "responsibilities": [
         "草稿保留",
         "地址与正文拒绝后重试"
       ],
-      "reason": "原 568 行按场景拆开；保留四个写信输入场景，AST 未改，自动夹具独立。 本批只按职责修改导入，非导入语句 AST 一致；固定邮件访问统一新增显式专属环境准入。",
-      "dataFlow": "页面编辑/重试/离开 → 草稿或一次发送任务 → 数据库数目与刷新。",
+      "reason": "在自动保存前点击发送，验证存稿超限和发件接口都拒绝超限请求。修改后仍检查唯一的模拟任务，另行验证未确认修改的离开提示。",
+      "dataFlow": "控制写信计时，观察保存或入队响应，对照模拟发件凭证和本机任务记录，检查站内返回与刷新后的内容。",
       "permissionBoundary": "原固定账号、整表准备、供应商隔离前提保留，原 E2E 未执行。",
       "verification": [
         "npm run typecheck",
@@ -36481,7 +36519,7 @@
         "原页面/数据库端到端未运行；纯模拟检查仅覆盖供应商假协议。"
       ],
       "reviewer": "Codex",
-      "reviewMethod": "source_read_and_non_import_ast_comparison"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -38836,16 +38874,17 @@
       "file": "tests/learning/mail-drafts.spec.ts",
       "module": "verification",
       "status": "retained",
-      "sha256": "22deebb7356bb9cb080a282e1d2ebad3138ade48e6de7790c73e4025fbfb6ff9",
+      "sha256": "659bcf1b2453b744555a15654a0b3d72e6ce9dfe23d5b4ea172ee2d44b535bc7",
       "responsibilities": [
         "对照页面、API 和独立 SQL 验证加密保存及版本冲突",
         "核对管理员与会话转交双方的草稿权限"
       ],
-      "reason": "复用本地学习夹具，使用独立身份和两种页面宽度检查持久化。仅用合成会话做转交。",
-      "dataFlow": "临时账号及测试会话 → 写入、刷新、重开、重试和删除 → 解密核对、跨账号拒绝和失权隐藏 → 清理并复查。",
+      "reason": "用临时账号和独立数据库回读区分服务端存稿与浏览器恢复。关闭原标签后重新登录上下文读取，核对离线副本、版本递增和转交隔离。",
+      "dataFlow": "临时账号在线或离线输入，关闭标签并打开新标签，核对界面、保存请求、加密内容和记录数量。最后清理限定账号的测试数据并确认没有外发。",
       "permissionBoundary": "只操作本地专属记录，拦截发送并查验无新增发件任务。",
       "verification": [
-        "npm run test:learning:browser -- mail-drafts.spec.ts"
+        "npm run test:learning:browser -- mail-drafts.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/mail_drafts.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
@@ -38940,14 +38979,14 @@
       "file": "tests/learning/mail-thread-workflow.spec.ts",
       "module": "verification",
       "status": "refactored",
-      "sha256": "682f5bcd0068ec9dbba752f032e9be1be1909ee89af2c903c2426ac3051499f6",
+      "sha256": "48efac1b7c5c112b3e83bbc54bb3a6a5d304ffa3692d89f6d96e8265c2826e96",
       "responsibilities": [
         "准备两条专属会话",
         "调度状态、草稿和转交验收",
         "限定清理与保存凭证"
       ],
-      "reason": "延迟原会话读取时，断言回复正文不可见且离开仍需确认。保留会话版本、已读位置、回复建议与转交的独立核对。",
-      "dataFlow": "本地事务创建夹具 → 多会话从页面操作 → 独立 SQL 核对版本和审计 → 限定删除。",
+      "reason": "在确认存在新编辑后检查离开提示。延迟会话回执期间放弃恢复，随后验证副本清除、会话状态和转交后权限。",
+      "dataFlow": "以临时可见会话触发操作，控制浏览器响应先后，对照已读位置、会话版本和归属，确保迟到的恢复不会重新展示被放弃的草稿。",
       "permissionBoundary": "只创建和删除合成账号与匹配 ID 的会话；日志不写邮箱密钥。",
       "verification": [
         "npm run test:learning:browser -- mail-thread-workflow.spec.ts"
@@ -40109,21 +40148,41 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "0e865e8c9121d7bce7ec832bfdbcb53164b5620e7c35792397c64a60c5a7d4b2",
+      "sha256": "8f26ad9ca8aa74ac8bb7aefc791d27944773dbf74beeefaad7738b0bb3790f0a",
       "responsibilities": [
         "准备隔离团队、业务资料和历史申请",
         "从底表核对归属与两侧变更记录",
         "检查页面布局并清理专用数据"
       ],
-      "reason": "角色、成员、订单及提成需要独立于页面的核验依据。旧申请只能在本地夹具中预置。",
-      "dataFlow": "用测试账号和随机编号准备认领线索、客户和结汇订单。读取岗位、成员、历史申请与调动事件，核对操作者和归属。检查双语页面宽度，并在结束时核对剩余记录。",
+      "reason": "自动命名后不能靠团队名定位清理对象。沿用隔离账号和创建事件核实测试归属，再回收本次记录。",
+      "dataFlow": "临时人员、团队和业务样本按独立运行编号生成，按组长与创建事件确认组编号，读回对应资料与统计，结束后核对清理范围。",
       "permissionBoundary": "限定本机测试地址与本轮人员、团队及业务编号。发现非测试成员或意外归属时中止清理。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "tests/learning/wholesale-teams-profile.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "0bd441d342b7909ee8092d4c33fdfba27c9609a290d7a98af106686474e90c69",
+      "responsibilities": [
+        "验证建组、固定名称预览及简介编辑",
+        "在有效权限和版本下验证夹带名称的请求会被拒绝"
+      ],
+      "reason": "共用建组和简介检查集中处理选择器、请求捕获及页面回读，使调动与交接场景沿用相同的名称约束。",
+      "dataFlow": "按临时人员筛选候选人，核对只读名称与提交载荷。构造带名称请求，确认 400 及内容不变，再通过正常表单保存简介并刷新双方页面。",
+      "permissionBoundary": "仅复用隔离测试的管理员及本组组长会话，不生成额外授权。",
+      "verification": [
+        "npm run test:learning:browser -- wholesale-teams.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -40151,21 +40210,23 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "ee6862a030127c76ab0dc5bf7b025f053d5f1aff8b6e23e8eb2554d3a69f6f40",
+      "sha256": "a63befbd966536eb2a92163e6d321f307189db2fde777f57ec4e547439f0d7c0",
       "responsibilities": [
         "验证组长改名、双向调动、移除和冲突提示",
         "核对调组前后的业务明细访问权限",
         "覆盖管理员处理旧申请、交接和解散"
       ],
-      "reason": "新增人员无需审批时仍要验证两位组长同时选中同一人的冲突，避免刷新后继续展示已离组成员的资料。",
-      "dataFlow": "在中英文工作台验证改名、重复名称、直接调动和并发冲突。刷新双方名单并重访原成员链接，对照底表和原订单提成。另检查管理员处理遗留申请及岗位变更。",
+      "reason": "连贯覆盖建组、同名资料同步、简介、交接和调组后的可见范围。按团队编号核对保留原归属和历史业务。",
+      "dataFlow": "临时管理员和两组人员运行建组、调动、旧申请处理与交接流程。前后对照界面、接口及独立查询，并归还临时资料和测试数据。",
       "permissionBoundary": "仅使用本机隔离账号。分别登录管理员、组长和业务员，验证普通业务员无团队接口权限，组外成员明细不可读。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-teams"
+        "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_teams.sql",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_team_views.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "web",
@@ -47250,21 +47311,21 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "abf0b6477d56cc9b1e2adfc2c56d801a6dd705fecfc9eed99c71cf840370ad74",
+      "sha256": "b9ffccad03076f79b2715464887f07b09be34064ec46f53e28ab27b1a114ff2f",
       "responsibilities": [
         "核对组外候选人的隐私和团队明细范围",
         "检查调动前后原组和新组的访问权限",
         "验证线索、订单和提成统计"
       ],
-      "reason": "仅比较成员名单不能证明原组已失去明细权限。必须用不同身份重读原线索、联系人、订单和提成。",
-      "dataFlow": "以合成成员和跨日订单建立金额基准。按不同身份查询看板和明细，验证旧申请获批和组长直接调动后原链接不可用、新组能读取历史业绩。",
+      "reason": "视图夹具沿用实际建组事务产生名称，继续从成员、联系人和订单验证跨组读取限制及业绩汇总。",
+      "dataFlow": "在回滚事务内创建隔离人员和业务记录，按实际组长建立团队，切换登录身份比较目录、业绩及调组前后的访问范围。",
       "permissionBoundary": "在本机事务中创建随机测试身份并回滚。覆盖未带队、停用、无关第三组及非管理岗位，核对底表权限和回滚后的账号数量。",
       "verification": [
-        "本机隔离事务内执行 supabase/tests/wholesale_team_views.sql"
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_team_views.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "supabase",
@@ -47292,21 +47353,21 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "a42c1c2ec46cc370ed93fd83109561ed6a9b49699f8165b8bb63f8585b82974a",
+      "sha256": "1da0ee1478fa66ea8484ac79cbc3824ec677076d6085ee2c370adfc5624ec637",
       "responsibilities": [
         "验证改名、直接调入调出、移除及重试",
         "核对旧审批失效与管理员处理",
         "检查交接、停用和解散后的账号与业绩"
       ],
-      "reason": "直接调动必须改变唯一归属并留下事件。其他管理员或组长的过期操作不能再次覆盖成员归属。",
-      "dataFlow": "使用本机测试身份调用公开入口，检查请求回执、团队版本、两侧事件及无新申请。预置旧申请核对审批、拒绝及失效，交接和解散后比较岗位与订单提成原记录。",
+      "reason": "将固定命名、同名组长和审批改名与原成员变更、重复请求及越权断言置于相同事务，检验姓名变化后的版本检查。",
+      "dataFlow": "读取本地预置身份，调用建组、编辑、资料审批和调动事务，对照权限、名称、版本及事件，最后回滚。",
       "permissionBoundary": "依赖专门的本机种子身份。切换到登录角色执行业务操作，恢复测试角色后检查底表，事务结束回滚。",
       "verification": [
-        "本机种子库事务内执行 supabase/tests/wholesale_teams.sql"
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_teams.sql"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
     },
     {
       "repo": "supabase",
@@ -53367,6 +53428,28 @@
       "verification": [
         "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/mail_drafts.sql",
         "npm run test:learning:browser -- mail-drafts.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261229065030_wholesale_team_names_from_leaders.sql",
+      "module": "database-history",
+      "status": "retained",
+      "sha256": "71161b47551c5fdc4964235ea25624de075e8723d83a1f86fa7abe9a5fc86ef0",
+      "responsibilities": [
+        "统一在任团队的名称并随组长或姓名变化同步",
+        "限定团队事务可编辑的资料并保护已归档快照"
+      ],
+      "reason": "迁移在一个事务内统一名称来源、调整同名限制并替换原写入口。成员与业务关联继续使用原主键，保留历史审计。",
+      "dataFlow": "资料改名触发在任团队重算，建组、交接和回填均锁定组长资料取姓名或编号前八位，追加团队后缀。名称变化推进版本，简介用原版本校验。",
+      "permissionBoundary": "私有函数固定搜索路径并撤销直接执行权限。事务核实登录、岗位、本组和版本，拒绝 name，管理员保留建组和交接权限，组长只可改本组简介或管理成员。",
+      "verification": [
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_teams.sql",
+        "psql -X -v ON_ERROR_STOP=1 -f supabase/tests/wholesale_team_views.sql",
+        "npm run test:learning:browser -- wholesale-teams.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",

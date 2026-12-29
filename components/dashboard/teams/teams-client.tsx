@@ -26,7 +26,7 @@ import { MemberDialog } from "./member-dialog";
 import { TeamEditorDialog } from "./team-dialog";
 import type { TeamEditor } from "./team-dialog-frame";
 import { TeamDirectory, TeamPeople, TeamSummary } from "./team-directory";
-import type { TeamDates } from "./team-display";
+import { getTeamReferences, type TeamDates } from "./team-display";
 import { TeamFilters } from "./team-filters";
 import { TeamEvents, TeamRequests } from "./team-history";
 import { useTeamBoard } from "./use-team-board";
@@ -271,12 +271,15 @@ function TeamHeader({
 }) {
   const t = useTranslations("Teams.ui");
   const lead = board.people.find((person) => person.user_id === team.leader_id);
+  const reference = getTeamReferences(board.destinations).get(team.id);
   return (
     <DashboardSectionPanel>
       <DashboardListHeader
         className="sm:items-start"
         eyebrow={
-          <span className="[overflow-wrap:anywhere]">{t("lead", { name: lead?.name ?? t("unknown") })}</span>
+          <span className="[overflow-wrap:anywhere]">
+            {[t("lead", { name: lead?.name ?? t("unknown") }), reference].filter(Boolean).join(" · ")}
+          </span>
         }
         title={<span className="[overflow-wrap:anywhere]">{team.name}</span>}
         description={

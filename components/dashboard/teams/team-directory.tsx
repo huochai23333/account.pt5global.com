@@ -10,7 +10,7 @@ import { DashboardOperationalSummary } from "../dashboard-operational-summary";
 import { DashboardPagedRecords } from "../dashboard-paged-records";
 import { DashboardListSection } from "../dashboard-section-panel";
 import type { TeamEditor } from "./team-dialog-frame";
-import { getTeamDirectory, summarizePeople, teamSearch, useTeamFormats } from "./team-display";
+import { getTeamDirectory, getTeamReferences, summarizePeople, teamSearch, useTeamFormats } from "./team-display";
 
 export function TeamDirectory({
   board,
@@ -24,9 +24,10 @@ export function TeamDirectory({
   const t = useTranslations("Teams.ui");
   const { money } = useTeamFormats();
   const directory = useMemo(() => getTeamDirectory(board), [board]);
+  const references = useMemo(() => getTeamReferences(board.destinations), [board.destinations]);
   const teams = directory.filter(
     ({ team, members }) =>
-      teamSearch(query, team.name, team.description) ||
+      teamSearch(query, team.name, team.description, references.get(team.id)) ||
       members.some((member) => teamSearch(query, member.name, member.email)),
   );
   if (!teams.length) {
@@ -47,7 +48,12 @@ export function TeamDirectory({
             {page.map(({ team, leader, members, stats }) => (
               <RecordCard key={team.id} className="flex min-w-0 flex-col gap-4 [overflow-wrap:anywhere]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="min-w-0 text-lg font-bold text-content-strong">{team.name}</h3>
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <h3 className="min-w-0 text-lg font-bold text-content-strong">{team.name}</h3>
+                    {references.has(team.id) && (
+                      <span className="text-sm text-content-muted">{references.get(team.id)}</span>
+                    )}
+                  </div>
                   <StatusBadge tone="info">
                     <UsersRound className="size-3.5" />
                     {t("peopleCount", { count: members.length })}
@@ -58,6 +64,9 @@ export function TeamDirectory({
                     <Crown className="size-4 shrink-0" />
                     {leader?.name ?? t("unknown")}
                   </p>
+                  {references.has(team.id) && leader?.email && (
+                    <p className="text-sm text-content-muted">{leader.email}</p>
+                  )}
                   {team.description && (
                     <p className="line-clamp-2 whitespace-pre-wrap text-sm leading-6 text-content-muted">
                       {team.description}

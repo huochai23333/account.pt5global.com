@@ -10,6 +10,8 @@ const tables = [
   "mail_inbound_events",
   "mail_notifications",
   "mail_outbound_jobs",
+  // 先解除在途发送锁。新邮件草稿没有会话外键，不能只靠删除会话级联清理。
+  "mail_drafts",
   "mail_thread_reads",
   "mail_attachments",
   "mail_uploads",

@@ -22,14 +22,20 @@ function isDate(value: string | null) {
 export function isTeamAction(value: unknown): value is TeamAction {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const row = value as Record<string, unknown>;
-  if (!isId(row.request_id)) return false;
+  if ("name" in row || !isId(row.request_id)) return false;
   switch (row.action) {
     case "create":
+      return (
+        isId(row.leader_id) &&
+        (row.description === undefined || typeof row.description === "string") &&
+        Object.keys(row).every((key) => ["action", "request_id", "leader_id", "description"].includes(key))
+      );
     case "edit":
       return (
-        typeof row.name === "string" &&
+        isId(row.team_id) &&
+        typeof row.version === "string" &&
         typeof row.description === "string" &&
-        (row.action === "create" ? isId(row.leader_id) : isId(row.team_id) && typeof row.version === "string")
+        Object.keys(row).every((key) => ["action", "request_id", "team_id", "version", "description"].includes(key))
       );
     case "dissolve":
       return isId(row.team_id) && isId(row.leader_id) && typeof row.version === "string";
@@ -111,6 +117,15 @@ export async function saveTeamChange(supabase: SupabaseClient, input: TeamAction
   if (input.action === "move") {
     const kind = !input.from_team_id ? "add" : !input.to_team_id ? "remove" : "transfer";
     if (data.member_id !== input.member_id || data.kind !== kind) throw new Error("team_unconfirmed");
+  }
+  if (input.action === "create" && (!isId(data.team_id) || data.leader_id !== input.leader_id)) {
+    throw new Error("team_unconfirmed");
+  }
+  if (
+    (input.action === "edit" || input.action === "handover" || input.action === "dissolve") &&
+    data.team_id !== input.team_id
+  ) {
+    throw new Error("team_unconfirmed");
   }
   // 仅使用事务回执中的人员做 Auth 补偿。业务权限立即以数据库为准，失败可从账号管理重试。
   const synced = await Promise.all(data.sync_user_ids.map(syncPendingTargetAuthMetadata));

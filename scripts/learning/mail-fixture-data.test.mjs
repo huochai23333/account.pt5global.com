@@ -129,16 +129,32 @@ test("基础数据准备缺少中间凭证时，不继续创建后续关联", as
   assert(!calls.some((call) => call.table === "mail_shared_mailbox_watches"));
 });
 
-test("整表清理保持原十九张表顺序及六个非 id 主键，不触及其他业务", async () => {
-  const { client, calls } = mailFixtureStore({
-    initial: { unrelated: [{ id: "keep" }] },
+test("二十张邮件表按依赖清理，草稿在发件任务之后、会话之前清空", async () => {
+  const { client, calls, rows } = mailFixtureStore({
+    initial: {
+      mail_drafts: [
+        { id: "new", thread_id: null },
+        { id: "reply", thread_id: "thread" },
+      ],
+      unrelated: [{ id: "keep" }],
+    },
   });
   await reset.clearIntegratedMailFixture(client);
   const deletes = calls.filter((call) => call.method === "DELETE");
-  assert.equal(deletes.length, 19);
-  assert.equal(calls.length, 38);
+  assert.equal(deletes.length, 20);
+  assert.equal(calls.length, 40);
   assert.equal(deletes[0].table, "mail_inbound_ignore_receipts");
   assert.equal(deletes.at(-1).table, "mail_shared_mailboxes");
-  assert.equal(deletes.filter((call) => call.query.has("id")).length, 13);
+  assert.equal(deletes.filter((call) => call.query.has("id")).length, 14);
+  const order = ["mail_outbound_jobs", "mail_drafts", "mail_threads"];
+  assert.deepEqual(
+    deletes.map((call) => call.table).filter((table) => order.includes(table)),
+    order,
+  );
+  assert.deepEqual(rows.mail_drafts, []);
+  assert.deepEqual(
+    calls.filter((call) => call.table === "mail_drafts").map((call) => call.method),
+    ["DELETE", "HEAD"],
+  );
   assert(!calls.some((call) => call.table === "unrelated"));
 });

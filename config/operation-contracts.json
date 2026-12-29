@@ -1,7 +1,7 @@
 [
   {
     "operationId": "wholesale-team-management",
-    "trigger": "管理员建组、编辑、调组、交接、停用或解散。业务组长可通过 edit 修改本组名称和简介，通过 move 直接添加、移除业务员或在本组与其他组之间调动业务员，无需审批",
+    "trigger": "管理员建组、调组、交接、停用或解散。团队名称按当前组长姓名加“团队”生成，禁止手动改名。管理员和业务组长通过 edit 编辑简介，业务组长通过 move 直接添加、移除业务员或在本组与其他组之间调动业务员，无需审批",
     "completionEvidence": "核对请求号、操作和账号同步名单，调动还要核对成员编号和变动类型。重读看板确认名称与简介或成员归属。核查涉及团队的变更记录和明细可见范围，确认没有新审批申请。交接和解散另核对在任组长、归档范围及账号审计，登录信息未同步时保留账号管理重试入口",
     "timeoutSeconds": 60,
     "retryDelaysSeconds": [],
@@ -725,16 +725,17 @@
   },
   {
     "operationId": "mail-personal-drafts",
-    "trigger": "在邮件工作台保存新邮件或回复，继续编辑、删除或从草稿发送。",
+    "trigger": "在邮件工作台输入新邮件或回复，停笔后、持续编辑时及离开页面时自动保存，也可手动保存、继续编辑、删除或从草稿发送。",
     "completionEvidence": "写入后按本人身份重新读取，核对编号、下一版本、原会话和解密后的所有编辑字段。删除核对返回编号并刷新列表。发送任务确认 sent 后数据库才清除匹配版本。",
     "timeoutSeconds": 25,
-    "retryDelaysSeconds": [],
+    "retryDelaysSeconds": [5, 10, 20, 30],
     "idempotency": "首次保存使用稳定编号，更新和删除比较版本。丢失回执只接受完全匹配的下一版。同版发件共用发送标识，未决和部分失败仅核对原任务，明确失败后保存新版再重发。",
     "failureMessage": "草稿操作未能完成，请稍后重试。",
     "ownerRole": "管理员、业务员和业务组长只管理本人草稿，回复同时检查会话权限。",
     "sources": [
       "app/api/mail/drafts/route.ts",
       "lib/mail/mail-drafts.ts",
+      "components/dashboard/mail/mail-draft-autosave.ts",
       "components/dashboard/mail/mail-draft-requests.ts",
       "components/dashboard/mail/mail-draft-folder.tsx"
     ]

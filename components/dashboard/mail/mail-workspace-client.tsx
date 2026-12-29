@@ -53,6 +53,7 @@ type MailWorkspaceProps = {
   initialError: string | null;
   isAdmin: boolean;
   viewerId: string;
+  recoveryKey?: string;
 };
 
 export function MailWorkspaceClient(props: MailWorkspaceProps) {
@@ -154,7 +155,10 @@ function MailWorkspace(props: MailWorkspaceProps) {
       <MailWorkspaceTabs
         isAdmin={props.isAdmin}
         onChange={(next) => {
-          if (next === "drafts" && !busy) state.returnPendingToFolder();
+          if (next === "drafts" && !busy) {
+            state.returnPendingToFolder();
+            state.flushBeforeListing();
+          }
           setView(next);
         }}
         quarantineCount={state.summary?.counts.quarantined ?? 0}
@@ -162,6 +166,7 @@ function MailWorkspace(props: MailWorkspaceProps) {
       />
       {view === "drafts" && (
         <MailDraftFolder
+          key={state.autoSaveStatus === "saved" ? "saved" : "drafts"}
           busy={Boolean(busy) || state.pendingSend}
           onDeleted={state.onDraftDeleted}
           onNew={startNewMessage}
@@ -252,6 +257,7 @@ function MailWorkspace(props: MailWorkspaceProps) {
             }
             onSend={() => void state.send()}
             onSaveDraft={() => void state.saveDraft()}
+            autoSaveStatus={state.autoSaveStatus}
             canSaveDraft={state.canSaveDraft}
             unavailableAttachmentIds={state.unavailableAttachmentIds}
             draftLocked={state.pendingSend || busy === "draft-save" || busy === "send" || busy === "draft-open"}

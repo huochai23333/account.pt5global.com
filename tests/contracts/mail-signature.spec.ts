@@ -9,6 +9,7 @@ import type {
   OutboundMessageInput,
 } from "@/lib/mail/mail-types";
 import { compileSalesLeadScreen } from "./helpers/compile-sales-lead-screen";
+import { registerAutosaveCases } from "./helpers/mail-autosave";
 import { createDraftStore, registerDraftCases } from "./helpers/mail-drafts";
 import { checkPendingCcDraft, restoreLegacyCcDraft } from "./helpers/mail-legacy-cc";
 
@@ -73,7 +74,7 @@ async function workspace(page: Page, locale: string, isAdmin = false, missing = 
     senderProfileReady: true,
   };
   const state = {
-    drafts: createDraftStore(),
+    drafts: createDraftStore(viewer),
     // 管理员排在其他员工后面，避免错误地使用列表中第一个签名。
     agents: [...(isAdmin ? [profile(colleague)] : []), profile(viewer, isAdmin)],
     writes: [] as Pick<MailAgentProfile, "memberId" | "signatureHtml" | "version">[],
@@ -114,6 +115,7 @@ async function workspace(page: Page, locale: string, isAdmin = false, missing = 
           initialError: null,
           initialMetrics: null,
           viewerId: viewer,
+          recoveryKey: Buffer.alloc(32, 7).toString("base64"),
           isAdmin,
         };
         return route.fulfill({
@@ -197,6 +199,7 @@ async function workspace(page: Page, locale: string, isAdmin = false, missing = 
   return state;
 }
 
+registerAutosaveCases(workspace, thread, viewer);
 registerDraftCases(workspace, thread, viewer);
 
 async function readSignature(page: Page, expected: string) {

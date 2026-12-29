@@ -4,6 +4,7 @@ import { DashboardConfirmProvider } from "@/components/dashboard/dashboard-confi
 import { MailWorkspaceClient } from "@/components/dashboard/mail/mail-workspace-client";
 import { ScopedIntlProvider } from "@/components/i18n/scoped-intl-provider";
 import { requireMailIdentity } from "@/lib/mail/mail-identity";
+import { mailDraftRecoveryKey } from "@/lib/mail/mail-draft-recovery-key";
 import { getMailPageData } from "@/lib/mail/mail-page-data";
 import { getMailConnectionFeedback } from "@/lib/mail/mail-connection-page-data";
 import { getFeishuConnectionFeedback } from "@/lib/mail/mail-feishu-feedback";
@@ -42,6 +43,7 @@ export default async function WorkspaceMailPage({ params, searchParams }: {
           initialTotalCount={data.totalCount}
           isAdmin={identity.role === "administrator"}
           viewerId={identity.userId}
+          recoveryKey={mailDraftRecoveryKey(identity.userId)}
         />
       </DashboardConfirmProvider>
     </ScopedIntlProvider>

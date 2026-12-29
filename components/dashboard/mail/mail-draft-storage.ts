@@ -1,7 +1,14 @@
 import type { ComposerState } from "./use-mail-workspace";
 import type { MailDraftRef } from "@/lib/mail/mail-draft-types";
 
-type SavedDraft = { composer: ComposerState; threadId: string | null; saved?: MailDraftRef };
+export type SavedDraft = {
+  composer: ComposerState;
+  threadId: string | null;
+  saved?: MailDraftRef;
+  recoveryId?: string;
+  attempted?: ComposerState;
+  confirmed?: boolean;
+};
 
 // 只保留当前编辑器支持的字段，避免旧草稿中隐藏的抄送地址随恢复、修改再次写回。
 function editableFields(composer: ComposerState): ComposerState {
@@ -27,6 +34,9 @@ export function readMailDraft(userId: string): (SavedDraft & { hadCc: boolean })
     return {
       composer: editableFields(composer),
       threadId: typeof value.threadId === "string" ? value.threadId : null,
+      recoveryId: typeof value.recoveryId === "string" ? value.recoveryId : undefined,
+      confirmed: value.confirmed === true,
+      ...(value.attempted ? { attempted: editableFields(value.attempted) } : {}),
       ...(value.saved && typeof value.saved.id === "string" &&
           Number.isSafeInteger(value.saved.revision) && typeof value.saved.sendKey === "string"
         ? { saved: value.saved } : {}),
@@ -40,7 +50,11 @@ export function readMailDraft(userId: string): (SavedDraft & { hadCc: boolean })
 export function writeMailDraft(userId: string, value: SavedDraft | null) {
   try {
     if (value) {
-      const draft = { composer: editableFields(value.composer), threadId: value.threadId, saved: value.saved };
+      const draft = {
+        composer: editableFields(value.composer), threadId: value.threadId, saved: value.saved,
+        recoveryId: value.recoveryId, confirmed: value.confirmed,
+        attempted: value.attempted ? editableFields(value.attempted) : undefined,
+      };
       window.sessionStorage.setItem(storageKey(userId), JSON.stringify(draft));
     } else {
       window.sessionStorage.removeItem(storageKey(userId));

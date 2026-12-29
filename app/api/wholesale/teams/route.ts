@@ -29,6 +29,8 @@ async function handleTeamRequest(request: Request) {
     )
       return failure("team_invalid", 400);
     const input = await readLimitedJsonBody(request, 16_384);
+    // 旧版表单携带的名称也要明确拒绝，避免用户误以为已改名。
+    if (input && typeof input === "object" && "name" in input) return failure("team_name_fixed", 400);
     if (!isTeamAction(input)) return failure("team_invalid", 400);
     // 旧申请仅供管理员处理。成员岗位、原归属及组长是否带领其中一组由事务按最新名单核对。
     if (role === "manager" && input.action !== "move" && input.action !== "edit") {
@@ -42,7 +44,7 @@ async function handleTeamRequest(request: Request) {
     if (!isTeamError(code)) return failure(write ? "team_unconfirmed" : "team_unavailable", 503);
     if (code === "team_forbidden") return failure(code, 403);
     if (code === "team_not_found") return failure(code, 404);
-    if (code === "team_invalid") return failure(code, 400);
+    if (code === "team_invalid" || code === "team_name_fixed") return failure(code, 400);
     return failure(code, 409);
   }
 }

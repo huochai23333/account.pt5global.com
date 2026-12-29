@@ -4,14 +4,17 @@ import { useState } from "react";
 import { DashboardFormField, DashboardFormTextarea } from "../dashboard-form-dialog";
 import { TeamCandidatePicker } from "./team-candidate-picker";
 import { TeamDialogFrame, type EditorProps, type TeamDraft } from "./team-dialog-frame";
+import { getTeamReferences } from "./team-display";
 
 export function TeamMoveDialog({ board, editor, ...props }: EditorProps) {
   const t = useTranslations("Teams.ui");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const teams = new Map(board.destinations.map((team) => [team.id, team.name]));
+  const references = getTeamReferences(board.destinations);
   function teamName(id: string | null) {
-    return id ? (teams.get(id) ?? t("archived")) : t("unassigned");
+    if (!id) return t("unassigned");
+    return [teams.get(id) ?? t("archived"), references.get(id)].filter(Boolean).join(" · ");
   }
 
   // 从团队添加时选人，从名单调出时选团队。两个方向都把原归属交给服务端校验。
@@ -41,7 +44,9 @@ export function TeamMoveDialog({ board, editor, ...props }: EditorProps) {
           .filter(Boolean)
           .join(" · "),
       }))
-    : board.destinations.filter((team) => team.id !== from);
+    : board.destinations
+        .filter((team) => team.id !== from)
+        .map((team) => ({ ...team, description: references.get(team.id) }));
 
   // 组长从本组调出或往本组调入，不能代替两个无关团队调整名单。
   const canMove =
@@ -68,7 +73,7 @@ export function TeamMoveDialog({ board, editor, ...props }: EditorProps) {
     >
       <p>{t("directMove")}</p>
       {incoming ? (
-        <p className="font-semibold text-content-strong">{t("incomingTeam", { team: editor.team.name })}</p>
+        <p className="font-semibold text-content-strong">{t("incomingTeam", { team: teamName(editor.team.id) })}</p>
       ) : (
         <p className="font-semibold text-content-strong">{person?.name}</p>
       )}

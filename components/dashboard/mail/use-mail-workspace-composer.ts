@@ -4,10 +4,12 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateA
 import { useTranslations } from "next-intl";
 
 import type { MailThreadDetail, MailThreadQuery, OutboundMessageInput } from "@/lib/mail/mail-types";
-import type { MailDraftContent, MailDraftRef, MailDraftSummary } from "@/lib/mail/mail-draft-types";
+import type { MailDraftContent, MailDraftSummary } from "@/lib/mail/mail-draft-types";
 
-import { draftErrorKey, draftRef, fetchDraft, persistDraft } from "./mail-draft-requests";
-import { readMailDraft, writeMailDraft } from "./mail-draft-storage";
+import { draftErrorKey, draftRef, fetchDraft } from "./mail-draft-requests";
+import { readMailDraft, writeMailDraft, type SavedDraft } from "./mail-draft-storage";
+import { readRecovery, clearRecovery } from "./mail-draft-recovery";
+import { MailDraftAutosave, hasDraftContent, type MailAutoSaveStatus } from "./mail-draft-autosave";
 import { readMailSendIntent, writeMailSendIntent, type MailSendIntent } from "./mail-send-intent";
 import { runMailSendFlow } from "./mail-send-flow";
 import { requestMailJson } from "./mail-workspace-request";
@@ -33,6 +35,7 @@ function fileToBase64(file: File) {
 /** 草稿、附件和发送标识共用一份撰写状态，失败时才能安全恢复原任务。 */
 export function useMailWorkspaceComposer(input: {
   viewerId: string;
+  recoveryKey?: string;
   signatureVersion?: number;
   selected: MailThreadDetail | null;
   setSelected: SetValue<MailThreadDetail | null>;
@@ -53,12 +56,18 @@ export function useMailWorkspaceComposer(input: {
   const [composer, setComposer] = useState<ComposerState>(EMPTY_COMPOSER);
   const [pendingSend, setPendingSend] = useState(false);
   const pendingIntentRef = useRef<MailSendIntent | null>(null);
-  const savedRef = useRef<MailDraftRef | undefined>(undefined);
   const sending = useRef(false);
-  const retryFailed = useRef(false);
+  const [retryFailed, setRetryFailed] = useState(false);
+  const [autoSaveStatus, setAutoSaveStatus] = useState<MailAutoSaveStatus>("idle");
+  const { recoveryKey } = input;
+  const [autosave] = useState(() => new MailDraftAutosave(
+    viewerId, recoveryKey, setAutoSaveStatus, () => { setDirty(false); setRetryFailed(false); },
+  ));
+  useEffect(() => autosave.listen(), [autosave]);
   const [unavailable, setUnavailable] = useState<string[]>([]);
   const unavailableAttachmentIds = unavailable.filter(id => composer.attachmentIds.includes(id));
   const draftThreadIdRef = useRef<string | null>(null);
+  const restoringId = useRef<string | undefined>(undefined);
   const draftEditVersion = useRef(0);
   const getDraftEditVersion = useCallback(() => draftEditVersion.current, []);
   const [draftReady, setDraftReady] = useState(false);
@@ -66,66 +75,96 @@ export function useMailWorkspaceComposer(input: {
     // 回复草稿含会话主题和客户地址。失去查看权限后，也清除同一封的页面备份。
     draftEditVersion.current += 1;
     draftThreadIdRef.current = null;
-    savedRef.current = undefined;
-    retryFailed.current = false;
+    // 等待原会话权限时，用户也可以确认放弃草稿。此时编辑器尚未绑定恢复副本。
+    if (restoringId.current) clearRecovery(viewerId, restoringId.current);
+    restoringId.current = undefined;
+    autosave.clear();
+    setRetryFailed(false);
     setUnavailable([]);
-    writeMailDraft(viewerId, null);
     setComposer(EMPTY_COMPOSER);
     setAiDraft("");
     setDirty(false);
-  }, [setAiDraft, setDirty, viewerId]);
+  }, [setAiDraft, setDirty, autosave, viewerId]);
 
   useEffect(() => {
-    const saved = readMailDraft(viewerId);
+    const session = readMailDraft(viewerId);
     const intent = readMailSendIntent(viewerId);
     // 在草稿去掉旧地址前把标记绑定到原发送标识，刷新后仍须先核对该任务。
-    if (intent?.jobId === null && saved?.hadCc) {
+    if (intent?.jobId === null && session?.hadCc) {
       intent.legacyCcRemoved = true;
       writeMailSendIntent(viewerId, intent);
     }
     pendingIntentRef.current = intent;
     lockedRef.current = Boolean(intent);
     setPendingSend(Boolean(intent));
-    if (!saved) {
-      setDraftReady(true);
-      return;
-    }
-    // 刷新时先确认回复还能访问，再展示会话地址和草稿，拒绝时不短暂露出旧内容。
-    setDirty(true);
     let active = true;
     const editVersion = draftEditVersion.current;
-    const restore = saved.composer.mode === "reply"
-      ? (saved.threadId ? restoreThread(saved.threadId) : Promise.resolve("unavailable"))
-      : Promise.resolve("restored");
-    const viewVersion = getViewVersion();
-    void restore.then((result) => {
-      if (!active) return;
-      if (editVersion === draftEditVersion.current && viewVersion === getViewVersion()) {
-        if (result === "unavailable") {
-          clearReply();
-          onUnavailable();
-        } else if (result === "restored") {
-          draftThreadIdRef.current = saved.threadId;
-          savedRef.current = saved.saved;
-          setComposer(saved.composer);
-          setDirty(true);
-        } else {
-          // 断网不能当作已获授权，也不应把本地备份当成空白稿覆盖。
+    let viewVersion = getViewVersion();
+    const current = () => active && editVersion === draftEditVersion.current && viewVersion === getViewVersion();
+    async function restore() {
+      // 刷新优先使用同一标签页的输入。关页重开只恢复本账号未同步的加密副本。
+      const saved: SavedDraft | null = session ?? (intent ? null : await readRecovery(viewerId, recoveryKey));
+      if (!current()) return;
+      if (!saved) { setDraftReady(true); return; }
+      restoringId.current = saved.recoveryId;
+      setDirty(!saved.confirmed);
+      if (saved.confirmed && saved.saved && !intent) {
+        try {
+          const latest = await fetchDraft(saved.saved.id);
+          if (!current()) return;
+          if (latest.sendStatus && latest.sendStatus !== "failed") {
+            clearReply();
+            setFeedback(t("draftPendingSend"));
+            setDraftReady(true);
+            return;
+          }
+          saved.composer = latest.composer;
+          saved.threadId = latest.threadId;
+          saved.saved = draftRef(latest);
+          setUnavailable(latest.unavailableAttachmentIds);
+          setRetryFailed(latest.sendStatus === "failed");
+        } catch (error) {
+          if (!current()) return;
+          const key = draftErrorKey(error, "draftOpenFailed");
+          if (key === "draftUnavailable") clearReply();
+          setFeedback(t(key));
+          setDraftReady(true);
           return;
         }
       }
+      // 恢复回复前重新校验会话，不向旧负责人短暂展示收件地址和正文。
+      const context = saved.composer.mode === "reply"
+        ? (saved.threadId ? restoreThread(saved.threadId) : Promise.resolve("unavailable"))
+        : Promise.resolve("restored");
+      viewVersion = getViewVersion();
+      const result = await context;
+      if (!current()) return;
+      if (result === "unavailable") {
+        clearReply();
+        onUnavailable();
+      } else if (result === "restored") {
+        restoringId.current = undefined;
+        draftThreadIdRef.current = saved.threadId;
+        autosave.bind(saved, Boolean(saved.confirmed));
+        if (intent) autosave.pause();
+        setComposer(saved.composer);
+        if (saved.confirmed) setAutoSaveStatus("saved");
+      } else return;
       setDraftReady(true);
-    });
+    }
+    void restore();
     return () => { active = false; };
-  }, [viewerId, setDirty, restoreThread, clearReply, onUnavailable, getViewVersion, lockedRef]);
+  }, [viewerId, recoveryKey, setDirty, restoreThread, clearReply, onUnavailable, getViewVersion,
+    lockedRef, autosave, setFeedback, t]);
 
   useEffect(() => {
     if (!draftReady) return;
-    if (draftGuard.dirty || pendingSend) writeMailDraft(viewerId, {
-      composer, threadId: selected?.id ?? draftThreadIdRef.current, saved: savedRef.current,
-    });
-    else writeMailDraft(viewerId, null);
-  }, [composer, draftGuard.dirty, draftReady, pendingSend, viewerId, selected?.id]);
+    const threadId = composer.mode === "reply" ? selected?.id ?? draftThreadIdRef.current : null;
+    if (pendingSend) writeMailDraft(viewerId, { composer, threadId, saved: autosave.saved });
+    else if (draftGuard.dirty && (threadId || composer.mode === "new")) {
+      autosave.edit(composer, threadId, unavailableAttachmentIds.length > 0);
+    }
+  }, [autosave, composer, draftGuard.dirty, draftReady, pendingSend, viewerId, selected?.id, unavailableAttachmentIds.length]);
 
   const saveSendIntent = useCallback((intent: MailSendIntent | null) => {
     pendingIntentRef.current = intent;
@@ -162,16 +201,17 @@ export function useMailWorkspaceComposer(input: {
       clearReply();
       setDraftReady(true);
       draftThreadIdRef.current = draft.threadId;
-      savedRef.current = draftRef(draft);
+      autosave.bind({ composer: draft.composer, threadId: draft.threadId, saved: draftRef(draft) }, true);
       setComposer(draft.composer);
       setUnavailable(draft.unavailableAttachmentIds);
-      retryFailed.current = draft.sendStatus === "failed";
-      if (draft.sendStatus && !retryFailed.current) {
+      const failed = draft.sendStatus === "failed";
+      setRetryFailed(failed);
+      if (draft.sendStatus && !failed) {
         // 其他设备已提交这版草稿，只查该版的发送结果。
         saveSendIntent({ key: "draft:" + draft.sendKey, fingerprint: "", jobId: null });
         setFeedback(t("draftPendingSend"));
       } else {
-        setFeedback(t(retryFailed.current ? "draftSendFailed" : "draftRestored"));
+        setFeedback(t(failed ? "draftSendFailed" : "draftRestored"));
       }
       return true;
     } finally {
@@ -180,22 +220,14 @@ export function useMailWorkspaceComposer(input: {
     }
   };
 
-  const canSaveDraft = draftGuard.dirty && !pendingSend && !unavailableAttachmentIds.length &&
-    Boolean(composer.to.trim() || composer.bcc.trim() || composer.subject.trim() ||
-      composer.body.trim() || composer.attachmentIds.length);
+  const canSaveDraft = (draftGuard.dirty || autoSaveStatus === "saved") && !pendingSend &&
+    !unavailableAttachmentIds.length && hasDraftContent(composer);
 
   async function saveVersion() {
-    const threadId = composer.mode === "reply" ? selected?.id : null;
-    if (threadId === undefined) throw new Error("missing_reply_thread");
+    if (composer.mode === "reply" && !selected) throw new Error("missing_reply_thread");
     const snapshot = getViewVersion();
-    // 丢回执后再次保存仍使用同一编号，数据库按编号和版本判断是否已写入。
-    const ref = savedRef.current ??= { id: crypto.randomUUID(), revision: 0, sendKey: "" };
-    writeMailDraft(viewerId, { composer, threadId, saved: ref });
-    const saved = await persistDraft(ref, composer, threadId);
+    const saved = await autosave.flush(retryFailed);
     if (snapshot !== getViewVersion()) throw new Error("draft_view_changed");
-    savedRef.current = saved;
-    retryFailed.current = false;
-    writeMailDraft(viewerId, { composer, threadId, saved });
     return saved;
   }
 
@@ -250,11 +282,12 @@ export function useMailWorkspaceComposer(input: {
     setBusy("send"); setFeedback("邮件正在发送，请稍候…");
     try {
       if (composer.mode === "reply" && !selected) throw new Error("请先打开原会话，再发送这封回复。");
-      // 同一已存版本共用一个发送键。改过正文或上次明确失败时先保存下一版。
-      if (!pendingIntentRef.current && savedRef.current && (draftGuard.dirty || retryFailed.current)) {
+      // 停笔计时结束前直接发送也要先存稿。核对发件任务时关页仍可从草稿箱找回同一版本。
+      if (!pendingIntentRef.current && (draftGuard.dirty || retryFailed)) {
         try { await saveVersion(); }
         catch (error) { setFeedback(t(draftErrorKey(error, "draftSaveFailed"))); return; }
       }
+      autosave.pause();
       const draft: Omit<OutboundMessageInput, "idempotencyKey"> = {
         threadId: composer.mode === "reply" ? selected?.id : undefined,
         to: composer.to.split(/[;,\n]/).map((item) => item.trim()).filter(Boolean),
@@ -268,7 +301,7 @@ export function useMailWorkspaceComposer(input: {
       };
       const result = await runMailSendFlow({
         draft, signatureVersion: input.signatureVersion, pendingIntent: pendingIntentRef.current,
-        draftKey: savedRef.current ? "draft:" + savedRef.current.sendKey : undefined,
+        draftKey: autosave.saved?.sendKey ? "draft:" + autosave.saved.sendKey : undefined,
         checkOnly: pendingIntentRef.current?.fingerprint === "",
         saveIntent: saveSendIntent, viewerId,
       });
@@ -284,11 +317,12 @@ export function useMailWorkspaceComposer(input: {
         setFeedback("发送结果仍在确认中，点击“继续核对”可查看原任务。");
       }
     } catch (error) {
-      if (!pendingIntentRef.current && savedRef.current) retryFailed.current = true;
+      if (!pendingIntentRef.current && autosave.saved?.sendKey) setRetryFailed(true);
       setFeedback(error instanceof Error ? error.message : "邮件没有发送完成。");
     } finally {
       sending.current = false;
       lockedRef.current = Boolean(pendingIntentRef.current);
+      if (!lockedRef.current) autosave.resume();
       setBusy(null);
     }
   };
@@ -308,18 +342,17 @@ export function useMailWorkspaceComposer(input: {
     draftEditVersion.current += 1;
     draftGuard.setDirty(true);
     setComposer(next);
-    writeMailDraft(viewerId, { composer: next, threadId: selected?.id ?? draftThreadIdRef.current, saved: savedRef.current });
-  }, [draftGuard, viewerId, selected?.id, lockedRef]);
+  }, [draftGuard, lockedRef]);
 
   const onDraftDeleted = (id: string) => {
-    if (savedRef.current?.id === id) resetEditor();
+    if (autosave.saved?.id === id) resetEditor();
   };
 
   // 草稿箱能按版本找回已确认入队的任务。离开核对页不应锁死其他草稿，
   // 但还没查到任务的普通发送必须继续保留本地发送标识。
   const returnPendingToFolder = () => {
     const intent = pendingIntentRef.current;
-    const saved = savedRef.current;
+    const saved = autosave.saved;
     if (sending.current || !saved || !intent || intent.key !== "draft:" + saved.sendKey ||
         (!intent.jobId && intent.fingerprint !== "")) return;
     saveSendIntent(null);
@@ -330,6 +363,7 @@ export function useMailWorkspaceComposer(input: {
   return {
     composer, pendingSend, send, setComposer, startNew, updateComposer, uploadFiles,
     getDraftEditVersion, clearReply, saveDraft, canSaveDraft, openDraft, onDraftDeleted, unavailableAttachmentIds,
-    returnPendingToFolder,
+    returnPendingToFolder, autoSaveStatus,
+    flushBeforeListing: () => autosave.saveBeforeListing(),
   };
 }

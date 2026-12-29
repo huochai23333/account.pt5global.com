@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { changeTeam, loadTeamBoard, teamErrorKey } from "@/lib/wholesale-team-client";
-import type { TeamAction, TeamBoard, TeamResult } from "@/lib/wholesale-teams";
+import { teamNameForLeader, type TeamAction, type TeamBoard, type TeamResult } from "@/lib/wholesale-teams";
 import type { DashboardActionFeedback } from "../dashboard-page-shell";
 import type { TeamDraft, TeamEditor } from "./team-dialog-frame";
 import type { TeamDates } from "./team-display";
@@ -11,16 +11,18 @@ export function matchesTeamChange(board: TeamBoard, action: TeamAction, result: 
   const teamId = "team_id" in action ? action.team_id : result.team_id;
   const team = board.teams.find((row) => row.id === teamId);
   const person = (id: string) => board.people.find((row) => row.user_id === id);
+  const leader = team && person(team.leader_id);
+  const hasCurrentName =
+    team && leader?.role === "manager" && leader.team_id === team.id && team.name === teamNameForLeader(leader);
   switch (action.action) {
     case "create":
       return (
-        team?.leader_id === action.leader_id &&
-        team.name === action.name &&
-        team.description === action.description &&
-        person(action.leader_id)?.team_id === team.id
+        !!hasCurrentName &&
+        team.leader_id === action.leader_id &&
+        team.description === (action.description ?? "")
       );
     case "edit":
-      return team?.name === action.name && team.description === action.description;
+      return !!hasCurrentName && team.description === action.description;
     case "dissolve":
       return (
         !team &&
@@ -29,11 +31,9 @@ export function matchesTeamChange(board: TeamBoard, action: TeamAction, result: 
       );
     case "handover": {
       const previous = person(action.leader_id);
-      const next = person(action.successor_id);
       return (
-        team?.leader_id === action.successor_id &&
-        next?.role === "manager" &&
-        next.team_id === action.team_id &&
+        !!hasCurrentName &&
+        team.leader_id === action.successor_id &&
         (action.suspend
           ? !previous || (previous.status === "suspended" && previous.team_id === null)
           : previous?.role === "salesman" && previous.team_id === action.team_id)

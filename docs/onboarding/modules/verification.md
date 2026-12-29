@@ -111,7 +111,7 @@
 | [scripts/learning/manual-review.test.mjs](../../../scripts/learning/manual-review.test.mjs) | 已审保留：人工审查摘要和完整性反例 |
 | [scripts/learning/module-definitions.mjs](../../../scripts/learning/module-definitions.mjs) | 已审保留：汇总模块事实和指南路径 |
 | [scripts/learning/module-validation.mjs](../../../scripts/learning/module-validation.mjs) | 已审保留：模块路径与唯一归属验证；Markdown 本地链接验证 |
-| [scripts/learning/modules/business.mjs](../../../scripts/learning/modules/business.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [scripts/learning/modules/business.mjs](../../../scripts/learning/modules/business.mjs) | 已审拆分：登记主要业务模块的学习入口；声明已核对的权限来源、完成凭证和验收命令 |
 | [scripts/learning/modules/collaboration.mjs](../../../scripts/learning/modules/collaboration.mjs) | 已审保留：维护文档、模板、邮件与协作模块的业务说明和验证入口 |
 | [scripts/learning/modules/maintenance.mjs](../../../scripts/learning/modules/maintenance.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/modules/platform.mjs](../../../scripts/learning/modules/platform.mjs) | 已审拆分：基础设施模块学习说明 |
@@ -191,6 +191,7 @@
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
 | [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表、未关联发件和个人签名的浏览器测试入口及样式 |
+| [tests/contracts/helpers/mail-autosave.ts](../../../tests/contracts/helpers/mail-autosave.ts) | 已审保留：模拟输入、离页、断网和重开后的存稿行为；检验慢回执、冲突、附件失效和发件之间的顺序 |
 | [tests/contracts/helpers/mail-drafts.ts](../../../tests/contracts/helpers/mail-drafts.ts) | 已审保留：模拟本人草稿记录、版本回执和删除；验证中英文及两种宽度下的编辑、冲突和发送状态 |
 | [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：为未关联发件面板提供双语浏览器测试入口；标记真实组件首次挂载完成 |
 | [tests/contracts/helpers/mail-legacy-cc.ts](../../../tests/contracts/helpers/mail-legacy-cc.ts) | 已审保留：构造旧版抄送草稿和原发送标识；检查刷新后查询错误、找到任务和查无任务三种结果 |
@@ -535,6 +536,7 @@
 | [tests/learning/wholesale-settlement-release-clear-recovery.spec.ts](../../../tests/learning/wholesale-settlement-release-clear-recovery.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-settlement-release-publication-recovery.spec.ts](../../../tests/learning/wholesale-settlement-release-publication-recovery.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-teams-fixture.ts](../../../tests/learning/wholesale-teams-fixture.ts) | 已审保留：准备隔离团队、业务资料和历史申请；从底表核对归属与两侧变更记录；检查页面布局并清理专用数据 |
+| [tests/learning/wholesale-teams-profile.ts](../../../tests/learning/wholesale-teams-profile.ts) | 已审保留：验证建组、固定名称预览及简介编辑；在有效权限和版本下验证夹带名称的请求会被拒绝 |
 | [tests/learning/wholesale-teams.spec.ts](../../../tests/learning/wholesale-teams.spec.ts) | 已审保留：验证组长改名、双向调动、移除和冲突提示；核对调组前后的业务明细访问权限；覆盖管理员处理旧申请、交接和解散 |
 | [tests/learning/wholesale-vip-access-fixture.ts](../../../tests/learning/wholesale-vip-access-fixture.ts) | 已审拆分：准备两个专属客户并保留本人关联档案；读取会员、收费、权限和实际日历年凭证；锁住准确范围、比较整行版本并限定回收 |
 | [tests/learning/wholesale-vip-access.spec.ts](../../../tests/learning/wholesale-vip-access.spec.ts) | 已审保留：区分 VIP 管理页面、原生读取与开通续费的岗位范围；验证重复确认后的收费笔数、会员有效期及刷新结果 |

@@ -200,6 +200,8 @@ test("邮件状态与转交按同一会话、目标和版本确认", async ({ pa
       await row.click();
       await expect(page.getByRole("heading", { name: subject, exact: true })).toBeVisible();
       const aiRuns = await verifyReplyDraftScope(page, learningUser.id, threadId, subject, alternateSubject);
+      // 生成和检查报告时上一版可能已经存好。此处验证刚输入、尚未确认的修改。
+      await page.getByRole("textbox", { name: copy.body, exact: true }).fill("Unconfirmed reply edit");
       await page.getByRole("button", { name: copy.newMail, exact: true }).click();
       const discardSuggestion = page.getByRole("dialog", { name: copy.unsavedDraftTitle, exact: true });
       await discardSuggestion.getByRole("button", { name: zh.DashboardFramework.confirm.accept, exact: true }).click();
@@ -226,6 +228,9 @@ test("邮件状态与转交按同一会话、目标和版本确认", async ({ pa
         restoringDraft.release();
       }
       await restoringDraft.settle();
+      await expect.poll(() => page.evaluate(() =>
+        Object.keys(localStorage).filter(key => key.startsWith("pt5:mail-draft-recovery:")),
+      )).toEqual([]);
       await expect(page.getByTestId("mail-new-message-panel")).toBeVisible();
       await expect(page.getByRole("textbox", { name: copy.body, exact: true })).toHaveValue("");
       expect(readPositions()).toEqual(positionsBeforeRestore);

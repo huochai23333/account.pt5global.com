@@ -12,6 +12,7 @@ import type { MailAgentProfile, MailThreadDetail, MailThreadState } from "@/lib/
 
 import { formatMailTime } from "./mail-display";
 import { MailComposer } from "./mail-composer";
+import type { MailAutoSaveStatus } from "./mail-draft-autosave";
 import type { ComposerState } from "./use-mail-workspace";
 
 export function MailThreadDetailPanel(props: {
@@ -27,6 +28,7 @@ export function MailThreadDetailPanel(props: {
   pendingSend: boolean;
   onSaveDraft?: () => void;
   canSaveDraft?: boolean;
+  autoSaveStatus?: MailAutoSaveStatus;
   unavailableAttachmentIds?: string[];
   draftLocked?: boolean;
   onComposer: (value: ComposerState) => void;
@@ -44,6 +46,7 @@ export function MailThreadDetailPanel(props: {
   const composer = (
     <MailComposer
       aiDraft={props.aiDraft}
+      autoSaveStatus={props.autoSaveStatus}
       busy={props.busy}
       canSaveDraft={props.canSaveDraft}
       canSend={props.canSend}

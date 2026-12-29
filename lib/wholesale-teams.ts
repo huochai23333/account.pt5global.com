@@ -10,6 +10,11 @@ export type Team = {
   updated_at: string;
 };
 
+// 名称是业务数据，中英文界面都与数据库使用同一后缀。仅用于预览和核对写后回读。
+export function teamNameForLeader(leader: Pick<TeamPerson, "name" | "user_id">) {
+  return `${leader.name.trim() || leader.user_id.slice(0, 8)}团队`;
+}
+
 export type TeamStats = {
   leads: number;
   late: number;
@@ -97,8 +102,8 @@ export type TeamMemberData = {
 };
 
 export type TeamAction = { request_id: string } & (
-  | { action: "create"; name: string; description: string; leader_id: string }
-  | { action: "edit"; team_id: string; name: string; description: string; version: string }
+  | { action: "create"; description?: string; leader_id: string }
+  | { action: "edit"; team_id: string; description: string; version: string }
   | { action: "dissolve"; team_id: string; leader_id: string; version: string }
   | {
       action: "handover";
@@ -131,7 +136,7 @@ export const teamErrors = [
   "team_conflict",
   "team_invalid",
   "team_leader_required",
-  "team_name_taken",
+  "team_name_fixed",
   "team_not_found",
   "team_handover_required",
   "team_unavailable",

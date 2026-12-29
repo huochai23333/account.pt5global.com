@@ -9,6 +9,20 @@ export function teamSearch(query: string, ...fields: Array<string | null | undef
   return !term || fields.some((field) => field?.toLowerCase().includes(term));
 }
 
+// 同名团队只能按 ID 操作。另列短编号供选组时核对，不拼入团队名称或历史快照。
+export function getTeamReferences(teams: TeamBoard["destinations"]) {
+  const counts = new Map<string, number>();
+  for (const { name } of teams) counts.set(name, (counts.get(name) ?? 0) + 1);
+  const references = new Map<string, string>();
+  for (const { name, id } of teams) {
+    if (counts.get(name) === 1) continue;
+    const short = id.slice(0, 8);
+    const ambiguous = teams.some((row) => row.name === name && row.id !== id && row.id.startsWith(short));
+    references.set(id, `#${ambiguous ? id : short}`);
+  }
+  return references;
+}
+
 export function useTeamFormats() {
   const locale = useLocale();
   return useMemo(() => {

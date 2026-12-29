@@ -3,8 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { useState } from "react";
-import type { Team, TeamPerson } from "@/lib/wholesale-teams";
-import { ChoiceField, Input } from "@/components/ui/form-controls";
+import { teamNameForLeader, type Team, type TeamPerson } from "@/lib/wholesale-teams";
+import { ChoiceField } from "@/components/ui/form-controls";
 import { DashboardFormField, DashboardFormTextarea } from "../dashboard-form-dialog";
 import { TeamCandidatePicker } from "./team-candidate-picker";
 import { TeamDialogFrame, type EditorProps, type TeamDraft } from "./team-dialog-frame";
@@ -27,6 +27,18 @@ export function TeamEditorDialog(props: EditorProps) {
   return <TeamMoveDialog {...props} />;
 }
 
+function TeamNamePreview({ name }: { name: string }) {
+  const t = useTranslations("Teams.ui");
+  return (
+    <div aria-live="polite" className="rounded-control-default bg-surface-inset p-3">
+      <p>{t("teamName")}</p>
+      <p className="font-semibold text-content-strong" data-testid="team-name-preview">
+        {name}
+      </p>
+    </div>
+  );
+}
+
 function TeamProfileDialog({
   board,
   team,
@@ -34,43 +46,25 @@ function TeamProfileDialog({
   ...props
 }: EditorProps & { team?: Team; leader?: TeamPerson }) {
   const t = useTranslations("Teams.ui");
-  const [name, setName] = useState(team?.name ?? "");
   const [description, setDescription] = useState(team?.description ?? "");
   const [leaderId, setLeaderId] = useState<string | null>(leader?.user_id ?? null);
-  const options = board.people
-    .filter((person) => person.role === "manager" && person.status === "active" && !person.team_id)
-    .map((person) => ({ id: person.user_id, name: person.name, description: person.email ?? undefined }));
-  const changes = { name: name.trim(), description: description.trim() };
+  const leaders = board.people.filter(
+    (person) => person.role === "manager" && person.status === "active" && !person.team_id,
+  );
+  const selected = leaders.find((person) => person.user_id === leaderId);
   const draft: TeamDraft | null = team
-    ? { action: "edit", ...changes, team_id: team.id, version: team.updated_at }
-    : leaderId && options.some((item) => item.id === leaderId)
-      ? { action: "create", ...changes, leader_id: leaderId }
+    ? { action: "edit", description: description.trim(), team_id: team.id, version: team.updated_at }
+    : selected
+      ? { action: "create", leader_id: selected.user_id, description: description.trim() }
       : null;
   return (
     <TeamDialogFrame
       {...props}
-      draft={changes.name ? draft : null}
+      draft={draft}
       title={t(team ? "edit" : "create")}
       submit={t(team ? "save" : "create")}
     >
-      <DashboardFormField label={t("teamName")} required>
-        <Input
-          data-testid="team-name"
-          disabled={props.busy}
-          maxLength={60}
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-      </DashboardFormField>
-      <DashboardFormField label={t("description")}>
-        <DashboardFormTextarea
-          disabled={props.busy}
-          maxLength={500}
-          rows={2}
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-        />
-      </DashboardFormField>
+      {team && <TeamNamePreview name={team.name} />}
       {!team && (
         <div className="flex flex-wrap items-center gap-x-2 text-sm leading-6 text-content-muted">
           <span>{t("createHint")}</span>
@@ -85,13 +79,28 @@ function TeamProfileDialog({
       {!team && (
         <TeamCandidatePicker
           disabled={props.busy}
-          options={options}
+          options={leaders.map((person) => ({
+            id: person.user_id,
+            name: person.name,
+            description: person.email ?? undefined,
+          }))}
           empty={t("noLeaders")}
           label={t("chooseLeader")}
           onSelect={setLeaderId}
           selectedId={leaderId}
         />
       )}
+      {!team && selected && <TeamNamePreview name={teamNameForLeader(selected)} />}
+      <DashboardFormField label={t("description")}>
+        <DashboardFormTextarea
+          data-testid="team-description"
+          disabled={props.busy}
+          maxLength={500}
+          rows={2}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
+      </DashboardFormField>
     </TeamDialogFrame>
   );
 }
@@ -198,6 +207,7 @@ function TeamLeadershipDialog({
             onSelect={setSuccessorId}
             selectedId={successorId}
           />
+          {successor && <TeamNamePreview name={teamNameForLeader(successor)} />}
           <ChoiceField
             checked={suspend}
             data-testid="team-suspend"

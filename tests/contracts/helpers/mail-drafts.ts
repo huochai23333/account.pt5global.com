@@ -1,10 +1,12 @@
 import { randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { expect, test, type Page, type Route } from "@playwright/test";
 
 import type { MailDraftContent, MailDraftDetail } from "@/lib/mail/mail-draft-types";
 import type { MailThreadDetail, OutboundMessageInput } from "@/lib/mail/mail-types";
 
 type Write = {
+  viewerId: string;
   id: string;
   revision: number;
   threadId: string | null;
@@ -12,7 +14,8 @@ type Write = {
 };
 
 // 仅复现草稿请求与回执。所有记录均归本测试所有，不连接任何邮箱、数据库或队列。
-export function createDraftStore() {
+export function createDraftStore(viewer: string) {
+  let dropNextReceipt = false;
   const records = new Map<string, MailDraftDetail>();
   const writes: Write[] = [];
   const deletes: Pick<Write, "id" | "revision">[] = [];
@@ -22,12 +25,13 @@ export function createDraftStore() {
     const query = new URL(request.url()).searchParams;
     const result = (json: unknown, status = 200) => route.fulfill({ json, status });
     const conflict = () => result({ code: "draft_conflict", error: "Draft conflict" }, 409);
+    const unavailable = () => result({ code: "draft_unavailable", error: "Draft unavailable" }, 404);
     if (request.method() === "GET") {
       const id = query.get("id");
       if (id) {
         reads.push(id);
         const draft = records.get(id);
-        return draft ? result({ draft }) : result({ code: "draft_unavailable", error: "Draft unavailable" }, 404);
+        return draft ? result({ draft }) : unavailable();
       }
       const page = Number(query.get("page"));
       expect(page).toBeGreaterThan(0);
@@ -51,9 +55,14 @@ export function createDraftStore() {
     }
     expect(request.method()).toBe("POST");
     writes.push(input);
+    expect(input.viewerId).toBe(viewer);
     expect(id).toMatch(/^[0-9a-f-]{36}$/);
-    if ((current?.revision ?? 0) !== revision) return conflict();
     const { composer, threadId } = input;
+    if (!current && revision > 0) return unavailable();
+    // 服务端仅在版本和内容完全一致时重放已持久化的回执。
+    if (current?.revision === revision + 1 && current.threadId === threadId &&
+        isDeepStrictEqual(current.composer, composer)) return result({ draft: current });
+    if ((current?.revision ?? 0) !== revision) return conflict();
     const draft: MailDraftDetail = {
       id, revision: revision + 1, threadId, composer,
       sendKey: randomUUID(), updatedAt: new Date().toISOString(),
@@ -61,6 +70,10 @@ export function createDraftStore() {
       attachmentCount: composer.attachments.length, sendStatus: null, unavailableAttachmentIds: [],
     };
     records.set(id, draft);
+    if (dropNextReceipt) {
+      dropNextReceipt = false;
+      return route.abort("failed");
+    }
     return result({ draft });
   }
 
@@ -70,10 +83,10 @@ export function createDraftStore() {
       if (key === "draft:" + draft.sendKey) records.delete(draft.id);
     }
   }
-  return { records, writes, deletes, reads, handle, confirmSent };
+  return { records, writes, deletes, reads, handle, confirmSent, loseReceipt: () => { dropNextReceipt = true; } };
 }
 
-type Workspace = (page: Page, locale: string, admin?: boolean) => Promise<{
+export type Workspace = (page: Page, locale: string, admin?: boolean) => Promise<{
   drafts: ReturnType<typeof createDraftStore>;
   errors: string[];
   messages: OutboundMessageInput[];
@@ -108,12 +121,22 @@ async function addAttachment(page: Page) {
   return attachmentId;
 }
 
+// 只推进浏览器内的计时器，网络请求与 React 仍由真实事件驱动。
+export async function pauseDraftTimers(page: Page) {
+  await page.clock.install({ time: new Date("2026-12-23T10:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-12-23T10:01:00Z"));
+}
+
+export const draftForm = { editor, body, to, subject, saveDraft, addAttachment };
+
 export function registerDraftCases(workspace: Workspace, thread: MailThreadDetail, viewer: string) {
   for (const locale of ["zh", "en"]) {
     for (const width of [390, 1440]) {
       test(`草稿箱保存新邮件和回复、重开、修改并确认删除 ${locale} ${width}`, async ({ page }, info) => {
         test.setTimeout(35_000);
         await page.setViewportSize({ width, height: 920 });
+        // 这些用例验证用户在自动保存前手动存稿，附件处理不应受测试机速度影响。
+        await pauseDraftTimers(page);
         const { drafts, errors, messages } = await workspace(page, locale, width === 1440);
         const address = "invoice@example.invalid";
         const hidden = "private@example.invalid";

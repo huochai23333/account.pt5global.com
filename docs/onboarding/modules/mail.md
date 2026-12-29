@@ -43,6 +43,7 @@
 - [web: scripts/mail-outbound-reconciliation.test.cjs](../../../scripts/mail-outbound-reconciliation.test.cjs)
 - [web: scripts/mail-routing-members.test.cjs](../../../scripts/mail-routing-members.test.cjs)
 - [web: scripts/mail-security.test.mjs](../../../scripts/mail-security.test.mjs)
+- [web: tests/contracts/helpers/mail-autosave.ts](../../../tests/contracts/helpers/mail-autosave.ts)
 - [web: tests/contracts/helpers/mail-drafts.ts](../../../tests/contracts/helpers/mail-drafts.ts)
 - [web: tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx)
 - [web: tests/contracts/helpers/mail-legacy-cc.ts](../../../tests/contracts/helpers/mail-legacy-cc.ts)
@@ -106,7 +107,7 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [app/(workspace)/[workspace]/mail/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/mail/page.tsx) | 待审候选：页面组装或客户端交互入口 |
+| [app/(workspace)/[workspace]/mail/page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/mail/page.tsx) | 已审保留：角色路由与首屏组装 |
 | [app/api/mail/_shared.ts](../../../app/api/mail/_shared.ts) | 已审保留：带身份的请求解析；统一错误响应 |
 | [app/api/mail/agents/route.ts](../../../app/api/mail/agents/route.ts) | 已审保留：发件资料接口分流 |
 | [app/api/mail/ai/reply/route.ts](../../../app/api/mail/ai/reply/route.ts) | 已审拆分：回复生成请求调度 |
@@ -146,8 +147,10 @@
 | [components/dashboard/mail/mail-composer.tsx](../../../components/dashboard/mail/mail-composer.tsx) | 已审保留：编辑收件人、密送、正文和附件；独立预览本人已保存的多行签名；按发送状态提供发送或继续核对入口 |
 | [components/dashboard/mail/mail-connection-notice.tsx](../../../components/dashboard/mail/mail-connection-notice.tsx) | 已审保留：邮箱授权回跳提示 |
 | [components/dashboard/mail/mail-display.ts](../../../components/dashboard/mail/mail-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/mail/mail-draft-autosave.ts](../../../components/dashboard/mail/mail-draft-autosave.ts) | 已审保留：为当前编辑器安排延迟保存、离页提交与重试；在连续编辑、手动保存和发件之间协调同一草稿的版本 |
 | [components/dashboard/mail/mail-draft-folder.tsx](../../../components/dashboard/mail/mail-draft-folder.tsx) | 已审保留：按页刷新个人草稿箱；协调打开和确认删除 |
 | [components/dashboard/mail/mail-draft-list.tsx](../../../components/dashboard/mail/mail-draft-list.tsx) | 已审保留：展示只含摘要的草稿列表和分页；按发送状态启用打开或删除按钮 |
+| [components/dashboard/mail/mail-draft-recovery.ts](../../../components/dashboard/mail/mail-draft-recovery.ts) | 已审保留：加密暂存和恢复未同步的草稿快照；按用户及编辑窗口协调副本占用和清理 |
 | [components/dashboard/mail/mail-draft-requests.ts](../../../components/dashboard/mail/mail-draft-requests.ts) | 已审保留：封装草稿详情、保存和删除请求；校验保存身份与版本回执并翻译服务错误 |
 | [components/dashboard/mail/mail-draft-storage.ts](../../../components/dashboard/mail/mail-draft-storage.ts) | 已审保留：按账号在当前标签页保存和恢复邮件草稿；从旧草稿中剔除抄送字段 |
 | [components/dashboard/mail/mail-feishu-notice.tsx](../../../components/dashboard/mail/mail-feishu-notice.tsx) | 已审保留：飞书连接失败提示 |
@@ -174,7 +177,7 @@
 | [components/dashboard/mail/use-mail-thread-access.ts](../../../components/dashboard/mail/use-mail-thread-access.ts) | 已审拆分：前台会话权限复查；请求生命周期与失效回调 |
 | [components/dashboard/mail/use-mail-thread-mutations.ts](../../../components/dashboard/mail/use-mail-thread-mutations.ts) | 已审拆分：提交当前会话状态和转交；校对写入回执并更新显示 |
 | [components/dashboard/mail/use-mail-thread-opening.ts](../../../components/dashboard/mail/use-mail-thread-opening.ts) | 已审拆分：管理详情选择和取消；在同一会话记录已读并核对回执 |
-| [components/dashboard/mail/use-mail-workspace-composer.ts](../../../components/dashboard/mail/use-mail-workspace-composer.ts) | 已审保留：管理新邮件和回复草稿；恢复可访问的会话和上传附件；以空抄送列表和已保存的签名版本提交邮件 |
+| [components/dashboard/mail/use-mail-workspace-composer.ts](../../../components/dashboard/mail/use-mail-workspace-composer.ts) | 已审保留：控制撰写、附件、草稿恢复和编辑切换；在发送前取得已确认版本并保持原发件标识 |
 | [components/dashboard/mail/use-mail-workspace-services.ts](../../../components/dashboard/mail/use-mail-workspace-services.ts) | 已审拆分：保存并重读发件人设置；发起公司邮箱和飞书授权 |
 | [components/dashboard/mail/use-mail-workspace.ts](../../../components/dashboard/mail/use-mail-workspace.ts) | 已审保留：管理会话选择、分页与权限变化；区分设置草稿和本人已保存资料；向邮件编辑器提供签名及对应版本 |
 | [lib/email-code-settings.ts](../../../lib/email-code-settings.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
@@ -193,6 +196,7 @@
 | [lib/mail/mail-connection-navigation.ts](../../../lib/mail/mail-connection-navigation.ts) | 已审保留：生成固定邮箱页回跳；维护短时成功凭证 Cookie |
 | [lib/mail/mail-connection-page-data.ts](../../../lib/mail/mail-connection-page-data.ts) | 已审保留：将 URL 查询转换为经验证的反馈 |
 | [lib/mail/mail-connection-receipt.ts](../../../lib/mail/mail-connection-receipt.ts) | 已审保留：签发短时邮箱连接凭证；核对签名及当前邮箱终态 |
+| [lib/mail/mail-draft-recovery-key.ts](../../../lib/mail/mail-draft-recovery-key.ts) | 已审保留：按已验证账号派生浏览器草稿恢复密钥 |
 | [lib/mail/mail-draft-types.ts](../../../lib/mail/mail-draft-types.ts) | 已审保留：定义草稿编辑字段、版本标识、列表项和详情 |
 | [lib/mail/mail-drafts.ts](../../../lib/mail/mail-drafts.ts) | 已审保留：按本人和会话权限查询、保存及删除加密草稿；核对附件与发送状态 |
 | [lib/mail/mail-env.ts](../../../lib/mail/mail-env.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

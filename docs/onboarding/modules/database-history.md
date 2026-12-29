@@ -304,6 +304,7 @@
 | [supabase/migrations/20261227074232_wholesale_team_manager_direct_moves.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261227074232_wholesale_team_manager_direct_moves.sql) | 已审保留：限制组长只能修改本组资料和直接调动相关业务员；拒绝新申请并保留管理员处理旧申请的能力；在同一事务核对归属、变更历史及幂等回执 |
 | [supabase/migrations/20261228075603_sales_lead_daily_limits_by_source.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261228075603_sales_lead_daily_limits_by_source.sql) | 已审保留：建立分来源上限及角色策略；列表回传当前上限；按负责人和来源串行核验认领额度 |
 | [supabase/migrations/20261229044105_mail_drafts.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261229044105_mail_drafts.sql) | 已审保留：建立本人加密草稿及按版本写入的保护；在发件任务入队和确认发送时保护关联版本 |
+| [supabase/migrations/20261229065030_wholesale_team_names_from_leaders.sql](../../../../PT5-dropshipping-supabase/supabase/migrations/20261229065030_wholesale_team_names_from_leaders.sql) | 已审保留：统一在任团队的名称并随组长或姓名变化同步；限定团队事务可编辑的资料并保护已归档快照 |
 | [supabase/rollbacks/logistics-page-date-range.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-page-date-range.sql) | 已审保留：规范化筛选并按当前权限读取；计算完整范围汇总及稳定编号分页；移除日期优化专属索引 |
 | [supabase/rollbacks/logistics-sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync.sql) | 已审保留：维护窗口停工检查及事务锁；回写观测并停止旧接口不能续办的队列；按包含文件恢复函数及显式授权 |
 | [supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql](../../../../PT5-dropshipping-supabase/supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql) | 已审保留：检查旧同步模式；原子领取或接管15分钟租约；返回令牌及三路游标 |

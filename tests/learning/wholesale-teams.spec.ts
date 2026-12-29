@@ -1,13 +1,13 @@
+import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { expect, type Page, type TestInfo } from "@playwright/test";
 import zh from "../../messages/zh.json" with { type: "json" };
 import en from "../../messages/en.json" with { type: "json" };
 import type { TeamBoard } from "../../lib/wholesale-teams";
 import { app, layout, login, test, type Person, type TeamCase } from "./wholesale-teams-fixture";
+import { adminPage, choose, create, endpoint, preview, rejectName, submit, verifyDescription } from "./wholesale-teams-profile";
 
-const adminPage = "/admin/wholesale/team";
 const leadPage = "/manager/wholesale/team";
-const endpoint = "/api/wholesale/teams";
 
 test.use({ learningStaffRole: "manager", actionTimeout: 20_000 });
 test.setTimeout(240_000);
@@ -29,32 +29,6 @@ async function claim(page: Page, person: "manager" | "salesman", id: string) {
   await dialog.getByTestId("sales-lead-action-note").fill("Follow up " + id);
   await dialog.getByTestId("submit-lead-contact").click();
   await expect(dialog).toHaveCount(0);
-}
-
-async function choose(page: Page, text: string) {
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("searchbox").fill(text);
-  await dialog.getByRole("radio", { name: new RegExp(text) }).click();
-}
-
-async function submit(page: Page) {
-  const save = page.getByTestId("team-submit");
-  await expect(save).toBeEnabled();
-  await save.click();
-  await expect(save).toHaveCount(0, { timeout: 25_000 });
-}
-
-async function create(page: Page, name: string, leader: Person, seller: Person) {
-  await page.goto(adminPage);
-  await page.getByTestId("team-create").click();
-  await page.getByTestId("team-name").fill(name);
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("searchbox").fill(seller.runId);
-  await expect(dialog.getByRole("radio")).toHaveCount(0);
-  await expect(page.getByTestId("team-submit")).toBeDisabled();
-  await choose(page, leader.runId);
-  await submit(page);
-  await expect(page.getByTestId("team-detail-" + leader.id)).toBeVisible();
 }
 
 async function review(page: Page, { id, reason }: { id: string; reason: string }, action: "通过" | "驳回") {
@@ -131,7 +105,7 @@ async function member(page: Page, team: TeamCase, commission: string, locale: "z
   await expect(dialog).toHaveCount(0);
 }
 
-test("组长直接改名、管理成员和调组，交接与解散后权限及业绩按当前名单生效", async ({ browser, page, team }, info) => {
+test("团队名称跟随组长，组长可改简介、管理成员和调组，交接与解散后权限及业绩按当前名单生效", async ({ browser, page, team }, info) => {
   const { admin, first, second, seller, names } = team;
   const before = team.read();
   expect(before.teams).toEqual([]);
@@ -157,15 +131,42 @@ test("组长直接改名、管理成员和调组，交接与解散后权限及�
       });
     });
     await login(page, admin, "zh", errors);
+    await rejectName(page, {
+      action: "create", request_id: randomUUID(), description: "", leader_id: first.id,
+    }, "Manual " + admin.runId);
+    expect(team.read().teams).toEqual([]);
     await create(page, names[0], first, seller);
     await create(page, names[1], second, seller);
     const created = team.read();
-    expect(created.teams).toMatchObject([{ leader_id: first.id }, { leader_id: second.id }]);
+    expect(created.leaderProfile).toBe(`  学习验收 ${first.runId}  `);
+    expect(created.teams).toMatchObject([
+      { leader_id: first.id, name: names[0], description: "" },
+      { leader_id: second.id, name: names[1], description: "" },
+    ]);
     const [a, b] = created.teams;
     await page.goto(adminPage);
     await expect(page.getByTestId("team-open-" + a.id)).toBeVisible();
     await expect(page.getByTestId("team-open-" + b.id)).toBeVisible();
     await layout(page, info, "admin-teams");
+
+    await test.step("组长资料更名自动同步，同名团队仍按编号区分", async () => {
+      team.setSecondProfileName(true);
+      try {
+        expect(team.read().teams).toEqual([a, { ...b, name: a.name }]);
+        await page.reload();
+        await expect(page.getByRole("heading", { name: a.name, exact: true })).toHaveCount(2);
+        for (const group of [a, b]) {
+          await expect(page.getByText("#" + group.id.slice(0, 8), { exact: true })).toBeVisible();
+          await page.getByTestId("team-open-" + group.id).click();
+          await expect(page.getByTestId("team-detail-" + group.leader_id)).toBeVisible();
+          await page.goto(adminPage);
+        }
+      } finally {
+        team.setSecondProfileName(false);
+      }
+      expect(team.read().teams).toEqual(created.teams);
+      await page.reload();
+    });
 
     async function roster(actor: Person, from: string | null, to: string | null) {
       const snapshot = team.verifyMove(actor, from, to);
@@ -178,24 +179,12 @@ test("组长直接改名、管理成员和调组，交接与解散后权限及�
       }
     }
 
-    await test.step("组长改名，重复名称被拒且原团队保留", async () => {
+    await test.step("管理员和组长均无改名入口，重复名称和任意自定义名称均被拒，组长仍可改简介", async () => {
       await login(south, second, "en", errors);
       for (const view of [north, south]) await view.goto(leadPage);
       await expect(north.getByTestId("team-handover")).toHaveCount(0);
       await expect(north.getByTestId("team-dissolve")).toHaveCount(0);
-      await north.getByTestId("team-edit").click();
-      await north.getByTestId("team-name").fill(b.name);
-      await north.getByTestId("team-submit").click();
-      await expect(north.getByRole("dialog")).toContainText(zh.Teams.errors.team_name_taken);
-      expect(team.read().teams).toEqual(created.teams);
-      await north.getByTestId("team-name").fill(team.renamed);
-      await submit(north);
-      await north.reload();
-      await expect(north.getByText(team.renamed, { exact: true }).first()).toBeVisible();
-      expect(team.read().teams[0]).toMatchObject({ id: a.id, name: team.renamed, leader_id: first.id });
-      await page.reload();
-      await expect(page.getByTestId("team-open-" + a.id)).toBeVisible();
-      await expect(page.getByText(team.renamed, { exact: true }).first()).toBeVisible();
+      await verifyDescription(page, north, team);
     });
 
     await test.step("两组长同时选人，先提交直接加入，过时提交不能抢走成员", async () => {
@@ -219,7 +208,7 @@ test("组长直接改名、管理成员和调组，交接与解散后权限及�
     await test.step("组长从外组调入后仅新团队能看原订单、联系方式及提成", async () => {
       await south.getByTestId("team-add").click();
       await choose(south, seller.runId);
-      await expect(south.getByRole("dialog")).toContainText(team.renamed);
+      await expect(south.getByRole("dialog")).toContainText(a.name);
       await submit(south);
       await roster(second, a.id, b.id);
       expect(await sellerOnBoard(north, team)).toMatchObject({ team_id: b.id, stats: null, email: null });
@@ -234,7 +223,7 @@ test("组长直接改名、管理成员和调组，交接与解散后权限及�
 
     await test.step("组长向外调出，接收方移出成员后另一组可直接添加", async () => {
       await south.getByTestId("team-transfer-" + seller.id).click();
-      await choose(south, team.renamed);
+      await choose(south, a.name);
       await submit(south);
       await roster(second, b.id, a.id);
       await north.getByTestId("team-remove-" + seller.id).click();
@@ -252,14 +241,17 @@ test("组长直接改名、管理成员和调组，交接与解散后权限及�
       await page.getByTestId("team-handover").click();
       await expect(page.getByTestId("team-submit")).toBeDisabled();
       await choose(page, seller.runId);
+      await preview(page, names[2]);
       await submit(page);
       const handed = team.read();
-      expect(handed.teams[0]).toMatchObject({ id: a.id, leader_id: seller.id });
+      expect(handed.teams[0]).toMatchObject({ id: a.id, leader_id: seller.id, name: names[2], description: team.description });
+      await expect(page.getByText(names[2], { exact: true }).first()).toBeVisible();
       expect(handed.accounts[first.id]).toMatchObject({ team: a.id, role: "salesman", auth: "salesman" });
       expect(handed.accounts[seller.id]).toMatchObject({ team: a.id, role: "manager", auth: "manager" });
       await denied(south, team);
       await denied(north, team);
       await rep.goto(leadPage);
+      await expect(rep.getByText(names[2], { exact: true }).first()).toBeVisible();
       await expect(rep.getByTestId("team-detail-" + first.id)).toBeVisible();
       await rep.goto("/manager/wholesale/commission?board=salesman");
       await expect(rep.locator('[data-commission-board="salesman"]')).toContainText(team.number);
@@ -272,8 +264,11 @@ test("组长直接改名、管理成员和调组，交接与解散后权限及�
       await page.getByTestId("team-suspend").check();
       await expect(page.getByTestId("team-submit")).toBeDisabled();
       await choose(page, first.runId);
+      await preview(page, names[0]);
       await submit(page);
       const suspended = team.read();
+      expect(suspended.teams[0]).toMatchObject({ id: a.id, leader_id: first.id, name: names[0], description: team.description });
+      await expect(page.getByText(names[0], { exact: true }).first()).toBeVisible();
       expect(suspended.accounts[seller.id]).toMatchObject({
         status: "suspended", authStatus: "suspended", team: null, role: "salesman", auth: "salesman",
       });

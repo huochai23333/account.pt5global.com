@@ -26,12 +26,14 @@
 
 ## 草稿箱的保存和发送
 
-1. 写新邮件或回复时可以只填写部分内容。点击「保存草稿」后，[编辑器](../../../components/dashboard/mail/use-mail-workspace-composer.ts)提交编辑字段和原会话编号。[草稿服务](../../../lib/mail/mail-drafts.ts)核对本人、原会话、版本和附件，加密保存并独立读回全部字段。收到匹配的下一版回执才会清空编辑器。未确认的内容继续留在原标签页。
+1. 编辑新邮件或回复时，[自动保存](../../../components/dashboard/mail/mail-draft-autosave.ts)在停笔 1.2 秒后提交，持续输入时最多等 10 秒再尝试。切到后台或离开时立即尝试保存。[草稿服务](../../../lib/mail/mail-drafts.ts)核对本人、原会话、版本和附件，加密写入并读回。自动保存保留编辑内容，手动保存确认成功后退出编辑。
 2. [草稿箱](../../../components/dashboard/mail/mail-draft-folder.tsx)按最近修改时间每页展示 20 封，只读本人有权查看的内容。回复草稿打开时再检查会话权限，不改变已读位置。会话转交后，新负责人不会继承原负责人的草稿。原上传附件有效期为 24 小时，保存和重开不会延长该时间。
 3. 修改和删除都使用打开时的版本。并发修改时保留本页输入，重新打开前可先复制需要的段落。保存时不锁定签名，发件时按已确认的设置取得签名。
-4. 提交已保存的邮件时，发件任务使用本版唯一的发送标识。有改动或前次明确失败时，先保存新版。结果未决或部分失败时仅核对原任务，发送成功后由[数据库触发器](../../../../PT5-dropshipping-supabase/supabase/migrations/20261229044105_mail_drafts.sql)清除匹配的草稿。
+4. 点击发送会先确认当前内容已保存，包括停笔计时结束前立即发送的情形。存稿失败会保留编辑内容并暂停发送。前次发送明确失败时，先保存新版。发件任务使用本版唯一的发送标识，结果未决或部分失败时仅核对原任务。发送成功后由[数据库触发器](../../../../PT5-dropshipping-supabase/supabase/migrations/20261229044105_mail_drafts.sql)清除匹配的草稿。
 
-发布时先应用上述迁移再发布 Web。本地使用 `npm run test:learning:browser -- mail-drafts.spec.ts` 对照临时账号页面、API 和数据库。使用 `npm run test:contracts -- mail-signature.spec.ts` 检查模拟的发送、版本冲突及附件失效。后端 `supabase/tests/mail_drafts.sql` 在事务内验证发送状态与清理，结束时回滚。
+当前标签页沿用按账号区分的会话备份。未同步的编辑另外使用[浏览器恢复模块](../../../components/dashboard/mail/mail-draft-recovery.ts)保存最长 24 小时的加密副本。恢复密钥由服务器按登录账号派生，长期邮件密钥保留在服务端。联网后重试，同一版只同时提交一次。服务端确认最新内容、用户明确放弃或失去回复权限时清理相应副本。浏览器没有完成加密写入、存储不可用或密钥轮换时，最后一次未同步的输入可能无法恢复。
+
+发布时先应用上述迁移再发布 Web。本地使用 `npm run test:learning:browser -- mail-drafts.spec.ts` 对照临时账号页面、API 和数据库，包括联网及断网关页后从新标签恢复。使用 `npm run test:contracts -- mail-signature.spec.ts` 检查慢回执、重试、模拟发送、版本冲突及附件失效。后端 `supabase/tests/mail_drafts.sql` 在事务内验证发送状态与清理，结束时回滚。
 
 ## 新邮件和回复怎样处理收件地址
 
