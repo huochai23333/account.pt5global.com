@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, LoaderCircle, Send, Signature } from "lucide-react";
+import { Bot, LoaderCircle, Save, Send, Signature } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { DashboardFilePicker } from "@/components/dashboard/dashboard-framework-primitives";
@@ -16,6 +16,10 @@ export function MailComposer(props: {
   /** 发信资格以服务端返回的当前用户 senderProfileReady 为准。 */
   canSend: boolean;
   pendingSend: boolean;
+  onSaveDraft?: () => void;
+  canSaveDraft?: boolean;
+  unavailableAttachmentIds?: string[];
+  draftLocked?: boolean;
   savedSignature: string | null;
   senderSettingsLabel: string;
   aiDraft: string;
@@ -25,6 +29,11 @@ export function MailComposer(props: {
   onSuggest: () => void;
 }) {
   const t = useTranslations("MailWorkspace");
+  // 只检查仍在编辑器中的附件。移除过期项后，同名的新附件使用新的编号。
+  const unavailable = new Set(props.unavailableAttachmentIds);
+  const hasExpired = props.value.attachmentIds.some((id) => unavailable.has(id));
+  const locked = Boolean(props.draftLocked);
+  const checking = locked && props.pendingSend;
   const set = (key: keyof ComposerState, value: string) =>
     props.onChange({ ...props.value, [key]: value });
   const removeAttachment = (id: string) => props.onChange({
@@ -34,17 +43,29 @@ export function MailComposer(props: {
   });
   return (
     <section className="min-w-0 border-t border-border-subtle p-3 sm:p-4" data-testid="mail-composer">
+      {checking && props.busy === null ? (
+        <p className="mb-3 text-sm leading-5 text-status-warning" role="status">
+          {t("draftReadOnly")}
+        </p>
+      ) : null}
       <Field label={t("recipient")}>
         <Input
+          disabled={locked}
           onChange={(event) => set("to", event.target.value)}
           placeholder={t("recipientPlaceholder")}
           value={props.value.to}
         />
       </Field>
       <details className="mt-3 text-sm text-content-muted">
-        <summary className="cursor-pointer font-semibold">{t("addBcc")}</summary>
+        <summary className="cursor-pointer font-semibold">
+          {t("addBcc")}
+          {props.onSaveDraft && props.value.bcc.trim() ? (
+            <span className="ml-2 text-xs font-medium text-primary">{t("draftBccSet")}</span>
+          ) : null}
+        </summary>
         <Field className="mt-2" label={t("addBcc")} labelHidden>
           <Input
+            disabled={locked}
             onChange={(event) => set("bcc", event.target.value)}
             placeholder={t("bccPlaceholder")}
             value={props.value.bcc}
@@ -53,7 +74,7 @@ export function MailComposer(props: {
       </details>
       <Field className="mt-3" label={t("subject")}>
         <Input
-          disabled={props.value.mode === "reply"}
+          disabled={locked || props.value.mode === "reply"}
           onChange={(event) => set("subject", event.target.value)}
           value={props.value.subject}
         />
@@ -61,6 +82,7 @@ export function MailComposer(props: {
       <Field className="mt-3" label={t("body")}>
         <Textarea
           className="min-h-40"
+          disabled={locked}
           onChange={(event) => set("body", event.target.value)}
           value={props.value.body}
         />
@@ -92,17 +114,30 @@ export function MailComposer(props: {
             : t("signatureEmpty", { settings: props.senderSettingsLabel })}
         </p>
       ) : null}
+      {hasExpired && !locked ? (
+        <p
+          className="mt-3 text-sm leading-5 text-status-danger"
+          data-testid="mail-draft-attachment-expired"
+          role="alert"
+        >
+          {t("draftAttachmentExpired")}
+        </p>
+      ) : null}
       {props.value.attachments.length > 0 ? (
         <ul className="mt-3 space-y-1 text-xs text-content-muted">
           {props.value.attachments.map((item) => (
             <li className="flex items-center gap-2" key={item.id}>
-              <span className="min-w-0 break-all">{item.name} · {t("attachmentUploaded")}</span>
+              <span className="min-w-0 break-all">
+                {item.name} · {unavailable.has(item.id)
+                  ? <span className="font-semibold text-status-danger">{t("draftExpired")}</span>
+                  : t("attachmentUploaded")}
+              </span>
               <Button
                 type="button"
                 variant="link"
                 size="compact"
                 aria-label={t("removeAttachmentNamed", { name: item.name })}
-                disabled={props.busy !== null || props.pendingSend}
+                disabled={locked || props.busy !== null || props.pendingSend}
                 onClick={() => removeAttachment(item.id)}
               >
                 {t("removeAttachment")}
@@ -113,14 +148,14 @@ export function MailComposer(props: {
       ) : null}
       <div className="relative mt-4 flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <DashboardFilePicker
-          disabled={props.busy !== null || !props.canSend}
+          disabled={locked || props.busy !== null || !props.canSend}
           label={t("addAttachment")}
           multiple
           onFiles={props.onFiles}
         />
         {props.canSuggest ? (
           <Button
-            disabled={props.busy !== null}
+            disabled={locked || props.busy !== null}
             onClick={props.onSuggest}
             type="button"
             variant="outline"
@@ -133,11 +168,25 @@ export function MailComposer(props: {
             {t("suggestReply")}
           </Button>
         ) : null}
+        {props.onSaveDraft ? (
+          <Button
+            className="sm:ml-auto"
+            data-testid="mail-save-draft"
+            disabled={locked || props.busy !== null || props.pendingSend || props.canSaveDraft === false}
+            loading={props.busy === "draft-save"}
+            onClick={props.onSaveDraft}
+            type="button"
+            variant="outline"
+          >
+            <Save aria-hidden="true" className="size-4" />
+            {t("saveDraft")}
+          </Button>
+        ) : null}
         <Button
-          className="sm:ml-auto"
+          className={props.onSaveDraft ? undefined : "sm:ml-auto"}
           disabled={
-            !props.canSend ||
             props.busy !== null ||
+            (!checking && (locked || hasExpired || !props.canSend)) ||
             (!props.pendingSend &&
               (!props.value.to.trim() ||
                 !props.value.subject.trim() ||
@@ -158,7 +207,7 @@ export function MailComposer(props: {
               : t("sendMail")}
         </Button>
       </div>
-      {!props.canSend ? (
+      {!props.canSend && !checking ? (
         <p
           className="mt-3 text-xs leading-5 text-content-muted"
           data-testid="mail-sender-unavailable"

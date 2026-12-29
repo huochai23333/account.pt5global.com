@@ -123,6 +123,9 @@ export async function createOutboundMessage(identity: MailIdentity, message: Out
         status: duplicate.data.status as string,
         created: false,
       };
+    if (!duplicate.error && error?.message === "mail_draft_unavailable") {
+      throw new MailConfirmedRejection("草稿已变更或不可用，请从草稿箱重新打开。");
+    }
     databaseError("邮件发送任务没有确认创建。", error);
   }
   return { jobId: data.id as string, status: data.status as string, created: true };

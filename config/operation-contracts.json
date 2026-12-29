@@ -724,6 +724,22 @@
     ]
   },
   {
+    "operationId": "mail-personal-drafts",
+    "trigger": "在邮件工作台保存新邮件或回复，继续编辑、删除或从草稿发送。",
+    "completionEvidence": "写入后按本人身份重新读取，核对编号、下一版本、原会话和解密后的所有编辑字段。删除核对返回编号并刷新列表。发送任务确认 sent 后数据库才清除匹配版本。",
+    "timeoutSeconds": 25,
+    "retryDelaysSeconds": [],
+    "idempotency": "首次保存使用稳定编号，更新和删除比较版本。丢失回执只接受完全匹配的下一版。同版发件共用发送标识，未决和部分失败仅核对原任务，明确失败后保存新版再重发。",
+    "failureMessage": "草稿操作未能完成，请稍后重试。",
+    "ownerRole": "管理员、业务员和业务组长只管理本人草稿，回复同时检查会话权限。",
+    "sources": [
+      "app/api/mail/drafts/route.ts",
+      "lib/mail/mail-drafts.ts",
+      "components/dashboard/mail/mail-draft-requests.ts",
+      "components/dashboard/mail/mail-draft-folder.tsx"
+    ]
+  },
+  {
     "operationId": "mail-lead-link-review",
     "trigger": "发件人为自己的有效认领确认关联，也可批量忽略未匹配发件或恢复已忽略记录",
     "completionEvidence": "按收件记录及版本读回发件人操作事件和状态，核对批量处理数与跳过数。确认关联后按原发信时间核对认领期和联系记录，重复操作、忽略与恢复不新增联系。",

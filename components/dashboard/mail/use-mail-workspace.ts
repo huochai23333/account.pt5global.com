@@ -2,7 +2,7 @@
 
 import { getDashboardPaginationState } from "@/lib/dashboard-pagination";
 import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useDashboardConfirm } from "@/components/dashboard/dashboard-confirm-provider";
@@ -73,11 +73,14 @@ export function useMailWorkspace(input: {
   const opening = useMailThreadOpening({ draftGuard, setSelected, setThreads, setBusy, setFeedback });
   const { startViewChange, isCurrentView, cancelRemoved, getViewThreadId, getViewVersion } = opening;
   const showUnavailable = useCallback(() => setFeedback(t("threadUnavailable")), [t]);
+  const clearEditor = useRef<() => void>(() => {});
   const removeThreads = useCallback((threadIds: string[]) => {
+    const currentId = getViewThreadId();
+    if (currentId && threadIds.includes(currentId)) clearEditor.current();
     cancelRemoved(threadIds);
     setThreads((current) => current.filter((item) => !threadIds.includes(item.id)));
     setSelected((current) => (current && threadIds.includes(current.id) ? null : current));
-  }, [cancelRemoved]);
+  }, [cancelRemoved, getViewThreadId]);
 
   const refreshSummary = useCallback(async () => {
     const [nextSummary, nextMetrics] = await Promise.all([
@@ -122,7 +125,7 @@ export function useMailWorkspace(input: {
         if (requestVersion !== threadRequestVersion.current) return;
         // 过滤请求等待时也可打开一封邮件，列表完成后保留这次更新的选择。
         if (isCurrentView(selectionVersion)) {
-          draftGuard.setDirty(false);
+          clearEditor.current();
           setSelected(null);
         }
         setFilters(nextFilters);
@@ -141,7 +144,9 @@ export function useMailWorkspace(input: {
     [draftGuard, filters, isCurrentView, refreshSummary, startViewChange],
   );
 
-  const { composer, pendingSend, send, setComposer, startNew, updateComposer, uploadFiles, getDraftEditVersion, clearReply } =
+  const { composer, pendingSend, send, setComposer, startNew, updateComposer, uploadFiles,
+    getDraftEditVersion, clearReply, canSaveDraft, saveDraft, openDraft, onDraftDeleted,
+    returnPendingToFolder, unavailableAttachmentIds } =
     useMailWorkspaceComposer({
       viewerId: input.viewerId,
       signatureVersion: sender?.version,
@@ -158,10 +163,11 @@ export function useMailWorkspace(input: {
       setFeedback,
       setAiDraft,
     });
+  useEffect(() => { clearEditor.current = clearReply; }, [clearReply]);
 
   async function openThread(threadId: string) {
     const result = await opening.openThread(threadId, (detail) => {
-      setAiDraft("");
+      clearReply();
       setComposer({
         ...EMPTY_COMPOSER,
         mode: "reply",
@@ -177,11 +183,10 @@ export function useMailWorkspace(input: {
 
   const removeUnavailable = useCallback((threadId: string) => {
     if (getViewThreadId() === threadId) {
-      clearReply();
       showUnavailable();
     }
     removeThreads([threadId]);
-  }, [clearReply, getViewThreadId, removeThreads, showUnavailable]);
+  }, [getViewThreadId, removeThreads, showUnavailable]);
 
   useMailThreadAccess({
     threadId: input.watchOpenThread ? selected?.id ?? null : null,
@@ -233,7 +238,7 @@ export function useMailWorkspace(input: {
       setFeedback("系统副本已删除，Gmail 原件仍然保留。");
       setSelected(null);
       setThreads((current) => current.filter((item) => item.id !== selected.id));
-      draftGuard.setDirty(false);
+      clearReply();
       // 当前页删除后重新补满二十条；若末页被删空，列表读取会自动退回有效页。
       await loadThreads(filters, { skipDraftGuard: true });
     } catch (error) {
@@ -241,7 +246,7 @@ export function useMailWorkspace(input: {
     } finally {
       setBusy(null);
     }
-  }, [confirm, draftGuard, filters, loadThreads, selected, t]);
+  }, [clearReply, confirm, filters, loadThreads, selected, t]);
   // 发件设置包含管理员，但客户会话只允许转交给启用的业务员和业务组长。
   const enabledAgents = useMemo(
     () => agents.filter((agent) => agent.enabled && isWholesaleSalesRole(agent.role)),
@@ -265,6 +270,12 @@ export function useMailWorkspace(input: {
     aiDraft,
     report,
     pendingSend,
+    canSaveDraft,
+    saveDraft,
+    openDraft,
+    onDraftDeleted,
+    returnPendingToFolder,
+    unavailableAttachmentIds,
     setComposer: updateComposer,
     setAgents,
     setOwnProfile,

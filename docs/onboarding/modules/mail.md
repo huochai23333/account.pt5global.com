@@ -26,7 +26,7 @@
 
 源码中直接调用的数据库函数：`apply_mail_lead_contacts`、`assign_mail_thread`、`begin_mail_recovery`、`claim_mail_inbound_events`、`claim_mail_notifications`、`claim_mail_outbound_jobs`、`claim_mail_task`、`commit_mail_inbound`、`consume_mail_tick`、`create_mail_intake_rule`、`delete_mail_intake_rule`、`finish_mail_task`、`get_mail_average_first_reply_minutes`、`get_mail_report_metrics`、`get_mail_unread_thread_ids`、`list_mail_lead_links_v2`、`mail_lead_contact_batch`、`mark_mail_thread_read`、`quarantine_mail_threads`、`query_mail_thread_page`、`record_mail_ignored_inbound`、`record_mail_intake_rule_hit`、`record_mail_rejected_inbound`、`restore_mail_thread`、`review_mail_lead_link`、`review_mail_lead_links_batch`、`save_mail_shared_mailbox`、`settle_mail_inbound_event`、`update_mail_intake_rule`、`update_mail_thread_state`。
 
-源码中直接引用的数据表/存储桶：`mail_agent_profiles`、`mail_assignment_events`、`mail_attachments`、`mail_audit_events`、`mail_feishu_bindings`、`mail_inbound_events`、`mail_inbound_rejection_receipts`、`mail_intake_rules`、`mail_messages`、`mail_notifications`、`mail_oauth_transactions`、`mail_outbound_jobs`、`mail_outbound_recipients`、`mail_recovery`、`mail_shared_mailbox_credentials`、`mail_shared_mailbox_watches`、`mail_shared_mailboxes`、`mail_threads`、`mail_uploads`、`mail_worker_state`、`user_profiles`、`user_roles`、`user_roles_data`。
+源码中直接引用的数据表/存储桶：`mail_agent_profiles`、`mail_assignment_events`、`mail_attachments`、`mail_audit_events`、`mail_drafts`、`mail_feishu_bindings`、`mail_inbound_events`、`mail_inbound_rejection_receipts`、`mail_intake_rules`、`mail_messages`、`mail_notifications`、`mail_oauth_transactions`、`mail_outbound_jobs`、`mail_outbound_recipients`、`mail_recovery`、`mail_shared_mailbox_credentials`、`mail_shared_mailbox_watches`、`mail_shared_mailboxes`、`mail_threads`、`mail_uploads`、`mail_worker_state`、`user_profiles`、`user_roles`、`user_roles_data`。
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
@@ -43,6 +43,7 @@
 - [web: scripts/mail-outbound-reconciliation.test.cjs](../../../scripts/mail-outbound-reconciliation.test.cjs)
 - [web: scripts/mail-routing-members.test.cjs](../../../scripts/mail-routing-members.test.cjs)
 - [web: scripts/mail-security.test.mjs](../../../scripts/mail-security.test.mjs)
+- [web: tests/contracts/helpers/mail-drafts.ts](../../../tests/contracts/helpers/mail-drafts.ts)
 - [web: tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx)
 - [web: tests/contracts/helpers/mail-legacy-cc.ts](../../../tests/contracts/helpers/mail-legacy-cc.ts)
 - [web: tests/contracts/helpers/mail-signature-screen.tsx](../../../tests/contracts/helpers/mail-signature-screen.tsx)
@@ -81,6 +82,7 @@
 - [web: tests/e2e/mail.spec.ts](../../../tests/e2e/mail.spec.ts)
 - [web: tests/learning/auth-mail-fixture.mjs](../../../tests/learning/auth-mail-fixture.mjs)
 - [web: tests/learning/email-code.spec.ts](../../../tests/learning/email-code.spec.ts)
+- [web: tests/learning/mail-drafts.spec.ts](../../../tests/learning/mail-drafts.spec.ts)
 - [web: tests/learning/mail-oauth-failure.spec.ts](../../../tests/learning/mail-oauth-failure.spec.ts)
 - [web: tests/learning/mail-quarantine-flow.spec.ts](../../../tests/learning/mail-quarantine-flow.spec.ts)
 - [web: tests/learning/mail-reply-draft-verification.ts](../../../tests/learning/mail-reply-draft-verification.ts)
@@ -89,6 +91,7 @@
 - [web: tests/learning/mail-transfer-verification.ts](../../../tests/learning/mail-transfer-verification.ts)
 - [web: tests/test-support/mail-fixture-store.mjs](../../../tests/test-support/mail-fixture-store.mjs)
 - [supabase: scripts/mail-lead-review.test.mjs](../../../../PT5-dropshipping-supabase/scripts/mail-lead-review.test.mjs)
+- [supabase: supabase/tests/mail_drafts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_drafts.sql)
 - [supabase: supabase/tests/mail_inbound_atomic_recovery.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_atomic_recovery.sql)
 - [supabase: supabase/tests/mail_inbound_event_settlement.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_event_settlement.sql)
 - [supabase: supabase/tests/mail_lead_batch_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_lead_batch_review.sql)
@@ -111,6 +114,7 @@
 | [app/api/mail/assignable-agents/route.ts](../../../app/api/mail/assignable-agents/route.ts) | 已审保留：可转交人员摘要 |
 | [app/api/mail/attachments/[attachmentId]/route.ts](../../../app/api/mail/attachments/%5BattachmentId%5D/route.ts) | 已审保留：授权附件下载响应 |
 | [app/api/mail/attachments/route.ts](../../../app/api/mail/attachments/route.ts) | 已审保留：邮件附件上传请求校验 |
+| [app/api/mail/drafts/route.ts](../../../app/api/mail/drafts/route.ts) | 已审保留：按登录身份处理草稿列表、详情和写入；限制请求体并返回私有响应 |
 | [app/api/mail/feishu-connect/route.ts](../../../app/api/mail/feishu-connect/route.ts) | 已审保留：响应邮件工作台发起的本人飞书连接请求，生成对应岗位的站内授权起点。 |
 | [app/api/mail/health/route.ts](../../../app/api/mail/health/route.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/mail/intake-rules/route.ts](../../../app/api/mail/intake-rules/route.ts) | 已审保留：把读取和维护请求分发给收件规则服务 |
@@ -142,6 +146,9 @@
 | [components/dashboard/mail/mail-composer.tsx](../../../components/dashboard/mail/mail-composer.tsx) | 已审保留：编辑收件人、密送、正文和附件；独立预览本人已保存的多行签名；按发送状态提供发送或继续核对入口 |
 | [components/dashboard/mail/mail-connection-notice.tsx](../../../components/dashboard/mail/mail-connection-notice.tsx) | 已审保留：邮箱授权回跳提示 |
 | [components/dashboard/mail/mail-display.ts](../../../components/dashboard/mail/mail-display.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [components/dashboard/mail/mail-draft-folder.tsx](../../../components/dashboard/mail/mail-draft-folder.tsx) | 已审保留：按页刷新个人草稿箱；协调打开和确认删除 |
+| [components/dashboard/mail/mail-draft-list.tsx](../../../components/dashboard/mail/mail-draft-list.tsx) | 已审保留：展示只含摘要的草稿列表和分页；按发送状态启用打开或删除按钮 |
+| [components/dashboard/mail/mail-draft-requests.ts](../../../components/dashboard/mail/mail-draft-requests.ts) | 已审保留：封装草稿详情、保存和删除请求；校验保存身份与版本回执并翻译服务错误 |
 | [components/dashboard/mail/mail-draft-storage.ts](../../../components/dashboard/mail/mail-draft-storage.ts) | 已审保留：按账号在当前标签页保存和恢复邮件草稿；从旧草稿中剔除抄送字段 |
 | [components/dashboard/mail/mail-feishu-notice.tsx](../../../components/dashboard/mail/mail-feishu-notice.tsx) | 已审保留：飞书连接失败提示 |
 | [components/dashboard/mail/mail-feishu-status.tsx](../../../components/dashboard/mail/mail-feishu-status.tsx) | 已审保留：飞书绑定入口与显示 |
@@ -186,6 +193,8 @@
 | [lib/mail/mail-connection-navigation.ts](../../../lib/mail/mail-connection-navigation.ts) | 已审保留：生成固定邮箱页回跳；维护短时成功凭证 Cookie |
 | [lib/mail/mail-connection-page-data.ts](../../../lib/mail/mail-connection-page-data.ts) | 已审保留：将 URL 查询转换为经验证的反馈 |
 | [lib/mail/mail-connection-receipt.ts](../../../lib/mail/mail-connection-receipt.ts) | 已审保留：签发短时邮箱连接凭证；核对签名及当前邮箱终态 |
+| [lib/mail/mail-draft-types.ts](../../../lib/mail/mail-draft-types.ts) | 已审保留：定义草稿编辑字段、版本标识、列表项和详情 |
+| [lib/mail/mail-drafts.ts](../../../lib/mail/mail-drafts.ts) | 已审保留：按本人和会话权限查询、保存及删除加密草稿；核对附件与发送状态 |
 | [lib/mail/mail-env.ts](../../../lib/mail/mail-env.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/mail/mail-feishu-feedback.ts](../../../lib/mail/mail-feishu-feedback.ts) | 已审保留：定义飞书失败结果与固定原因 |
 | [lib/mail/mail-feishu-navigation.ts](../../../lib/mail/mail-feishu-navigation.ts) | 已审保留：生成飞书回跳失败响应 |

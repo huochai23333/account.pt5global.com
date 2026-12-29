@@ -9,6 +9,7 @@ import type {
   OutboundMessageInput,
 } from "@/lib/mail/mail-types";
 import { compileSalesLeadScreen } from "./helpers/compile-sales-lead-screen";
+import { createDraftStore, registerDraftCases } from "./helpers/mail-drafts";
 import { checkPendingCcDraft, restoreLegacyCcDraft } from "./helpers/mail-legacy-cc";
 
 let screen: Awaited<ReturnType<typeof compileSalesLeadScreen>>;
@@ -72,6 +73,7 @@ async function workspace(page: Page, locale: string, isAdmin = false, missing = 
     senderProfileReady: true,
   };
   const state = {
+    drafts: createDraftStore(),
     // 管理员排在其他员工后面，避免错误地使用列表中第一个签名。
     agents: [...(isAdmin ? [profile(colleague)] : []), profile(viewer, isAdmin)],
     writes: [] as Pick<MailAgentProfile, "memberId" | "signatureHtml" | "version">[],
@@ -132,6 +134,8 @@ async function workspace(page: Page, locale: string, isAdmin = false, missing = 
       if (key === "GET /api/mail/assignable-agents")
         return json({ agents: [{ memberId: viewer, displayName: "Avery" }] });
       if (key === "GET /api/mail/workspace") return json(summary);
+      if (pathname === "/api/mail/drafts") return state.drafts.handle(route);
+      if (key === "HEAD /api/mail/threads/" + thread.id) return route.fulfill({ status: 204 });
       if (key === "GET /api/mail/threads/" + thread.id) return json(thread);
       if (key === "POST /api/mail/threads") return json({ threads: [thread], totalCount: 1 });
       if (key === "GET /api/mail/outbound") return json({ jobId: null });
@@ -144,7 +148,10 @@ async function workspace(page: Page, locale: string, isAdmin = false, missing = 
           });
         return json({ jobId: "simulated" });
       }
-      if (key === "GET /api/mail/outbound/simulated") return json({ status: "sent", lastError: null });
+      if (key === "GET /api/mail/outbound/simulated") {
+        state.drafts.confirmSent(state.messages.at(-1)?.idempotencyKey);
+        return json({ status: "sent", lastError: null });
+      }
       if (key === "GET /api/mail/agents") {
         state.reads++;
         return json({ agents: state.agents });
@@ -189,6 +196,8 @@ async function workspace(page: Page, locale: string, isAdmin = false, missing = 
   await expect(composer(page), state.errors.join("\n")).toBeVisible();
   return state;
 }
+
+registerDraftCases(workspace, thread, viewer);
 
 async function readSignature(page: Page, expected: string) {
   await expect(preview(page)).toHaveCount(1);

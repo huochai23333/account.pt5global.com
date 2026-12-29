@@ -1,22 +1,28 @@
 /** 系统邮件与外部连接：组合或展示本模块已准备的数据；交互回调沿上层状态与服务处理，不在展示中重新实现业务规则。 */
 "use client";
 
-import { Inbox, Settings2, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { FilePenLine, Inbox, Settings2, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 
-export type MailWorkspaceView = "inbox" | "quarantine" | "rules" | "settings";
+export type MailWorkspaceView = "inbox" | "drafts" | "quarantine" | "rules" | "settings";
 
 export function MailWorkspaceTabs(props: {
   value: MailWorkspaceView;
   isAdmin: boolean;
+  draftCount?: number;
   quarantineCount: number;
   onChange: (value: MailWorkspaceView) => void;
 }) {
   const t = useTranslations("MailWorkspace");
   const items = [
     { value: "inbox" as const, label: t("workspaceInbox"), icon: Inbox },
+    {
+      value: "drafts" as const,
+      label: props.draftCount === undefined ? t("workspaceDrafts") : `${t("workspaceDrafts")} ${props.draftCount}`,
+      icon: FilePenLine,
+    },
     ...(props.isAdmin
       ? [
           {
@@ -41,7 +47,9 @@ export function MailWorkspaceTabs(props: {
     >
       {items.map((item) => (
         <Button
+          aria-pressed={props.value === item.value}
           className="shrink-0"
+          data-testid={item.value === "drafts" ? "mail-drafts-tab" : undefined}
           key={item.value}
           onClick={() => props.onChange(item.value)}
           type="button"

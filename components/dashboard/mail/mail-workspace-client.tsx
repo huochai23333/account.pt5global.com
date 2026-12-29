@@ -20,6 +20,7 @@ import type {
 import { cn } from "@/lib/utils";
 
 import { MailAdminPanel } from "./mail-admin-panel";
+import { MailDraftFolder } from "./mail-draft-folder";
 import { MailHealthPanel } from "./mail-health-panel";
 import { MailConnectionNotice } from "./mail-connection-notice";
 import { MailFeishuNotice } from "./mail-feishu-notice";
@@ -37,7 +38,7 @@ import { useMailIntake } from "./use-mail-intake";
 import { useMailWorkspace } from "./use-mail-workspace";
 import { useMailSecondaryData } from "./use-mail-secondary-data";
 
-export function MailWorkspaceClient(props: {
+type MailWorkspaceProps = {
   backHref: string;
   connectionFeedback: MailConnectionFeedback | null;
   feishuFeedback: FeishuConnectionReason | null;
@@ -52,14 +53,20 @@ export function MailWorkspaceClient(props: {
   initialError: string | null;
   isAdmin: boolean;
   viewerId: string;
-}) {
+};
+
+export function MailWorkspaceClient(props: MailWorkspaceProps) {
+  return <MailWorkspace key={props.viewerId} {...props} />;
+}
+
+function MailWorkspace(props: MailWorkspaceProps) {
   const t = useTranslations("MailWorkspace");
   const [view, setView] = useState<MailWorkspaceView>(
     props.connectionFeedback ? "settings" : "inbox",
   );
   const state = useMailWorkspace({
     ...props,
-    watchOpenThread: view === "inbox",
+    watchOpenThread: view === "inbox" || view === "drafts",
   });
   const [bulkRuleOption, setBulkRuleOption] = useState<"none" | "sender" | "domain">("none");
   const intake = useMailIntake({
@@ -80,20 +87,25 @@ export function MailWorkspaceClient(props: {
     setRules: intake.setRules,
   });
   const busy = intake.busy ?? state.busy;
-  const startNewMessage = async () => {
-    if (!(await state.startNew())) return;
+  const revealComposer = (reply: boolean) => {
+    setView("inbox");
     /*
       窄屏会把邮件列表和编辑器上下排列。状态更新完成后的下一帧再滚动，
       可以保证目标面板已经渲染；减少动态效果的用户则使用即时滚动。
     */
     window.requestAnimationFrame(() => {
-      const panel = document.querySelector<HTMLElement>('[data-testid="mail-new-message-panel"]');
+      const panel = document.querySelector<HTMLElement>(
+        reply ? '[data-testid="mail-composer"]' : '[data-testid="mail-new-message-panel"]',
+      );
       if (!panel) return;
       const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth";
       panel.scrollIntoView({ behavior, block: "start" });
     });
+  };
+  const startNewMessage = async () => {
+    if (await state.startNew()) revealComposer(false);
   };
   return (
     <DashboardPageShell
@@ -102,7 +114,8 @@ export function MailWorkspaceClient(props: {
           ? {
               message: feedback,
               tone:
-                /已|正常|完成/.test(feedback) && !/没有|未全部/.test(feedback) ? "success" : "info",
+                feedback === t("draftSaved") || feedback === t("draftRestored") ||
+                (/已|正常|完成/.test(feedback) && !/没有|未全部|草稿/.test(feedback)) ? "success" : "info",
             }
           : null
       }
@@ -140,10 +153,25 @@ export function MailWorkspaceClient(props: {
       <MailFeishuNotice reason={props.feishuFeedback} />
       <MailWorkspaceTabs
         isAdmin={props.isAdmin}
-        onChange={setView}
+        onChange={(next) => {
+          if (next === "drafts" && !busy) state.returnPendingToFolder();
+          setView(next);
+        }}
         quarantineCount={state.summary?.counts.quarantined ?? 0}
         value={view}
       />
+      {view === "drafts" && (
+        <MailDraftFolder
+          busy={Boolean(busy) || state.pendingSend}
+          onDeleted={state.onDraftDeleted}
+          onNew={startNewMessage}
+          onOpen={async (draft) => {
+            if (!await state.openDraft(draft)) return false;
+            revealComposer(Boolean(draft.threadId));
+            return true;
+          }}
+        />
+      )}
       {secondary.panelState !== "ready" ? (
         <div
           className="space-y-3 rounded-surface border border-border-subtle bg-surface-panel p-4"
@@ -223,6 +251,10 @@ export function MailWorkspaceClient(props: {
                 : undefined
             }
             onSend={() => void state.send()}
+            onSaveDraft={() => void state.saveDraft()}
+            canSaveDraft={state.canSaveDraft}
+            unavailableAttachmentIds={state.unavailableAttachmentIds}
+            draftLocked={state.pendingSend || busy === "draft-save" || busy === "send" || busy === "draft-open"}
             onState={(value) => void state.updateState(value)}
             onSuggest={() => void state.generateReply()}
             pendingSend={state.pendingSend}

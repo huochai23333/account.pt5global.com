@@ -10,19 +10,23 @@ export async function runMailSendFlow({
   draft,
   signatureVersion,
   pendingIntent,
+  draftKey,
+  checkOnly,
   saveIntent,
   viewerId,
 }: {
   draft: Omit<OutboundMessageInput, "idempotencyKey" | "signatureVersion">;
   signatureVersion?: number;
   pendingIntent: MailSendIntent | null;
+  draftKey?: string;
+  checkOnly?: boolean;
   saveIntent: (intent: MailSendIntent | null) => void;
   viewerId: string;
 }): Promise<MailSendFlowResult> {
   const fingerprint = await fingerprintMailMessage(draft);
   let intent = pendingIntent ?? readMailSendIntent(viewerId);
   if (!intent) {
-    intent = { key: crypto.randomUUID(), fingerprint, jobId: null };
+    intent = { key: draftKey ?? crypto.randomUUID(), fingerprint, jobId: null };
     saveIntent(intent);
   }
   if (!intent.jobId) {
@@ -35,6 +39,8 @@ export async function runMailSendFlow({
       intent = { key: intent.key, fingerprint: intent.fingerprint, jobId: found.jobId };
       saveIntent(intent);
     } else {
+      // 从草稿箱恢复的未决任务只允许查原任务，不因查询暂时没有结果而再次入队。
+      if (checkOnly) throw new Error("发送状态暂时无法确认，请继续核对原任务。");
       // 明确查无任务才解除旧意图。收件人已变，本次核对不能顺带提交新任务。
       if (intent.legacyCcRemoved) {
         saveIntent(null);

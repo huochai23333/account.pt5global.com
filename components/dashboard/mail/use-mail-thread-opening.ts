@@ -72,7 +72,7 @@ export function useMailThreadOpening(input: {
       viewThread.current = threadId;
       setSelected(detail);
       // 自动恢复只补齐会话上下文。用户原草稿及已读位置都应保留。
-      if (!onOpened) return;
+      if (!onOpened) return "restored" as const;
       setDirty(false);
       onOpened(detail);
 
@@ -102,6 +102,7 @@ export function useMailThreadOpening(input: {
         setFeedback(onOpened
           ? error instanceof Error ? error.message : t("threadOpenFailed")
           : t("threadDraftRestoreFailed"));
+        return "failed" as const;
       }
     } finally {
       if (active.current === request) {

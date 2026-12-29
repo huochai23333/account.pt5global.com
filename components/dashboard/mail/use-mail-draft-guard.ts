@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useDashboardConfirm } from "@/components/dashboard/dashboard-confirm-provider";
 
-/** 邮件正文只保存在当前页面；切换会话或刷新前提示，避免无意丢失输入。 */
+/** 已存稿可以离开。未保存修改仍要确认，保存或核对发送时不能换掉正在处理的邮件。 */
 export function useMailDraftGuard() {
   const [dirty, setDirty] = useState(false);
+  const lockedRef = useRef(false);
   const confirm = useDashboardConfirm();
   const t = useTranslations("MailWorkspace");
 
@@ -22,6 +23,7 @@ export function useMailDraftGuard() {
   }, [dirty]);
 
   const canDiscard = useCallback(async () => {
+    if (lockedRef.current) return false;
     if (!dirty) return true;
     return confirm({
       title: t("unsavedDraftTitle"),
@@ -30,5 +32,5 @@ export function useMailDraftGuard() {
     });
   }, [confirm, dirty, t]);
 
-  return { dirty, setDirty, canDiscard };
+  return { dirty, setDirty, canDiscard, lockedRef };
 }

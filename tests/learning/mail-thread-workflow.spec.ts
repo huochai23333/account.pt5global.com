@@ -217,7 +217,8 @@ test("邮件状态与转交按同一会话、目标和版本确认", async ({ pa
         page.once("dialog", (dialog) => dialog.accept());
         await page.reload({ waitUntil: "domcontentloaded" });
         await restoringDraft.captured;
-        await expect(page.getByRole("textbox", { name: copy.body, exact: true })).toHaveValue("Learning reply draft");
+        // 原会话的权限确认前不应显示草稿内容，但仍应保留离开确认。
+        await expect(page.getByRole("textbox", { name: copy.body, exact: true })).toHaveValue("");
         await page.getByRole("button", { name: copy.newMail, exact: true }).click();
         const discard = page.getByRole("dialog", { name: copy.unsavedDraftTitle, exact: true });
         await discard.getByRole("button", { name: zh.DashboardFramework.confirm.accept, exact: true }).click();

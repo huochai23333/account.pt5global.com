@@ -1063,6 +1063,23 @@
     },
     {
       "repo": "web",
+      "file": "app/api/mail/drafts/route.ts",
+      "module": "mail",
+      "sha256": "62605d9b3ce6246f62a91ebf744f3464c9bc0d1bb11a9f66450bc7cba87cfe2d",
+      "lines": 60,
+      "longestLine": 106,
+      "parseErrors": 0,
+      "declarations": [
+        "draftError",
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "app/api/mail/feishu-connect/route.ts",
       "module": "mail",
       "sha256": "b0376dcc9928fc572d72bb37a96325b1a7c3d0e0a966e4f035fb800b84cf3d34",
@@ -6445,8 +6462,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-composer.tsx",
       "module": "mail",
-      "sha256": "1d44b1efeb52e1b1eb6c05c3328312dd4dfc8d4b8e0273af2a8ce6e41b41d518",
-      "lines": 174,
+      "sha256": "61d9e86d93f2537c009c7612fc55b20c8d1cce5e0e42be961e5b4b475bf5ea3d",
+      "lines": 223,
       "longestLine": 138,
       "parseErrors": 0,
       "declarations": [
@@ -6485,10 +6502,56 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/mail/mail-draft-folder.tsx",
+      "module": "mail",
+      "sha256": "3cde25b62f68153d4c3e474471d2d4b6e902e688042f9c89abfb2eccf0123f95",
+      "lines": 118,
+      "longestLine": 119,
+      "parseErrors": 0,
+      "declarations": [
+        "MailDraftFolder"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/mail/mail-draft-list.tsx",
+      "module": "mail",
+      "sha256": "3c1b5b776b67a2e1a3ff8c8b615796856ee838cc4a6e05c5449ec80d9021ccc6",
+      "lines": 155,
+      "longestLine": 141,
+      "parseErrors": 0,
+      "declarations": [
+        "MailDraftList"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/mail/mail-draft-requests.ts",
+      "module": "mail",
+      "sha256": "a882054f7ce8b4ad16bdd7b5b135472cb98afbefe9751a1a6291c2aa7491b16c",
+      "lines": 57,
+      "longestLine": 118,
+      "parseErrors": 0,
+      "declarations": [
+        "draftErrorKey",
+        "draftRef",
+        "fetchDraft",
+        "persistDraft",
+        "discardDraft"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/mail/mail-draft-storage.ts",
       "module": "mail",
-      "sha256": "46d1e1b0a9992fae126bab0f9e16c9001b3b78c76cbe291977b683f2fcef9d49",
-      "lines": 47,
+      "sha256": "b127dd2d138eb3f934653fc457ad9cfce97f6c1fec8f710ba69603c84d96edf5",
+      "lines": 51,
       "longestLine": 112,
       "parseErrors": 0,
       "declarations": [
@@ -6618,8 +6681,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-send-flow.ts",
       "module": "mail",
-      "sha256": "edeed84ec6a2c246c9030e52c994a229abbe3f7e33636bb3fe4b9511d6b8e37c",
-      "lines": 77,
+      "sha256": "52153141bdcd9cb72491f904633bc56d332e2ba916377997c679b863f02e54e9",
+      "lines": 83,
       "longestLine": 138,
       "parseErrors": 0,
       "declarations": [
@@ -6649,8 +6712,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-thread-detail.tsx",
       "module": "mail",
-      "sha256": "86b43d4e05bc9b12a3cb1da27f8b37e40eec3c9f28bb0c7a778da61ee96a55bc",
-      "lines": 220,
+      "sha256": "3b6f4605ef4d39871b9b8428ea06783dc207091e05bcb1b650b9c1fd76c66d2a",
+      "lines": 228,
       "longestLine": 198,
       "parseErrors": 0,
       "declarations": [
@@ -6677,12 +6740,13 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-workspace-client.tsx",
       "module": "mail",
-      "sha256": "7cb0fdc99ca826a611e849610308dafdc2f96b9feb9bd324033b4eb3f5bf40b9",
-      "lines": 283,
-      "longestLine": 98,
+      "sha256": "36886abb911ff61a2e43903b59a28ef6bca992b566d4a6dfde26fd9ae9349018",
+      "lines": 315,
+      "longestLine": 112,
       "parseErrors": 0,
       "declarations": [
-        "MailWorkspaceClient"
+        "MailWorkspaceClient",
+        "MailWorkspace"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -6706,9 +6770,9 @@
       "repo": "web",
       "file": "components/dashboard/mail/mail-workspace-tabs.tsx",
       "module": "mail",
-      "sha256": "d24d98fbdc271879d1c8c584d791acb4ff9dc1ce3be96d3b69a67d38e50fc7b5",
-      "lines": 56,
-      "longestLine": 88,
+      "sha256": "f0c8379f490f354dfc7393294b984d88aadd0b1fb2b7e13ff40447d71637c802",
+      "lines": 64,
+      "longestLine": 115,
       "parseErrors": 0,
       "declarations": [
         "MailWorkspaceTabs"
@@ -6735,8 +6799,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-draft-guard.ts",
       "module": "mail",
-      "sha256": "7d22365d30a1b3c88e60595cfb931a4050d1c8a989c5f8c8749f37a8420b44a1",
-      "lines": 34,
+      "sha256": "ff75651c62473d34abd3cb99095571ad8dede4bdba567f7f89efe76c8222736d",
+      "lines": 36,
       "longestLine": 88,
       "parseErrors": 0,
       "declarations": [
@@ -6833,8 +6897,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-thread-opening.ts",
       "module": "mail",
-      "sha256": "4a4f9972143888cc3cc56a6194e8cd4ffea905d633ca105f2ddc91cda90005c5",
-      "lines": 119,
+      "sha256": "9c44b52f6de8ffb01b04216fe362382d34264f0850353d9cfb0e68324091a751",
+      "lines": 120,
       "longestLine": 131,
       "parseErrors": 0,
       "declarations": [
@@ -6847,8 +6911,8 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-workspace-composer.ts",
       "module": "mail",
-      "sha256": "191cafe310695fb3242cbe877fc212410ce4d5df52ee5493c42a0bfe8e3e99f7",
-      "lines": 200,
+      "sha256": "1664d118b4a511e988256c5f54189a5032cf5db56f94f4957a8663e1092ac6f3",
+      "lines": 335,
       "longestLine": 180,
       "parseErrors": 0,
       "declarations": [
@@ -6876,9 +6940,9 @@
       "repo": "web",
       "file": "components/dashboard/mail/use-mail-workspace.ts",
       "module": "mail",
-      "sha256": "8e4498eff64d044ba13bfb7d9c056e6918741ef9face31ba5df54b9bc179e75c",
-      "lines": 288,
-      "longestLine": 126,
+      "sha256": "f9b470ad7f3386f5be5188dbf0b4dbf0f6278e753a683ff8c2d3ddb97ea23a27",
+      "lines": 299,
+      "longestLine": 102,
       "parseErrors": 0,
       "declarations": [
         "useMailWorkspace"
@@ -12188,6 +12252,46 @@
     },
     {
       "repo": "web",
+      "file": "lib/mail/mail-draft-types.ts",
+      "module": "mail",
+      "sha256": "78e239225e718b8d345344e24eb2fcd1b50031a6177484ff0e4199b50a83fc35",
+      "lines": 32,
+      "longestLine": 51,
+      "parseErrors": 0,
+      "declarations": [],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/mail/mail-drafts.ts",
+      "module": "mail",
+      "sha256": "9b8d6c7d7ad5a64633e3d071bc37f925bba79c00ab171b7e1b8cc26499badf4c",
+      "lines": 230,
+      "longestLine": 113,
+      "parseErrors": 0,
+      "declarations": [
+        "MailDraftError",
+        "uuid",
+        "revision",
+        "editableContent",
+        "decode",
+        "visibleDrafts",
+        "findDraft",
+        "sendStatuses",
+        "summarize",
+        "listMailDrafts",
+        "unavailableAttachments",
+        "getMailDraft",
+        "writeError",
+        "saveMailDraft",
+        "deleteMailDraft"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/mail/mail-env.ts",
       "module": "mail",
       "sha256": "6551c4b5bba28761474945c1e79a4995d37b7f3809c5e752f31fa90207fa9d9c",
@@ -12603,8 +12707,8 @@
       "repo": "web",
       "file": "lib/mail/mail-outbound-service.ts",
       "module": "mail",
-      "sha256": "69ab6c5e98734825cac9ab8eab462abf7384b950e26a77e446aca2be0bb9879e",
-      "lines": 163,
+      "sha256": "e02499fde08d7fde93b5b32d6b384bc23791a89f5481ce8c15a309b71021f3bf",
+      "lines": 166,
       "longestLine": 117,
       "parseErrors": 0,
       "declarations": [

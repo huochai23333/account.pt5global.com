@@ -25,6 +25,10 @@ export function MailThreadDetailPanel(props: {
   aiDraft: string;
   canSend: boolean;
   pendingSend: boolean;
+  onSaveDraft?: () => void;
+  canSaveDraft?: boolean;
+  unavailableAttachmentIds?: string[];
+  draftLocked?: boolean;
   onComposer: (value: ComposerState) => void;
   onFiles: (files: File[]) => void;
   onSend: () => void;
@@ -41,15 +45,19 @@ export function MailThreadDetailPanel(props: {
     <MailComposer
       aiDraft={props.aiDraft}
       busy={props.busy}
+      canSaveDraft={props.canSaveDraft}
       canSend={props.canSend}
       canSuggest={Boolean(props.detail)}
+      draftLocked={props.draftLocked}
       onChange={props.onComposer}
       onFiles={props.onFiles}
+      onSaveDraft={props.onSaveDraft}
       onSend={props.onSend}
       onSuggest={props.onSuggest}
       pendingSend={props.pendingSend}
       savedSignature={props.savedSignature}
       senderSettingsLabel={props.senderSettingsLabel}
+      unavailableAttachmentIds={props.unavailableAttachmentIds}
       value={props.composer}
     />
   );

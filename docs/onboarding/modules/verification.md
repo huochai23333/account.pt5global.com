@@ -191,6 +191,7 @@
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
 | [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表、未关联发件和个人签名的浏览器测试入口及样式 |
+| [tests/contracts/helpers/mail-drafts.ts](../../../tests/contracts/helpers/mail-drafts.ts) | 已审保留：模拟本人草稿记录、版本回执和删除；验证中英文及两种宽度下的编辑、冲突和发送状态 |
 | [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：为未关联发件面板提供双语浏览器测试入口；标记真实组件首次挂载完成 |
 | [tests/contracts/helpers/mail-legacy-cc.ts](../../../tests/contracts/helpers/mail-legacy-cc.ts) | 已审保留：构造旧版抄送草稿和原发送标识；检查刷新后查询错误、找到任务和查无任务三种结果 |
 | [tests/contracts/helpers/mail-signature-screen.tsx](../../../tests/contracts/helpers/mail-signature-screen.tsx) | 已审保留：挂载真实邮件工作台并传入合成的初始资料 |
@@ -487,6 +488,7 @@
 | [tests/learning/exchange-rate-sync-receipt.spec.ts](../../../tests/learning/exchange-rate-sync-receipt.spec.ts) | 已审拆分：核对财务只读入口；从页面触发当天及历史回执；独立核对和清理合成报价 |
 | [tests/learning/fixtures.ts](../../../tests/learning/fixtures.ts) | 已审拆分：按角色提供本地专属身份；独立清理并核对账号与关联记录 |
 | [tests/learning/home-exchange-rates.spec.ts](../../../tests/learning/home-exchange-rates.spec.ts) | 已审保留：独立核对首页报价和换算；检查中英文桌面与手机设置标签和旧链接；验证客户不可见与加载失败重试 |
+| [tests/learning/mail-drafts.spec.ts](../../../tests/learning/mail-drafts.spec.ts) | 已审保留：对照页面、API 和独立 SQL 验证加密保存及版本冲突；核对管理员与会话转交双方的草稿权限 |
 | [tests/learning/mail-oauth-failure.spec.ts](../../../tests/learning/mail-oauth-failure.spec.ts) | 已审拆分：驱动真实页面发起授权与失败回跳；独立核对一次领取、零邮箱修改及拒绝未验证推送；清理专属授权和本机供应商进程 |
 | [tests/learning/mail-quarantine-flow.spec.ts](../../../tests/learning/mail-quarantine-flow.spec.ts) | 已审拆分：创建专属会话与联系凭证；从真实页面核对隔离、恢复与失败场景；独立查询并限定清理 |
 | [tests/learning/mail-reply-draft-verification.ts](../../../tests/learning/mail-reply-draft-verification.ts) | 已审拆分：建议迟到与人工编辑回归；本地供应商模拟和账本核对 |
@@ -773,6 +775,7 @@
 | [supabase/tests/mail-workspace/delivery-receipts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/delivery-receipts.sql) | 已审拆分：验证已联系收件人的真实消息/会话关联；验证陌生来信回执/审计及重复不重写；验证精确事件领取/次数/锁时间和未来事件保护 |
 | [supabase/tests/mail-workspace/rules.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/rules.sql) | 已审拆分：验证规则创建/更新/删除的真实字段和版本；验证原子审计及过期修订不改写 |
 | [supabase/tests/mail-workspace/threads.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail-workspace/threads.sql) | 已审拆分：验证转交的真实负责人/版本及历史；验证隔离恢复的元数据/路由和审计；验证过期版本及整批失败保持完整状态 |
+| [supabase/tests/mail_drafts.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_drafts.sql) | 已审保留：事务内验证草稿访问和不可变字段；模拟发件状态并复核版本保留与清理 |
 | [supabase/tests/mail_inbound_atomic_recovery.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_atomic_recovery.sql) | 已审保留：入站事务原子失败和重试；永久拒绝凭证去重 |
 | [supabase/tests/mail_inbound_event_settlement.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_inbound_event_settlement.sql) | 已审拆分：准备和限定清理合成事件；验证领取竞争、事务回滚和执行权限 |
 | [supabase/tests/mail_lead_batch_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/mail_lead_batch_review.sql) | 已审保留：验证业务员与组长只能处理本人发件、本人当前认领；核对历史申请、重复收件人、批量忽略与恢复；检查事务回滚、原始发信时间和联系归属 |

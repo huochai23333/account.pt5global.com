@@ -26,16 +26,16 @@
 | [公司费用与员工报销](../modules/expenses.md) | 2 | 14 | 0 | 16 |
 | [我的文档与资料文件夹](../modules/documents.md) | 61 | 0 | 0 | 61 |
 | [公司模板与云端草稿](../modules/templates.md) | 71 | 10 | 0 | 81 |
-| [系统邮件与外部连接](../modules/mail.md) | 108 | 24 | 0 | 132 |
+| [系统邮件与外部连接](../modules/mail.md) | 114 | 24 | 0 | 138 |
 | [工作台 AI 助手](../modules/assistant.md) | 16 | 3 | 0 | 19 |
 | [审核中心](../modules/reviews.md) | 7 | 4 | 0 | 11 |
 | [公告](../modules/announcements.md) | 11 | 1 | 0 | 12 |
 | [账号、人员档案与私有备注](../modules/accounts.md) | 26 | 5 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 657 | 125 | 2 | 784 |
-| [数据库迁移与回滚资料](../modules/database-history.md) | 253 | 21 | 0 | 274 |
-| **总计** | 1630 | 442 | 2 | 2074 |
+| [测试、合同与维护脚本](../modules/verification.md) | 660 | 125 | 2 | 787 |
+| [数据库迁移与回滚资料](../modules/database-history.md) | 254 | 21 | 0 | 275 |
+| **总计** | 1640 | 442 | 2 | 2084 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 
