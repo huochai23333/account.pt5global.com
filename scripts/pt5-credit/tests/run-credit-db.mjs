@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const source = "supabase_db_pt5-dropshipping";
 const token = randomUUID();
@@ -20,6 +20,10 @@ const migrationPath = requestedPath
       "../../../../PT5-dropshipping-supabase/supabase/migrations/20261230113000_pt5_credit_facility.sql",
     );
 const migration = readFileSync(migrationPath, "utf8").replace(/^\uFEFF/, "");
+const publication = readFileSync(
+  join(dirname(migrationPath), "20261230120254_publish_pt5_credit_agreement.sql"),
+  "utf8",
+).replace(/^\uFEFF/, "");
 const data = "/var/lib/postgresql/data";
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sqlFile = (name) =>
@@ -241,7 +245,7 @@ try {
   console.log("Synthetic test accounts, teams and orders loaded.");
   console.log("Migration", migrationPath);
   psql(target, "set role postgres;\n" + migration);
-  // Verify the real release state before exercising signatures with synthetic documents only.
+  // Verify both stages of the release with synthetic documents only.
   verify(target);
   const setupDraft = sqlFile("setup.sql").replace("{{AGREEMENT_BASE64}}", "");
   psql(target, setupDraft + `
@@ -256,7 +260,14 @@ try {
   `);
   console.log("PASS draft agreement blocks applications and private uploads");
   verify(target);
-  psql(target, "update credit_private.agreement_versions set published=true where version='1.0';");
+  psql(target, "set role postgres;\n" + publication);
+  psql(target, setupDraft + `
+    do $$ begin
+      assert (pg_temp.snap(6)->>'agreement_ready')::boolean;
+    end $$;
+    rollback;
+  `);
+  console.log("PASS confirmed agreement is available after publication");
   if (!process.argv.includes("--skip-tests")) {
     const { creditAgreement } =
       await import("../../../lib/credit-agreement.ts");

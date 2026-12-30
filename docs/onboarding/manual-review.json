@@ -55543,6 +55543,21 @@
     },
     {
       "repo": "supabase",
+      "file": "supabase/migrations/20261230120254_publish_pt5_credit_agreement.sql",
+      "module": "database-history",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
       "file": "supabase/rollbacks/logistics-page-date-range.sql",
       "module": "database-history",
       "status": "retained",

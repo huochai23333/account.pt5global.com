@@ -1,6 +1,6 @@
 # PT5 Global 授信数据库测试
 
-脚本先验证正式迁移中的未发布协议不能签署，证明文件不能上传。通过后仅在一次性隔离容器内开启合成资料的签署流程。
+脚本先验证协议未发布时不能签署、不能上传证明，再执行正式的协议发布迁移，核对客户入口已开放。所有测试签署只使用一次性隔离容器和合成资料。
 
 在网站仓库根目录执行以下命令，需要 Node.js 24、Docker 和本地 Global 数据库容器 `supabase_db_pt5-dropshipping`。
 
@@ -8,7 +8,7 @@
 node scripts/pt5-credit/tests/run-credit-db.mjs
 ```
 
-默认读取同级仓库中的 `PT5-dropshipping-supabase/supabase/migrations/20261230113000_pt5_credit_facility.sql`。也可用 `--migration=文件路径` 指定本地授信迁移文件。源数据库应提供这次迁移之前的 Global 结构。
+默认读取同级仓库中的 `PT5-dropshipping-supabase/supabase/migrations/20261230113000_pt5_credit_facility.sql` 以及同目录的 `20261230120254_publish_pt5_credit_agreement.sql`。也可用 `--migration=文件路径` 指定本地授信迁移文件，协议发布迁移放在同一目录。源数据库应提供这次迁移之前的 Global 结构。
 
 脚本仅读取本地容器的结构、角色名和所需的函数定义。它从同一镜像启动独立容器，关闭网络、端口映射和定时任务，数据目录使用临时内存盘。所有迁移、测试账号、订单、签署文件元数据和账务变动都在新容器内完成。默认在测试结束后停止并自动删除临时容器。
 

@@ -35,8 +35,8 @@
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 19 | 1 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 6 | 5 | 0 | 11 |
 | [测试、合同与维护脚本](../modules/verification.md) | 627 | 187 | 2 | 816 |
-| [数据库迁移与回滚资料](../modules/database-history.md) | 256 | 23 | 0 | 279 |
-| **总计** | 1577 | 563 | 2 | 2142 |
+| [数据库迁移与回滚资料](../modules/database-history.md) | 256 | 24 | 0 | 280 |
+| **总计** | 1577 | 564 | 2 | 2143 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 
