@@ -6,6 +6,7 @@ import { saveOpenLeadAsCustomer, cleanupSalesLeadConversion } from "./helpers/sa
 import { runLocalSupabaseSql } from "./helpers/local-supabase";
 import { readLocalPostgresRows, localSqlValue } from "./helpers/local-postgres-query";
 import { readDisposablePostgresTarget } from "../test-support/disposable-fixture";
+import { readActorQuota } from "../test-support/lead-sources-fixture";
 import { cleanupFixtureResources } from "../test-support/fixture-cleanup-sequence";
 import { buildLearningLeadWriteSql, buildLearningLeadReadSql, verifyLearningLeadReceipt } from "../../../PT5-dropshipping-supabase/scripts/learning-lead-fixture-sql.mjs";
 
@@ -83,9 +84,8 @@ test.describe("lead rules and administrator claims", () => {
   test("administrator claims for self, records contact, returns, reclaims and converts the lead", async ({ browser, baseURL }) => {
     await withOwnedLead(baseURL, async fixture => {
       const page = await fixture.openPage(browser), account = await loginAs(page, "administrator");
+      // 自己当天退回即可再领，准备时只需有一个可用名额。
       const actor = readActorQuota("email", account.email);
-      // 本例自己领取两次；额度不足时明确失败，不改历史claimed_at为测试腾位置。
-      expect(actor.claim_limit - actor.claim_count).toBeGreaterThanOrEqual(2);
       const contactNote = `管理员已联系客户，等待确认采购清单 ${fixture.id}`;
       await page.goto("/admin/wholesale/leads");
       await page.getByRole("button", { name: /^线索大厅(?:\s*\d+)?$/ }).click();
@@ -114,6 +114,7 @@ test.describe("lead rules and administrator claims", () => {
       await expect.poll(() => readLeadSnapshot(fixture.id).status).toBe("hall");
       const returned = readLeadSnapshot(fixture.id);
       expect(returned.history[0]).toMatchObject({ ended_by_user_id: actor.user_id, ended_reason: "admin_return", end_note: returnNote });
+      expect(readActorQuota("user_id", actor.user_id).claim_count).toBe(actor.claim_count);
       await page.getByRole("button", { name: "线索大厅" }).click();
       await page.getByTestId(claimId).click();
       await expect.poll(() => readLeadSnapshot(fixture.id).current_assignee_user_id).toBe(actor.user_id);
@@ -128,7 +129,7 @@ test.describe("lead rules and administrator claims", () => {
       expect(converted.history[0]).toEqual(returned.history[0]);
       expect(converted.history[1]).toMatchObject({ assignee_user_id: actor.user_id, ended_by_user_id: actor.user_id, ended_reason: "converted" });
       expect(converted.contacts).toEqual(contacted.contacts);
-      expect(readActorQuota("user_id", actor.user_id, false).claim_count).toBe(actor.claim_count + 2);
+      expect(readActorQuota("user_id", actor.user_id, false).claim_count).toBe(actor.claim_count + 1);
       await page.reload();
       await page.getByRole("button", { name: /^已成为客户/ }).click();
       await openLead(page, fixture.name);
@@ -234,23 +235,6 @@ async function finishLeadTest(errors: unknown[], steps: (() => Promise<unknown>)
   try { await cleanupFixtureResources(...steps); }
   catch (error) { errors.push(...(error instanceof AggregateError ? error.errors : [error])); }
   if (errors.length) throw new AggregateError(errors, `线索大厅验证未完成${fixtureId ? `，本次编号 ${fixtureId}` : ""}`);
-}
-
-function readActorQuota(column: "email" | "user_id", value: string, needsClaimRoom = true) {
-  const rows = readLocalPostgresRows<{ user_id: string; claim_count: number; claim_limit: number }>(`
-    select p.user_id, limits.partner as claim_limit,
-    (select count(*)::integer from public.sales_lead_assignments a
-      join public.sales_leads l on l.id=a.lead_id
-      where a.assignee_user_id=p.user_id and l.source_kind='partner'
-      and a.claimed_at >= (date_trunc('day',now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')
-      and a.claimed_at < ((date_trunc('day',now() at time zone 'Asia/Shanghai')+interval '1 day') at time zone 'Asia/Shanghai')) as claim_count
-    from public.user_profiles p cross join public.sales_lead_daily_limits limits
-    where p.${column}=${localSqlValue(value)}`);
-  expect(rows).toHaveLength(1);
-  expect(rows[0].user_id).toMatch(/^[a-f0-9-]{36}$/i);
-  // 夹具是合作伙伴线索，只核对这个来源的剩余额度，保留各来源的已有历史。
-  if (needsClaimRoom) expect(rows[0].claim_count, "专属账号当天合作伙伴认领额度不足").toBeLessThan(rows[0].claim_limit);
-  return rows[0];
 }
 
 function readLeadSnapshot(id: string) {

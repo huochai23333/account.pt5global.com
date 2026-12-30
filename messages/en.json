@@ -2367,7 +2367,7 @@
       "discord": "Discord",
       "legacy": "International Site",
       "partner": "Partners",
-      "hint": "Enter 0 to pause claims for a source. Changes apply immediately. Today's claims still count and existing assignments stay in place.",
+      "hint": "Enter 0 to pause claims for a source. Changes apply immediately without resetting today's usage or removing existing assignments.",
       "loading": "Loading limits…",
       "save": "Save limits",
       "saving": "Saving…",
@@ -3502,7 +3502,7 @@
         "title": "Convert within 30 days",
         "description": "Leads return to the hall if not added as customers within 30 days of the current claim. Contact records do not extend this deadline."
       },
-      "shared": "Each source resets at midnight Beijing time. The same rules apply to administrators, sales team leads and salespeople. Assignments, transfers and repeat claims count toward the recipient’s limit for that source and start a new 30-day period. Claiming a lead reveals its contact details and previous contact records."
+      "shared": "Each source resets at midnight Beijing time. The same rules apply to all roles. If you return a lead on the day you claim it, you get one slot back for that source. Later returns, returns by an administrator on your behalf, transfers, review requests and conversions do not restore a slot. Assignments, transfers and repeat claims use one of the recipient’s slots and start a new 30-day period. Claiming a lead reveals its contact details and previous contact records."
     },
     "header": {
       "title": "Lead Hall"
@@ -3653,7 +3653,7 @@
       },
       "return": {
         "title": "Return lead to hall",
-        "description": "Another salesperson can claim it after it is returned.",
+        "description": "Other salespeople can claim the returned lead. If you return a lead on the day you claim it, you get one slot back for that source. Dates follow Beijing time.",
         "reasonLabel": "Reason for return",
         "notePlaceholder": "Explain why this lead is being returned",
         "submit": "Confirm return"
@@ -3668,7 +3668,7 @@
       },
       "suggest": {
         "title": "Suggest removal",
-        "description": "Submitting ends your claim and sends the lead for review. The claim still counts toward today’s limit. Kept leads return to the hall.",
+        "description": "Submitting ends your claim and sends the lead for review without restoring a slot. Kept leads return to the hall.",
         "reasonLabel": "Additional details",
         "notePlaceholder": "Describe the issue with this lead",
         "submit": "Submit for review"
@@ -3733,7 +3733,7 @@
       "sales_lead_already_claimed": "Another salesperson just claimed this lead.",
       "sales_lead_source_kind_invalid": "The lead source did not match the selected filters. Reload the list.",
       "sales_lead_email_status_invalid": "The email status could not be verified. Reload the list.",
-      "sales_lead_daily_limit_reached": "This person has reached the daily limit for this source. Please try again tomorrow.",
+      "sales_lead_daily_limit_reached": "This person has reached the daily limit for this source.",
       "sales_lead_claims_paused": "An administrator has paused claims for this source.",
       "sales_lead_daily_limits_unavailable": "Claim limits are unavailable. Contact an administrator.",
       "sales_lead_not_active": "This lead changed, expired or was reassigned. Reopen the details to check.",
@@ -4235,6 +4235,9 @@
       "searchPlaceholder": "Enter order number"
     },
     "components_dashboard_wholesale_wholesale_settlement_release_section": {
+      "receivedFrom": "Received from",
+      "receivedTo": "Received through",
+      "invalidReceivedRange": "The start date must be on or before the end date.",
       "text001": " Post payment ",
       "text002": " Clear filter ",
       "text003": "All status",

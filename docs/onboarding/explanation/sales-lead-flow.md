@@ -22,9 +22,11 @@
 
 管理员在「系统设置 → 线索领取上限」调整三个来源的每人每日上限。默认 Discord 1 条、国际站 5 条、合作伙伴 5 条。北京时间零点分别重置。填 0 可暂停对应来源。提高上限后可以继续领到新上限，降低上限不收回已领线索。管理员安排、转派和退回后重新领取都计入接收人的对应来源次数。
 
-先应用[分来源迁移](../../../../PT5-dropshipping-supabase/supabase/migrations/20261228075603_sales_lead_daily_limits_by_source.sql)，再发布 Web。[设置表单](../../../components/dashboard/sales-leads/sales-lead-limit-settings.tsx)按版本更新 `sales_lead_daily_limits`，核对新版本和三个值。旧版本提交会提示重新加载。`get_sales_lead_page` 每次返回当前 `dailyLimits`，数据库创建认领周期时按实际来源再次判断。
+本人在认领当天（北京时间）主动退回大厅，原来源恢复 1 个名额，认领历史照常保留。重新领取会开启新的认领周期并占用 1 个名额。例如，今天已领满 5 条合作伙伴线索，退回其中 1 条后可以再领 1 条合作伙伴线索，国际站和 Discord 的额度不变。跨天退回、管理员代退、转派、提交审核和转客户都不返还名额。
 
-在空白专属本地项目串行运行[设置测试](../../../tests/e2e/sales-lead-limits-settings.spec.ts)与[三类线索测试](../../../tests/e2e/sales-lead-sources.spec.ts)。核验配置变更、版本冲突和刷新，逐来源核对第 1/5/5 次成功、下一次拒绝，确认退回仍占额度。恢复时只更新与本次提交版本及内容完全匹配的配置。
+依次应用[分来源迁移](../../../../PT5-dropshipping-supabase/supabase/migrations/20261228075603_sales_lead_daily_limits_by_source.sql)和[当天退回迁移](../../../../PT5-dropshipping-supabase/supabase/migrations/20261230034816_refund_same_day_sales_lead_returns.sql)，再发布 Web。[设置表单](../../../components/dashboard/sales-leads/sales-lead-limit-settings.tsx)按版本更新 `sales_lead_daily_limits`，核对新版本和三个值。旧版本提交会提示重新加载。`get_sales_lead_page` 每次返回当前 `dailyLimits`，数据库创建认领周期时按实际来源再次判断。
+
+在空白专属本地项目串行运行[设置测试](../../../tests/e2e/sales-lead-limits-settings.spec.ts)与[三类线索测试](../../../tests/e2e/sales-lead-sources.spec.ts)。核验配置变更、版本冲突和刷新。逐来源核对领满后无法再领，当天主动退回 1 条后只能再领 1 条。独立核对原周期的结束时间、结束原因和新周期的编号。恢复时只更新与本次提交版本及内容完全匹配的配置。
 
 ### 三类线索验收
 
@@ -44,7 +46,7 @@
 
 ### 退回大厅与建议退回
 
-仍有跟进价值的线索可以用「退回大厅」直接交回。发现无效信息时，仅可在自己当前认领的线索上选「建议退回」，选择原因后提交。选「其他原因」时需填写说明。已认领线索会结束本次认领，仍计入当天额度。已转化的客户不参与审核。
+仍有跟进价值的线索可以用「退回大厅」直接交回。发现无效信息时，仅可在自己当前认领的线索上选「建议退回」，选择原因后提交。选「其他原因」时需填写说明。提交审核会结束本次认领，即使当天提交也不返还名额。已转化的客户不参与审核。
 
 管理员进入「待审核」，点「审核」查看提交人、时间、原因和联系记录。确认保留会将线索放回大厅，确认删除会隐藏线索，保留历史和去重键。再次同步时，匹配的来源不会重新开放这条线索。数据库回归测试见 [sales_lead_review.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_review.sql)。
 

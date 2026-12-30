@@ -10,6 +10,7 @@ export async function compileSalesLeadScreen(
   entry:
     | "sales-lead-screen.tsx"
     | "mail-lead-links-screen.tsx"
+    | "settlement-release-received-screen.tsx"
     | "mail-signature-screen.tsx" = "sales-lead-screen.tsx",
 ) {
   const root = path.resolve(__dirname, "../../..");

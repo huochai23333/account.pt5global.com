@@ -9187,8 +9187,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-section.tsx",
       "module": "settlements",
-      "sha256": "607ccb5326ac8fce03f1ef8463076cdf6376e2cc9a68530f7736eabd3c5e642f",
-      "lines": 326,
+      "sha256": "417f876c778a31afc8e4c171bc625ae647c47ed3ed5d0a34313a1015db4407c4",
+      "lines": 370,
       "longestLine": 125,
       "parseErrors": 0,
       "declarations": [

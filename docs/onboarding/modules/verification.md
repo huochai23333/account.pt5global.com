@@ -111,7 +111,7 @@
 | [scripts/learning/manual-review.test.mjs](../../../scripts/learning/manual-review.test.mjs) | 已审保留：人工审查摘要和完整性反例 |
 | [scripts/learning/module-definitions.mjs](../../../scripts/learning/module-definitions.mjs) | 已审保留：汇总模块事实和指南路径 |
 | [scripts/learning/module-validation.mjs](../../../scripts/learning/module-validation.mjs) | 已审保留：模块路径与唯一归属验证；Markdown 本地链接验证 |
-| [scripts/learning/modules/business.mjs](../../../scripts/learning/modules/business.mjs) | 已审拆分：登记主要业务模块的学习入口；声明已核对的权限来源、完成凭证和验收命令 |
+| [scripts/learning/modules/business.mjs](../../../scripts/learning/modules/business.mjs) | 已审保留：维护业务模块说明；指向数据库核验及页面测试入口 |
 | [scripts/learning/modules/collaboration.mjs](../../../scripts/learning/modules/collaboration.mjs) | 已审保留：维护文档、模板、邮件与协作模块的业务说明和验证入口 |
 | [scripts/learning/modules/maintenance.mjs](../../../scripts/learning/modules/maintenance.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/modules/platform.mjs](../../../scripts/learning/modules/platform.mjs) | 已审拆分：基础设施模块学习说明 |
@@ -190,7 +190,7 @@
 | [scripts/wholesale-order-fees.test.mjs](../../../scripts/wholesale-order-fees.test.mjs) | 已审保留：费用计算和舍入顺序检查 |
 | [scripts/wholesale-settlement-unallocated-summary.test.mjs](../../../scripts/wholesale-settlement-unallocated-summary.test.mjs) | 已审保留：上海月份与收款日期范围；有效分配扣减与分币种合计；大集合与异常数值检查 |
 | [tests/contracts/document-library.spec.ts](../../../tests/contracts/document-library.spec.ts) | 已审拆分：格式和大小边界反例；操作凭证拒绝检查 |
-| [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审拆分：编译线索列表、未关联发件和个人签名的浏览器测试入口及样式 |
+| [tests/contracts/helpers/compile-sales-lead-screen.ts](../../../tests/contracts/helpers/compile-sales-lead-screen.ts) | 已审保留：打包受控浏览器场景及全站样式 |
 | [tests/contracts/helpers/mail-autosave.ts](../../../tests/contracts/helpers/mail-autosave.ts) | 已审保留：模拟输入、离页、断网和重开后的存稿行为；检验慢回执、冲突、附件失效和发件之间的顺序 |
 | [tests/contracts/helpers/mail-drafts.ts](../../../tests/contracts/helpers/mail-drafts.ts) | 已审保留：模拟本人草稿记录、版本回执和删除；验证中英文及两种宽度下的编辑、冲突和发送状态 |
 | [tests/contracts/helpers/mail-lead-links-screen.tsx](../../../tests/contracts/helpers/mail-lead-links-screen.tsx) | 已审保留：为未关联发件面板提供双语浏览器测试入口；标记真实组件首次挂载完成 |
@@ -198,6 +198,7 @@
 | [tests/contracts/helpers/mail-signature-screen.tsx](../../../tests/contracts/helpers/mail-signature-screen.tsx) | 已审保留：挂载真实邮件工作台并传入合成的初始资料 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
 | [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载双语线索列表和查询状态 |
+| [tests/contracts/helpers/settlement-release-received-screen.tsx](../../../tests/contracts/helpers/settlement-release-received-screen.tsx) | 已审保留：构造跨年、跨页和不同状态的模拟收款；加载真实财务收款组件 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
 | [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对本人发件的候选选择、二次确认和保存后重读；检查跨页忽略、恢复、重复项只读和管理员入口隐藏 |
@@ -205,7 +206,8 @@
 | [tests/contracts/playwright.config.ts](../../../tests/contracts/playwright.config.ts) | 已审保留：受控合同套件运行配置 |
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/contracts/sales-lead-email.spec.ts](../../../tests/contracts/sales-lead-email.spec.ts) | 已审保留：验证认领列表排序和发信状态；核对列表回执中的实时领取规则 |
+| [tests/contracts/sales-lead-email.spec.ts](../../../tests/contracts/sales-lead-email.spec.ts) | 已审保留：验证已认领线索排序与邮件状态；核对分来源上限及退回条件的双语显示 |
+| [tests/contracts/settlement-release-received-date.spec.ts](../../../tests/contracts/settlement-release-received-date.spec.ts) | 已审保留：核对起止日与组合筛选；验证分页、清空和反向日期；检查中英文桌面和手机显示 |
 | [tests/contracts/workspace-page-contracts.spec.ts](../../../tests/contracts/workspace-page-contracts.spec.ts) | 已审拆分：十三页正文正反例；错误页与结构故障；双宽度刷新和手机筛选 |
 | [tests/e2e/account-switcher.spec.ts](../../../tests/e2e/account-switcher.spec.ts) | 已审拆分：账号切换生命周期用例；身份与刷新终态核对 |
 | [tests/e2e/admin-auth-sync-recovery.spec.ts](../../../tests/e2e/admin-auth-sync-recovery.spec.ts) | 已审保留：旧 Auth 同步补偿场景；种子状态快照与恢复 |
@@ -794,7 +796,7 @@
 | [supabase/tests/sales_lead_conversion_concurrency.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_concurrency.mjs) | 已审拆分：专属SQL连接及实际阻塞观测；随机夹具归属与精确清理；四种转换/回收业务终态断言 |
 | [supabase/tests/sales_lead_conversion_migration_guard.mjs](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_conversion_migration_guard.mjs) | 已审拆分：隔离实例和合成身份核验；原迁移保护反例与回滚；原认领期限重算回归 |
 | [supabase/tests/sales_lead_customer_profile.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_customer_profile.sql) | 已审拆分：导入画像及跨日保留业务状态；转换回执/线索/客户一致凭证；身份冲突隔离与末行失败完整回滚 |
-| [supabase/tests/sales_lead_daily_limit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_daily_limit.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [supabase/tests/sales_lead_daily_limit.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_daily_limit.sql) | 已审保留：验证本人退回、重复请求和代退；验证各来源上限及管理员配置；覆盖上海午夜和夏令时边界 |
 | [supabase/tests/sales_lead_directory_identity.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_directory_identity.sql) | 已审拆分：旧来源误并的合成夹具；两次原迁移及来源/身份键完整关系；六网址精确规范化与幂等终态 |
 | [supabase/tests/sales_lead_followup.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_followup.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [supabase/tests/sales_lead_hall.sql](../../../../PT5-dropshipping-supabase/supabase/tests/sales_lead_hall.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |

@@ -5,13 +5,15 @@ import { DashboardPagedRecords } from "@/components/dashboard/dashboard-paged-re
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useId, useMemo, useState, useTransition } from "react";
 import { Plus, RefreshCcw, ReceiptText } from "lucide-react";
 import {
+  DashboardFilterField,
   DashboardListSection,
   DashboardSearchInput,
 } from "@/components/dashboard/dashboard-section-panel";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
 import type {
   WholesaleCustomer,
@@ -116,6 +118,14 @@ export function WholesaleSettlementReleaseSection({
   const currentRelease = releases.find((item) => item.id === selectedAllocationRelease?.id);
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState(ALL);
+  const [receivedFrom, setReceivedFrom] = useState("");
+  const [receivedTo, setReceivedTo] = useState("");
+  const invalidRange = Boolean(receivedFrom && receivedTo && receivedFrom > receivedTo);
+  const rangeErrorId = useId();
+  function clearReceivedRange() {
+    setReceivedFrom("");
+    setReceivedTo("");
+  }
   const ordersById = useMemo(
     () => new Map(orders.map((order) => [order.id, order])),
     [orders],
@@ -149,6 +159,9 @@ export function WholesaleSettlementReleaseSection({
   const filteredReleases = useMemo(() => {
     const searchValue = normalizeSearchText(searchText);
     return releases.filter((release) => {
+      // 收款日与日历控件都是 YYYY-MM-DD，直接比较即可包含首尾两天，避免时区偏移。
+      if (receivedFrom && release.received_on < receivedFrom) return false;
+      if (receivedTo && release.received_on > receivedTo) return false;
       if (statusFilter === REVIEW) {
         if (!directNumbers.has(release.id)) return false;
       } else if (statusFilter !== ALL && release.status !== statusFilter) return false;
@@ -169,12 +182,14 @@ export function WholesaleSettlementReleaseSection({
     directNumbers,
     ordersById,
     profilesById,
+    receivedFrom,
+    receivedTo,
     releases,
     searchText,
     statusFilter,
     tableText,
   ]);
-  const hasActiveFilters = searchText || statusFilter !== ALL;
+  const hasActiveFilters = searchText || receivedFrom || receivedTo || statusFilter !== ALL;
   return (
     <WholesalePageShell
       actions={
@@ -197,6 +212,8 @@ export function WholesaleSettlementReleaseSection({
       title={uiText("attribute003")}
     >
       <DuplicatePanel mode="receipts" onInspect={(number) => {
+        // 待核对提醒覆盖全部收款，跳转时不能被前一次日期范围挡住。
+        clearReceivedRange();
         setStatusFilter(REVIEW);
         setSearchText(number);
       }} />
@@ -236,6 +253,7 @@ export function WholesaleSettlementReleaseSection({
             onClick={() => {
               setSearchText("");
               setStatusFilter(ALL);
+              clearReceivedRange();
             }}
             type="button"
             variant="outline"
@@ -243,15 +261,41 @@ export function WholesaleSettlementReleaseSection({
             <RefreshCcw className="size-4" />
             {uiText("text002")}
           </Button>
-          {hasActiveFilters && (
+          <div className="col-span-full grid min-w-0 gap-3 sm:grid-cols-2">
+            <DashboardFilterField label={uiText("receivedFrom")}>
+              <DatePicker
+                aria-describedby={invalidRange ? rangeErrorId : undefined}
+                aria-invalid={invalidRange}
+                controlSize="compact"
+                data-testid="settlement-received-from"
+                onValueChange={setReceivedFrom}
+                value={receivedFrom}
+              />
+            </DashboardFilterField>
+            <DashboardFilterField label={uiText("receivedTo")}>
+              <DatePicker
+                aria-describedby={invalidRange ? rangeErrorId : undefined}
+                aria-invalid={invalidRange}
+                controlSize="compact"
+                data-testid="settlement-received-to"
+                onValueChange={setReceivedTo}
+                value={receivedTo}
+              />
+            </DashboardFilterField>
+          </div>
+          {invalidRange ? (
+            <p className="col-span-full text-sm text-status-danger" id={rangeErrorId} role="alert">
+              {uiText("invalidReceivedRange")}
+            </p>
+          ) : hasActiveFilters && (
             <span aria-live="polite" className="col-span-full text-xs text-content-muted">
               {uiText("listCount", { count: filteredReleases.length, total: releases.length })}
             </span>
           )}
         </div>
 
-        <DashboardPagedRecords items={filteredReleases}
-          queryKey={JSON.stringify([searchText, statusFilter])}>
+        {!invalidRange && <DashboardPagedRecords items={filteredReleases}
+          queryKey={JSON.stringify([searchText, statusFilter, receivedFrom, receivedTo])}>
           {(pageRows) => (
             <>
             {filteredReleases.length > 0 ? (
@@ -280,7 +324,7 @@ export function WholesaleSettlementReleaseSection({
             )}
             </>
           )}
-        </DashboardPagedRecords>
+        </DashboardPagedRecords>}
       </DashboardListSection>
 
       {createDialogOpen ? (

@@ -62,7 +62,7 @@ test.describe("partner lead daily claim limit", () => {
       const rejected = await sixthResponse;
       expect(rejected.ok()).toBe(false);
       expect(await rejected.json()).toMatchObject({ message: "sales_lead_daily_limit_reached" });
-      await expect(page.getByText("该负责人今天已达到此来源的领取上限，请明天再试。")).toBeVisible();
+      await expect(page.getByText("该负责人今天已达到此来源的领取上限。", { exact: true })).toBeVisible();
       // 拒绝不能新增周期或改写任何已有字段/版本，两条目标均独立保持。
       expect(readDailyLimitProof(fixture.actorId, sixth.id)).toEqual(unclaimed);
       expect(readDailyLimitProof(fixture.actorId, fifth.id)).toEqual(claimed);
@@ -84,7 +84,7 @@ test.describe("partner lead daily claim limit", () => {
         const response = page.waitForResponse(item => item.url().endsWith("/rpc/claim_sales_lead") && item.request().method() === "POST");
         await getLeadRow(page, sixth.name).getByRole("button", { name: "Claim lead" }).click();
         expect((await response).ok()).toBe(false);
-        await expect(page.getByText("This person has reached the daily limit for this source. Please try again tomorrow.")).toBeVisible();
+        await expect(page.getByText("This person has reached the daily limit for this source.", { exact: true })).toBeVisible();
         expect(readDailyLimitProof(fixture.actorId, sixth.id)).toEqual(unclaimed);
         expect(readDailyLimitProof(fixture.actorId, fifth.id)).toEqual(claimed);
         await expectNoHorizontalOverflow(page);

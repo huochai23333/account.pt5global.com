@@ -120,6 +120,14 @@ for (const locale of ["zh", "en"] as const) {
       await expect(rules.locator("p")).toContainText(zh
         ? "每人每天可领取 Discord 2 条、国际站 1 条、合作伙伴 7 条"
         : "Each person can claim 2 Discord leads, 1 International Site lead and 7 Partner leads per day");
+      await expect(rules.locator("p")).toContainText(zh
+        ? "本人在认领当天主动退回，原来源恢复 1 个名额。"
+        : "If you return a lead on the day you claim it, you get one slot back for that source.");
+      await expect(rules.locator("p")).toContainText(zh
+        ? "跨天退回、管理员代退、转派、提交审核或转客户均不返还名额。"
+        : "Later returns, returns by an administrator on your behalf, transfers, review requests and conversions do not restore a slot.");
+      expect(await rules.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      await rules.screenshot({ path: info.outputPath("rules.png"), animations: "disabled" });
       await rules.locator("summary").click();
       const pending = page.getByRole("checkbox", { name: zh ? "只看待发" : "Pending emails only" });
       const mine = page.getByRole("button", { name: zh ? /^我的线索/ : /^My Leads/ });

@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { expect, type Browser, type BrowserContext } from "@playwright/test";
 import { runLocalSupabaseSql as sql } from "../e2e/helpers/local-supabase";
-import { localSqlValue as quote } from "../e2e/helpers/local-postgres-query";
+import { localSqlValue as quote, readLocalPostgresRows } from "../e2e/helpers/local-postgres-query";
 import { cleanupFixtureResources } from "./fixture-cleanup-sequence";
 import { requireConversionUuid, type SalesLeadConversionManifest } from "./sales-lead-conversion-proof";
 import { cleanupLocalSalesLeadConversion } from "./sales-lead-conversion-store";
@@ -18,6 +18,26 @@ export type SourceCase = {
 };
 
 const stages = ["复购客户", "询盘客户", "样单客户", "成交客户", "未分组"];
+
+// 管理员退自己的线索和代他人退回都记为 admin_return，需核对实际结束人。
+export function readActorQuota(column: "email" | "user_id", value: string, needsClaimRoom = true) {
+  const rows = readLocalPostgresRows<{ user_id: string; claim_count: number; claim_limit: number }>(`
+    select p.user_id, limits.partner as claim_limit,
+    (select count(*)::integer from public.sales_lead_assignments a
+      join public.sales_leads l on l.id=a.lead_id
+      where a.assignee_user_id=p.user_id and l.source_kind='partner'
+      and (a.ended_reason in ('voluntary_return','admin_return') and a.ended_by_user_id=a.assignee_user_id
+           and (a.ended_at at time zone 'Asia/Shanghai')::date = (a.claimed_at at time zone 'Asia/Shanghai')::date) is not true
+      and a.claimed_at >= (date_trunc('day',now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')
+      and a.claimed_at < ((date_trunc('day',now() at time zone 'Asia/Shanghai')+interval '1 day') at time zone 'Asia/Shanghai')) as claim_count
+    from public.user_profiles p cross join public.sales_lead_daily_limits limits
+    where p.${column}=${quote(value)}`);
+  expect(rows).toHaveLength(1);
+  expect(rows[0].user_id).toMatch(/^[a-f0-9-]{36}$/i);
+  // 夹具是合作伙伴线索，只核对这个来源的剩余额度，保留各来源的已有历史。
+  if (needsClaimRoom) expect(rows[0].claim_count, "专属账号当天合作伙伴认领额度不足").toBeLessThan(rows[0].claim_limit);
+  return rows[0];
+}
 
 function makeLead(kind: SourceCase["kind"], stage: string | null = null): SourceCase {
   const id = randomUUID();
@@ -154,10 +174,16 @@ export async function withLeadSources(
   browser: Browser, baseURL: string | undefined,
   run: (fixture: { admin: Actor; first: Actor; second: Actor; leads: SourceCase[];
     pageFor: (actor: Actor) => ReturnType<BrowserContext["newPage"]> }) => Promise<void>,
+  options: { testDailyLimits?: boolean } = {},
 ) {
   const auth = localAuth(baseURL);
   const actors: Actor[] = [], contexts: BrowserContext[] = [];
   const leads = [makeLead("partner"), makeLead("discord"), ...stages.map(stage => makeLead("legacy", stage))];
+  // 各来源都比默认上限多一条，退回后用另一条线索验证名额是否恢复。
+  if (options.testDailyLimits) {
+    leads.push(makeLead("discord"), makeLead("legacy", stages[0]),
+      ...Array.from({ length: 5 }, () => makeLead("partner")));
+  }
   const errors: unknown[] = [];
   let installing = false;
   try {

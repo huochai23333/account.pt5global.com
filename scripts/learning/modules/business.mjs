@@ -19,7 +19,7 @@ export const businessModules = [
     purpose: "分别查看合作伙伴、Discord 社群和国际站线索，认领后跟进并按现有建档流程转为客户。国际站沿用来源编码 legacy。",
     flow: "双仓同步或私有 Excel 导入 → 线索大厅按来源和国际站客户阶段筛选 → 认领、联系 → 添加为客户并绑定本次认领",
     permissions: "管理员可见完整联系方式，并在系统设置调整分来源的每人每日上限。默认 Discord 1 条、国际站 5 条、合作伙伴 5 条。业务员和业务组长仅可读取本人有效认领或本人已转客户的完整资料。认领满 30 天仍未转为客户的线索退回大厅。组长在团队管理中另按当前成员归属查阅跟进记录。同步入口另核验管理员或计划任务。",
-    evidence: "按线索编号读回认领周期、负责人、联系记录、结束原因及关联客户。跟进工作台按上海日期计算提醒，按认领月份统计首次联系效率和转化率。导入按来源路径与 SHA 核对终态、计数及冲突。",
+    evidence: "按线索编号读回认领周期、负责人、联系记录、结束人、结束原因及关联客户。按上海自然日和来源核对本人当天退回后仅恢复一个名额，历史仍保留。跟进工作台按上海日期计算提醒，按认领月份统计首次联系效率和转化率。导入按来源路径与 SHA 核对终态、计数及冲突。",
     maintenance: "从[线索数据流](../explanation/sales-lead-flow.md)定位列表、权限、写入凭证和客户绑定。双仓补发及私有导入见[后端函数指南](../../../../PT5-dropshipping-supabase/docs/onboarding/functions.md#线索同步示例)。",
     verification:
       "npm run test:followup 和 npm run test:learning:browser -- sales-lead-receipts。专属环境另跑 sales-lead-sources 页面测试及后端 sales_lead_followup、sales_lead_source_imports、sales_lead_visibility SQL。双仓与 Excel 的离线测试见后端函数指南",
@@ -91,7 +91,7 @@ export const businessModules = [
     permissions: "管理员和财务可发布及取消待分配收款。管理员、业务组长、业务员和财务可分配及清空。已发放提成的关联订单受数据库保护。",
     evidence: "核对收款编号、下一修订号、有效分配和关联结汇；清空后保留原冲销行，活动分配与关联结汇均归零。",
     maintenance: "见[结汇收款数据流](../explanation/wholesale-settlement-release-flow.md)。分别维护订单分配、清空核对、月度已分配与未分配口径。",
-    verification: "npm run test:settlement-unallocated；npm run test:learning:browser -- wholesale-settlement-release-publication-recovery wholesale-settlement-release-clear-recovery；后端结汇 SQL 隔离执行；原浏览器套件按准入执行",
+    verification: "先用 npm run test:contracts -- settlement-release-received-date 核对收款日期范围与全局统计，再用 npm run test:settlement-unallocated 核对余额。收款发布与清空回归用 npm run test:learning:browser -- wholesale-settlement-release-publication-recovery wholesale-settlement-release-clear-recovery。后端结汇 SQL 在隔离环境执行",
   },
   {
     id: "wholesale-commission",

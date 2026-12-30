@@ -19,7 +19,7 @@
 | [批发订单与费用](../modules/wholesale-orders.md) | 47 | 31 | 0 | 78 |
 | [库存订单与专属信贷](../modules/inventory.md) | 23 | 7 | 0 | 30 |
 | [物流同步与档案](../modules/logistics.md) | 17 | 3 | 0 | 20 |
-| [结汇收款发布与分配](../modules/settlements.md) | 11 | 9 | 0 | 20 |
+| [结汇收款发布与分配](../modules/settlements.md) | 12 | 8 | 0 | 20 |
 | [批发提成与推荐佣金](../modules/wholesale-commission.md) | 3 | 11 | 0 | 14 |
 | [批发业务参数](../modules/business-settings.md) | 4 | 7 | 0 | 11 |
 | [批发 VIP](../modules/vip.md) | 8 | 10 | 0 | 18 |
@@ -33,9 +33,9 @@
 | [账号、人员档案与私有备注](../modules/accounts.md) | 26 | 5 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 20 | 0 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 7 | 4 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 663 | 124 | 2 | 789 |
-| [数据库迁移与回滚资料](../modules/database-history.md) | 255 | 21 | 0 | 276 |
-| **总计** | 1649 | 439 | 2 | 2090 |
+| [测试、合同与维护脚本](../modules/verification.md) | 666 | 123 | 2 | 791 |
+| [数据库迁移与回滚资料](../modules/database-history.md) | 256 | 21 | 0 | 277 |
+| **总计** | 1654 | 437 | 2 | 2093 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 

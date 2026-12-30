@@ -15171,16 +15171,22 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "417f876c778a31afc8e4c171bc625ae647c47ed3ed5d0a34313a1015db4407c4",
+      "responsibilities": [
+        "组织收款筛选与分页",
+        "展示全部可见收款汇总及待核对入口",
+        "连接发布和分配弹窗"
+      ],
+      "reason": "列表先按收款日、状态及文本过滤，再分页。提醒和统计继续使用未筛选集合。",
+      "dataFlow": "从页面数据按 received_on 比较首尾日。日期倒置显示错误，检查重复收款时重置日期。弹窗仍交由原有操作处理。",
+      "permissionBoundary": "只筛选服务端授权返回的数据，不扩大可见范围，不改变发布、分配或取消权限。",
+      "verification": [
+        "npm run test:contracts -- settlement-release-received-date"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
     },
     {
       "repo": "web",
@@ -28257,22 +28263,42 @@
       "repo": "web",
       "file": "scripts/learning/modules/business.mjs",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "ad12c28526bc3cd0a7b1ebd675a355602e09ff021d88bbb3469be68040669a71",
+      "previousReview": {
+        "repo": "web",
+        "file": "scripts/learning/modules/business.mjs",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "ad12c28526bc3cd0a7b1ebd675a355602e09ff021d88bbb3469be68040669a71",
+        "responsibilities": [
+          "登记主要业务模块的学习入口",
+          "声明已核对的权限来源、完成凭证和验收命令"
+        ],
+        "reason": "集中登记业务模块说明与验收入口。团队章节记录姓名同步、按编号区分以及简介编辑，与团队事务和显示组件一致。",
+        "dataFlow": "业务登记信息经学习地图生成器写入模块页，团队验收从浏览器流程追溯到写入和视图两个回滚脚本。",
+        "permissionBoundary": "声明仅帮助定位和验收，实际权限仍由工作台、当前账号和数据库函数决定。",
+        "verification": [
+          "npm run check:learning",
+          "npm run test:learning:browser -- wholesale-teams.spec.ts"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "retained",
+      "sha256": "f956f9fac45d7f1428fbc1951c43916a5b9620aaa36cc6c1cc2082ecf4144ba6",
       "responsibilities": [
-        "登记主要业务模块的学习入口",
-        "声明已核对的权限来源、完成凭证和验收命令"
+        "维护业务模块说明",
+        "指向数据库核验及页面测试入口"
       ],
-      "reason": "集中登记业务模块说明与验收入口。团队章节记录姓名同步、按编号区分以及简介编辑，与团队事务和显示组件一致。",
-      "dataFlow": "业务登记信息经学习地图生成器写入模块页，团队验收从浏览器流程追溯到写入和视图两个回滚脚本。",
-      "permissionBoundary": "声明仅帮助定位和验收，实际权限仍由工作台、当前账号和数据库函数决定。",
+      "reason": "同一份模块定义为维护说明与学习索引提供一致的验证路径。",
+      "dataFlow": "刷新地图时读取各模块的流程、权限、证据及命令，生成对应模块指南。",
+      "permissionBoundary": "仅提供文档，不能改变账号或业务权限。",
       "verification": [
-        "npm run check:learning",
-        "npm run test:learning:browser -- wholesale-teams.spec.ts"
+        "npm run check:learning"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
     },
     {
       "repo": "web",
@@ -30195,50 +30221,69 @@
           "repo": "web",
           "file": "tests/contracts/helpers/compile-sales-lead-screen.ts",
           "module": "verification",
-          "status": "retained",
-          "sha256": "d1f141cb7edac4cea70aa04b41ed0fa47e143d9119a0e0e0d8cefca759b485b3",
+          "previousReview": {
+            "repo": "web",
+            "file": "tests/contracts/helpers/compile-sales-lead-screen.ts",
+            "module": "verification",
+            "status": "retained",
+            "sha256": "d1f141cb7edac4cea70aa04b41ed0fa47e143d9119a0e0e0d8cefca759b485b3",
+            "responsibilities": [
+              "编译线索列表浏览器测试入口与样式"
+            ],
+            "reason": "将编译器依赖和合成连接参数放在测试入口之外，可复用真实页面组件，测试无需启动开发服务器。",
+            "dataFlow": "读取全局样式和线索测试入口，经项目内的 PostCSS 与 Next 编译器生成供浏览器夹具加载的 CSS 和 JS。",
+            "permissionBoundary": "只写 Playwright 测试输出目录，打包时固定回环地址和合成公钥。",
+            "verification": [
+              "npm run test:contracts -- sales-lead-email.spec.ts"
+            ],
+            "unresolved": [],
+            "reviewer": "Codex",
+            "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+          },
+          "status": "refactored",
+          "sha256": "7e8d13a5103fb5b8edf7a3117dbebaf829cd3379233745c15a83b264f8e191d9",
           "responsibilities": [
-            "编译线索列表浏览器测试入口与样式"
+            "编译线索列表和未关联发件面板的浏览器测试入口及样式"
           ],
-          "reason": "将编译器依赖和合成连接参数放在测试入口之外，可复用真实页面组件，测试无需启动开发服务器。",
-          "dataFlow": "读取全局样式和线索测试入口，经项目内的 PostCSS 与 Next 编译器生成供浏览器夹具加载的 CSS 和 JS。",
-          "permissionBoundary": "只写 Playwright 测试输出目录，打包时固定回环地址和合成公钥。",
+          "reason": "两种组件测试共用同一套样式处理和打包设置，显式限定可选择的两个入口，保留线索列表作为默认入口。",
+          "dataFlow": "由测试指定输出目录和入口，用项目内的 PostCSS 与 Next 编译器打包测试页，返回 CSS 和 JS 给受控路由。",
+          "permissionBoundary": "仅向测试输出目录写入，打包时固定回环地址和合成公钥，不加载生产页面。",
           "verification": [
-            "npm run test:contracts -- sales-lead-email.spec.ts"
+            "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts"
           ],
           "unresolved": [],
           "reviewer": "Codex",
-          "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+          "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
         },
         "status": "refactored",
-        "sha256": "7e8d13a5103fb5b8edf7a3117dbebaf829cd3379233745c15a83b264f8e191d9",
+        "sha256": "7456ecac1272458085bdf4e940c11c68e3b60e224a335579b29af7c3c4b0f2d6",
         "responsibilities": [
-          "编译线索列表和未关联发件面板的浏览器测试入口及样式"
+          "编译线索列表、未关联发件和个人签名的浏览器测试入口及样式"
         ],
-        "reason": "两种组件测试共用同一套样式处理和打包设置，显式限定可选择的两个入口，保留线索列表作为默认入口。",
-        "dataFlow": "由测试指定输出目录和入口，用项目内的 PostCSS 与 Next 编译器打包测试页，返回 CSS 和 JS 给受控路由。",
-        "permissionBoundary": "仅向测试输出目录写入，打包时固定回环地址和合成公钥，不加载生产页面。",
+        "reason": "三个受控页面使用一致的项目编译器和 CSS 处理流程，默认入口仍为线索列表。",
+        "dataFlow": "按有限的入口名称选择测试页，用 Next 编译器和项目 PostCSS 配置打包，向测试返回脚本和样式。",
+        "permissionBoundary": "仅写入测试输出目录。编译时使用固定的回环地址和合成公钥，无需加载真实环境变量。",
         "verification": [
-          "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts"
+          "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts mail-signature.spec.ts"
         ],
         "unresolved": [],
         "reviewer": "Codex",
         "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
       },
-      "status": "refactored",
-      "sha256": "7456ecac1272458085bdf4e940c11c68e3b60e224a335579b29af7c3c4b0f2d6",
+      "status": "retained",
+      "sha256": "e3cdfb364d7b63725fc8c791af0156ee8b827640478092d6490985b5a62e03fb",
       "responsibilities": [
-        "编译线索列表、未关联发件和个人签名的浏览器测试入口及样式"
+        "打包受控浏览器场景及全站样式"
       ],
-      "reason": "三个受控页面使用一致的项目编译器和 CSS 处理流程，默认入口仍为线索列表。",
-      "dataFlow": "按有限的入口名称选择测试页，用 Next 编译器和项目 PostCSS 配置打包，向测试返回脚本和样式。",
-      "permissionBoundary": "仅写入测试输出目录。编译时使用固定的回环地址和合成公钥，无需加载真实环境变量。",
+      "reason": "共用本地编译配置，保持线索、邮件与结汇的测试条件一致。",
+      "dataFlow": "从固定入口列表选择场景，经本地 SWC、webpack 和 PostCSS 编译，由测试加载脚本及样式。",
+      "permissionBoundary": "编译使用合成服务配置，无生产账号和密钥。",
       "verification": [
-        "npm run test:contracts -- sales-lead-email.spec.ts mail-lead-links.spec.ts mail-signature.spec.ts"
+        "npm run test:contracts -- settlement-release-received-date"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件阅读并追踪调用方、数据权限和验证入口"
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
     },
     {
       "repo": "web",
@@ -30416,6 +30461,26 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "逐文件核对源码、直接调用方与权限边界"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/helpers/settlement-release-received-screen.tsx",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "47d8f9675fbc51339bb09329814591b840add897adb69a23b3a46614e3d9a861",
+      "responsibilities": [
+        "构造跨年、跨页和不同状态的模拟收款",
+        "加载真实财务收款组件"
+      ],
+      "reason": "同一发布日期配以不同收款日，可以辨别日期字段是否取错。",
+      "dataFlow": "传入 22 条合成收款和固定汇总，通过本地路由及双语上下文渲染财务页面。",
+      "permissionBoundary": "模拟路由拒绝导航和刷新，所有资料为测试构造。",
+      "verification": [
+        "npm run test:contracts -- settlement-release-received-date"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
     },
     {
       "repo": "web",
@@ -30600,37 +30665,78 @@
         "repo": "web",
         "file": "tests/contracts/sales-lead-email.spec.ts",
         "module": "verification",
+        "previousReview": {
+          "repo": "web",
+          "file": "tests/contracts/sales-lead-email.spec.ts",
+          "module": "verification",
+          "status": "retained",
+          "sha256": "a3911efef778e340a59a9a21057caa04e3a00c6b8fb51d15ec069f2097882d66",
+          "responsibilities": [
+            "验证认领列表的邮件筛选和分页",
+            "验证发件状态变化及错误恢复"
+          ],
+          "reason": "同一组模拟认领数据覆盖两种语言、两种屏宽、业务员和管理员视图，便于比较筛选前后的位置和数量。",
+          "dataFlow": "编译测试外壳并拦截列表 RPC，用合成响应核对请求参数、列表与卡片、末页回退和缺失凭证后的重试。",
+          "permissionBoundary": "浏览器仅使用受控回环路由，拒绝其他请求，不向真实客户发送邮件。数据库权限由独立 SQL 测试核验。",
+          "verification": [
+            "npm run test:contracts -- sales-lead-email.spec.ts"
+          ],
+          "unresolved": [],
+          "reviewer": "Codex",
+          "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+        },
         "status": "retained",
-        "sha256": "a3911efef778e340a59a9a21057caa04e3a00c6b8fb51d15ec069f2097882d66",
+        "sha256": "4dec218d236f5209e0bc58dde19d2e276d7a0dc625d8d7879af0940768c8941d",
         "responsibilities": [
-          "验证认领列表的邮件筛选和分页",
-          "验证发件状态变化及错误恢复"
+          "验证认领列表排序和发信状态",
+          "核对列表回执中的实时领取规则"
         ],
-        "reason": "同一组模拟认领数据覆盖两种语言、两种屏宽、业务员和管理员视图，便于比较筛选前后的位置和数量。",
-        "dataFlow": "编译测试外壳并拦截列表 RPC，用合成响应核对请求参数、列表与卡片、末页回退和缺失凭证后的重试。",
-        "permissionBoundary": "浏览器仅使用受控回环路由，拒绝其他请求，不向真实客户发送邮件。数据库权限由独立 SQL 测试核验。",
+        "reason": "同一列表请求同时返回额度与邮件状态，复用受控回执检查显示同步、跨页筛选和失败恢复。",
+        "dataFlow": "拦截列表请求并按筛选构造回执，检查中英文摘要和展开文案，以及卡片和列表顺序。",
+        "permissionBoundary": "仅使用合成资料，真实账号写入由独立浏览器用例验证。",
         "verification": [
-          "npm run test:contracts -- sales-lead-email.spec.ts"
+          "playwright test --config tests/contracts/playwright.config.ts sales-lead-email.spec.ts"
         ],
         "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "逐文件阅读并核对调用方、数据边界及验证入口"
+        "reviewMethod": "逐文件核对源码、直接调用方与权限边界"
       },
       "status": "retained",
-      "sha256": "4dec218d236f5209e0bc58dde19d2e276d7a0dc625d8d7879af0940768c8941d",
+      "sha256": "163f01f83e40c8846d31d25fa5c9355a52fdd047718d704299383d5abacdbfb0",
       "responsibilities": [
-        "验证认领列表排序和发信状态",
-        "核对列表回执中的实时领取规则"
+        "验证已认领线索排序与邮件状态",
+        "核对分来源上限及退回条件的双语显示"
       ],
-      "reason": "同一列表请求同时返回额度与邮件状态，复用受控回执检查显示同步、跨页筛选和失败恢复。",
-      "dataFlow": "拦截列表请求并按筛选构造回执，检查中英文摘要和展开文案，以及卡片和列表顺序。",
-      "permissionBoundary": "仅使用合成资料，真实账号写入由独立浏览器用例验证。",
+      "reason": "规则与邮件筛选共用列表回执，需要一起核对不同布局的展示。",
+      "dataFlow": "拦截合成列表请求，核对排序、分页、缺失回执和展开规则。",
+      "permissionBoundary": "拦截测试页面请求，禁止向外部发送邮件。",
       "verification": [
-        "playwright test --config tests/contracts/playwright.config.ts sales-lead-email.spec.ts"
+        "npm run test:contracts -- sales-lead-email.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "逐文件核对源码、直接调用方与权限边界"
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
+    },
+    {
+      "repo": "web",
+      "file": "tests/contracts/settlement-release-received-date.spec.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "46ed78ec26fea9d918f4d0f048a18ffc27dc212f353b0fe534de676874fe9371",
+      "responsibilities": [
+        "核对起止日与组合筛选",
+        "验证分页、清空和反向日期",
+        "检查中英文桌面和手机显示"
+      ],
+      "reason": "可用同一组可见记录同时比较筛选前后的分页与统计口径。",
+      "dataFlow": "在真实组件里用键盘和日历输入日期，比对返回行编号、统计卡和空状态。",
+      "permissionBoundary": "仅操作受控文档，阻断外部请求，不发布或分配收款。",
+      "verification": [
+        "npm run test:contracts -- settlement-release-received-date"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
     },
     {
       "repo": "web",
@@ -46469,16 +46575,22 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "9fde037b241ca46a7830f7012658c5926fec67199fe03680bc0cc29040e783c1",
+      "responsibilities": [
+        "验证本人退回、重复请求和代退",
+        "验证各来源上限及管理员配置",
+        "覆盖上海午夜和夏令时边界"
+      ],
+      "reason": "同一事务便于同时核对有效占用、历史数量以及失败后不变的状态。",
+      "dataFlow": "以合成角色调用认领、安排、转派和退回入口，对比申请前后周期及负责人，最后整体回滚。",
+      "permissionBoundary": "要求独立空库和专属测试身份，不修改已有业务数据。",
+      "verification": [
+        "在独立 Supabase 空库中执行 supabase/tests/sales_lead_daily_limit.sql，回滚后独立核对，运行 sales-lead-sources.spec.ts 的同一业务员用例"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
     },
     {
       "repo": "supabase",
@@ -53454,6 +53566,26 @@
       "unresolved": [],
       "reviewer": "Codex",
       "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261230034816_refund_same_day_sales_lead_returns.sql",
+      "module": "database-history",
+      "status": "retained",
+      "sha256": "9c215accdf3841b9b78e2f8bd9e8c3aacd5209c7180f27d32e0988a2cb4aed45",
+      "responsibilities": [
+        "在创建认领周期时核对各来源的可用额度",
+        "排除上海当日本人已退回的周期"
+      ],
+      "reason": "按周期计数避免重复发放名额，兼容管理员自退记录。",
+      "dataFlow": "锁定负责人和来源上限，在当日窗口比对结束原因、结束时间及结束人，超额时拒绝创建周期。",
+      "permissionBoundary": "沿用原有内部函数和调用权限，前端角色不可直接调用，不修改认领历史。",
+      "verification": [
+        "在独立 Supabase 空库中执行 supabase/tests/sales_lead_daily_limit.sql，回滚后独立核对，运行 sales-lead-sources.spec.ts 的同一业务员用例"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
     },
     {
       "repo": "supabase",

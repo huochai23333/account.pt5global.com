@@ -2367,7 +2367,7 @@
       "discord": "Discord",
       "legacy": "国际站",
       "partner": "合作伙伴",
-      "hint": "填 0 可暂停该来源的领取。保存后立即生效，今天已领取的条数仍计入额度，已领取的线索不会被收回。",
+      "hint": "填 0 可暂停该来源的领取。保存后立即生效，不会重置今日已用额度，也不会收回已领线索。",
       "loading": "正在读取领取上限…",
       "save": "保存上限",
       "saving": "正在保存…",
@@ -3502,7 +3502,7 @@
         "title": "30天内成为客户",
         "description": "本次认领满30天仍未添加为客户，线索会自动退回大厅。记录联系不会延长期限。"
       },
-      "shared": "各来源单独计数，每天北京时间 0 点重置。管理员、业务组长和业务员适用相同规则。安排、转派、退回后重新领取均计入新负责人当天的对应来源额度，并开始新的 30 天周期。认领后可查看联系方式和此前的联系记录。"
+      "shared": "各来源单独计数，每天北京时间 0 点重置。所有角色适用相同规则。本人在认领当天主动退回，原来源恢复 1 个名额。跨天退回、管理员代退、转派、提交审核或转客户均不返还名额。安排、转派和重新认领都会占用接收人的名额，并开始新的 30 天周期。认领后可查看联系方式和此前的联系记录。"
     },
     "header": {
       "title": "线索大厅"
@@ -3653,7 +3653,7 @@
       },
       "return": {
         "title": "退回线索大厅",
-        "description": "退回后其他业务员可以重新认领。",
+        "description": "退回后其他业务员可以重新认领。本人在认领当天主动退回，原来源恢复 1 个名额。以北京时间为准。",
         "reasonLabel": "退回原因",
         "notePlaceholder": "说明为什么退回这条线索",
         "submit": "确认退回"
@@ -3668,7 +3668,7 @@
       },
       "suggest": {
         "title": "建议退回",
-        "description": "提交后，本次认领结束，线索移至待审核，今日额度不返还。管理员保留后，线索会回到大厅。",
+        "description": "提交后，本次认领结束，线索移至待审核，不返还领取名额。管理员保留后，线索会回到大厅。",
         "reasonLabel": "补充说明",
         "notePlaceholder": "请说明这条线索存在的问题",
         "submit": "提交审核"
@@ -3733,7 +3733,7 @@
       "sales_lead_already_claimed": "这条线索刚刚已被其他业务员认领。",
       "sales_lead_source_kind_invalid": "线索来源与筛选条件不一致，请重新加载。",
       "sales_lead_email_status_invalid": "邮件发送状态无法确认，请重新加载列表。",
-      "sales_lead_daily_limit_reached": "该负责人今天已达到此来源的领取上限，请明天再试。",
+      "sales_lead_daily_limit_reached": "该负责人今天已达到此来源的领取上限。",
       "sales_lead_claims_paused": "管理员已暂停此来源的线索领取。",
       "sales_lead_daily_limits_unavailable": "暂时无法读取领取上限，请联系管理员。",
       "sales_lead_not_active": "这条线索已更新、过期或转交，请重新打开详情核对。",
@@ -4235,6 +4235,9 @@
       "searchPlaceholder": "输入订单号"
     },
     "components_dashboard_wholesale_wholesale_settlement_release_section": {
+      "receivedFrom": "收款开始日期",
+      "receivedTo": "收款结束日期",
+      "invalidReceivedRange": "开始日期不能晚于结束日期，请调整收款日期范围。",
       "text001": " 发布收款 ",
       "text002": " 清空筛选 ",
       "text003": "全部状态",
