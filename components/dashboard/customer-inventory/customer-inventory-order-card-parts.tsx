@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  CreditCard,
   MoreHorizontal,
   PackageSearch,
   Pencil,
@@ -11,43 +10,82 @@ import {
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
+import {
+  CreditOrder,
+  useCreditOrderState,
+} from "@/components/dashboard/credit/credit-order";
 import { Button } from "@/components/ui/button";
-import type {
-  CustomerInventoryOrder,
-  CustomerInventoryPageData,
-} from "@/lib/customer-inventory-types";
+import { StatusBadge } from "@/components/ui/status-badge";
+import type { CustomerInventoryOrder } from "@/lib/customer-inventory-types";
 
 import {
-  canEditInventoryFinancials,
   formatInventoryMoney,
-  hasPendingInventoryCredit,
+  getPaymentStatusTone,
 } from "./customer-inventory-display";
 import type { InventoryOrderDialogState } from "./customer-inventory-order-dialogs";
 
-export function InventoryOrderAmountSummary({
+function useInventoryOrderCredit(order: CustomerInventoryOrder) {
+  return useCreditOrderState("inventory", order.id, order.purchase_amount);
+}
+
+export function InventoryOrderPaymentStatus({
   order,
 }: {
   order: CustomerInventoryOrder;
 }) {
+  const t = useTranslations("CustomerInventory.paymentStatus");
+  const credit = useInventoryOrderCredit(order);
+  if (credit === "pending") {
+    return <StatusBadge tone="warning">{t("credit_pending")}</StatusBadge>;
+  }
+  if (credit === "approved") {
+    return <StatusBadge tone="info">{t("credit_active")}</StatusBadge>;
+  }
+  // 部分用信还清本金后，自付部分仍以原订单的线下收款记录为准。
+  const status = credit === "repaid-full" ? "paid" : order.payment_status;
+  return (
+    <StatusBadge tone={getPaymentStatusTone(status)}>{t(status)}</StatusBadge>
+  );
+}
+
+export function InventoryOrderAmountSummary({
+  client,
+  order,
+}: {
+  client: boolean;
+  order: CustomerInventoryOrder;
+}) {
   const t = useTranslations("CustomerInventory");
+  const credit = useInventoryOrderCredit(order);
   return (
     <div className="grid min-w-44 gap-1 text-xs">
       <span className="font-semibold text-content-strong">
         {t("amounts.purchase")}:{" "}
         {formatInventoryMoney(order.purchase_amount, order.currency)}
       </span>
-      <span className="text-content-muted">
-        {t("amounts.credit")}:{" "}
-        {formatInventoryMoney(order.credit_offset_amount, order.currency)}
-      </span>
-      <span className="text-content-muted">
-        {t("amounts.paid")}:{" "}
-        {formatInventoryMoney(order.actual_payment_amount, order.currency)}
-      </span>
-      <span className="text-content-muted">
-        {t("amounts.remaining")}:{" "}
-        {formatInventoryMoney(order.remaining_amount, order.currency)}
-      </span>
+      {credit === null && order.payment_status !== "cancelled" ? (
+        <>
+          <span className="text-content-muted">
+            {t("amounts.paid")}:{" "}
+            {formatInventoryMoney(order.actual_payment_amount, order.currency)}
+          </span>
+          <span className="text-content-muted">
+            {t("amounts.remaining")}:{" "}
+            {formatInventoryMoney(order.remaining_amount, order.currency)}
+          </span>
+        </>
+      ) : null}
+      {order.payment_status !== "cancelled" ? (
+        <CreditOrder
+          client={client}
+          closed={order.payment_status === "paid" || order.financial_locked}
+          currency={order.currency}
+          customerId={order.customer_id}
+          kind="inventory"
+          orderId={order.id}
+          total={order.purchase_amount}
+        />
+      ) : null}
     </div>
   );
 }
@@ -73,90 +111,66 @@ export function InventoryOrderItemsButton({
 }
 
 export function InventoryOrderActions({
-  canManageOrders,
-  credits,
-  onApplyCredit,
-  onManageCredit,
   onOrderDialog,
   order,
 }: {
-  canManageOrders: boolean;
-  credits: CustomerInventoryPageData["credits"];
-  onApplyCredit: (order: CustomerInventoryOrder) => void;
-  onManageCredit: (order: CustomerInventoryOrder) => void;
   onOrderDialog: (dialog: InventoryOrderDialogState) => void;
   order: CustomerInventoryOrder;
 }) {
   const t = useTranslations("CustomerInventory");
-  const financialEditable = canEditInventoryFinancials(order, credits);
-  const pendingCredit = hasPendingInventoryCredit(order.id, credits);
+  const credit = useInventoryOrderCredit(order);
+  const awaiting = order.payment_status === "awaiting_payment" && !order.financial_locked;
+  const financialEditable = awaiting && credit === null;
+  const canMarkPaid = awaiting && (credit === null || credit === "repaid");
 
-  if (canManageOrders) {
-    return (
-      <div className="flex flex-wrap gap-2">
-        {order.payment_status === "awaiting_payment" &&
-        !order.financial_locked ? (
-          <Button
-            onClick={() => onManageCredit(order)}
-            size="compact"
-            type="button"
-          >
-            <CreditCard aria-hidden="true" className="size-4" />
-            {t("orders.manageCredit")}
-          </Button>
-        ) : null}
-        {financialEditable ? (
-          <>
-            <Button
-              onClick={() => onOrderDialog({ kind: "edit", order })}
-              size="compact"
-              type="button"
-              variant="outline"
-            >
-              <Pencil aria-hidden="true" className="size-4" />
-              {t("orders.edit")}
-            </Button>
-            <Button
-              onClick={() => onOrderDialog({ kind: "pay", order })}
-              size="compact"
-              type="button"
-              variant="outline"
-            >
-              <ReceiptText aria-hidden="true" className="size-4" />
-              {t("orders.pay")}
-            </Button>
-            <Button
-              onClick={() => onOrderDialog({ kind: "cancel", order })}
-              size="compact"
-              type="button"
-              variant="danger"
-            >
-              <XCircle aria-hidden="true" className="size-4" />
-              {t("orders.cancel")}
-            </Button>
-          </>
-        ) : null}
-        {order.payment_status !== "cancelled" ? (
-          <Button
-            onClick={() => onOrderDialog({ kind: "notes", order })}
-            size="compact"
-            type="button"
-            variant="ghost"
-          >
-            <MoreHorizontal aria-hidden="true" className="size-4" />
-            {t("orders.notes")}
-          </Button>
-        ) : null}
-      </div>
-    );
-  }
+  if (order.payment_status === "cancelled") return null;
 
-  return order.payment_status === "awaiting_payment" && !pendingCredit ? (
-    <Button onClick={() => onApplyCredit(order)} type="button">
-      <CreditCard aria-hidden="true" className="size-4" />
-      {t("orders.applyCredit")}
-    </Button>
-  ) : null;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {financialEditable ? (
+        <Button
+          onClick={() => onOrderDialog({ kind: "edit", order })}
+          size="compact"
+          type="button"
+          variant="outline"
+        >
+          <Pencil aria-hidden="true" className="size-4" />
+          {t("orders.edit")}
+        </Button>
+      ) : null}
+      {canMarkPaid ? (
+        <Button
+          onClick={() => onOrderDialog({ kind: "pay", order })}
+          size="compact"
+          type="button"
+          variant="outline"
+        >
+          <ReceiptText aria-hidden="true" className="size-4" />
+          {t("orders.pay")}
+        </Button>
+      ) : null}
+      {financialEditable ? (
+        <Button
+          onClick={() => onOrderDialog({ kind: "cancel", order })}
+          size="compact"
+          type="button"
+          variant="danger"
+        >
+          <XCircle aria-hidden="true" className="size-4" />
+          {t("orders.cancel")}
+        </Button>
+      ) : null}
+      <Button
+        onClick={() => onOrderDialog({ kind: "notes", order })}
+        size="compact"
+        type="button"
+        variant="ghost"
+      >
+        <MoreHorizontal aria-hidden="true" className="size-4" />
+        {t("orders.notes")}
+      </Button>
+    </div>
+  );
 }
 
 export function InventoryOrderMobileField({

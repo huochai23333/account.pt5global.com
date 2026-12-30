@@ -64,7 +64,9 @@ function getInventoryErrorMessage(error: unknown) {
   const raw =
     error instanceof Error
       ? `${error.message} ${String(error.cause ?? "")}`
-      : String(error);
+      : typeof error === "object" && error !== null && "message" in error
+        ? String(error.message)
+        : String(error);
   const mappings: Array<[string, string]> = [
     [
       "registered_customer_required",
@@ -75,17 +77,7 @@ function getInventoryErrorMessage(error: unknown) {
     ["financial_locked", "这笔订单的金额已经锁定，不能再修改。"],
     ["items_count_invalid", "每笔订单需要填写1至100件商品。"],
     ["item_invalid", "请检查商品名称、正整数数量和1688货品链接。"],
-    ["credit_balance_mismatch", "信贷抵消金额和实付金额必须正好等于购买金额。"],
-    ["exchange_rate_missing", "当天汇率尚未准备好，暂时不能批准这笔信贷。"],
-    ["credit_tier_already_open", "该客户的这个信贷档位仍在处理中或尚未归还。"],
-    [
-      "fixed_200_already_qualified",
-      "该客户已经获得200美元长期使用资格，请由业务员或管理员直接启用。",
-    ],
-    ["credit_decisions_incomplete", "请处理这笔订单的全部待审信贷档位。"],
-    ["extension_already_pending", "这笔信贷已有一份延期申请在等待审核。"],
-    ["extension_not_available", "这笔信贷当前不能申请延期。"],
-    ["repayment_date_invalid", "还款日期必须在使用日到今天之间。"],
+    ["credit_order_locked", "这笔订单已有用信申请或记录，不能修改归属、金额、币种、付款状态或作废。"],
     ["forbidden", "当前账号没有执行这项操作的权限。"],
   ];
 

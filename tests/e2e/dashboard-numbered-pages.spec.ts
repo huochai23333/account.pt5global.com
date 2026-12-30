@@ -191,13 +191,7 @@ test("所有启用的完整列表均可渲染，并在两个宽度保持分页�
       await page.setViewportSize({ width: 390, height: 844 });
       await expectLayout(page, path.replaceAll("/", "-") + "-mobile");
       if (path === "wholesale/inventory-orders") {
-        await page.getByRole("button", { name: /^信贷管理/ }).click();
-        await expect(
-          page.locator('main [data-slot="pagination-count"]:visible').first(),
-        ).toBeVisible();
-        await expectLayout(page, "inventory-credit-mobile");
-        await page.setViewportSize({ width: 1440, height: 900 });
-        await expectLayout(page, "inventory-credit-desktop");
+        await expect(page.getByRole("button", { name: /^信贷管理/ })).toHaveCount(0);
       }
     }
     expect(errors).toEqual([]);

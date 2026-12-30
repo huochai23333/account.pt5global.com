@@ -108,7 +108,7 @@ export function CustomerInventoryOrderFilters({
             </DashboardFilterField>
           </>
         ) : null}
-        <DashboardFilterField label={t("fields.status")}>
+        <DashboardFilterField label={t("filters.paymentStatus")}>
           <Select
             onValueChange={(value) =>
               onFilterChange(

@@ -9,7 +9,7 @@ for (const role of ["administrator", "salesman"] as const) {
     const workspace = role === "administrator" ? "admin" : role;
     const prefix = `/${workspace}/wholesale/`;
     const expected = [
-      "leads", "customers", "orders", "inventory-orders", "logistics", "vip", "referrals",
+      "leads", "customers", "orders", "inventory-orders", "credit", "logistics", "vip", "referrals",
       "settlement-releases", "commission",
       ...(role === "administrator" ? ["people", "team"] : []),
     ];
@@ -43,6 +43,7 @@ for (const role of ["administrator", "salesman"] as const) {
       await expect(desktopLinks.nth(0)).toHaveText(locale === "zh" ? "线索" : "Leads");
       await expect(desktopLinks.nth(1)).toHaveText(locale === "zh" ? "客户管理" : "Customer Management");
       await expect(desktopLinks.nth(2)).toHaveText(locale === "zh" ? "批发订单" : "Wholesale Orders");
+      await expect(desktopLinks.nth(4)).toHaveText(locale === "zh" ? "授信额度" : "Credit facility");
       // 使用测试实例目录保存证据；角色/语言文件名区分同一次场景里的多张截图。
       await page.screenshot({ path: testInfo.outputPath(`wholesale-nav-${role}-${locale}-1440.png`) });
 
@@ -62,6 +63,7 @@ for (const role of ["administrator", "salesman"] as const) {
       await menu.click();
       const mobileLinks = header.locator(`nav[aria-hidden="false"] a[href^="${prefix}"]`);
       await expect(mobileLinks).toHaveCount(expected.length);
+      await expect(mobileLinks.nth(4)).toHaveText(locale === "zh" ? "授信额度" : "Credit facility");
       await expect(header.locator(`nav[aria-hidden="false"] a[href="/${workspace}/settings"]`)).toHaveCount(1);
       expect(await mobileLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")?.split("/").pop()))).toEqual(expected);
       await mobileLinks.nth(2).scrollIntoViewIfNeeded();

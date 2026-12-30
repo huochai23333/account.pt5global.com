@@ -14,7 +14,6 @@ export type WholesaleRoleCapabilities = {
   canMaintainCustomerRecords: boolean;
   canLinkCustomerAccount: boolean;
   canManageEveryOrder: boolean;
-  canManageInventoryCredit: boolean;
   canManageInventoryOrders: boolean;
   canManageLogistics: boolean;
   canPublishSettlementRelease: boolean;
@@ -40,7 +39,6 @@ export function getWholesaleRoleCapabilities(
     canMaintainCustomerRecords: isAdministrator || isSales,
     canLinkCustomerAccount: isAdministrator || isWholesaleCollaborator,
     canManageEveryOrder: isAdministrator || isWholesaleCollaborator,
-    canManageInventoryCredit: isAdministrator || isWholesaleCollaborator,
     canManageInventoryOrders: isAdministrator || isWholesaleCollaborator,
     canManageLogistics: isAdministrator || isWholesaleCollaborator,
     canPublishSettlementRelease:

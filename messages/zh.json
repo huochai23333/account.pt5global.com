@@ -771,6 +771,7 @@
       "settlementReleases": "结汇发布",
       "logistics": "物流管理",
       "customerInventoryOrders": "库存订单",
+      "creditFacility": "授信额度",
       "wholesaleOrders": "批发订单",
       "documents": "我的文档"
     },
@@ -973,8 +974,8 @@
   "CustomerInventory": {
     "header": {
       "title": "库存订单",
-      "description": "记录客户库存采购、Order List、信贷使用、延期和还款情况。",
-      "clientDescription": "这里可以查看自己的库存订单、Order List 和信贷情况。订单内容由业务员维护。",
+      "description": "管理库存订单、商品明细和 Order List，按订单核对用信情况。",
+      "clientDescription": "查看自己的库存订单和 Order List，选择需要延期付款的订单申请用信。",
       "orderCount": "共 {count} 笔订单"
     },
     "tabs": {
@@ -990,6 +991,7 @@
     "filters": {
       "keyword": "搜索",
       "orderKeywordPlaceholder": "订单编号、客户、商品、1688链接、币种或备注",
+      "paymentStatus": "原订单付款状态",
       "creditKeywordPlaceholder": "订单编号、客户、信贷档位或说明",
       "allCustomers": "全部客户",
       "allSalesmen": "全部业务员",
@@ -1029,7 +1031,7 @@
       "overdueDays": "逾期天数",
       "principalUsd": "应还本金",
       "products": "商品明细",
-      "purchaseAmount": "购买金额",
+      "purchaseAmount": "订单总额",
       "repaidOn": "实际还款日期",
       "repaymentTotal": "已还总额",
       "reviewDecision": "审核结果",
@@ -1043,14 +1045,16 @@
       "sourceUrl": "粘贴1688货品链接"
     },
     "amounts": {
-      "purchase": "购买",
-      "credit": "信贷抵消",
+      "purchase": "订单总额",
+      "credit": "用信金额",
       "paid": "实际支付",
       "remaining": "待支付"
     },
     "paymentStatus": {
       "awaiting_payment": "待支付",
+      "credit_pending": "用信审核中",
       "paid": "已付清",
+      "credit_active": "用信中",
       "cancelled": "已作废"
     },
     "creditStatus": {
@@ -1085,14 +1089,14 @@
     },
     "orders": {
       "title": "库存订单",
-      "description": "管理员、业务组长、业务员和财务可以创建和维护库存订单，客户只能查看自己的订单。",
+      "description": "客户可在自己的订单上申请用信，系统会根据用信金额计算自付金额。",
       "create": "创建库存订单",
       "edit": "修改",
       "pay": "全额实付",
       "cancel": "作废",
       "notes": "维护备注",
-      "applyCredit": "申请信贷",
-      "manageCredit": "管理信贷",
+      "applyCredit": "申请用信",
+      "manageCredit": "查看授信额度",
       "itemCount": "商品明细（{count}）",
       "manageItemCount": "维护商品（{count}）",
       "attachments": "查看 Order List",
@@ -1126,20 +1130,20 @@
       "createDescription": "系统会按上海业务日期自动生成订单编号和录入时间。",
       "createSubmit": "创建订单",
       "editTitle": "修改库存订单",
-      "editDescription": "客户提交申请后，客户、币种、购买金额和支付字段会暂时锁定。",
+      "editDescription": "提交用信申请后，客户、币种、订单总额和付款信息将暂时锁定。",
       "editSubmit": "保存修改",
       "notesTitle": "维护订单备注",
       "notesDescription": "财务金额锁定后仍可以更新备注。",
       "notesSubmit": "保存备注",
       "payTitle": "登记全额实付",
       "payDescription": "确认将订单 {number} 一次登记为全额实付？",
-      "payHint": "登记后订单立即付清，不能再申请信贷，也不能再次修改财务金额。",
+      "payHint": "请先核实已收到全部货款。登记后将锁定订单金额，该订单不能再申请用信。",
       "paySubmit": "确认已付清",
       "cancelTitle": "作废库存订单",
-      "cancelDescription": "确认作废订单 {number}？已付清或产生获批信贷的订单不能作废。",
+      "cancelDescription": "确认作废订单 {number}？已付清或已获批用信的订单无法作废。",
       "cancelSubmit": "确认作废",
       "paidInFull": "创建时已经全额实付",
-      "paidInFullHint": "勾选后订单会立即付清；不勾选则保持待支付，不能登记部分实付。"
+      "paidInFullHint": "仅在确认已收到全部货款时勾选。否则，订单将保持待支付状态。"
     },
     "attachments": {
       "title": "{number} 的 Order List",
@@ -1257,7 +1261,11 @@
       },
       "inventory-orders": {
         "title": "库存订单",
-        "description": "记录客户库存采购订单、Order List、专属信贷、延期和还款。"
+        "description": "查看库存订单、商品明细、Order List 和每笔订单的用信情况。"
+      },
+      "credit": {
+        "title": "授信额度",
+        "description": "查看授信额度、用信申请、还款和延期记录。"
       },
       "settlement-releases": {
         "title": "结汇发布",
@@ -1367,7 +1375,7 @@
         "title": "订单 {number}",
         "salesperson": "业务员",
         "status": "状态",
-        "payment": "客户支付",
+        "payment": "订单总额",
         "platform": "收款平台",
         "smallOrderCount": "小单数量",
         "purchase": "产品采购金额",
@@ -1383,7 +1391,7 @@
       "clientColumns": {
         "orderNumber": "订单号",
         "orderedAt": "下单时间",
-        "payment": "订单金额",
+        "payment": "订单总额",
         "courier": "物流公司",
         "contact": "负责业务员"
       },
@@ -1391,7 +1399,7 @@
         "order": "订单号",
         "customer": "客户",
         "orderedAt": "下单时间",
-        "payment": "订单金额",
+        "payment": "订单总额",
         "courier": "物流公司",
         "settlement": "结汇进度",
         "details": "查看详情",
@@ -1420,7 +1428,7 @@
         "dateRange": "{from} — {to}",
         "allTime": "全历史精确查单",
         "matchCount": "{count} 笔订单",
-        "customerPaymentRmb": "客户实付",
+        "customerPaymentRmb": "已结汇金额",
         "grossProfit": "毛利",
         "averageMargin": "毛利率"
       },
@@ -1890,7 +1898,8 @@
       "pendingCount": "待处理 {count}",
       "accounts": "处理账号",
       "companyExpenses": "查看公司费用",
-      "creditOrders": "处理库存订单",
+      "creditOrders": "查看库存订单",
+      "creditFacility": "授信额度",
       "exchangeRates": "查看汇率",
       "leads": "跟进线索",
       "mail": "处理邮件",
@@ -3919,11 +3928,11 @@
       "attribute008": "快递公司",
       "attribute006": "其他费用",
       "attribute003": "小单数量",
-      "attribute009": "客户支付币种",
+      "attribute009": "订单币种",
       "attribute012": "订单计入月份",
       "attribute011": "收款平台",
       "text003": "选择币种",
-      "attribute010": "客户支付金额",
+      "attribute010": "订单总额",
       "attribute007": "推荐佣金费用",
       "text004": "选择收款平台",
       "attribute004": "产品采购金额"
@@ -3956,25 +3965,25 @@
       "attribute008": "其他费用（人民币）",
       "attribute009": "推荐佣金费用（人民币）",
       "attribute010": "快递公司",
-      "attribute011": "客户支付币种",
+      "attribute011": "订单币种",
       "text003": "选择币种",
-      "attribute012": "客户支付金额",
+      "attribute012": "订单总额",
       "attribute013": "收款平台",
       "text004": "选择收款平台",
       "attribute014": "订单计入月份",
       "attribute015": "备注",
       "text005": "保存订单",
       "attribute002": "新建批发订单",
-      "attribute001": "订单编号会自动生成。录入阶段只记录客户支付和成本，结汇时再确认汇率并计算人民币金额、毛利和提成。"
+      "attribute001": "请填写订单总额和成本。系统自动生成订单编号，客户申请用信时自动计算自付金额。结汇后计算人民币金额、毛利和提成。"
     },
     "components_dashboard_wholesale_wholesale_order_rate_dialogs": {
       "dialogDescription": "登记每一次实际结汇的金额和日期。系统会使用所选日期的汇率，累计结汇金额达到订单金额后自动变为已结汇。",
       "attribute002": "订单编号",
       "text006": "汇率 ",
-      "attribute003": "客户支付",
+      "attribute003": "订单总额",
       "text004": " 暂无结汇记录。 ",
       "text002": " 保存时会使用这个日期的汇率。 ",
-      "text001": " 金额使用订单客户支付币种，不能超过剩余可结汇金额。 ",
+      "text001": " 金额使用订单币种，不能超过剩余可结汇金额。 ",
       "attribute008": "匹配汇率",
       "text005": "已登记记录",
       "attribute005": "本次结汇金额",
@@ -3990,7 +3999,7 @@
     "components_dashboard_wholesale_wholesale_orders_mobile_list": {
       "attribute003": "业务员",
       "attribute004": "下单时间",
-      "attribute001": "支付金额",
+      "attribute001": "订单总额",
       "attribute002": "结汇进度"
     },
     "components_dashboard_wholesale_wholesale_orders_section": {
@@ -4013,7 +4022,7 @@
       "text009": "推荐佣金费用",
       "text010": "快递公司",
       "text011": "结汇进度",
-      "text014": "客户支付金额",
+      "text014": "订单总额",
       "text016": "收款平台",
       "text017": "毛利",
       "text020": "订单计入月份",
@@ -4026,7 +4035,7 @@
       "text030": "暂无记录",
       "text029": " 剩余 ",
       "text018": "毛利率",
-      "text013": "支付币种",
+      "text013": "订单币种",
       "text022": "最近结汇时间",
       "text012": "平均结汇汇率",
       "text006": "打包费",

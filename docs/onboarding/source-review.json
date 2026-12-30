@@ -499,8 +499,8 @@
       "repo": "web",
       "file": "app/(workspace)/[workspace]/wholesale/[section]/wholesale-section-page.tsx",
       "module": "wholesale-orders",
-      "sha256": "8e199e3afaffcae3304c76da0793b59bb71dc6ab05e55259ef7f263f4da7afaa",
-      "lines": 169,
+      "sha256": "8a2b800a152bf6e06f9342e944d54a82f22133b3e7a752d3649647f06626495c",
+      "lines": 196,
       "longestLine": 141,
       "parseErrors": 0,
       "declarations": [
@@ -2671,8 +2671,8 @@
       "repo": "web",
       "file": "components/dashboard/admin-shell-nav-links.tsx",
       "module": "workspace",
-      "sha256": "d818ca17b7ef31a13eeb84ba62770a416a16fbf154f11119309b51044d17cdce",
-      "lines": 177,
+      "sha256": "7367e4f88732bf1ce66a31bbd4e6e52a4466daf890633466dbf716b1fdb388be",
+      "lines": 179,
       "longestLine": 124,
       "parseErrors": 0,
       "declarations": [
@@ -2713,8 +2713,8 @@
       "repo": "web",
       "file": "components/dashboard/admin-shell-nav.tsx",
       "module": "workspace",
-      "sha256": "e4b439288dae991abd3460ad2b256d0ca99f3e0948611a9f3133eac3d80cef32",
-      "lines": 102,
+      "sha256": "efe0797e64b758a57ea88f199d228eecc3e8128739aed1fdd72180d4d5478da2",
+      "lines": 103,
       "longestLine": 90,
       "parseErrors": 0,
       "declarations": [
@@ -4021,6 +4021,327 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/credit/application-copy.ts",
+      "module": "credit",
+      "sha256": "2f27a4ca0bc4115a997b8b6fc1342b879d8e026c39e3d1371e776c075f64b4d2",
+      "lines": 133,
+      "longestLine": 221,
+      "parseErrors": 0,
+      "declarations": [
+        "useApplicationText"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-evidence.ts",
+      "module": "credit",
+      "sha256": "db809272be336d2e70255434142fa62c4d91e7aa86d70b6ae8fb6e408c07eecb",
+      "lines": 224,
+      "longestLine": 80,
+      "parseErrors": 0,
+      "declarations": [
+        "lineList",
+        "dateBounds",
+        "validProof",
+        "applyForCredit",
+        "readEvidence",
+        "evidenceFields",
+        "evidenceBlob",
+        "downloadEvidence"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-form.tsx",
+      "module": "credit",
+      "sha256": "8a8e966695e2548f403f3e6668668420e93caf02c6b732f98b3d8697ab1d316a",
+      "lines": 309,
+      "longestLine": 92,
+      "parseErrors": 0,
+      "declarations": [
+        "applicationAvailability",
+        "frequencyStart",
+        "ApplicantFields",
+        "ApplicationForm"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-panel.tsx",
+      "module": "credit",
+      "sha256": "d2a751f56b960f3465bb6bc6a00db08f53f4e235c93d762a16b462ea30a50d6c",
+      "lines": 163,
+      "longestLine": 82,
+      "parseErrors": 0,
+      "declarations": [
+        "ApplicationPanel",
+        "CustomerApplications"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-record.tsx",
+      "module": "credit",
+      "sha256": "f9911db288c3b5acfcd9daacfd65c688d2a280cdaa50da36662bd47c1ad492a7",
+      "lines": 266,
+      "longestLine": 80,
+      "parseErrors": 0,
+      "declarations": [
+        "useArchive",
+        "OriginalDownloads",
+        "ApplicationRecord"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-signature.tsx",
+      "module": "credit",
+      "sha256": "a88ae3c8a51f5be88e4604ad945eb72d442039fd0527ef2f6cdabf72b1a97bc5",
+      "lines": 200,
+      "longestLine": 135,
+      "parseErrors": 0,
+      "declarations": [
+        "position",
+        "ApplicationSignature",
+        "AgreementText"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/approval-common.tsx",
+      "module": "credit",
+      "sha256": "e962593ef7ef3aaafcb8d72504f9ea7bf730c67bd30c240a34feadf972716671",
+      "lines": 171,
+      "longestLine": 106,
+      "parseErrors": 0,
+      "declarations": [
+        "CreditList",
+        "CreditValue",
+        "hasReviewerRole",
+        "validMoney",
+        "useCreditAction"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/approval-copy.ts",
+      "module": "credit",
+      "sha256": "dfb77de237568a829d268493be9a8b3530657e449abe3e5fc2d021e3b6874412",
+      "lines": 80,
+      "longestLine": 91,
+      "parseErrors": 0,
+      "declarations": [
+        "approvalCopy"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/approval-panel.tsx",
+      "module": "credit",
+      "sha256": "ea5e3d0b4dca998b59dfba29b47e3ceaba38249061bdde0beb963bda926daf5d",
+      "lines": 327,
+      "longestLine": 109,
+      "parseErrors": 0,
+      "declarations": [
+        "total",
+        "orderCents",
+        "selfPay",
+        "canAct",
+        "ApprovalPanel",
+        "DrawDialog"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-copy.ts",
+      "module": "credit",
+      "sha256": "d794ba6b932a44cb3acf4ce525618b1d058fffee03fe6db06f5175501351e19f",
+      "lines": 157,
+      "longestLine": 127,
+      "parseErrors": 0,
+      "declarations": [
+        "creditText"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-dashboard.tsx",
+      "module": "credit",
+      "sha256": "bfadbedc4d15fd7c72291e992cfd4ee36177b7d8fd95d12f1200f07b03ce8356",
+      "lines": 324,
+      "longestLine": 117,
+      "parseErrors": 0,
+      "declarations": [
+        "CreditDashboard",
+        "UsedOrders",
+        "Account",
+        "Overview"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-directory.tsx",
+      "module": "credit",
+      "sha256": "e29f0971e0dff755fc426dc252d90836a0e243822211f8caf471d8bd718cef46",
+      "lines": 225,
+      "longestLine": 158,
+      "parseErrors": 0,
+      "declarations": [
+        "Balance",
+        "CustomerRow",
+        "CreditDirectory"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-management.tsx",
+      "module": "credit",
+      "sha256": "cc1ce3adcbe32bbe8b4b63a149332de004ec030dd73922ca55865f7da35e7623",
+      "lines": 140,
+      "longestLine": 105,
+      "parseErrors": 0,
+      "declarations": [
+        "Management"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-order.tsx",
+      "module": "credit",
+      "sha256": "80498a4bffc1bab61b6557f9ad5b3445a7f549120b5850861b76de6b3e5b1e15",
+      "lines": 253,
+      "longestLine": 194,
+      "parseErrors": 0,
+      "declarations": [
+        "useCreditOrderState",
+        "CreditOrder",
+        "RequestDialog"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-copy.ts",
+      "module": "credit",
+      "sha256": "516216e4b92c85ceff08dac59c90b1bb9582a9efca986611c45cd427ea06d407",
+      "lines": 89,
+      "longestLine": 230,
+      "parseErrors": 0,
+      "declarations": [
+        "invoiceCopy"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-dialog.tsx",
+      "module": "credit",
+      "sha256": "cb9cf1d6b8b93b8e914e4d6805dc614df73c548075e210c2ae707034cb7a175b",
+      "lines": 257,
+      "longestLine": 110,
+      "parseErrors": 0,
+      "declarations": [
+        "InvoiceDetails",
+        "InvoiceDialog"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-panel.tsx",
+      "module": "credit",
+      "sha256": "e9e2a609588d2fa5af15b4939e9785b23746e1f6c9d05e90404cae1c35554ad0",
+      "lines": 168,
+      "longestLine": 110,
+      "parseErrors": 0,
+      "declarations": [
+        "allowed",
+        "billOrder",
+        "InvoicePanel"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-periods.ts",
+      "module": "credit",
+      "sha256": "e6fbe97bf4c54639277b58de86e55317fca552e963cbf44630a6858be81f731b",
+      "lines": 56,
+      "longestLine": 110,
+      "parseErrors": 0,
+      "declarations": [
+        "addDays",
+        "addMonths",
+        "overdueAge",
+        "chargedPeriod",
+        "feePeriods"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/use-credit-account.ts",
+      "module": "credit",
+      "sha256": "a030881c7080cced2d627f91c5609d1001ca1f098d9961b84b5fcab04520db09",
+      "lines": 89,
+      "longestLine": 96,
+      "parseErrors": 0,
+      "declarations": [
+        "useCreditAccount"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/use-credit-orders.ts",
+      "module": "credit",
+      "sha256": "ed8b8d427d57657b3b71ddd9415ddb49e61350e17b41a8cdf89578f4d79d08dc",
+      "lines": 90,
+      "longestLine": 95,
+      "parseErrors": 0,
+      "declarations": [
+        "read",
+        "enqueue",
+        "refresh",
+        "useCreditOrderInfo"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-attachments-dialog.tsx",
       "module": "inventory",
       "sha256": "2a0fc9787827aea9836fe9421f8ed89eb238d775c0e2eb1faec4ff7ab3af5578",
@@ -4038,8 +4359,8 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-client.tsx",
       "module": "inventory",
-      "sha256": "4aa8c9c156c1e1785b91a7472cd4f9ad7392e7b83bec1c544200aa033f59f6cc",
-      "lines": 191,
+      "sha256": "daf08e92bd30a3573302e59417a7dbd3e0c9987ef52c6d02fc0b28b07a39d261",
+      "lines": 120,
       "longestLine": 136,
       "parseErrors": 0,
       "declarations": [
@@ -4058,22 +4379,6 @@
       "parseErrors": 0,
       "declarations": [
         "CustomerInventoryCreditApplicationDialog"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/customer-inventory/customer-inventory-credit-card.tsx",
-      "module": "inventory",
-      "sha256": "8eab09894857760ddba85012866ef7a0277e70edf988c6c81ff27356f5bf8f51",
-      "lines": 175,
-      "longestLine": 115,
-      "parseErrors": 0,
-      "declarations": [
-        "CustomerInventoryCreditCard",
-        "CreditField",
-        "getCreditTone"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4100,20 +4405,6 @@
       "parseErrors": 0,
       "declarations": [
         "CustomerInventoryCreditDialogs"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/customer-inventory/customer-inventory-credit-filters.tsx",
-      "module": "inventory",
-      "sha256": "cbb3045c3046f3eb1b5fa4a4fdce3db667cfc35095216a70f4aa6a7f8b536c59",
-      "lines": 157,
-      "longestLine": 106,
-      "parseErrors": 0,
-      "declarations": [
-        "CustomerInventoryCreditFilters"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4179,22 +4470,6 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/customer-inventory/customer-inventory-credit-section.tsx",
-      "module": "inventory",
-      "sha256": "c6f461ca40c15cfb0b6b1b27fd383335b6190423202e9987474d1e3573cba7ad",
-      "lines": 257,
-      "longestLine": 100,
-      "parseErrors": 0,
-      "declarations": [
-        "CustomerInventoryCreditSection",
-        "ReviewCard",
-        "createDueCounts"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-dialog-utils.ts",
       "module": "inventory",
       "sha256": "893f50cb7a76b763b020bb4b552636715dc8a8762a24b6ed262a8da82f2e0a7f",
@@ -4214,8 +4489,8 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-display.ts",
       "module": "inventory",
-      "sha256": "0591f1dcc4b2c2c7a59c205faf23f71860f38636ea3bd31ff323a50be3501d45",
-      "lines": 128,
+      "sha256": "768dc17b33e0b934db2fda43f0c678233e31cb852f32e095b24427be76889592",
+      "lines": 84,
       "longestLine": 79,
       "parseErrors": 0,
       "declarations": [
@@ -4225,10 +4500,7 @@
         "getInventoryShanghaiDateKey",
         "getInventoryCustomerName",
         "getInventoryProfileName",
-        "getPaymentStatusTone",
-        "canEditInventoryFinancials",
-        "hasPendingInventoryCredit",
-        "canRequestInventoryExtension"
+        "getPaymentStatusTone"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4265,11 +4537,13 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-order-card-parts.tsx",
       "module": "inventory",
-      "sha256": "ea60740e8f4f319c5e0a9368c7bc91dc29fb27ba1f9612c43c903544160f3929",
-      "lines": 177,
-      "longestLine": 84,
+      "sha256": "a362484fa9337eebefa790d1862e0b23c2a0463c001258e34403e237d29667d9",
+      "lines": 191,
+      "longestLine": 90,
       "parseErrors": 0,
       "declarations": [
+        "useInventoryOrderCredit",
+        "InventoryOrderPaymentStatus",
         "InventoryOrderAmountSummary",
         "InventoryOrderItemsButton",
         "InventoryOrderActions",
@@ -4299,7 +4573,7 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-order-filters.tsx",
       "module": "inventory",
-      "sha256": "b7ca7a29c942ef46f7b339c14e694637fa996002d7de8b60a38f74073ac3298d",
+      "sha256": "24647fc198d1f78c1e6dd9a55bd2a387fbb29a45efba1be508ad9062a381a16e",
       "lines": 162,
       "longestLine": 106,
       "parseErrors": 0,
@@ -4327,9 +4601,9 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-orders-section.tsx",
       "module": "inventory",
-      "sha256": "8cce6f5cf2a07c00fe69796e47fee0740952277f7f035a7d3abf668e914eaf39",
-      "lines": 302,
-      "longestLine": 157,
+      "sha256": "ad528a822c923cd24f6a148dcdf472ffc90863e7d19af07ab63e9916bc639fb9",
+      "lines": 274,
+      "longestLine": 116,
       "parseErrors": 0,
       "declarations": [
         "CustomerInventoryOrdersSection"
@@ -4341,29 +4615,13 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/use-customer-inventory-actions.ts",
       "module": "inventory",
-      "sha256": "7ba88afc4f3cd731957925079361a978a1b9b63d5e0c27168c1f763e9bdf89e9",
-      "lines": 96,
+      "sha256": "d90755b6eccf30d40f4320b7d07e6842d5c13b2fb39562113f3ba72b2a786557",
+      "lines": 88,
       "longestLine": 74,
       "parseErrors": 0,
       "declarations": [
         "useCustomerInventoryActions",
         "getInventoryErrorMessage"
-      ],
-      "reviewKind": "static_structure_scan",
-      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/customer-inventory/use-customer-inventory-credit-filters.ts",
-      "module": "inventory",
-      "sha256": "03ac6e3606fa3b8f20ffaf970508d41d465d4a981d799d6506de412eaa4b041a",
-      "lines": 141,
-      "longestLine": 78,
-      "parseErrors": 0,
-      "declarations": [
-        "useCustomerInventoryCreditFilters",
-        "matchesInventoryCredit",
-        "normalizeSearchText"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -4737,8 +4995,8 @@
       "repo": "web",
       "file": "components/dashboard/dashboard-home/dashboard-home-role-tasks.tsx",
       "module": "home",
-      "sha256": "da0bbc1ad365d7f55cc73c02b7b45a53d04fcc4d5fe1d5575e2ba30c2ef36c4c",
-      "lines": 142,
+      "sha256": "48930a6ec6e3e41abd10aa93ba1d3ca189dbacc3c83c42ed1fd5570970c55fbf",
+      "lines": 149,
       "longestLine": 265,
       "parseErrors": 0,
       "declarations": [
@@ -7752,8 +8010,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/client-wholesale-orders-table.tsx",
       "module": "wholesale-orders",
-      "sha256": "8493b074741e3d682b6ccecc4c7be429e7d72a112cd1fafe96d3a97ee4ed2c58",
-      "lines": 63,
+      "sha256": "6d708dc23eee2413fc429b17b6dc54536574b704f05b124049d5ff538372b9f6",
+      "lines": 67,
       "longestLine": 165,
       "parseErrors": 0,
       "declarations": [
@@ -8114,8 +8372,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-action-utils.ts",
       "module": "wholesale-orders",
-      "sha256": "8b2e70f2db25afe2c0717a29fcffa702dc95698e716b0faaa18540a118f8e740",
-      "lines": 273,
+      "sha256": "6dce130743ca713a7956bd8af9fcd88d5075ffc90c8193ddfa4349b48fa0968a",
+      "lines": 277,
       "longestLine": 100,
       "parseErrors": 0,
       "declarations": [
@@ -8657,8 +8915,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-order-details-dialog.tsx",
       "module": "wholesale-orders",
-      "sha256": "61d2b4e4e28b20bd3023c338fa7b45c027d2adb17147cbcfb6243ecb9a77d22f",
-      "lines": 199,
+      "sha256": "e91e789d09194e4dd577cd3298c22916caa0924c684909a6428163ba387446c3",
+      "lines": 203,
       "longestLine": 108,
       "parseErrors": 0,
       "declarations": [
@@ -8895,8 +9153,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-compact-table.tsx",
       "module": "wholesale-orders",
-      "sha256": "b2e14b9ed9e1d5f9a556dec7b5cf9ef950c9883dbb6354bab0eb36f00f36bf68",
-      "lines": 148,
+      "sha256": "c90cf8dc609d7808407714b60d09db689fa22c642ba41ee66911163cc8ddd99c",
+      "lines": 150,
       "longestLine": 143,
       "parseErrors": 0,
       "declarations": [
@@ -8910,8 +9168,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-list-section.tsx",
       "module": "wholesale-orders",
-      "sha256": "5d6c8768fe90912dec7595a7bf6599b1bc5cfdb628633a183e5834b37e9682fd",
-      "lines": 154,
+      "sha256": "a503ecc6ee09756a9f803efd6cc833b1718fe2971e15ae86d409fc3bb8ac86f0",
+      "lines": 155,
       "longestLine": 100,
       "parseErrors": 0,
       "declarations": [
@@ -8924,9 +9182,9 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-mobile-list.tsx",
       "module": "wholesale-orders",
-      "sha256": "4ccc15d8fef4a3b892e78492ea4f27f461f5a1c28570006b6251c3cb8bea9897",
-      "lines": 196,
-      "longestLine": 177,
+      "sha256": "f9bb3bf2976339c2e1e2115f9607d1d4d48a69203f642205b40edfb2e7eb5ba2",
+      "lines": 204,
+      "longestLine": 179,
       "parseErrors": 0,
       "declarations": [
         "WholesaleOrdersMobileList",
@@ -8951,8 +9209,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-section.tsx",
       "module": "wholesale-orders",
-      "sha256": "f1878843014ee6270a8e1ef8e848412c1bb5ef93a5e594d5d919fb4b2b16c654",
-      "lines": 252,
+      "sha256": "ecd15877ffcb88feed5add2b455598b605913a95bfe2820a080ae0b9238006d0",
+      "lines": 266,
       "longestLine": 103,
       "parseErrors": 0,
       "declarations": [
@@ -8966,8 +9224,8 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-orders-table.tsx",
       "module": "wholesale-orders",
-      "sha256": "c679be1d7a6a29a0947dc89f9d46cc95581a3387f5a09ecd19cc4f6826543bf8",
-      "lines": 310,
+      "sha256": "4177adfb4c44ecb93d340019cc4eb46c83e802a351906de44bf29f0a8095f204",
+      "lines": 313,
       "longestLine": 121,
       "parseErrors": 0,
       "declarations": [
@@ -10196,8 +10454,8 @@
       "repo": "web",
       "file": "lib/ai-assistant/assistant-workspace-context.ts",
       "module": "assistant",
-      "sha256": "cec43b36be93883b04a65b2ee36eb3dbc4f3f5bd33132533950f2d413a99169b",
-      "lines": 329,
+      "sha256": "a077db90c02ef5d339119ded935082c4976513db139b448fd778463b8db56c25",
+      "lines": 334,
       "longestLine": 166,
       "parseErrors": 0,
       "declarations": [
@@ -11175,6 +11433,58 @@
     },
     {
       "repo": "web",
+      "file": "lib/credit-agreement-pdf.ts",
+      "module": "credit",
+      "sha256": "a14ed2d8a535b9a340caab4f5ae18113f2438e9c38dcb487b4188d211bfe94da",
+      "lines": 207,
+      "longestLine": 205,
+      "parseErrors": 0,
+      "declarations": [
+        "assemblePdf",
+        "wrap",
+        "signedAgreementPdf"
+      ],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/credit-agreement.ts",
+      "module": "credit",
+      "sha256": "39a41279626679f7384b5b40fbf25d278817965e1ea4a927400e37723145cc43",
+      "lines": 296,
+      "longestLine": 783,
+      "parseErrors": 0,
+      "declarations": [],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/credit-invoice-types.ts",
+      "module": "credit",
+      "sha256": "3accadf14c7768933e67859fa878472d96e38814bc7b66f2d74da406049251a3",
+      "lines": 41,
+      "longestLine": 65,
+      "parseErrors": 0,
+      "declarations": [],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
+      "file": "lib/credit-types.ts",
+      "module": "credit",
+      "sha256": "69b0b651b96851ce8a70aae852f25d2e761657d79044ba9237750d4fd14e9feb",
+      "lines": 97,
+      "longestLine": 78,
+      "parseErrors": 0,
+      "declarations": [],
+      "reviewKind": "static_structure_scan",
+      "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
+    },
+    {
+      "repo": "web",
       "file": "lib/current-app-access-context.ts",
       "module": "auth",
       "sha256": "7b40668c9e6390b6f4c88e3cc26cab1e74bb68a3b214209060f33bcf67b1225f",
@@ -11318,16 +11628,15 @@
       "repo": "web",
       "file": "lib/customer-inventory-types.ts",
       "module": "inventory",
-      "sha256": "2c10f14e3bf0f71cd640f35007fbc5854b19dfcdcc785fe150da7e9d30a68d96",
-      "lines": 222,
+      "sha256": "182386462e8681379210353bcf68731c9e3dd09def5583a67f2c30dec89cf0ad",
+      "lines": 155,
       "longestLine": 78,
       "parseErrors": 0,
       "declarations": [
         "getCustomerInventoryCalendarDayDifference",
         "getCustomerInventoryEffectiveDueDate",
         "getCustomerInventoryOverdueDays",
-        "getCustomerInventoryInterest",
-        "getCustomerInventoryDueState"
+        "getCustomerInventoryInterest"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -11336,15 +11645,13 @@
       "repo": "web",
       "file": "lib/customer-inventory.ts",
       "module": "inventory",
-      "sha256": "b38a88035aac1f1cb297541b01c8ced8b344f5c3affc03898d556035afe74ce7",
-      "lines": 200,
+      "sha256": "b785f784ddf88d74506e29f34a9e34ea915cae5bd7d7596ce970545d5942352a",
+      "lines": 109,
       "longestLine": 103,
       "parseErrors": 0,
       "declarations": [
         "getCustomerInventoryPageData",
-        "loadUsdToCurrencyRates",
-        "queryRows",
-        "getShanghaiDateValue"
+        "queryRows"
       ],
       "reviewKind": "static_structure_scan",
       "finding": "语法和行数扫描通过；业务职责需结合模块指南与流程验收"
@@ -11961,9 +12268,9 @@
       "repo": "web",
       "file": "lib/help-center-content.ts",
       "module": "public-content",
-      "sha256": "4012bef8802a886b746b532b9e2a6d94f5deb38a5fec9902e6e6ee4d566b4be2",
+      "sha256": "5f39fd5699828d0144c0f24d6ad0032ca41b4651ad3fdc1b68cc5e6e072c4c09",
       "lines": 157,
-      "longestLine": 220,
+      "longestLine": 298,
       "parseErrors": 0,
       "declarations": [
         "getHelpCenterPageCopy",
@@ -14527,8 +14834,8 @@
       "repo": "web",
       "file": "lib/wholesale-role-permissions.ts",
       "module": "wholesale-orders",
-      "sha256": "11126f0059af4cfa5410b13f2ae09d82043bcdebfdfb0f33565914d98ea48708",
-      "lines": 89,
+      "sha256": "f5dd98af0bef4c49eff4ec1e429c95455db1bade5abbf25325fe8d76884c4b04",
+      "lines": 87,
       "longestLine": 73,
       "parseErrors": 0,
       "declarations": [
@@ -14798,8 +15105,8 @@
       "repo": "web",
       "file": "lib/workspace-business-modules.ts",
       "module": "workspace",
-      "sha256": "c795d13565aab0ddf3c8e0d6f9045e0bee725a551dc03c252f506a227774845a",
-      "lines": 241,
+      "sha256": "a9e5cb3ef9b25cde3120a3227bff9c2429f4cbc419d15686447f81eda78220b2",
+      "lines": 243,
       "longestLine": 80,
       "parseErrors": 0,
       "declarations": [
@@ -14868,8 +15175,8 @@
       "repo": "web",
       "file": "lib/workspace-wholesale-module.ts",
       "module": "workspace",
-      "sha256": "a0d9bb7745350bd018795fe67f8e6fae1fd6d7edf82c32ec92385777789df382",
-      "lines": 111,
+      "sha256": "7326cd22c2fd29a6bcac3ff2be65634ff31597410bbba512948725303bc6410d",
+      "lines": 115,
       "longestLine": 85,
       "parseErrors": 0,
       "declarations": [

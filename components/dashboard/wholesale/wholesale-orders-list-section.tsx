@@ -134,6 +134,7 @@ export function WholesaleOrdersListSection({
             ) : (
               <ClientWholesaleOrdersTable
                 orders={page.orders}
+                renderCredit={renderProps.renderCredit}
                 clientContactsByOrderId={page.clientContactsByOrderId}
                 orderListAttachmentsByOrderId={renderProps.orderListAttachmentsByOrderId}
               />

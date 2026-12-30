@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 
-import { CreditCard, PackageCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segmented-tabs";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type {
   CustomerInventoryOrder,
@@ -14,11 +12,6 @@ import type {
 import { getWholesaleRoleCapabilities } from "@/lib/wholesale-role-permissions";
 
 import { CustomerInventoryAttachmentsDialog } from "./customer-inventory-attachments-dialog";
-import {
-  CustomerInventoryCreditDialogs,
-  type InventoryCreditDialogState,
-} from "./customer-inventory-credit-dialogs";
-import { CustomerInventoryCreditSection } from "./customer-inventory-credit-section";
 import { CustomerInventoryItemsDialog } from "./customer-inventory-items-dialog";
 import {
   CustomerInventoryOrderDialogs,
@@ -27,8 +20,6 @@ import {
 import { CustomerInventoryOrdersSection } from "./customer-inventory-orders-section";
 import { useCustomerInventoryActions } from "./use-customer-inventory-actions";
 import { WholesalePageShell } from "../wholesale/wholesale-ui";
-
-type InventoryTab = "orders" | "credit";
 
 export function CustomerInventoryClient({
   initialData,
@@ -39,12 +30,8 @@ export function CustomerInventoryClient({
   const isClient = initialData.currentRole === "client";
   const capabilities = getWholesaleRoleCapabilities(initialData.currentRole);
   const canManageOrders = capabilities.canManageInventoryOrders;
-  const canManageCredit = capabilities.canManageInventoryCredit;
-  const [tab, setTab] = useState<InventoryTab>("orders");
   const [orderDialog, setOrderDialog] =
     useState<InventoryOrderDialogState>(null);
-  const [creditDialog, setCreditDialog] =
-    useState<InventoryCreditDialogState>(null);
   const [attachmentOrder, setAttachmentOrder] =
     useState<CustomerInventoryOrder | null>(null);
   const [itemOrder, setItemOrder] =
@@ -52,9 +39,6 @@ export function CustomerInventoryClient({
   const { feedback, pendingKey, runAction } = useCustomerInventoryActions(
     t("feedback.connectionError"),
   );
-  const pendingCreditCount = initialData.credits.filter(
-    (credit) => credit.status === "pending",
-  ).length;
 
   return (
     <WholesalePageShell
@@ -83,48 +67,13 @@ export function CustomerInventoryClient({
           </div>
         ) : null}
 
-        <DashboardSegmentedTabs
-          onChange={setTab}
-          options={[
-            {
-              icon: <PackageCheck className="size-4" />,
-              key: "orders",
-              label: t("tabs.orders"),
-            },
-            {
-              badge: canManageCredit ? pendingCreditCount : undefined,
-              icon: <CreditCard className="size-4" />,
-              key: "credit",
-              label: t("tabs.credit"),
-            },
-          ]}
-          value={tab}
+        <CustomerInventoryOrdersSection
+          canManageOrders={canManageOrders}
+          data={initialData}
+          onAttachments={setAttachmentOrder}
+          onItems={setItemOrder}
+          onOrderDialog={setOrderDialog}
         />
-
-        {tab === "orders" ? (
-          <CustomerInventoryOrdersSection
-            canManageOrders={canManageOrders}
-            data={initialData}
-            onApplyCredit={(order) => setCreditDialog({ kind: "apply", order })}
-            onAttachments={setAttachmentOrder}
-            onItems={setItemOrder}
-            onManageCredit={(order) =>
-              setCreditDialog({
-                credits: initialData.credits,
-                kind: "manage",
-                order,
-              })
-            }
-            onOrderDialog={setOrderDialog}
-          />
-        ) : (
-          <CustomerInventoryCreditSection
-            canManageCredit={canManageCredit}
-            data={initialData}
-            isClient={isClient}
-            onDialog={setCreditDialog}
-          />
-        )}
       </div>
 
       <CustomerInventoryOrderDialogs
@@ -142,26 +91,6 @@ export function CustomerInventoryClient({
         onClose={() => setOrderDialog(null)}
         pendingKey={pendingKey}
         runAction={runAction}
-      />
-      <CustomerInventoryCreditDialogs
-        credits={initialData.credits}
-        currentBusinessDate={initialData.currentBusinessDate}
-        dialog={creditDialog}
-        key={
-          creditDialog
-            ? `${creditDialog.kind}:${
-                creditDialog.kind === "apply" ||
-                creditDialog.kind === "review" ||
-                creditDialog.kind === "manage"
-                  ? creditDialog.order.id
-                  : creditDialog.credit.id
-              }`
-            : "credit-dialog-closed"
-        }
-        onClose={() => setCreditDialog(null)}
-        pendingKey={pendingKey}
-        runAction={runAction}
-        usdToCurrencyRates={initialData.usdToCurrencyRates}
       />
       <CustomerInventoryAttachmentsDialog
         attachments={initialData.attachments.filter(

@@ -16,8 +16,9 @@
 | [线索大厅](../modules/sales-leads.md) | 6 | 37 | 0 | 43 |
 | [批发客户、人员与推荐关系](../modules/wholesale-people.md) | 14 | 12 | 0 | 26 |
 | [批发团队管理](../modules/wholesale-teams.md) | 21 | 1 | 0 | 22 |
-| [批发订单与费用](../modules/wholesale-orders.md) | 46 | 33 | 0 | 79 |
-| [库存订单与专属信贷](../modules/inventory.md) | 21 | 9 | 0 | 30 |
+| [批发订单与费用](../modules/wholesale-orders.md) | 45 | 34 | 0 | 79 |
+| [授信额度](../modules/credit.md) | 0 | 24 | 0 | 24 |
+| [库存订单与授信额度](../modules/inventory.md) | 11 | 15 | 0 | 26 |
 | [物流同步与档案](../modules/logistics.md) | 17 | 3 | 0 | 20 |
 | [结汇收款发布与分配](../modules/settlements.md) | 12 | 9 | 0 | 21 |
 | [批发提成与推荐佣金](../modules/wholesale-commission.md) | 2 | 12 | 0 | 14 |
@@ -33,9 +34,9 @@
 | [账号、人员档案与私有备注](../modules/accounts.md) | 23 | 8 | 0 | 31 |
 | [业务操作凭证与共享后台运行](../modules/operations.md) | 19 | 1 | 0 | 20 |
 | [开发配置与本地启动](../modules/tooling.md) | 6 | 5 | 0 | 11 |
-| [测试、合同与维护脚本](../modules/verification.md) | 642 | 150 | 2 | 794 |
-| [数据库迁移与回滚资料](../modules/database-history.md) | 256 | 22 | 0 | 278 |
-| **总计** | 1603 | 494 | 2 | 2099 |
+| [测试、合同与维护脚本](../modules/verification.md) | 627 | 187 | 2 | 816 |
+| [数据库迁移与回滚资料](../modules/database-history.md) | 256 | 23 | 0 | 279 |
+| **总计** | 1577 | 563 | 2 | 2142 |
 
 逐文件理由见 [manual-review.json](../manual-review.json)。过期或不完整审查计为待审，受限入口只登记。完整门槛为 npm run check:learning:complete。
 

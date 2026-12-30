@@ -771,6 +771,7 @@
       "settlementReleases": "Settlement Releases",
       "logistics": "Logistics",
       "customerInventoryOrders": "Inventory Orders",
+      "creditFacility": "Credit facility",
       "wholesaleOrders": "Wholesale Orders",
       "documents": "My documents"
     },
@@ -973,8 +974,8 @@
   "CustomerInventory": {
     "header": {
       "title": "Inventory Orders",
-      "description": "Track inventory purchases, Order Lists, credit, extensions, and repayments.",
-      "clientDescription": "View your inventory orders, Order Lists, and credit here. Order details are maintained by your salesperson.",
+      "description": "Manage inventory orders, products and Order Lists. Check credit use for each order.",
+      "clientDescription": "View your inventory orders and Order Lists. Select an order to request credit for deferred payment.",
       "orderCount": "{count} orders"
     },
     "tabs": {
@@ -990,6 +991,7 @@
     "filters": {
       "keyword": "Search",
       "orderKeywordPlaceholder": "Order, customer, product, 1688 link, currency, or note",
+      "paymentStatus": "Original order payment status",
       "creditKeywordPlaceholder": "Order number, customer, credit tier, or note",
       "allCustomers": "All customers",
       "allSalesmen": "All salespeople",
@@ -1029,7 +1031,7 @@
       "overdueDays": "Overdue days",
       "principalUsd": "Principal due",
       "products": "Products",
-      "purchaseAmount": "Purchase amount",
+      "purchaseAmount": "Order total",
       "repaidOn": "Repayment date",
       "repaymentTotal": "Total repaid",
       "reviewDecision": "Decision",
@@ -1043,14 +1045,16 @@
       "sourceUrl": "Paste a 1688 product link"
     },
     "amounts": {
-      "purchase": "Purchase",
-      "credit": "Credit offset",
+      "purchase": "Order total",
+      "credit": "Credit used",
       "paid": "Paid",
       "remaining": "Remaining"
     },
     "paymentStatus": {
       "awaiting_payment": "Awaiting payment",
+      "credit_pending": "Credit request pending",
       "paid": "Paid",
+      "credit_active": "Credit in use",
       "cancelled": "Cancelled"
     },
     "creditStatus": {
@@ -1085,14 +1089,14 @@
     },
     "orders": {
       "title": "Inventory Orders",
-      "description": "Administrators, sales team leads, salespeople and finance staff can create and maintain inventory orders. Customers can only view their own orders.",
+      "description": "Customers can request credit on their own orders. The amount they pay is calculated automatically.",
       "create": "Create inventory order",
       "edit": "Edit",
       "pay": "Pay in full",
       "cancel": "Cancel",
       "notes": "Edit note",
-      "applyCredit": "Apply for credit",
-      "manageCredit": "Manage credit",
+      "applyCredit": "Request credit",
+      "manageCredit": "View credit facility",
       "itemCount": "Products ({count})",
       "manageItemCount": "Edit products ({count})",
       "attachments": "View Order List",
@@ -1126,20 +1130,20 @@
       "createDescription": "The order number and recorded time are generated automatically using the Shanghai business date.",
       "createSubmit": "Create order",
       "editTitle": "Edit inventory order",
-      "editDescription": "Customer, currency, purchase amount, and payment fields lock when a customer submits an application.",
+      "editDescription": "Submitting a credit request temporarily locks the customer, currency, order total and payment details.",
       "editSubmit": "Save changes",
       "notesTitle": "Edit order note",
       "notesDescription": "Notes can still be updated after financial amounts are locked.",
       "notesSubmit": "Save note",
       "payTitle": "Record full payment",
       "payDescription": "Record order {number} as paid in full?",
-      "payHint": "The order closes immediately and can no longer use credit or change financial amounts.",
+      "payHint": "Verify that the full payment has arrived. Recording it locks the order total and closes the order to credit requests.",
       "paySubmit": "Confirm payment",
       "cancelTitle": "Cancel inventory order",
       "cancelDescription": "Cancel order {number}? Paid orders and orders with approved credit cannot be cancelled.",
       "cancelSubmit": "Confirm cancellation",
       "paidInFull": "Already paid in full",
-      "paidInFullHint": "Selected orders close immediately. Unselected orders remain unpaid; partial payment is not supported."
+      "paidInFullHint": "Select only after confirming receipt of the full payment. Otherwise the order will remain unpaid."
     },
     "attachments": {
       "title": "Order List for {number}",
@@ -1257,7 +1261,11 @@
       },
       "inventory-orders": {
         "title": "Inventory Orders",
-        "description": "Track customer inventory purchase orders, Order Lists, dedicated credit, extensions, and repayments."
+        "description": "View inventory orders, products, Order Lists and credit used on each order."
+      },
+      "credit": {
+        "title": "Credit facility",
+        "description": "Review credit limits, requests, repayments and extensions."
       },
       "settlement-releases": {
         "title": "Settlement Releases",
@@ -1367,7 +1375,7 @@
         "title": "Order {number}",
         "salesperson": "Salesperson",
         "status": "Status",
-        "payment": "Customer payment",
+        "payment": "Order total",
         "platform": "Payment platform",
         "smallOrderCount": "Small orders",
         "purchase": "Product purchase amount",
@@ -1383,7 +1391,7 @@
       "clientColumns": {
         "orderNumber": "Order number",
         "orderedAt": "Order date",
-        "payment": "Order amount",
+        "payment": "Order total",
         "courier": "Courier",
         "contact": "Sales contact"
       },
@@ -1391,7 +1399,7 @@
         "order": "Order number",
         "customer": "Customer",
         "orderedAt": "Order date",
-        "payment": "Order amount",
+        "payment": "Order total",
         "courier": "Courier",
         "settlement": "Settlement",
         "details": "View details",
@@ -1420,7 +1428,7 @@
         "dateRange": "{from} – {to}",
         "allTime": "Exact order number across all dates",
         "matchCount": "{count, plural, one {# order} other {# orders}}",
-        "customerPaymentRmb": "Customer Paid",
+        "customerPaymentRmb": "Settled amount",
         "grossProfit": "Gross Profit",
         "averageMargin": "Margin"
       },
@@ -1890,7 +1898,8 @@
       "pendingCount": "{count} to handle",
       "accounts": "Manage accounts",
       "companyExpenses": "Review company expenses",
-      "creditOrders": "Manage inventory orders",
+      "creditOrders": "View inventory orders",
+      "creditFacility": "Credit facility",
       "exchangeRates": "View exchange rates",
       "leads": "Follow up leads",
       "mail": "Handle mail",
@@ -3919,11 +3928,11 @@
       "attribute008": "Courier company",
       "attribute006": "Other expenses",
       "attribute003": "Small order quantity",
-      "attribute009": "Customer payment currency",
+      "attribute009": "Order currency",
       "attribute012": "Orders count towards month",
       "attribute011": "Collection platform",
       "text003": "Select currency",
-      "attribute010": "Customer payment amount",
+      "attribute010": "Order total",
       "attribute007": "Referral commission fee",
       "text004": "Choose a payment platform",
       "attribute004": "Product purchase amount"
@@ -3956,22 +3965,22 @@
       "attribute008": "Other expenses (CNY)",
       "attribute009": "Referral commission fee (CNY)",
       "attribute010": "Courier company",
-      "attribute011": "Customer payment currency",
+      "attribute011": "Order currency",
       "text003": "Select currency",
-      "attribute012": "Customer payment amount",
+      "attribute012": "Order total",
       "attribute013": "Collection platform",
       "text004": "Choose a payment platform",
       "attribute014": "Orders count towards month",
       "attribute015": "Remark",
       "text005": "Save order",
       "attribute002": "Create a new wholesale order",
-      "attribute001": "An order number is automatically generated. In the entry stage, only customer payments and costs are recorded. During foreign exchange settlement, the exchange rate is confirmed and the RMB amount, gross profit and commission are calculated."
+      "attribute001": "Enter the order total and costs. The system generates the order number and calculates the customer’s share when they request credit. Settlement determines the CNY amount, gross profit and commission."
     },
     "components_dashboard_wholesale_wholesale_order_rate_dialogs": {
       "dialogDescription": "Enter the amount and date for this settlement. The order is marked settled when the recorded amounts reach the order total.",
       "attribute002": "Order number",
       "text006": "Exchange rate ",
-      "attribute003": "Customer pays",
+      "attribute003": "Order total",
       "text004": "No settlements yet.",
       "text002": "The rate for this date applies.",
       "text001": "Use the order currency. A new settlement cannot exceed the remaining amount.",
@@ -3990,7 +3999,7 @@
     "components_dashboard_wholesale_wholesale_orders_mobile_list": {
       "attribute003": "Salesman",
       "attribute004": "Order time",
-      "attribute001": "Payment amount",
+      "attribute001": "Order total",
       "attribute002": "Foreign exchange settlement progress"
     },
     "components_dashboard_wholesale_wholesale_orders_section": {
@@ -4013,7 +4022,7 @@
       "text009": "Referral commission fee",
       "text010": "Courier company",
       "text011": "Foreign exchange settlement progress",
-      "text014": "Customer payment amount",
+      "text014": "Order total",
       "text016": "Collection platform",
       "text017": "Gross profit",
       "text020": "Orders count towards month",
@@ -4026,7 +4035,7 @@
       "text030": "No record yet",
       "text029": " Remaining ",
       "text018": "Gross profit margin",
-      "text013": "Payment currency",
+      "text013": "Order currency",
       "text022": "Latest exchange settlement time",
       "text012": "Average foreign exchange settlement rate",
       "text006": "Packing fee",

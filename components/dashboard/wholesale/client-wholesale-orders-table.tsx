@@ -8,15 +8,18 @@ import type { WholesaleOrderListAttachment } from "@/lib/wholesale-order-list-at
 import { formatCurrency, formatDateTime } from "./wholesale-display";
 import { getClientOrderContactName } from "./wholesale-client-contact";
 import { WholesaleOrderListAttachments } from "./wholesale-order-list-attachments";
+import type { WholesaleOrdersTableProps } from "./wholesale-orders-table";
 import { WholesaleTable, WholesaleTd, WholesaleTh } from "./wholesale-ui";
 
 /** 客户只看到履约所需的订单资料；内部结汇和采购列由独立的后台表格展示。 */
 export function ClientWholesaleOrdersTable({
   orders,
+  renderCredit,
   clientContactsByOrderId,
   orderListAttachmentsByOrderId,
 }: {
   orders: WholesaleOrderListItem[];
+  renderCredit?: WholesaleOrdersTableProps["renderCredit"];
   clientContactsByOrderId: Record<string, string>;
   orderListAttachmentsByOrderId: Map<string, WholesaleOrderListAttachment[]>;
 }) {
@@ -40,6 +43,7 @@ export function ClientWholesaleOrdersTable({
             <WholesaleTd>{formatDateTime(order.ordered_at)}</WholesaleTd>
             <WholesaleTd>
               {formatCurrency(order.customer_payment_amount, order.customer_payment_currency)}
+              {renderCredit?.(order)}
             </WholesaleTd>
             <WholesaleTd>{order.courier_company ?? t("fallbacks.notRecorded")}</WholesaleTd>
             <WholesaleTd>{getClientOrderContactName(order, clientContactsByOrderId, t("fallbacks.unassigned"), t("fallbacks.assignedNameUnavailable"))}</WholesaleTd>

@@ -10,6 +10,7 @@ import {
 } from "./module-validation.mjs";
 import { validateSourceReview } from "./source-validation.mjs";
 import { suggestModule } from "./catalogue.mjs";
+import { scanLearningSources } from "./scan-module-sources.mjs";
 
 // 临时文件只位于操作系统专用测试目录；finally 清理本测试创建的确切目录。
 function fixture(run) {
@@ -37,6 +38,21 @@ function moduleFor(id = "sample") {
     sources: { web: ["lib/a.ts"] },
   };
 }
+test("授信历史索引保留私有表和函数的完整名称", () =>
+  fixture((root) => {
+    const file = "supabase/migrations/0001_credit.sql";
+    mkdirSync(path.join(root, "supabase/migrations"), { recursive: true });
+    writeFileSync(path.join(root, file), [
+      "create table credit_private.accounts(id uuid);",
+      "create function credit_private.today() returns date language sql as 'select current_date';",
+    ].join("\n"));
+    const { database } = scanLearningSources([{ id: "database-history" }], null, {
+      roots: { supabase: root },
+      discover: () => [file],
+    });
+    assert.deepEqual(database[0].tables, ["credit_private.accounts"]);
+    assert.deepEqual(database[0].functions, ["credit_private.today"]);
+  }));
 test("完整清单通过，新文件未登记会失败", () =>
   fixture((root) => {
     const map = { modules: [moduleFor()] };
@@ -131,6 +147,9 @@ test("学习地图保留跨目录业务归属", () => {
     ["lib/business-parameter-versions.sql", "business-settings"],
     ["components/dashboard/dashboard-order-list-section.tsx", "design-system"],
     ["components/dashboard/wholesale/wholesale-ui.tsx", "design-system"],
+    ["components/dashboard/credit/credit-order.tsx", "credit"],
+    ["lib/credit-agreement.ts", "credit"],
+    ["scripts/pt5-credit/ui-tests/run.mjs", "verification"],
     ["lib/wholesale-people-scope.ts", "wholesale-people"],
     ["components/dashboard/dashboard-profile-cards.tsx", "profile"],
     ["components/dashboard/dashboard-feedback.tsx", "design-system"],

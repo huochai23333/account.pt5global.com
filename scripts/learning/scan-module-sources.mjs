@@ -40,11 +40,14 @@ export function scanLearningSources(
       if (!entry) throw new Error(`模块不存在：${owner}`);
       entry.sources[repo].push(file);
       if (/tests\/|\.test\.|\.spec\./.test(file)) {
+        // 授信测试以流程命名，文件名本身不含领域。由专属目录关联到授信指南。
         const domain = byId.get(
-          suggestModule(
-            "web",
-            `lib/${path.basename(file).replaceAll("_", "-")}`,
-          ),
+          repo === "web" && file.startsWith("scripts/pt5-credit/")
+            ? "credit"
+            : suggestModule(
+                "web",
+                `lib/${path.basename(file).replaceAll("_", "-")}`,
+              ),
         );
         if (domain && domain.id !== "verification")
           domain.tests[repo].push(file);
@@ -99,12 +102,12 @@ export function scanLearningSources(
       if (repo === "supabase" && file.startsWith("supabase/migrations/")) {
         const functions = [
           ...source.matchAll(
-            /create\s+(?:or\s+replace\s+)?function\s+((?:(?:public|private|document_private)\.)?[a-z_][a-z_0-9]*)\s*\(/gi,
+            /create\s+(?:or\s+replace\s+)?function\s+((?:(?:public|private|document_private|credit_private)\.)?[a-z_][a-z_0-9]*)\s*\(/gi,
           ),
         ].map((match) => match[1]);
         const tables = [
           ...source.matchAll(
-            /create\s+table\s+(?:if\s+not\s+exists\s+)?((?:(?:public|private|document_private)\.)?[a-z_][a-z_0-9]*)/gi,
+            /create\s+table\s+(?:if\s+not\s+exists\s+)?((?:(?:public|private|document_private|credit_private)\.)?[a-z_][a-z_0-9]*)/gi,
           ),
         ].map((match) => match[1]);
         database.push({

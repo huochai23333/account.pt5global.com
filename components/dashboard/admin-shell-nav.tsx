@@ -25,6 +25,7 @@ function getSectionKey(item: AdminShellNavLink): SectionKey {
     case "customers":
     case "orders":
     case "inventory-orders":
+    case "credit":
     case "logistics":
     case "vip":
     case "referrals":

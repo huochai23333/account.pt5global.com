@@ -48,6 +48,12 @@ const CustomerInventoryClient = dynamic(() =>
   ),
 );
 
+const CreditDashboard = dynamic(() =>
+  import("@/components/dashboard/credit/credit-dashboard").then(
+    (mod) => mod.CreditDashboard,
+  ),
+);
+
 const SalesLeadsClient = dynamic(() =>
   import("@/components/dashboard/sales-leads/sales-leads-client").then(
     (mod) => mod.SalesLeadsClient,
@@ -70,6 +76,15 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
 
   if (wholesaleSection === "settings") {
     redirect(`${config.basePath}/settings?tab=business`);
+  }
+
+  if (wholesaleSection === "credit") {
+    // 局部 Provider 已包含表单、筛选、日期、分页及 UiText 的共享文案。
+    return (
+      <ScopedIntlProvider namespaces={["DashboardShared"]}>
+        <CreditDashboard admin={config.routeSegment === "admin"} />
+      </ScopedIntlProvider>
+    );
   }
 
   const supabase = await getServerSupabaseClient();
@@ -117,7 +132,19 @@ export const renderWholesaleSectionPage: WorkspaceSectionRenderer = async ({
     return (
       <ScopedIntlProvider
         namespaces={[
-          "CustomerInventory",
+          // 只下发库存订单仍使用的文案，旧信贷档位、费率和审核弹窗不再加载。
+          "CustomerInventory.header",
+          "CustomerInventory.common",
+          "CustomerInventory.filters",
+          "CustomerInventory.fields",
+          "CustomerInventory.placeholders",
+          "CustomerInventory.amounts",
+          "CustomerInventory.paymentStatus",
+          "CustomerInventory.orders",
+          "CustomerInventory.items",
+          "CustomerInventory.orderDialogs",
+          "CustomerInventory.attachments",
+          "CustomerInventory.feedback",
           "DashboardShared",
           // 库存订单复用批发订单的日期快捷范围，必须一并下发共享文案。
           "OrderListFramework",

@@ -82,6 +82,7 @@ export function WholesaleOrdersDesktopTable({
           canMarkOrderSettled={props.canMarkOrderSettled(selectedOrder)}
           canManageOrderListAttachments={props.canManageOrderListAttachments(selectedOrder)}
           canViewInternalFields
+          credit={props.renderCredit?.(selectedOrder)}
           customerName={getCustomerName(props.customersById, selectedOrder.customer_id)}
           editAction={props.getOrderEditAction(selectedOrder)}
           onClose={() => setSelectedOrder(null)}
@@ -111,7 +112,7 @@ export function WholesaleOrdersDesktopTable({
   );
 }
 
-function WholesaleOrdersCompactTable({ customersById, orders, renderOrderCell }: WholesaleDesktopTableProps) {
+function WholesaleOrdersCompactTable({ customersById, orders, renderCredit, renderOrderCell }: WholesaleDesktopTableProps) {
   const t = useTranslations("WholesaleBusiness.ordersUi");
   return (
     <WholesaleTable minWidth={890}>
@@ -135,6 +136,7 @@ function WholesaleOrdersCompactTable({ customersById, orders, renderOrderCell }:
             <WholesaleTd>{formatDateTime(order.ordered_at)}</WholesaleTd>
             <WholesaleTd>
               {formatCurrency(order.customer_payment_amount, order.customer_payment_currency)}
+              {renderCredit?.(order)}
             </WholesaleTd>
             <WholesaleTd className="max-w-[160px] whitespace-normal [overflow-wrap:anywhere]">
               {order.courier_company ?? t("fallbacks.notRecorded")}

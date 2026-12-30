@@ -9,23 +9,10 @@ import {
 } from "./inventory-order-fixture-sql";
 
 type OrderCase = "application" | "reuse";
-type InventoryAction =
-  | "credit_applied"
-  | "credit_batch_reviewed"
-  | "extension_requested"
-  | "extension_reviewed"
-  | "credit_repaid"
-  | "credit_managed"
-  | "items_updated";
+type InventoryAction = "items_updated";
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const writtenTables = {
   created: ["orders", "items"],
-  credit_applied: ["credits"],
-  credit_batch_reviewed: ["orders", "credits"],
-  extension_requested: ["extensions"],
-  extension_reviewed: ["extensions", "credits"],
-  credit_repaid: ["repayments", "credits"],
-  credit_managed: ["orders", "credits"],
   items_updated: ["orders", "items"],
 } satisfies Record<
   InventoryAction | "created",
@@ -75,7 +62,7 @@ export class InventoryOrderFixture {
 
   constructor(sql: (statement: string) => string) {
     this.sql = sql;
-    // 构造夹具先读数据库。原场景依赖固定客户没有在用信贷，由隔离实例提供起点。
+    // 旧信贷记录仅作隔离校验，库存订单回归不得创建或改写这些记录。
     this.baseline = this.read();
     assert.equal(this.baseline.credits.length, 0, "专属库存夹具起点已有信贷");
     for (const number of ["INV-LOCAL-001", "INV-LOCAL-002"]) {
@@ -90,7 +77,7 @@ export class InventoryOrderFixture {
   }
 
   note(kind: OrderCase) {
-    return `库存信贷回归-${this.token}-${kind === "application" ? "申请" : "复用"}`;
+    return `库存订单回归-${this.token}-${kind === "application" ? "客户入口" : "商品维护"}`;
   }
 
   graph(kind: OrderCase) {
@@ -204,10 +191,8 @@ export class InventoryOrderFixture {
     const addedAudit = after.audit.filter(
       (row) => !before.audit.some((old) => old.id === row.id),
     );
-    const expectedAuditCount = action === "credit_managed" ? 4 : 1;
     assert(
-      addedAudit.length === expectedAuditCount &&
-        addedAudit.every((row) => row.action === action),
+      addedAudit.length === 1 && addedAudit[0].action === action,
       "数据库未返回预期的独立动作凭证",
     );
     // 审计行和本次改动来自同一个事务。连到同一订单、但由别的事务写入的行不能认领。

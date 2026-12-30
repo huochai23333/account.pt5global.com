@@ -41,11 +41,11 @@ const HELP_CENTER_CONTENT: Record<Locale, HelpCenterContent> = {
         ],
       },
       {
-        title: "报销、结汇和库存信贷",
+        title: "报销、结汇和授信额度",
         items: [
           "管理员和财务在“公司费用”中为本人或其他员工新增报销，选择报销人和周期核对明细后确认。",
           "财务可在“结汇发布”登记收款的客户、金额、币种和日期；核对记录后再分配到相同客户、相同币种的订单。",
-          "客户可在“库存订单”查看应付金额和商品明细；申请信贷时，先核对页面显示的额度估算、审批条件和还款说明。",
+          "客户开通授信后，可在批发订单或库存订单中逐笔申请用信。管理员、财务或所属业务组长任一人批准后，订单会显示用信金额和自付金额。付款和还款在线下进行。",
         ],
       },
       {
@@ -96,7 +96,7 @@ const HELP_CENTER_CONTENT: Record<Locale, HelpCenterContent> = {
         items: [
           "Administrators and finance staff can add claims for themselves or other employees in Company Expenses. Review the employee and period before confirming payment.",
           "Finance staff can record the customer, amount, currency, and date in Settlement Releases, then allocate the payment to orders for the same customer and currency.",
-          "Customers can review amounts and items in Inventory Orders. Check the estimated credit, approval conditions, and repayment details before applying.",
+          "Once credit is enabled, customers can request it on each wholesale or inventory order. Approval by an administrator, a finance team member, or the customer’s sales team leader shows the approved amount and the customer’s share on the order. Payments and repayments are handled offline.",
         ],
       },
       {

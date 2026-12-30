@@ -11998,24 +11998,39 @@
       "repo": "web",
       "file": "components/dashboard/wholesale/client-wholesale-orders-table.tsx",
       "module": "wholesale-orders",
-      "status": "retained",
-      "sha256": "8493b074741e3d682b6ccecc4c7be429e7d72a112cd1fafe96d3a97ee4ed2c58",
-      "responsibilities": [
-        "客户订单桌面投影"
-      ],
-      "reason": "客户列单独维护，联系名称来源单独封装。 已实际检查客户桌面表格可下载本人附件且隐藏管理入口。",
-      "dataFlow": "使用客户可见订单及负责人映射显示支付、附件等允许内容。",
-      "permissionBoundary": "内部成本、变更和结汇由上游安全投影和查询分支排除。",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning:browser -- wholesale-order-create-recovery dashboard-dialog-layers",
-        "npm run test:learning:browser -- wholesale-order-attachments wholesale-order-client-scope"
-      ],
-      "unresolved": [
-        "客户尝试读取其他订单对象签名的专项否定测试待补。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/wholesale/client-wholesale-orders-table.tsx",
+        "module": "wholesale-orders",
+        "status": "retained",
+        "sha256": "8493b074741e3d682b6ccecc4c7be429e7d72a112cd1fafe96d3a97ee4ed2c58",
+        "responsibilities": [
+          "客户订单桌面投影"
+        ],
+        "reason": "客户列单独维护，联系名称来源单独封装。 已实际检查客户桌面表格可下载本人附件且隐藏管理入口。",
+        "dataFlow": "使用客户可见订单及负责人映射显示支付、附件等允许内容。",
+        "permissionBoundary": "内部成本、变更和结汇由上游安全投影和查询分支排除。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning:browser -- wholesale-order-create-recovery dashboard-dialog-layers",
+          "npm run test:learning:browser -- wholesale-order-attachments wholesale-order-client-scope"
+        ],
+        "unresolved": [
+          "客户尝试读取其他订单对象签名的专项否定测试待补。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -13903,6 +13918,366 @@
     },
     {
       "repo": "web",
+      "file": "components/dashboard/credit/application-copy.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-evidence.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-form.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-panel.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-record.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/application-signature.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/approval-common.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/approval-copy.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/approval-panel.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-copy.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-dashboard.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-directory.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-management.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/credit-order.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-copy.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-dialog.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-panel.tsx",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/invoice-periods.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/use-credit-account.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/credit/use-credit-orders.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "lib/credit-agreement-pdf.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "lib/credit-agreement.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "lib/credit-invoice-types.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "lib/credit-types.ts",
+      "module": "credit",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-attachments-dialog.tsx",
       "module": "inventory",
       "previousReview": {
@@ -13940,22 +14315,37 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-client.tsx",
       "module": "inventory",
-      "status": "retained",
-      "sha256": "4aa8c9c156c1e1785b91a7472cd4f9ad7392e7b83bec1c544200aa033f59f6cc",
-      "responsibilities": [
-        "组装库存与信贷标签页",
-        "按当前订单或信贷条目调度弹窗"
-      ],
-      "reason": "读写逻辑交给页面加载器和专用子模块，顶层只聚合已经装载的页面数据。",
-      "dataFlow": "装载的数据与岗位能力 → 标签页、提示和弹窗 → 子模块处理。",
-      "permissionBoundary": "工作台与数据库执行真实授权；前端能力决定按钮。",
-      "verification": [
-        "npm run test:learning:browser -- customer-inventory-attachment-recovery",
-        "隔离实例 customer_inventory_orders_and_credit.sql"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/customer-inventory/customer-inventory-client.tsx",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "4aa8c9c156c1e1785b91a7472cd4f9ad7392e7b83bec1c544200aa033f59f6cc",
+        "responsibilities": [
+          "组装库存与信贷标签页",
+          "按当前订单或信贷条目调度弹窗"
+        ],
+        "reason": "读写逻辑交给页面加载器和专用子模块，顶层只聚合已经装载的页面数据。",
+        "dataFlow": "装载的数据与岗位能力 → 标签页、提示和弹窗 → 子模块处理。",
+        "permissionBoundary": "工作台与数据库执行真实授权；前端能力决定按钮。",
+        "verification": [
+          "npm run test:learning:browser -- customer-inventory-attachment-recovery",
+          "隔离实例 customer_inventory_orders_and_credit.sql"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -13970,27 +14360,6 @@
       "reason": "同一表单的档位提示、金额预估和提交相互依赖，实际资格由数据库裁定。",
       "dataFlow": "客户历史档位和订单币种 → 可选档位和估算 → 客户申请函数。",
       "permissionBoundary": "页面只过滤已加载的本人记录，函数确认订单属于本人及档位可用。",
-      "verification": [
-        "隔离实例 customer_inventory_orders_and_credit.sql",
-        "原 customer-inventory-orders 浏览器测试按准入执行"
-      ],
-      "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/customer-inventory/customer-inventory-credit-card.tsx",
-      "module": "inventory",
-      "status": "retained",
-      "sha256": "8eab09894857760ddba85012866ef7a0277e70edf988c6c81ff27356f5bf8f51",
-      "responsibilities": [
-        "呈现单笔信贷和关联到期、还款信息",
-        "提供延期或登记还款入口"
-      ],
-      "reason": "桌面手机共用同一卡片，到期计算和权限条件由独立函数提供。",
-      "dataFlow": "信贷及关联记录 → 到期、利息与摘要 → 选择可用弹窗。",
-      "permissionBoundary": "客户只能发起适用延期，后台岗位才有还款入口；数据库复核。",
       "verification": [
         "隔离实例 customer_inventory_orders_and_credit.sql",
         "原 customer-inventory-orders 浏览器测试按准入执行"
@@ -14038,41 +14407,6 @@
         "verification": [
           "npm run test:learning:browser -- customer-inventory-attachment-recovery",
           "隔离实例 customer_inventory_orders_and_credit.sql"
-        ],
-        "unresolved": [],
-        "reviewer": "Codex",
-        "reviewMethod": "source_read_and_direct_call_chain_inspection"
-      },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
-      "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/customer-inventory/customer-inventory-credit-filters.tsx",
-      "module": "inventory",
-      "previousReview": {
-        "repo": "web",
-        "file": "components/dashboard/customer-inventory/customer-inventory-credit-filters.tsx",
-        "module": "inventory",
-        "status": "retained",
-        "sha256": "daa287f18b7355105082997ec2aa039bbf62ac8e9ae095a6a7caf906f10148c8",
-        "responsibilities": [
-          "展示并转发信贷筛选条件"
-        ],
-        "reason": "组件呈现关键词、客户、档位、到期状态和日期，不重复匹配逻辑。",
-        "dataFlow": "已授权数据和筛选状态 → 选项与回调 → 信贷筛选 Hook。",
-        "permissionBoundary": "客户视图隐藏客户选择；只能筛选自己可读取的记录。",
-        "verification": [
-          "隔离实例 customer_inventory_orders_and_credit.sql",
-          "原 customer-inventory-orders 浏览器测试按准入执行"
         ],
         "unresolved": [],
         "reviewer": "Codex",
@@ -14221,27 +14555,6 @@
     },
     {
       "repo": "web",
-      "file": "components/dashboard/customer-inventory/customer-inventory-credit-section.tsx",
-      "module": "inventory",
-      "status": "retained",
-      "sha256": "c6f461ca40c15cfb0b6b1b27fd383335b6190423202e9987474d1e3573cba7ad",
-      "responsibilities": [
-        "组装信贷统计和待审任务区",
-        "呈现经过筛选和分页的信贷卡片"
-      ],
-      "reason": "统计、待审列表和信贷卡片同属区块组装，筛选由 Hook，单笔展示由卡片。",
-      "dataFlow": "已授权订单和申请 → 待审队列与到期统计 → 分页卡片。",
-      "permissionBoundary": "待审任务区按管理能力显示，读取范围和实际审批仍由数据库限制。",
-      "verification": [
-        "隔离实例 customer_inventory_orders_and_credit.sql",
-        "原 customer-inventory-orders 浏览器测试按准入执行"
-      ],
-      "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-dialog-utils.ts",
       "module": "inventory",
       "status": "retained",
@@ -14265,22 +14578,37 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-display.ts",
       "module": "inventory",
-      "status": "retained",
-      "sha256": "0591f1dcc4b2c2c7a59c205faf23f71860f38636ea3bd31ff323a50be3501d45",
-      "responsibilities": [
-        "格式化金额、日期、名称和付款色调",
-        "推导可用动作的展示条件"
-      ],
-      "reason": "抽离重复显示规则；财务可否写入及延期资格仍按数据库验证。",
-      "dataFlow": "数据库快照 → 上海日期、格式、付款状态及按钮门槛。",
-      "permissionBoundary": "前端展示条件不授予任何角色或写入能力。",
-      "verification": [
-        "npm run test:learning:browser -- customer-inventory-attachment-recovery",
-        "隔离实例 customer_inventory_orders_and_credit.sql"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/customer-inventory/customer-inventory-display.ts",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "0591f1dcc4b2c2c7a59c205faf23f71860f38636ea3bd31ff323a50be3501d45",
+        "responsibilities": [
+          "格式化金额、日期、名称和付款色调",
+          "推导可用动作的展示条件"
+        ],
+        "reason": "抽离重复显示规则；财务可否写入及延期资格仍按数据库验证。",
+        "dataFlow": "数据库快照 → 上海日期、格式、付款状态及按钮门槛。",
+        "permissionBoundary": "前端展示条件不授予任何角色或写入能力。",
+        "verification": [
+          "npm run test:learning:browser -- customer-inventory-attachment-recovery",
+          "隔离实例 customer_inventory_orders_and_credit.sql"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -14327,22 +14655,37 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-order-card-parts.tsx",
       "module": "inventory",
-      "status": "retained",
-      "sha256": "ea60740e8f4f319c5e0a9368c7bc91dc29fb27ba1f9612c43c903544160f3929",
-      "responsibilities": [
-        "复用订单金额、字段和商品入口展示",
-        "按已确认条件调度订单动作"
-      ],
-      "reason": "把桌面和手机复用的可展示金额和操作提取到同层组件。",
-      "dataFlow": "订单、关联信贷与可维护标志 → 展示和弹窗回调。",
-      "permissionBoundary": "动作可见性不等于授权；订单与信贷函数使用当前会话。",
-      "verification": [
-        "隔离实例 customer_inventory_orders_and_credit.sql",
-        "原 customer-inventory-orders 浏览器测试按准入执行"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/customer-inventory/customer-inventory-order-card-parts.tsx",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "ea60740e8f4f319c5e0a9368c7bc91dc29fb27ba1f9612c43c903544160f3929",
+        "responsibilities": [
+          "复用订单金额、字段和商品入口展示",
+          "按已确认条件调度订单动作"
+        ],
+        "reason": "把桌面和手机复用的可展示金额和操作提取到同层组件。",
+        "dataFlow": "订单、关联信贷与可维护标志 → 展示和弹窗回调。",
+        "permissionBoundary": "动作可见性不等于授权；订单与信贷函数使用当前会话。",
+        "verification": [
+          "隔离实例 customer_inventory_orders_and_credit.sql",
+          "原 customer-inventory-orders 浏览器测试按准入执行"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -14460,66 +14803,75 @@
       "repo": "web",
       "file": "components/dashboard/customer-inventory/customer-inventory-orders-section.tsx",
       "module": "inventory",
-      "status": "retained",
-      "sha256": "8cce6f5cf2a07c00fe69796e47fee0740952277f7f035a7d3abf668e914eaf39",
-      "responsibilities": [
-        "组装订单筛选、分页和空状态",
-        "呈现桌面表格和手机卡片"
-      ],
-      "reason": "日期和检索在 Hook，金额和动作在复用片段，区块负责同一列表的两种布局。",
-      "dataFlow": "已授权数据 → 筛选和分页 → 两端行或卡片 → 选择下游弹窗。",
-      "permissionBoundary": "客户只有自己的订单和可发起的申请，管理入口由能力判断。",
-      "verification": [
-        "隔离实例 customer_inventory_orders_and_credit.sql",
-        "原 customer-inventory-orders 浏览器测试按准入执行"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/customer-inventory/customer-inventory-orders-section.tsx",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "8cce6f5cf2a07c00fe69796e47fee0740952277f7f035a7d3abf668e914eaf39",
+        "responsibilities": [
+          "组装订单筛选、分页和空状态",
+          "呈现桌面表格和手机卡片"
+        ],
+        "reason": "日期和检索在 Hook，金额和动作在复用片段，区块负责同一列表的两种布局。",
+        "dataFlow": "已授权数据 → 筛选和分页 → 两端行或卡片 → 选择下游弹窗。",
+        "permissionBoundary": "客户只有自己的订单和可发起的申请，管理入口由能力判断。",
+        "verification": [
+          "隔离实例 customer_inventory_orders_and_credit.sql",
+          "原 customer-inventory-orders 浏览器测试按准入执行"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
       "file": "components/dashboard/customer-inventory/use-customer-inventory-actions.ts",
       "module": "inventory",
-      "status": "retained",
-      "sha256": "7ba88afc4f3cd731957925079361a978a1b9b63d5e0c27168c1f763e9bdf89e9",
-      "responsibilities": [
-        "调度浏览器写入并维护提交状态",
-        "转换失败提示并刷新页面数据"
-      ],
-      "reason": "弹窗委派相同的连接、回执异常和刷新流程，业务计算由各自入口负责。",
-      "dataFlow": "弹窗提交回调 → 用户客户端 → 成功刷新或失败提示。",
-      "permissionBoundary": "数据库以浏览器会话核验。操作锁依赖调用方，附件上传另有同步锁。",
-      "verification": [
-        "npm run test:learning:browser -- customer-inventory-attachment-recovery",
-        "隔离实例 customer_inventory_orders_and_credit.sql"
-      ],
-      "unresolved": [
-        "其他写入弹窗的同帧连击与英文错误反馈需专项验证。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
-    },
-    {
-      "repo": "web",
-      "file": "components/dashboard/customer-inventory/use-customer-inventory-credit-filters.ts",
-      "module": "inventory",
-      "status": "retained",
-      "sha256": "03ac6e3606fa3b8f20ffaf970508d41d465d4a981d799d6506de412eaa4b041a",
-      "responsibilities": [
-        "维护信贷筛选条件",
-        "在已授权记录中派生匹配条目"
-      ],
-      "reason": "按档位、关联订单、状态和上海业务日期过滤，卡片无需重复匹配。",
-      "dataFlow": "页面已读数据 → 客户和订单名称索引 → 状态、关键词与区间过滤。",
-      "permissionBoundary": "只筛选页面已可见的记录。",
-      "verification": [
-        "npm run test:learning:browser -- customer-inventory-attachment-recovery",
-        "隔离实例 customer_inventory_orders_and_credit.sql"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/customer-inventory/use-customer-inventory-actions.ts",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "7ba88afc4f3cd731957925079361a978a1b9b63d5e0c27168c1f763e9bdf89e9",
+        "responsibilities": [
+          "调度浏览器写入并维护提交状态",
+          "转换失败提示并刷新页面数据"
+        ],
+        "reason": "弹窗委派相同的连接、回执异常和刷新流程，业务计算由各自入口负责。",
+        "dataFlow": "弹窗提交回调 → 用户客户端 → 成功刷新或失败提示。",
+        "permissionBoundary": "数据库以浏览器会话核验。操作锁依赖调用方，附件上传另有同步锁。",
+        "verification": [
+          "npm run test:learning:browser -- customer-inventory-attachment-recovery",
+          "隔离实例 customer_inventory_orders_and_credit.sql"
+        ],
+        "unresolved": [
+          "其他写入弹窗的同帧连击与英文错误反馈需专项验证。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -14626,43 +14978,73 @@
       "repo": "web",
       "file": "lib/customer-inventory-types.ts",
       "module": "inventory",
-      "status": "retained",
-      "sha256": "2c10f14e3bf0f71cd640f35007fbc5854b19dfcdcc785fe150da7e9d30a68d96",
-      "responsibilities": [
-        "定义订单、商品、附件及信贷记录形状",
-        "推导页面到期和利息展示"
-      ],
-      "reason": "类型及其纯显示计算没有浏览器状态，实际计息和金额入账由数据库处理。",
-      "dataFlow": "数据库日期和金额 → 纯日历差和预估利息。",
-      "permissionBoundary": "类型和预测值不构成权限或入账凭证。",
-      "verification": [
-        "npm run test:learning:browser -- customer-inventory-attachment-recovery",
-        "隔离实例 customer_inventory_orders_and_credit.sql"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "lib/customer-inventory-types.ts",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "2c10f14e3bf0f71cd640f35007fbc5854b19dfcdcc785fe150da7e9d30a68d96",
+        "responsibilities": [
+          "定义订单、商品、附件及信贷记录形状",
+          "推导页面到期和利息展示"
+        ],
+        "reason": "类型及其纯显示计算没有浏览器状态，实际计息和金额入账由数据库处理。",
+        "dataFlow": "数据库日期和金额 → 纯日历差和预估利息。",
+        "permissionBoundary": "类型和预测值不构成权限或入账凭证。",
+        "verification": [
+          "npm run test:learning:browser -- customer-inventory-attachment-recovery",
+          "隔离实例 customer_inventory_orders_and_credit.sql"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
       "file": "lib/customer-inventory.ts",
       "module": "inventory",
-      "status": "retained",
-      "sha256": "b38a88035aac1f1cb297541b01c8ced8b344f5c3affc03898d556035afe74ce7",
-      "responsibilities": [
-        "按当前会话装载库存页数据",
-        "组织币种与待支付订单的汇率条件"
-      ],
-      "reason": "模块负责只读装载，界面和写入位于独立文件。",
-      "dataFlow": "会话 → 并行查询已授权表与档案 → 币种和当前上海日 → 页面。",
-      "permissionBoundary": "查询使用当前用户客户端及 RLS；缺汇率保留缺口而不是批准。",
-      "verification": [
-        "npm run test:learning:browser -- customer-inventory-attachment-recovery",
-        "隔离实例 customer_inventory_orders_and_credit.sql"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "lib/customer-inventory.ts",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "b38a88035aac1f1cb297541b01c8ced8b344f5c3affc03898d556035afe74ce7",
+        "responsibilities": [
+          "按当前会话装载库存页数据",
+          "组织币种与待支付订单的汇率条件"
+        ],
+        "reason": "模块负责只读装载，界面和写入位于独立文件。",
+        "dataFlow": "会话 → 并行查询已授权表与档案 → 币种和当前上海日 → 页面。",
+        "permissionBoundary": "查询使用当前用户客户端及 RLS；缺汇率保留缺口而不是批准。",
+        "verification": [
+          "npm run test:learning:browser -- customer-inventory-attachment-recovery",
+          "隔离实例 customer_inventory_orders_and_credit.sql"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -27869,24 +28251,39 @@
       "repo": "web",
       "file": "scripts/learning/check-learning.test.mjs",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "6d75191f0037aba05f9c8254931525f91340cb71967525d188a7824195059dd7",
-      "responsibilities": [
-        "清单和文档链接反例",
-        "源码摘要变更检查",
-        "跨目录业务归属"
-      ],
-      "reason": "现有跨目录场景增加认证邮件与公司模板分别归属断言；不增加镜像实现的形式测试。",
-      "dataFlow": "合成模块/路径→真实分类与验证器→独立期望。",
-      "permissionBoundary": "路径分类不执行源码；系统测试目录限定清理。",
-      "verification": [
-        "npm run test:learning",
-        "npm run check:learning",
-        "docs/onboarding/reference/verification-2026-11-11-password-maintenance.md"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "scripts/learning/check-learning.test.mjs",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "6d75191f0037aba05f9c8254931525f91340cb71967525d188a7824195059dd7",
+        "responsibilities": [
+          "清单和文档链接反例",
+          "源码摘要变更检查",
+          "跨目录业务归属"
+        ],
+        "reason": "现有跨目录场景增加认证邮件与公司模板分别归属断言；不增加镜像实现的形式测试。",
+        "dataFlow": "合成模块/路径→真实分类与验证器→独立期望。",
+        "permissionBoundary": "路径分类不执行源码；系统测试目录限定清理。",
+        "verification": [
+          "npm run test:learning",
+          "npm run check:learning",
+          "docs/onboarding/reference/verification-2026-11-11-password-maintenance.md"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_and_call_chain_read_owned_smtp_browser_and_independent_auth_receipts"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_and_call_chain_read_owned_smtp_browser_and_independent_auth_receipts"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -29342,24 +29739,39 @@
       "repo": "web",
       "file": "scripts/learning/scan-module-sources.mjs",
       "module": "verification",
-      "status": "retained",
-      "sha256": "6465e36f9de1a2372d1d693c7c7aecb7a7a8effc43fca4ca7cdd811e7e74be77",
-      "responsibilities": [
-        "模块源码与测试路径收集",
-        "运行源码结构扫描",
-        "迁移历史声明提取"
-      ],
-      "reason": "三个阶段共用同一只读遍历；路径归属优先保留人工决定，静态扫描明确不等同审查。",
-      "dataFlow": "catalogue.discoverSources → 旧归属/模块建议 → runtime AST/hash 与 SQL 历史声明 → 三个独立结果",
-      "permissionBoundary": "受限辅助入口在读取内容前跳过；只读源码，不执行 SQL 或测试。",
-      "verification": [
-        "node --test scripts/learning/*.test.mjs",
-        "npm run check:learning",
-        "旧地图所有归属保持；迁移历史索引字节一致"
-      ],
+      "previousReview": {
+        "repo": "web",
+        "file": "scripts/learning/scan-module-sources.mjs",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "6465e36f9de1a2372d1d693c7c7aecb7a7a8effc43fca4ca7cdd811e7e74be77",
+        "responsibilities": [
+          "模块源码与测试路径收集",
+          "运行源码结构扫描",
+          "迁移历史声明提取"
+        ],
+        "reason": "三个阶段共用同一只读遍历；路径归属优先保留人工决定，静态扫描明确不等同审查。",
+        "dataFlow": "catalogue.discoverSources → 旧归属/模块建议 → runtime AST/hash 与 SQL 历史声明 → 三个独立结果",
+        "permissionBoundary": "受限辅助入口在读取内容前跳过；只读源码，不执行 SQL 或测试。",
+        "verification": [
+          "node --test scripts/learning/*.test.mjs",
+          "npm run check:learning",
+          "旧地图所有归属保持；迁移历史索引字节一致"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -30326,6 +30738,321 @@
         "reviewer": "Codex",
         "reviewMethod": "retained_original_13_cases_and_current_helper_extraction_with_7_actual_SDK_synthetic_transport_regressions"
       },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/01-access.test.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/02-application.test.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/03-orders.test.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/04-history.test.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/05-fees.test.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/06-currency.test.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/07-directory.test.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/concurrency.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/fixtures.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/run-credit-db.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/tests/setup.sql",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/application.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/browser.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/build.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/entry.tsx",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/flows.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/isolated-db.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/landing.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/run.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/transpile.mjs",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "scripts/pt5-credit/ui-tests/transport.ts",
+      "module": "verification",
       "status": "pending",
       "sha256": null,
       "responsibilities": [],
@@ -32359,49 +33086,79 @@
     },
     {
       "repo": "web",
+      "file": "tests/e2e/credit-navigation.spec.ts",
+      "module": "verification",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
       "file": "tests/e2e/customer-inventory-orders.spec.ts",
       "module": "verification",
       "previousReview": {
         "repo": "web",
         "file": "tests/e2e/customer-inventory-orders.spec.ts",
         "module": "verification",
-        "status": "refactored",
-        "sha256": "48cb964a5d103b547147fe0e7be514be320da506e86af9e0e9934060f5ecffbd",
+        "previousReview": {
+          "repo": "web",
+          "file": "tests/e2e/customer-inventory-orders.spec.ts",
+          "module": "verification",
+          "status": "refactored",
+          "sha256": "48cb964a5d103b547147fe0e7be514be320da506e86af9e0e9934060f5ecffbd",
+          "responsibilities": [
+            "八个原场景注册",
+            "专属夹具启停",
+            "精确清理凭证"
+          ],
+          "reason": "入口500→75行。各角色交互从调度拆出，原八个标题、顺序及登录调用保留。",
+          "dataFlow": "beforeAll 专属 SQL 确认起点 → 原场景按顺序使用真实订单编号 → afterAll 限定清理。",
+          "permissionBoundary": "专属数据库守卫先于登录及写操作；原账号入口没有读取或执行。",
+          "verification": [
+            "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
+            "原八用例 AST、限定类型与 ESLint"
+          ],
+          "unresolved": [
+            "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
+          ],
+          "reviewer": "Codex",
+          "reviewMethod": "source_read_and_direct_call_chain_inspection"
+        },
+        "status": "retained",
+        "sha256": "bf2d6bddceab14e9e640ad16f9608f7dfe726d9531d2bad6182674f7d99e5518",
         "responsibilities": [
-          "八个原场景注册",
-          "专属夹具启停",
-          "精确清理凭证"
+          "串行组织库存订单及申请、审核、延期、还款和资格复用流程",
+          "管理共享订单夹具的开始、收尾及清理凭证"
         ],
-        "reason": "入口500→75行。各角色交互从调度拆出，原八个标题、顺序及登录调用保留。",
-        "dataFlow": "beforeAll 专属 SQL 确认起点 → 原场景按顺序使用真实订单编号 → afterAll 限定清理。",
-        "permissionBoundary": "专属数据库守卫先于登录及写操作；原账号入口没有读取或执行。",
+        "reason": "后续场景依赖前一步已确认的订单和信贷编号，串行顺序与同一夹具的生命周期需要一起维护。表单、只读检查和数据库校验分别由专项辅助文件承担。",
+        "dataFlow": "beforeAll 将 runLocalSupabaseSql 传给 InventoryOrderFixture。订单、信贷和只读页面辅助函数依次消费同一份已核对的数据。afterAll 调用 cleanup，若有清理计数则附加 inventory-cleanup 结果。",
+        "permissionBoundary": "管理员建单，客户申请和查看，财务审核与登记还款，业务员复用额度，业务组长检查维护入口。固定额度和三档叠加属于测试预期。原认证、库存写入准入及可重建专属数据库要求仍适用，本次不执行。",
         "verification": [
-          "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
-          "原八用例 AST、限定类型与 ESLint"
+          "tests/e2e/customer-inventory-orders.spec.ts 的库存订单与专属信贷串行场景",
+          "tests/test-support/inventory-order-fixture.ts 的基线、事务审计与清理回读",
+          "docs/real-e2e-blockers.md 的库存订单执行限制"
         ],
-        "unresolved": [
-          "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
-        ],
+        "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+        "reviewMethod": "source_read"
       },
-      "status": "retained",
-      "sha256": "bf2d6bddceab14e9e640ad16f9608f7dfe726d9531d2bad6182674f7d99e5518",
-      "responsibilities": [
-        "串行组织库存订单及申请、审核、延期、还款和资格复用流程",
-        "管理共享订单夹具的开始、收尾及清理凭证"
-      ],
-      "reason": "后续场景依赖前一步已确认的订单和信贷编号，串行顺序与同一夹具的生命周期需要一起维护。表单、只读检查和数据库校验分别由专项辅助文件承担。",
-      "dataFlow": "beforeAll 将 runLocalSupabaseSql 传给 InventoryOrderFixture。订单、信贷和只读页面辅助函数依次消费同一份已核对的数据。afterAll 调用 cleanup，若有清理计数则附加 inventory-cleanup 结果。",
-      "permissionBoundary": "管理员建单，客户申请和查看，财务审核与登记还款，业务员复用额度，业务组长检查维护入口。固定额度和三档叠加属于测试预期。原认证、库存写入准入及可重建专属数据库要求仍适用，本次不执行。",
-      "verification": [
-        "tests/e2e/customer-inventory-orders.spec.ts 的库存订单与专属信贷串行场景",
-        "tests/test-support/inventory-order-fixture.ts 的基线、事务审计与清理回读",
-        "docs/real-e2e-blockers.md 的库存订单执行限制"
-      ],
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -33532,28 +34289,43 @@
       "repo": "web",
       "file": "tests/e2e/exchange-rate-boc.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "739b9479202e13a5c4130929fbe3dcdb6f3ef73b9aee445191a7ac0419c85567",
-      "responsibilities": [
-        "三场景串行调度",
-        "原页面动作与独立结果断言",
-        "每次运行的四张截图"
-      ],
-      "reason": "351→359行。三场景标题、认证调用及页面正文经AST核对。把准入、记录归属及回收交给专门模块。",
-      "dataFlow": "专属准入→模拟当日报价→手工XTS→单订单与两份预览→独立核对→回收。截图写入本次测试目录。",
-      "permissionBoundary": "原认证及SDK提供器保留。依赖实际专属项目和本地来源，原认证实现受限。",
-      "verification": [
-        "docs/onboarding/reference/verification-2026-11-11-boc-suite.md",
-        "原场景AST与局部类型",
-        "隔离PG报价与任务33次SQL",
-        "实际Chrome回环协议与附件"
-      ],
-      "unresolved": [
-        "原 Web 认证页面套件与真实中行供应商核对待验收。",
-        "完整回归、构建和产品页面响应式与双语仍未执行。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/exchange-rate-boc.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "739b9479202e13a5c4130929fbe3dcdb6f3ef73b9aee445191a7ac0419c85567",
+        "responsibilities": [
+          "三场景串行调度",
+          "原页面动作与独立结果断言",
+          "每次运行的四张截图"
+        ],
+        "reason": "351→359行。三场景标题、认证调用及页面正文经AST核对。把准入、记录归属及回收交给专门模块。",
+        "dataFlow": "专属准入→模拟当日报价→手工XTS→单订单与两份预览→独立核对→回收。截图写入本次测试目录。",
+        "permissionBoundary": "原认证及SDK提供器保留。依赖实际专属项目和本地来源，原认证实现受限。",
+        "verification": [
+          "docs/onboarding/reference/verification-2026-11-11-boc-suite.md",
+          "原场景AST与局部类型",
+          "隔离PG报价与任务33次SQL",
+          "实际Chrome回环协议与附件"
+        ],
+        "unresolved": [
+          "原 Web 认证页面套件与真实中行供应商核对待验收。",
+          "完整回归、构建和产品页面响应式与双语仍未执行。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -34071,26 +34843,41 @@
       "repo": "web",
       "file": "tests/e2e/helpers/business-parameter-order-page.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "e921a87ae977c3386ea7e7846045b5c04642fb93693bb4b1c7d9953b209eed27",
-      "responsibilities": [
-        "参数发布页面步骤",
-        "订单新建页面步骤",
-        "订单结汇页面步骤"
-      ],
-      "reason": "三个按业务命名的页面流程集中，数据库独立读取移回场景调用的数据层，不在UI步骤里获取管理员客户端。",
-      "dataFlow": "Page与输入 → 发布/新建/结汇表单 → 可见中间结果；真实终态由调用用例另查。",
-      "permissionBoundary": "本文件不登录、不准备账号、不清理数据，仍依赖原场景已建立的角色会话。",
-      "verification": [
-        "npm run typecheck",
-        "npm run test:learning",
-        "docs/onboarding/reference/verification-2026-11-06-parameter-expense-test-review.md"
-      ],
-      "unresolved": [
-        "原认证或管理员辅助入口准入限制仍有效，本轮未执行原 E2E。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/business-parameter-order-page.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "e921a87ae977c3386ea7e7846045b5c04642fb93693bb4b1c7d9953b209eed27",
+        "responsibilities": [
+          "参数发布页面步骤",
+          "订单新建页面步骤",
+          "订单结汇页面步骤"
+        ],
+        "reason": "三个按业务命名的页面流程集中，数据库独立读取移回场景调用的数据层，不在UI步骤里获取管理员客户端。",
+        "dataFlow": "Page与输入 → 发布/新建/结汇表单 → 可见中间结果；真实终态由调用用例另查。",
+        "permissionBoundary": "本文件不登录、不准备账号、不清理数据，仍依赖原场景已建立的角色会话。",
+        "verification": [
+          "npm run typecheck",
+          "npm run test:learning",
+          "docs/onboarding/reference/verification-2026-11-06-parameter-expense-test-review.md"
+        ],
+        "unresolved": [
+          "原认证或管理员辅助入口准入限制仍有效，本轮未执行原 E2E。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -35186,49 +35973,79 @@
       "repo": "web",
       "file": "tests/e2e/helpers/inventory-credit-pages.ts",
       "module": "verification",
-      "status": "retained",
-      "sha256": "a833616dddc579bf882957cb4155128e16e7c6e4ab47b75acbd375239b37b220",
-      "responsibilities": [
-        "客户提交与财务整批审核",
-        "延期与还款生命周期",
-        "刷新及状态筛选"
-      ],
-      "reason": "相同订单图贯穿申请、审核、延期与还款。合并相邻角色步骤可直接追踪前后凭证。",
-      "dataFlow": "精确订单卡/唯一待审延期 → 角色页面提交 → 对应订单、信贷、延期或还款 ID → 独立回读。",
-      "permissionBoundary": "财务和客户保持原权限、页面入口、操作来源和输入。按真实请求目标关联。",
-      "verification": [
-        "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
-        "原角色/URL/表单输入 AST、限定类型与 ESLint"
-      ],
-      "unresolved": [
-        "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/inventory-credit-pages.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "a833616dddc579bf882957cb4155128e16e7c6e4ab47b75acbd375239b37b220",
+        "responsibilities": [
+          "客户提交与财务整批审核",
+          "延期与还款生命周期",
+          "刷新及状态筛选"
+        ],
+        "reason": "相同订单图贯穿申请、审核、延期与还款。合并相邻角色步骤可直接追踪前后凭证。",
+        "dataFlow": "精确订单卡/唯一待审延期 → 角色页面提交 → 对应订单、信贷、延期或还款 ID → 独立回读。",
+        "permissionBoundary": "财务和客户保持原权限、页面入口、操作来源和输入。按真实请求目标关联。",
+        "verification": [
+          "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
+          "原角色/URL/表单输入 AST、限定类型与 ESLint"
+        ],
+        "unresolved": [
+          "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
       "file": "tests/e2e/helpers/inventory-order-page-receipts.ts",
       "module": "verification",
-      "status": "retained",
-      "sha256": "23e5bfe20135b6d73f1bbcedef5d7f8b1b82ed0c31a14c8c0ff247e23df7c1f9",
-      "responsibilities": [
-        "精确订单定位",
-        "点击与目标响应关联",
-        "独立数据库凭证附件"
-      ],
-      "reason": "共享真实浏览器响应和独立读回逻辑，页面场景不解析网络细节。",
-      "dataFlow": "先查写前快照 → 订阅相同 API/POST/目标参数 → 页面点击 → 独立查图 → 记录安全 ID 与版本。",
-      "permissionBoundary": "匹配专属 API 地址与精确目标；未知响应不认领夹具，不记录密钥或完整数据库内容。",
-      "verification": [
-        "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
-        "限定类型与 ESLint；原页面响应匹配待集成"
-      ],
-      "unresolved": [
-        "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/inventory-order-page-receipts.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "23e5bfe20135b6d73f1bbcedef5d7f8b1b82ed0c31a14c8c0ff247e23df7c1f9",
+        "responsibilities": [
+          "精确订单定位",
+          "点击与目标响应关联",
+          "独立数据库凭证附件"
+        ],
+        "reason": "共享真实浏览器响应和独立读回逻辑，页面场景不解析网络细节。",
+        "dataFlow": "先查写前快照 → 订阅相同 API/POST/目标参数 → 页面点击 → 独立查图 → 记录安全 ID 与版本。",
+        "permissionBoundary": "匹配专属 API 地址与精确目标；未知响应不认领夹具，不记录密钥或完整数据库内容。",
+        "verification": [
+          "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
+          "限定类型与 ESLint；原页面响应匹配待集成"
+        ],
+        "unresolved": [
+          "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -35238,67 +36055,97 @@
         "repo": "web",
         "file": "tests/e2e/helpers/inventory-order-pages.ts",
         "module": "verification",
+        "previousReview": {
+          "repo": "web",
+          "file": "tests/e2e/helpers/inventory-order-pages.ts",
+          "module": "verification",
+          "status": "retained",
+          "sha256": "66766c31fc934d3939a47f69c783384434009f6d33f0ffdfc6d8613798442ed5",
+          "responsibilities": [
+            "管理员建单与筛选",
+            "业务员复用与维护商品",
+            "经理入口核对"
+          ],
+          "reason": "保留角色驱动的完整页面流程。以回执订单编号取代同金额第一行，浏览器上下文在失败后关闭。",
+          "dataFlow": "原角色登录 → 建单 → 实际订单图 → 复用审批与修订确认 → 重载 → 经理入口。",
+          "permissionBoundary": "业务角色仍由原认证帮助器和实际页面约束。数据库凭证仅来自专属夹具。",
+          "verification": [
+            "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
+            "原角色/URL/表单输入 AST、限定类型与 ESLint"
+          ],
+          "unresolved": [
+            "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。",
+            "三档金额规则的最终确认仍待完成。"
+          ],
+          "reviewer": "Codex",
+          "reviewMethod": "source_read_and_direct_call_chain_inspection"
+        },
         "status": "retained",
-        "sha256": "66766c31fc934d3939a47f69c783384434009f6d33f0ffdfc6d8613798442ed5",
+        "sha256": "d0a3d64741698495e4d730489e7152ce17cf217594b8a8d9ceca60dd967d3a64",
         "responsibilities": [
-          "管理员建单与筛选",
-          "业务员复用与维护商品",
-          "经理入口核对"
+          "操作管理员库存筛选、建单并核对商品与刷新结果",
+          "操作业务员复用额度和维护商品，检查业务组长的维护入口"
         ],
-        "reason": "保留角色驱动的完整页面流程。以回执订单编号取代同金额第一行，浏览器上下文在失败后关闭。",
-        "dataFlow": "原角色登录 → 建单 → 实际订单图 → 复用审批与修订确认 → 重载 → 经理入口。",
-        "permissionBoundary": "业务角色仍由原认证帮助器和实际页面约束。数据库凭证仅来自专属夹具。",
+        "reason": "两个导出函数分别服务首次建单与还清后复用，沿用同一套按订单编号定位及回执核验方式。信贷审核和底层 SQL 已分离，页面步骤可独立定位界面故障。",
+        "dataFlow": "customer-inventory-orders.spec.ts 传入页面或浏览器和 InventoryOrderFixture。管理员创建 350 美元订单，业务员另建 500 美元订单并叠加 200、100、50 美元额度。inventory-order-page-receipts 按操作和目标匹配 RPC，对照夹具检查 150 美元实付、修订号和新增商品。业务组长另开浏览器上下文核对控件。",
+        "permissionBoundary": "业务员和业务组长使用独立上下文并在 finally 中分别关闭。组长只核对创建按钮可见和维护备注按钮可用，未提交组长写入。此链依赖受限登录和专属库存夹具，不在共享环境中执行。",
         "verification": [
-          "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
-          "原角色/URL/表单输入 AST、限定类型与 ESLint"
+          "tests/e2e/customer-inventory-orders.spec.ts 中的管理员建单及业务员复用场景",
+          "tests/e2e/helpers/inventory-order-page-receipts.ts 的 createInventoryOrder 和 changeInventoryOrder"
         ],
-        "unresolved": [
-          "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。",
-          "三档金额规则的最终确认仍待完成。"
-        ],
+        "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+        "reviewMethod": "source_read"
       },
-      "status": "retained",
-      "sha256": "d0a3d64741698495e4d730489e7152ce17cf217594b8a8d9ceca60dd967d3a64",
-      "responsibilities": [
-        "操作管理员库存筛选、建单并核对商品与刷新结果",
-        "操作业务员复用额度和维护商品，检查业务组长的维护入口"
-      ],
-      "reason": "两个导出函数分别服务首次建单与还清后复用，沿用同一套按订单编号定位及回执核验方式。信贷审核和底层 SQL 已分离，页面步骤可独立定位界面故障。",
-      "dataFlow": "customer-inventory-orders.spec.ts 传入页面或浏览器和 InventoryOrderFixture。管理员创建 350 美元订单，业务员另建 500 美元订单并叠加 200、100、50 美元额度。inventory-order-page-receipts 按操作和目标匹配 RPC，对照夹具检查 150 美元实付、修订号和新增商品。业务组长另开浏览器上下文核对控件。",
-      "permissionBoundary": "业务员和业务组长使用独立上下文并在 finally 中分别关闭。组长只核对创建按钮可见和维护备注按钮可用，未提交组长写入。此链依赖受限登录和专属库存夹具，不在共享环境中执行。",
-      "verification": [
-        "tests/e2e/customer-inventory-orders.spec.ts 中的管理员建单及业务员复用场景",
-        "tests/e2e/helpers/inventory-order-page-receipts.ts 的 createInventoryOrder 和 changeInventoryOrder"
-      ],
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
       "file": "tests/e2e/helpers/inventory-order-read-pages.ts",
       "module": "verification",
-      "status": "retained",
-      "sha256": "0a54d2a6a5aea0c66b3819f3c349c10c3b4c55285f8b2cfc170b5d8b6bd97141",
-      "responsibilities": [
-        "已还清客户资格提示",
-        "手机订单与附件只读路径",
-        "布局度量"
-      ],
-      "reason": "保留客户资格与移动断言；两份只读弹窗改为固定种子订单卡定位。",
-      "dataFlow": "原客户会话 → 指定种子订单 → 资格、筛选、附件/商品弹窗与布局。",
-      "permissionBoundary": "只读原种子订单和现行页面；不提交信贷、附件或商品。",
-      "verification": [
-        "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
-        "原角色/URL/表单输入 AST、限定类型与 ESLint"
-      ],
-      "unresolved": [
-        "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/inventory-order-read-pages.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "0a54d2a6a5aea0c66b3819f3c349c10c3b4c55285f8b2cfc170b5d8b6bd97141",
+        "responsibilities": [
+          "已还清客户资格提示",
+          "手机订单与附件只读路径",
+          "布局度量"
+        ],
+        "reason": "保留客户资格与移动断言；两份只读弹窗改为固定种子订单卡定位。",
+        "dataFlow": "原客户会话 → 指定种子订单 → 资格、筛选、附件/商品弹窗与布局。",
+        "permissionBoundary": "只读原种子订单和现行页面；不提交信贷、附件或商品。",
+        "verification": [
+          "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
+          "原角色/URL/表单输入 AST、限定类型与 ESLint"
+        ],
+        "unresolved": [
+          "原库存 Playwright 仍未执行。既有认证访问限制及客户归属、空值暂缓范围继续有效。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -36556,27 +37403,42 @@
       "repo": "web",
       "file": "tests/e2e/helpers/wholesale-fee-order-page.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "5a0bb2b3566110f1f0c6f34226abb611d6314a2b7409ccae1e0fe3fd23bf922e",
-      "responsibilities": [
-        "费用表单与订单行交互",
-        "订单写入及凭证编排",
-        "页面错误与专属截图"
-      ],
-      "reason": "逐段审查订单页面对象，沿用原字段和金额预览；按稳定UUID选择客户/业务员。创建前登记唯一清单；创建、结汇和改单分别登记原请求并等待完整凭证，刷新核对。191行内没有独立SQL清理或金额算法。",
-      "dataFlow": "原角色页面表单→唯一清单→路由原样转发→创建/结汇/改单助手确认→原页面刷新与订单定位；截图经调用方输出目录。",
-      "permissionBoundary": "只使用原页面会话，不补写请求身份或参数；不能以模型和受控DOM替代真实Auth/原业务页面验收。",
-      "verification": [
-        "output/learning-fee-page-wiring-20261110/verify-static.mjs",
-        "output/learning-fee-page-wiring-20261110/verify-native.mjs",
-        "output/learning-fee-page-wiring-20261110/verify-browser.mjs",
-        "npm run test:learning"
-      ],
-      "unresolved": [
-        "原Auth及六项实际产品页面未执行；桌面/手机/中英文原页面验收、完整回归与构建未完成。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "逐段人工职责/调用链/权限/异步与失败审查；六标题及断言迁移核对，25定向/309学习项，192次SQL十组、真实Chrome四探针、受限读取前拒绝的限定类型/lint分别留证。"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/helpers/wholesale-fee-order-page.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "5a0bb2b3566110f1f0c6f34226abb611d6314a2b7409ccae1e0fe3fd23bf922e",
+        "responsibilities": [
+          "费用表单与订单行交互",
+          "订单写入及凭证编排",
+          "页面错误与专属截图"
+        ],
+        "reason": "逐段审查订单页面对象，沿用原字段和金额预览；按稳定UUID选择客户/业务员。创建前登记唯一清单；创建、结汇和改单分别登记原请求并等待完整凭证，刷新核对。191行内没有独立SQL清理或金额算法。",
+        "dataFlow": "原角色页面表单→唯一清单→路由原样转发→创建/结汇/改单助手确认→原页面刷新与订单定位；截图经调用方输出目录。",
+        "permissionBoundary": "只使用原页面会话，不补写请求身份或参数；不能以模型和受控DOM替代真实Auth/原业务页面验收。",
+        "verification": [
+          "output/learning-fee-page-wiring-20261110/verify-static.mjs",
+          "output/learning-fee-page-wiring-20261110/verify-native.mjs",
+          "output/learning-fee-page-wiring-20261110/verify-browser.mjs",
+          "npm run test:learning"
+        ],
+        "unresolved": [
+          "原Auth及六项实际产品页面未执行；桌面/手机/中英文原页面验收、完整回归与构建未完成。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "逐段人工职责/调用链/权限/异步与失败审查；六标题及断言迁移核对，25定向/309学习项，192次SQL十组、真实Chrome四探针、受限读取前拒绝的限定类型/lint分别留证。"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -38461,26 +39323,41 @@
       "repo": "web",
       "file": "tests/e2e/wholesale-mutation-failures.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "ede038a3fe088234a80e9bdfdfd2917b16408abdefca95953b5c603e9c401a65",
-      "responsibilities": [
-        "原四组失败保留输入场景",
-        "原表单/选项交互助手",
-        "共享月份及响应式检查"
-      ],
-      "reason": "357→325行，保留四标题/四登录、36原业务断言和六助手AST。故障编排移至自动作用域；旧别名PATCH更新为实际append RPC，固定订单号独立读取，月份复用上海日历。原金额/角色/表单取值和提示保持。",
-      "dataFlow": "专属准入与基线→原管理员/财务页面→声明失败操作→原交互/输入保留及手机布局→排空→独立数据不变核对。",
-      "permissionBoundary": "只在明确专属项目运行；原Auth及四产品页面未执行，原权限/金额/URL/API不变。八函数读取白名单和原Auth网络端点仅规定路由分类，不替换登录入口。受控DOM与真实产品验收分开。",
-      "verification": [
-        "output/learning-mutation-failures-20261110/verify-static.mjs",
-        "output/learning-mutation-failures-20261110/verify-native-browser.mjs",
-        "npm run test:learning"
-      ],
-      "unresolved": [
-        "受限原Auth/四实际产品场景、产品中英文1440/390、完整回归及构建仍not_run。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "逐段职责/实际端点/原输入断言/写穿和收尾风险审查；四标题/四登录/36业务断言/六助手AST保持，限定类型/lint、九专项/339学习项、65次SQL八组含真实Chrome四中英文尺寸组合，实际同值更新xmin6060→6062被拒绝。"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/wholesale-mutation-failures.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "ede038a3fe088234a80e9bdfdfd2917b16408abdefca95953b5c603e9c401a65",
+        "responsibilities": [
+          "原四组失败保留输入场景",
+          "原表单/选项交互助手",
+          "共享月份及响应式检查"
+        ],
+        "reason": "357→325行，保留四标题/四登录、36原业务断言和六助手AST。故障编排移至自动作用域；旧别名PATCH更新为实际append RPC，固定订单号独立读取，月份复用上海日历。原金额/角色/表单取值和提示保持。",
+        "dataFlow": "专属准入与基线→原管理员/财务页面→声明失败操作→原交互/输入保留及手机布局→排空→独立数据不变核对。",
+        "permissionBoundary": "只在明确专属项目运行；原Auth及四产品页面未执行，原权限/金额/URL/API不变。八函数读取白名单和原Auth网络端点仅规定路由分类，不替换登录入口。受控DOM与真实产品验收分开。",
+        "verification": [
+          "output/learning-mutation-failures-20261110/verify-static.mjs",
+          "output/learning-mutation-failures-20261110/verify-native-browser.mjs",
+          "npm run test:learning"
+        ],
+        "unresolved": [
+          "受限原Auth/四实际产品场景、产品中英文1440/390、完整回归及构建仍not_run。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "逐段职责/实际端点/原输入断言/写穿和收尾风险审查；四标题/四登录/36业务断言/六助手AST保持，限定类型/lint、九专项/339学习项、65次SQL八组含真实Chrome四中英文尺寸组合，实际同值更新xmin6060→6062被拒绝。"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -38594,27 +39471,42 @@
       "repo": "web",
       "file": "tests/e2e/wholesale-order-creation-idempotency.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "e65a6ced7a0f455ec59939ba12b54f2e53dc8fe53b1413b885d485126e1c003c",
-      "responsibilities": [
-        "专属准入及夹具生命周期",
-        "重复提交与刷新时序场景",
-        "原表单和移动宽度断言"
-      ],
-      "reason": "逐段审查原场景，保留标题、三次Auth/壳调用、金额币种及主要断言。新增专属客户、创建前清单、真实完整订单图核对和刷新后复核；不再依赖共享Alpha。首次列表响应完成后安装统一创建/刷新路由，正文finally先释放闸门再排空，未知转发不清理；结束尝试全部资源。148→220行，复用现有模块，没有新增源码。",
-      "dataFlow": "专属API/DB/off/0/0核验→自有新客户→原业务员页面→原USD表单→原请求登记/转发→暂停刷新时独立订单/提成确认→连续提交仅一次→解锁及刷新复核→手机布局断言→排空/关闭/完整图回收。",
-      "permissionBoundary": "原登录入口不替换或执行；原1440/390真实页面仍not_run。74次SQL与三项受控Chrome探针分别证明数据库和编排范围，不冒充完整Auth/业务页面。",
-      "verification": [
-        "output/learning-order-create-dedup-20261110/verify-static.mjs",
-        "output/learning-order-create-dedup-20261110/verify-native.mjs",
-        "output/learning-order-create-dedup-20261110/verify-browser.mjs",
-        "npm run test:learning"
-      ],
-      "unresolved": [
-        "原Auth及实际1440/390中英文产品页面、完整回归和构建尚未执行。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "逐段职责/原输入/权限/闸门和清理审查；原标题/三Auth调用及18原单元正文AST保持；22定向/313学习项、限定类型/lint、74次SQL四组及三Chrome受控探针分别验证。"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/wholesale-order-creation-idempotency.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "e65a6ced7a0f455ec59939ba12b54f2e53dc8fe53b1413b885d485126e1c003c",
+        "responsibilities": [
+          "专属准入及夹具生命周期",
+          "重复提交与刷新时序场景",
+          "原表单和移动宽度断言"
+        ],
+        "reason": "逐段审查原场景，保留标题、三次Auth/壳调用、金额币种及主要断言。新增专属客户、创建前清单、真实完整订单图核对和刷新后复核；不再依赖共享Alpha。首次列表响应完成后安装统一创建/刷新路由，正文finally先释放闸门再排空，未知转发不清理；结束尝试全部资源。148→220行，复用现有模块，没有新增源码。",
+        "dataFlow": "专属API/DB/off/0/0核验→自有新客户→原业务员页面→原USD表单→原请求登记/转发→暂停刷新时独立订单/提成确认→连续提交仅一次→解锁及刷新复核→手机布局断言→排空/关闭/完整图回收。",
+        "permissionBoundary": "原登录入口不替换或执行；原1440/390真实页面仍not_run。74次SQL与三项受控Chrome探针分别证明数据库和编排范围，不冒充完整Auth/业务页面。",
+        "verification": [
+          "output/learning-order-create-dedup-20261110/verify-static.mjs",
+          "output/learning-order-create-dedup-20261110/verify-native.mjs",
+          "output/learning-order-create-dedup-20261110/verify-browser.mjs",
+          "npm run test:learning"
+        ],
+        "unresolved": [
+          "原Auth及实际1440/390中英文产品页面、完整回归和构建尚未执行。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "逐段职责/原输入/权限/闸门和清理审查；原标题/三Auth调用及18原单元正文AST保持；22定向/313学习项、限定类型/lint、74次SQL四组及三Chrome受控探针分别验证。"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -38753,27 +39645,42 @@
       "repo": "web",
       "file": "tests/e2e/wholesale-order-settlements.spec.ts",
       "module": "verification",
-      "status": "refactored",
-      "sha256": "1b8b1fda91530a4311e6a3a990292beb4809f111404e11d2a7e7d414d5b1cf4d",
-      "responsibilities": [
-        "原两场景及专属生命周期编排",
-        "原表单和结汇页面交互",
-        "只读种子和响应式检查"
-      ],
-      "reason": "208→356行，保留两标题、六Auth/壳调用、五布局助手及登记前六步骤。原300USD/Wise/DHL、采购10/运费1/100+200/指定日和7.18报价保留。用自有客户与完整订单图，原请求先登记再转发；同笔双页面点击、精确响应等待后独立确认、刷新及全部资源回收，未知终态不清理。",
-      "dataFlow": "自有报价/客户/订单→原管理员表单→预登记创建→独立初态→原页面100+200双点击→等待准确订单/金额/日期响应→两笔完整凭证/提成→刷新→排空/关闭/订单/客户/报价清理。",
-      "permissionBoundary": "仅专属可重建项目；原Auth/两产品场景未执行，默认URL/API/角色/金额及生产源码不变。真实Chrome受控DOM、实际PG和SQL身份/传输端口明确区分；本地7.18合成报价不作真实银行凭证。",
-      "verification": [
-        "output/learning-direct-settlement-20261110/verify-static.mjs",
-        "output/learning-direct-settlement-20261110/verify-native.mjs",
-        "output/learning-direct-settlement-20261110/verify-positive-cleanup.mjs",
-        "npm run test:learning"
-      ],
-      "unresolved": [
-        "原Auth、两实际产品场景及中英文产品1440/390、真实银行、完整回归与构建仍not_run。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "逐段职责/原金额/权限、完整版本和收尾审查；限定类型/lint、保留AST/默认样本/异步返回合同，347学习项，实际PG八组192次SQL及补充正向完整清理；Chrome原登记函数双点击和五次传输闸门、真实并发阻塞及零写入拒绝分别留证。"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/e2e/wholesale-order-settlements.spec.ts",
+        "module": "verification",
+        "status": "refactored",
+        "sha256": "1b8b1fda91530a4311e6a3a990292beb4809f111404e11d2a7e7d414d5b1cf4d",
+        "responsibilities": [
+          "原两场景及专属生命周期编排",
+          "原表单和结汇页面交互",
+          "只读种子和响应式检查"
+        ],
+        "reason": "208→356行，保留两标题、六Auth/壳调用、五布局助手及登记前六步骤。原300USD/Wise/DHL、采购10/运费1/100+200/指定日和7.18报价保留。用自有客户与完整订单图，原请求先登记再转发；同笔双页面点击、精确响应等待后独立确认、刷新及全部资源回收，未知终态不清理。",
+        "dataFlow": "自有报价/客户/订单→原管理员表单→预登记创建→独立初态→原页面100+200双点击→等待准确订单/金额/日期响应→两笔完整凭证/提成→刷新→排空/关闭/订单/客户/报价清理。",
+        "permissionBoundary": "仅专属可重建项目；原Auth/两产品场景未执行，默认URL/API/角色/金额及生产源码不变。真实Chrome受控DOM、实际PG和SQL身份/传输端口明确区分；本地7.18合成报价不作真实银行凭证。",
+        "verification": [
+          "output/learning-direct-settlement-20261110/verify-static.mjs",
+          "output/learning-direct-settlement-20261110/verify-native.mjs",
+          "output/learning-direct-settlement-20261110/verify-positive-cleanup.mjs",
+          "npm run test:learning"
+        ],
+        "unresolved": [
+          "原Auth、两实际产品场景及中英文产品1440/390、真实银行、完整回归与构建仍not_run。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "逐段职责/原金额/权限、完整版本和收尾审查；限定类型/lint、保留AST/默认样本/异步返回合同，347学习项，实际PG八组192次SQL及补充正向完整清理；Chrome原登记函数双点击和五次传输闸门、真实并发阻塞及零写入拒绝分别留证。"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -41776,25 +42683,40 @@
       "repo": "web",
       "file": "tests/test-support/inventory-order-fixture.ts",
       "module": "verification",
-      "status": "retained",
-      "sha256": "b240e0b8f3b3b2e8fdb17939bc3cf771b3286dabfbe7bb3d7e9d57a1c8b11d14",
-      "responsibilities": [
-        "隔离基线及订单范围",
-        "事务凭证认领",
-        "精确清理编排"
-      ],
-      "reason": "确认同订单、同事务和预期动作后才接受版本。独立回读把写入及回收与页面提示分开。",
-      "dataFlow": "注入受限 SQL → 比较写前图 → UUID/审计/xmin 确认 → 只回收已知 ID → 重读基线。",
-      "permissionBoundary": "所有业务数据留在专属夹具；额外事务、附件、范围外修改或未知提交停止认领。",
-      "verification": [
-        "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
-        "7 项内存夹具回归、限定类型与 ESLint"
-      ],
-      "unresolved": [
-        "原浏览器套件未运行。"
-      ],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/test-support/inventory-order-fixture.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "b240e0b8f3b3b2e8fdb17939bc3cf771b3286dabfbe7bb3d7e9d57a1c8b11d14",
+        "responsibilities": [
+          "隔离基线及订单范围",
+          "事务凭证认领",
+          "精确清理编排"
+        ],
+        "reason": "确认同订单、同事务和预期动作后才接受版本。独立回读把写入及回收与页面提示分开。",
+        "dataFlow": "注入受限 SQL → 比较写前图 → UUID/审计/xmin 确认 → 只回收已知 ID → 重读基线。",
+        "permissionBoundary": "所有业务数据留在专属夹具；额外事务、附件、范围外修改或未知提交停止认领。",
+        "verification": [
+          "docs/onboarding/reference/verification-2026-11-11-inventory-web.md",
+          "7 项内存夹具回归、限定类型与 ESLint"
+        ],
+        "unresolved": [
+          "原浏览器套件未运行。"
+        ],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "web",
@@ -42826,23 +43748,38 @@
       "repo": "supabase",
       "file": "scripts/export-learning-schema.mjs",
       "module": "verification",
-      "status": "retained",
-      "sha256": "3d9de84810fe9def3f1ea7b8f68ade81fe6b06d9c587165665fc92918ba89d46",
-      "responsibilities": [
-        "本地迁移集合确认",
-        "生成系统目录结构索引"
-      ],
-      "reason": "先核对本地项目标识和精确迁移版本，再读目录元数据并以摘要关联源码，不把业务行或函数正文带入学习索引。 新增迁移角色的全局与 public 默认函数授权索引，与已有函数 ACL 分开登记。",
-      "dataFlow": "本地容器标识 → 迁移版本和文件摘要 → 系统目录 → 学习结构索引",
-      "permissionBoundary": "只读固定本地项目的系统目录，输出不携带密钥、账号或业务内容。",
-      "verification": [
-        "node scripts/export-learning-schema.mjs",
-        "npm run check:learning",
-        "docs/onboarding/reference/verification-2026-11-06-order-edit-privilege-history.md"
-      ],
+      "previousReview": {
+        "repo": "supabase",
+        "file": "scripts/export-learning-schema.mjs",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "3d9de84810fe9def3f1ea7b8f68ade81fe6b06d9c587165665fc92918ba89d46",
+        "responsibilities": [
+          "本地迁移集合确认",
+          "生成系统目录结构索引"
+        ],
+        "reason": "先核对本地项目标识和精确迁移版本，再读目录元数据并以摘要关联源码，不把业务行或函数正文带入学习索引。 新增迁移角色的全局与 public 默认函数授权索引，与已有函数 ACL 分开登记。",
+        "dataFlow": "本地容器标识 → 迁移版本和文件摘要 → 系统目录 → 学习结构索引",
+        "permissionBoundary": "只读固定本地项目的系统目录，输出不携带密钥、账号或业务内容。",
+        "verification": [
+          "node scripts/export-learning-schema.mjs",
+          "npm run check:learning",
+          "docs/onboarding/reference/verification-2026-11-06-order-edit-privilege-history.md"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
       "unresolved": [],
-      "reviewer": "Codex",
-      "reviewMethod": "source_read"
+      "reviewer": "",
+      "reviewMethod": ""
     },
     {
       "repo": "supabase",
@@ -54577,6 +55514,21 @@
     {
       "repo": "supabase",
       "file": "supabase/migrations/20261230052928_retire_recruiter_and_promoter.sql",
+      "module": "database-history",
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "supabase",
+      "file": "supabase/migrations/20261230113000_pt5_credit_facility.sql",
       "module": "database-history",
       "status": "pending",
       "sha256": null,

@@ -1,0 +1,103 @@
+{
+  "kind": "retired_inventory_credit_reviews",
+  "records": [
+    {
+      "repo": "web",
+      "file": "components/dashboard/customer-inventory/customer-inventory-credit-card.tsx",
+      "module": "inventory",
+      "status": "retained",
+      "sha256": "8eab09894857760ddba85012866ef7a0277e70edf988c6c81ff27356f5bf8f51",
+      "responsibilities": [
+        "呈现单笔信贷和关联到期、还款信息",
+        "提供延期或登记还款入口"
+      ],
+      "reason": "桌面手机共用同一卡片，到期计算和权限条件由独立函数提供。",
+      "dataFlow": "信贷及关联记录 → 到期、利息与摘要 → 选择可用弹窗。",
+      "permissionBoundary": "客户只能发起适用延期，后台岗位才有还款入口；数据库复核。",
+      "verification": [
+        "隔离实例 customer_inventory_orders_and_credit.sql",
+        "原 customer-inventory-orders 浏览器测试按准入执行"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/customer-inventory/customer-inventory-credit-filters.tsx",
+      "module": "inventory",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/customer-inventory/customer-inventory-credit-filters.tsx",
+        "module": "inventory",
+        "status": "retained",
+        "sha256": "daa287f18b7355105082997ec2aa039bbf62ac8e9ae095a6a7caf906f10148c8",
+        "responsibilities": [
+          "展示并转发信贷筛选条件"
+        ],
+        "reason": "组件呈现关键词、客户、档位、到期状态和日期，不重复匹配逻辑。",
+        "dataFlow": "已授权数据和筛选状态 → 选项与回调 → 信贷筛选 Hook。",
+        "permissionBoundary": "客户视图隐藏客户选择；只能筛选自己可读取的记录。",
+        "verification": [
+          "隔离实例 customer_inventory_orders_and_credit.sql",
+          "原 customer-inventory-orders 浏览器测试按准入执行"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
+      "status": "pending",
+      "sha256": null,
+      "responsibilities": [],
+      "reason": "",
+      "dataFlow": "",
+      "permissionBoundary": "",
+      "verification": [],
+      "unresolved": [],
+      "reviewer": "",
+      "reviewMethod": ""
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/customer-inventory/customer-inventory-credit-section.tsx",
+      "module": "inventory",
+      "status": "retained",
+      "sha256": "c6f461ca40c15cfb0b6b1b27fd383335b6190423202e9987474d1e3573cba7ad",
+      "responsibilities": [
+        "组装信贷统计和待审任务区",
+        "呈现经过筛选和分页的信贷卡片"
+      ],
+      "reason": "统计、待审列表和信贷卡片同属区块组装，筛选由 Hook，单笔展示由卡片。",
+      "dataFlow": "已授权订单和申请 → 待审队列与到期统计 → 分页卡片。",
+      "permissionBoundary": "待审任务区按管理能力显示，读取范围和实际审批仍由数据库限制。",
+      "verification": [
+        "隔离实例 customer_inventory_orders_and_credit.sql",
+        "原 customer-inventory-orders 浏览器测试按准入执行"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "components/dashboard/customer-inventory/use-customer-inventory-credit-filters.ts",
+      "module": "inventory",
+      "status": "retained",
+      "sha256": "03ac6e3606fa3b8f20ffaf970508d41d465d4a981d799d6506de412eaa4b041a",
+      "responsibilities": [
+        "维护信贷筛选条件",
+        "在已授权记录中派生匹配条目"
+      ],
+      "reason": "按档位、关联订单、状态和上海业务日期过滤，卡片无需重复匹配。",
+      "dataFlow": "页面已读数据 → 客户和订单名称索引 → 状态、关键词与区间过滤。",
+      "permissionBoundary": "只筛选页面已可见的记录。",
+      "verification": [
+        "npm run test:learning:browser -- customer-inventory-attachment-recovery",
+        "隔离实例 customer_inventory_orders_and_credit.sql"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    }
+  ]
+}

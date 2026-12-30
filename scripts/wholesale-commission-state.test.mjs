@@ -52,6 +52,20 @@ test("结汇状态、受益人、金额与停用账户均参与提成分类", ()
     "exempt",
   );
 });
+test("授信入口与分区路由同步开放，运营不能使用授信入口", () => {
+  const { navItemsByRouteSegment, wholesalePageVariantsByRouteSegment } = wholesaleWorkspaceBusinessModule;
+  for (const role of ["admin", "manager", "salesman", "finance", "client", "operator"]) {
+    const items = navItemsByRouteSegment[role];
+    const allowed = role !== "operator";
+    assert.equal(Boolean(wholesalePageVariantsByRouteSegment[role].credit), allowed, role);
+    const credit = items.filter((item) => item.segment === "credit");
+    assert.equal(credit.length, allowed ? 1 : 0, role);
+    if (!allowed) continue;
+    assert.equal(credit[0].labelKey, "creditFacility");
+    assert.equal(items[items.indexOf(credit[0]) - 1].segment, "inventory-orders");
+  }
+});
+
 test("业务组长继承个人业务员权限和提成资格，团队管理仅对管理员与组长开放", () => {
   const roles = wholesaleWorkspaceBusinessModule.wholesalePageVariantsByRouteSegment;
   assert.deepEqual(roles.manager, { ...roles.salesman, team: true });

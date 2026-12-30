@@ -246,7 +246,7 @@ test.describe("workspace entrypoint regression", () => {
     await editButton.click();
 
     await expect(page.getByRole("heading", { name: "修改批发订单" })).toBeVisible();
-    await expect(page.getByLabel("客户支付金额")).toBeVisible();
+    await expect(page.getByLabel("订单总额")).toBeVisible();
     await expect(page.getByRole("button", { name: "保存修改" })).toBeVisible();
 
     await page.keyboard.press("Escape");

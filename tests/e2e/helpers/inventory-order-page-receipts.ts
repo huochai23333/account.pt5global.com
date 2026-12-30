@@ -14,12 +14,6 @@ export function inventoryOrderRow(page: Page, number: string) {
   });
 }
 
-export function inventoryCreditCard(page: Page, number: string) {
-  return page.getByRole("article").filter({
-    has: page.getByText(number, { exact: true }),
-  });
-}
-
 export async function createInventoryOrder(
   button: Locator,
   fixture: InventoryOrderFixture,
@@ -46,16 +40,9 @@ export async function changeInventoryOrder(
   kind: OrderCase,
   action: Change,
   rpc: string,
-  identity: "order" | "credit" | "extension" = "order",
 ) {
   const graph = fixture.graph(kind);
-  const [param, id] = {
-    order: ["p_order_id", graph.orders[0].id],
-    credit: ["p_credit_application_id", graph.credits[0]?.id],
-    extension: ["p_extension_request_id", graph.extensions[0]?.id],
-  }[identity];
-  if (!id) throw new Error("缺少上一步确认的信贷凭证");
-  await submitWrite(button, fixture, rpc, param, id);
+  await submitWrite(button, fixture, rpc, "p_order_id", graph.orders[0].id);
   const confirmed = fixture.recordChange(kind, action);
   await attachReceipt(confirmed, action);
   return confirmed;

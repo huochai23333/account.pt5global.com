@@ -38,6 +38,7 @@ export type WholesaleOrderEditAction = {
   label: string;
 };
 export type WholesaleOrdersTableProps = {
+  renderCredit?: (order: WholesaleOrderListItem) => ReactNode;
   canMarkOrderSettled: (order: WholesaleOrderListItem) => boolean;
   canManageOrderListAttachments: (order: WholesaleOrderListItem) => boolean;
   canViewInternalFields: boolean;
@@ -74,6 +75,7 @@ export function WholesaleOrdersTable({
   orders,
   pendingKey,
   profilesById,
+  renderCredit,
   renderOrderCell,
 }: WholesaleDesktopTableProps) {
   const t = useTranslations("WholesaleBusiness.ordersUi");
@@ -250,6 +252,7 @@ export function WholesaleOrdersTable({
                     order.customer_payment_amount,
                     order.customer_payment_currency,
                   )}
+                  {renderCredit?.(order)}
                 </WholesaleTd>
                 <WholesaleTd>
                   {formatOptionalCurrency(

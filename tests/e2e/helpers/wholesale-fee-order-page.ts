@@ -93,8 +93,8 @@ export async function createFeeOrderPage(
   );
   await dialog.getByLabel("其他费用（人民币）", { exact: true }).fill("200");
   await dialog.getByLabel("推荐佣金费用").fill("100");
-  await chooseSelectOption(dialog.getByLabel("客户支付币种"), { value: "CNY" });
-  await dialog.getByLabel(/^客户支付金额/).fill("12300");
+  await chooseSelectOption(dialog.getByLabel("订单币种"), { value: "CNY" });
+  await dialog.getByLabel(/^订单总额/).fill("12300");
   await fillDateControl(
     dialog.getByLabel("订单计入月份"),
     state.month.slice(0, 7),

@@ -10,7 +10,6 @@ import {
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { ResponsiveDataView } from "@/components/ui/responsive-data-view";
 import type {
   CustomerInventoryOrder,
@@ -21,7 +20,6 @@ import {
   formatInventoryDateTime,
   getInventoryCustomerName,
   getInventoryProfileName,
-  getPaymentStatusTone,
 } from "./customer-inventory-display";
 import { CustomerInventoryFilterEmptyState } from "./customer-inventory-filter-empty-state";
 import {
@@ -29,6 +27,7 @@ import {
   InventoryOrderAmountSummary,
   InventoryOrderItemsButton,
   InventoryOrderMobileField,
+  InventoryOrderPaymentStatus,
 } from "./customer-inventory-order-card-parts";
 import { CustomerInventoryOrderFilters } from "./customer-inventory-order-filters";
 import type { InventoryOrderDialogState } from "./customer-inventory-order-dialogs";
@@ -44,18 +43,14 @@ import {
 export function CustomerInventoryOrdersSection({
   canManageOrders,
   data,
-  onApplyCredit,
   onAttachments,
   onItems,
-  onManageCredit,
   onOrderDialog,
 }: {
   canManageOrders: boolean;
   data: CustomerInventoryPageData;
-  onApplyCredit: (order: CustomerInventoryOrder) => void;
   onAttachments: (order: CustomerInventoryOrder) => void;
   onItems: (order: CustomerInventoryOrder) => void;
-  onManageCredit: (order: CustomerInventoryOrder) => void;
   onOrderDialog: (dialog: InventoryOrderDialogState) => void;
 }) {
   const t = useTranslations("CustomerInventory");
@@ -76,17 +71,6 @@ export function CustomerInventoryOrdersSection({
     filters,
     setFilter,
   } = useCustomerInventoryOrderFilters(data);
-  const hasReusableFixedCredit =
-    data.currentRole === "client" &&
-    data.credits.some(
-      (credit) =>
-        credit.tier === "fixed_200_usd" && credit.status === "repaid",
-    ) &&
-    !data.credits.some(
-      (credit) =>
-        credit.tier === "fixed_200_usd" &&
-        ["pending", "active"].includes(credit.status),
-    );
 
   return (
     <WholesalePanel
@@ -102,12 +86,6 @@ export function CustomerInventoryOrdersSection({
             <Plus className="size-4" />
             {t("orders.create")}
           </Button>
-        </div>
-      ) : null}
-
-      {hasReusableFixedCredit ? (
-        <div className="mb-4 rounded-record-card border border-status-success-border bg-status-success-soft px-4 py-3 text-sm leading-6 text-status-success">
-          {t("creditDialogs.fixedQualification")}
         </div>
       ) : null}
 
@@ -152,7 +130,7 @@ export function CustomerInventoryOrdersSection({
                       <WholesaleTh>{t("fields.products")}</WholesaleTh>
                       <WholesaleTh>{t("fields.createdAt")}</WholesaleTh>
                       <WholesaleTh>{t("fields.attachments")}</WholesaleTh>
-                      <WholesaleTh>{t("fields.actions")}</WholesaleTh>
+                      {canManageOrders ? <WholesaleTh>{t("fields.actions")}</WholesaleTh> : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -171,14 +149,13 @@ export function CustomerInventoryOrdersSection({
                           )}
                         </WholesaleTd>
                         <WholesaleTd>
-                          <InventoryOrderAmountSummary order={order} />
+                          <InventoryOrderAmountSummary
+                            client={data.currentRole === "client"}
+                            order={order}
+                          />
                         </WholesaleTd>
                         <WholesaleTd>
-                          <StatusBadge
-                            tone={getPaymentStatusTone(order.payment_status)}
-                          >
-                            {t(`paymentStatus.${order.payment_status}`)}
-                          </StatusBadge>
+                          <InventoryOrderPaymentStatus order={order} />
                         </WholesaleTd>
                         <WholesaleTd>
                           {/* 行内顺序与表头保持一致，让视觉阅读和读屏关联到同一列。 */}
@@ -210,16 +187,14 @@ export function CustomerInventoryOrdersSection({
                             })}
                           </Button>
                         </WholesaleTd>
-                        <WholesaleTd className="whitespace-normal">
-                          <InventoryOrderActions
-                            canManageOrders={canManageOrders}
-                            credits={data.credits}
-                            onApplyCredit={onApplyCredit}
-                            onManageCredit={onManageCredit}
-                            onOrderDialog={onOrderDialog}
-                            order={order}
-                          />
-                        </WholesaleTd>
+                        {canManageOrders ? (
+                          <WholesaleTd className="whitespace-normal">
+                            <InventoryOrderActions
+                              onOrderDialog={onOrderDialog}
+                              order={order}
+                            />
+                          </WholesaleTd>
+                        ) : null}
                       </tr>
                     ))}
                   </tbody>
@@ -241,11 +216,7 @@ export function CustomerInventoryOrdersSection({
                             {getInventoryCustomerName(order, customerNames)}
                           </p>
                         </div>
-                        <StatusBadge
-                          tone={getPaymentStatusTone(order.payment_status)}
-                        >
-                          {t(`paymentStatus.${order.payment_status}`)}
-                        </StatusBadge>
+                        <InventoryOrderPaymentStatus order={order} />
                       </div>
                       <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4">
                         <InventoryOrderMobileField label={t("fields.salesman")}>
@@ -258,7 +229,10 @@ export function CustomerInventoryOrdersSection({
                           {formatInventoryDateTime(order.created_at)}
                         </InventoryOrderMobileField>
                         <div className="col-span-2">
-                          <InventoryOrderAmountSummary order={order} />
+                          <InventoryOrderAmountSummary
+                            client={data.currentRole === "client"}
+                            order={order}
+                          />
                         </div>
                       </div>
                       <div className="mt-4 flex flex-wrap gap-2 border-t border-border-subtle pt-4">
@@ -279,14 +253,12 @@ export function CustomerInventoryOrdersSection({
                           }
                           onClick={() => onItems(order)}
                         />
-                        <InventoryOrderActions
-                          canManageOrders={canManageOrders}
-                          credits={data.credits}
-                          onApplyCredit={onApplyCredit}
-                          onManageCredit={onManageCredit}
-                          onOrderDialog={onOrderDialog}
-                          order={order}
-                        />
+                        {canManageOrders ? (
+                          <InventoryOrderActions
+                            onOrderDialog={onOrderDialog}
+                            order={order}
+                          />
+                        ) : null}
                       </div>
                     </article>
                   ))}

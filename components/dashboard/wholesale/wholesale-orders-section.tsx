@@ -1,4 +1,5 @@
 "use client";
+import { CreditOrder } from "@/components/dashboard/credit/credit-order";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
@@ -183,6 +184,19 @@ function OrderContent({
           orderSettlementsByOrderId: viewData.orderSettlementsByOrderId,
           pendingKey,
           profilesById,
+          renderCredit: currentRole === "client" || canManageEveryOrder
+            ? (order) => (
+                <CreditOrder
+                  client={currentRole === "client"}
+                  closed={order.status === "settled" || order.status === "partial_settled"}
+                  currency={order.customer_payment_currency}
+                  customerId={order.customer_id}
+                  kind="wholesale"
+                  orderId={order.id}
+                  total={order.customer_payment_amount}
+                />
+              )
+            : undefined,
         }}
       />
 

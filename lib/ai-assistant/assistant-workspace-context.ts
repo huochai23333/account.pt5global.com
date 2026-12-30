@@ -28,6 +28,7 @@ const NAV_LABELS = {
   companyTemplates: "公司模板",
   companyExpenses: "公司费用",
   commission: "佣金",
+  creditFacility: "授信额度",
   customerInventoryOrders: "库存订单",
   customers: "客户管理",
   exchangeRates: "汇率",
@@ -58,8 +59,8 @@ const NAV_ENTRY_DESCRIPTIONS = {
   companyTemplates: "打开公司发布的互动模板和配套使用指南",
   companyExpenses: "管理公司费用及员工报销",
   commission: "查看或处理订单佣金与任务奖励",
-  customerInventoryOrders:
-    "查看客户库存采购订单、Order List、专属信贷、延期和还款",
+  creditFacility: "按当前权限查看客户授信额度、申请进度、用信、延期与还款记录",
+  customerInventoryOrders: "查看库存订单、商品明细和 Order List，客户可按单申请用信",
   customers: "按当前业务查看和维护客户资料、客户标记或客户归属",
   exchangeRates: "查看币种汇率和历史记录；管理员还可以维护汇率和获取设置",
   home: "查看问候、公告和当前提醒，已启用的内部账号还可以查看美元、欧元兑人民币的最新报价",
@@ -78,7 +79,7 @@ const NAV_ENTRY_DESCRIPTIONS = {
   tasks: "查看、领取、提交或管理任务",
   team: "查看批发业务团队、业务组长和成员",
   vip: "在对应业务内处理VIP申请、收款确认、充值记录和有效期调整",
-  wholesaleOrders: "管理批发客户订单、费用、毛利和订单月份",
+  wholesaleOrders: "管理批发订单总额、费用、毛利和订单月份，客户可按单申请用信",
 } as const satisfies Record<WorkspaceNavLabelKey, string>;
 
 const BUSINESS_LABELS = {
@@ -155,6 +156,10 @@ function getNavEntryDescription(
   config: WorkspaceRouteConfig,
   item: WorkspaceNavItem,
 ) {
+  if (item.segment === "credit" && config.authRole === "client") {
+    return "申请授信，查看自己的可用额度、用信和还款记录，或申请延期。用信请在批发订单或库存订单中选单申请";
+  }
+
   if (item.segment === "team") {
     return config.authRole === "administrator"
       ? "管理团队和组长，查看成员业务明细并调整归属。组长提交的成员变动申请在审核中心处理"

@@ -6,6 +6,7 @@ import ts from "typescript";
 import { inventorySalesSelection } from "../../lib/customer-inventory-salespeople.ts";
 import { getCustomerChoices } from "../../lib/wholesale-customer-choices.ts";
 import { blockedReferralChildren } from "../../lib/wholesale-referral-rules.ts";
+import { canManageEveryWholesaleOrder } from "../../lib/wholesale-role-permissions.ts";
 
 const profiles = [
   ["one", "client"], ["two", "client", "disabled"], ["staff", "administrator"],
@@ -22,8 +23,9 @@ const registered = ["c-one", "c-two"];
 const wholesale = [...registered, "c-manual"];
 
 // 执行组件本身，记录传给控件的 props。保留 hook 状态以便从原有记录进入编辑。
-function mount(file, props, mocks = {}) {
-  const folder = file.startsWith("customer-inventory") ? "customer-inventory" : "wholesale";
+function mount(file, props, mocks = {}, exportName) {
+  const folder = file === "credit-order" ? "credit"
+    : file.startsWith("customer-inventory") ? "customer-inventory" : "wholesale";
   const url = new URL("../../components/dashboard/" + folder + "/" + file + ".tsx", import.meta.url);
   const { outputText } = ts.transpileModule(readFileSync(url, "utf8"), {
     fileName: file + ".tsx",
@@ -56,7 +58,7 @@ function mount(file, props, mocks = {}) {
     "@/lib/wholesale-referral-rules": { blockedReferralChildren },
   };
   vm.runInNewContext(outputText, { exports, require: (name) => modules[name] ?? imports });
-  const [Component] = Object.values(exports);
+  const Component = exportName ? exports[exportName] : Object.values(exports)[0];
   function render() {
     index = 0;
     elements.length = 0;
@@ -65,6 +67,7 @@ function mount(file, props, mocks = {}) {
   render();
   return {
     render,
+    count: (type) => elements.filter((node) => node.type === type).length,
     get(type, key, value) {
       const matches = elements.filter((node) =>
         (!type || node.type === type) && (!key || node.props[key] === value));
@@ -73,6 +76,137 @@ function mount(file, props, mocks = {}) {
     },
   };
 }
+
+test("only customers can apply from wholesale orders, staff use read-only summaries, operators see neither", () => {
+  for (const currentRole of ["client", "administrator", "finance", "manager", "salesman", "operator", null]) {
+    const section = mount("wholesale-orders-section", {
+      customers, customersById, profilesById, currentRole, salesAccounts: [],
+      canManageEveryOrder: canManageEveryWholesaleOrder(currentRole),
+    }, {
+      useWholesaleOrderFilters: () => ({ filters: {} }), useDuplicateChecks: () => ({}),
+      useWholesaleOrderPage: () => ({}), useWholesaleOrderViewData: () => ({}),
+      useWholesaleOrderListHandlers: () => ({}),
+    });
+    const { renderCredit } = section.get("WholesaleOrdersListSection").renderProps;
+    if (!currentRole || currentRole === "operator") {
+      assert.equal(renderCredit, undefined);
+      continue;
+    }
+    for (const status of ["unsettled", "partial_settled", "settled"]) {
+      const props = renderCredit({
+        id: "order-1", customer_id: "c-one", customer_payment_amount: 84.6,
+        customer_payment_currency: "EUR", status,
+      });
+      assert.deepEqual({ ...props }, {
+        kind: "wholesale", orderId: "order-1", customerId: "c-one", total: 84.6,
+        currency: "EUR", client: currentRole === "client", closed: status !== "unsettled",
+      });
+    }
+  }
+});
+
+test("inventory orders use the original order total and lock financial actions throughout credit use", () => {
+  const order = {
+    id: "order-2", customer_id: "c-two", purchase_amount: 93.12, currency: "USD",
+    payment_status: "awaiting_payment", financial_locked: false, remaining_amount: 42,
+  };
+  for (const state of [null, "loading", "pending", "approved", "repaid", "repaid-full"]) {
+    const render = (name, source = order) => mount("customer-inventory-order-card-parts", { client: true, order: source }, {
+      formatInventoryMoney: String, getPaymentStatusTone: () => "warning",
+      useCreditOrderState(kind, id, amount) {
+        assert.equal(kind, "inventory");
+        assert.equal(id, order.id);
+        assert.equal(amount, order.purchase_amount);
+        return state;
+      },
+    }, name);
+    const summary = render("InventoryOrderAmountSummary");
+    assert.deepEqual({ ...summary.get("CreditOrder") }, {
+      kind: "inventory", orderId: "order-2", customerId: "c-two", total: 93.12,
+      currency: "USD", client: true, closed: false,
+    });
+    const actions = render("InventoryOrderActions");
+    assert.equal(actions.count("Button"), state === null ? 4 : state === "repaid" ? 2 : 1);
+    if (state === "repaid") {
+      assert.equal(actions.get("Button", "variant", "outline").children.at(-1), "orders.pay");
+    }
+    assert.equal(render("InventoryOrderActions", { ...order, financial_locked: true }).count("Button"), 1);
+    assert.equal(render("InventoryOrderAmountSummary", { ...order, payment_status: "cancelled" }).count("CreditOrder"), 0);
+    assert.equal(render("InventoryOrderAmountSummary", { ...order, payment_status: "paid" }).get("CreditOrder").closed, true);
+    const expected = { pending: "credit_pending", approved: "credit_active", "repaid-full": "paid" };
+    assert.equal(render("InventoryOrderPaymentStatus").get("StatusBadge").children, expected[state] ?? "awaiting_payment");
+  }
+});
+
+test("desktop and mobile order views bind each credit summary to its own order", () => {
+  const orders = ["first", "second"].map((id) => ({ id, customer_id: "c-one", status: "unsettled" }));
+  const formats = {
+    getCustomerName: String, getProfileName: String, getClientOrderContactName: String,
+    formatCurrency: String, formatDateTime: String, formatNumber: String, formatDate: String,
+    formatOptionalCurrency: String, formatPercent: String, getMotionStaggerDelay: () => 0,
+  };
+  for (const [view, client] of [
+    ["client-wholesale-orders-table", true],
+    ["wholesale-orders-compact-table", false],
+    ["wholesale-orders-table", false],
+    ["wholesale-orders-mobile-list", true],
+    ["wholesale-orders-mobile-list", false],
+  ]) {
+    const rendered = [];
+    mount(view, {
+      orders, customersById, profilesById, canViewInternalFields: !client,
+      orderSettlementsByOrderId: new Map(), orderListAttachmentsByOrderId: new Map(),
+      canManageOrderListAttachments: () => false, canMarkOrderSettled: () => false,
+      getOrderEditAction: () => null, renderOrderCell: () => null,
+      renderCredit: (order) => rendered.push(order.id),
+    }, formats);
+    assert.deepEqual(rendered, ["first", "second"], view);
+  }
+  for (const currentRole of ["client", "salesman"]) {
+    const rendered = [];
+    const section = mount("customer-inventory-orders-section", {
+      canManageOrders: currentRole !== "client",
+      data: { currentRole, orders, customers, profiles, items: [], attachments: [] },
+    }, {
+      useCustomerInventoryOrderFilters: () => ({ filteredOrders: orders }),
+      DashboardPagedRecords: ({ items, children }) => children(items),
+      getInventoryCustomerName: String, getInventoryProfileName: String, formatInventoryDateTime: String,
+      InventoryOrderAmountSummary: ({ client, order }) => rendered.push([client, order.id]),
+    });
+    const oneView = orders.map(({ id }) => [currentRole === "client", id]);
+    assert.deepEqual(rendered, [...oneView, ...oneView]);
+    assert.equal(section.count("InventoryOrderActions"), currentRole === "client" ? 0 : 4);
+  }
+});
+
+test("an order offers application only to its own customer and computes self-pay from approved credit", () => {
+  const view = (overrides, info = {}) => {
+    const amounts = [];
+    const rendered = mount("credit-order", {
+      kind: "inventory", orderId: "inv", customerId: "c-one",
+      client: true, closed: false, currency: "USD", total: 83.25, ...overrides,
+    }, {
+      useCreditOrderInfo: () => ({
+        customer_id: "c-one", eligible: true, amount: 32.25, rate: 1, remaining: 10, ...info,
+      }),
+      useLocale: () => "en",
+      creditText: () => ({ t: String, money: (value, currency) => amounts.push([value, currency]) }),
+    }, "CreditOrder");
+    return { amounts, buttons: rendered.count("Button") };
+  };
+  assert.equal(view({}).buttons, 1);
+  assert.equal(view({ client: false }).buttons, 0);
+  assert.equal(view({ closed: true }).buttons, 0);
+  assert.equal(view({}, { eligible: false }).buttons, 0);
+  assert.deepEqual(view({ customerId: "c-two" }, { status: "approved" }), { amounts: [], buttons: 0 });
+  assert.deepEqual(view({}, { status: "pending" }), { amounts: [[32.25, "USD"]], buttons: 0 });
+  assert.deepEqual(view({ client: false }, { status: "approved" }), {
+    amounts: [[32.25, "USD"], [51, "USD"]], buttons: 0,
+  });
+  assert.deepEqual(view({ kind: "wholesale" }, { status: "approved", amount: 83.25 }), {
+    amounts: [[83.25, "USD"], [0, "USD"]], buttons: 0,
+  });
+});
 
 function choices(control, expected = wholesale) {
   const values = Array.from(control.options, ({ value }) => value);
@@ -138,15 +272,11 @@ test("logistics assignments keep the full history directory separate from the cu
   assert.equal(dialog.get("Button", "variant", "primary").disabled, false);
 });
 
-test("inventory order and credit filters use registered clients and only active sales staff", () => {
-  const data = { customers, profiles, orders: [], credits: [], items: [], currencyOptions: ["USD"] };
-  for (const kind of ["order", "credit"]) {
-    const panel = mount("customer-inventory-" + kind + "-filters", { data, filters: {}, isClient: false });
-    choices(panel.get("DashboardFilterField", "label", "fields.customer").children, registered);
-    if (kind === "order") {
-      choices(panel.get("DashboardFilterField", "label", "fields.salesman").children, ["rep", "lead"]);
-    }
-  }
+test("inventory order filters use registered clients and only active sales staff", () => {
+  const data = { customers, profiles, orders: [], items: [], currencyOptions: ["USD"] };
+  const panel = mount("customer-inventory-order-filters", { data, filters: {}, isClient: false });
+  choices(panel.get("DashboardFilterField", "label", "fields.customer").children, registered);
+  choices(panel.get("DashboardFilterField", "label", "fields.salesman").children, ["rep", "lead"]);
   const create = mount("customer-inventory-order-dialogs", { data, dialog: { kind: "create" } });
   choices(create.get("Select", "name", "customerId"), registered);
   choices(create.get("Select", "name", "salesUserId"), ["rep", "lead"]);

@@ -16,6 +16,7 @@ export type EnabledWorkspaceBusinessKey = Extract<
 export const workspaceWholesaleSectionKeys = [
   "orders",
   "inventory-orders",
+  "credit",
   "settlement-releases",
   "leads",
   "logistics",
@@ -75,6 +76,7 @@ export type WorkspaceNavLabelKey =
   | "salesLeads"
   | "logistics"
   | "customerInventoryOrders"
+  | "creditFacility"
   | "wholesaleOrders";
 
 export type WorkspaceBusinessLabelKey = WorkspaceBusinessKey;

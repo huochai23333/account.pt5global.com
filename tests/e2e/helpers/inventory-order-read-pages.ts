@@ -1,22 +1,5 @@
 import { expect, type Page } from "@playwright/test";
 import { loginAs } from "./auth";
-import { inventoryOrderRow } from "./inventory-order-page-receipts";
-
-export async function viewRepaidEligibilityAsClient(page: Page) {
-  await loginAs(page, "client");
-  await page.goto("/client/wholesale/inventory-orders");
-  await expect(page.getByText(/已获200美元长期使用资格/).first()).toBeVisible();
-
-  const awaitingRow = inventoryOrderRow(page, "INV-LOCAL-001");
-  await awaitingRow.getByRole("button", { name: "申请信贷" }).click();
-  const applyDialog = page.getByRole("dialog", { name: "申请订单信贷" });
-  await expect(applyDialog.getByLabel("安心周转额度")).toHaveCount(0);
-  await expect(applyDialog.getByLabel("订单助力额度")).toBeVisible();
-  await expect(
-    applyDialog.getByText("一单库存订单金额的50%", { exact: true }),
-  ).toBeVisible();
-  await applyDialog.getByRole("button", { name: "取消" }).click();
-}
 
 export async function viewInventoryOnMobile(page: Page) {
   await page.setViewportSize({ height: 844, width: 390 });
@@ -91,20 +74,8 @@ export async function viewInventoryOnMobile(page: Page) {
   ).toHaveCount(0);
   await itemDialog.getByRole("button", { exact: true, name: "关闭" }).click();
 
-  await page.getByRole("button", { name: "信贷管理" }).click();
-  await expect(
-    page.getByPlaceholder("订单编号、客户、信贷档位或说明"),
-  ).toBeVisible();
-  await expect(
-    page.getByTestId("customer-inventory-credit-filters").getByLabel("客户"),
-  ).toHaveCount(0);
-  const mobileCreditFilters = page.getByTestId(
-    "customer-inventory-credit-filters",
-  );
-  await mobileCreditFilters
-    .getByRole("button", { name: "更多筛选条件" })
-    .click();
-  await expect(mobileCreditFilters.getByLabel("信贷档位")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^信贷管理/ })).toHaveCount(0);
+  await expect(seedCard.locator('[data-testid^="credit-order-inventory-"]')).toBeVisible();
 
   await expectNoDocumentHorizontalOverflow(page);
   await expectNoVerticalText(page);

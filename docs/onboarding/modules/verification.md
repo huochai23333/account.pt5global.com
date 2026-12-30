@@ -74,7 +74,7 @@
 | [scripts/learning/boc-quote-job-case.test.mjs](../../../scripts/learning/boc-quote-job-case.test.mjs) | 已审保留：合成六表快照；凭证归属与拒绝回归 |
 | [scripts/learning/boc-recalculation-cohort.test.mjs](../../../scripts/learning/boc-recalculation-cohort.test.mjs) | 已审保留：显式完整图端口；9项范围/预览/终态/未知风险；2项原收尾白名单执行及多错误 |
 | [scripts/learning/catalogue.mjs](../../../scripts/learning/catalogue.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
-| [scripts/learning/check-learning.test.mjs](../../../scripts/learning/check-learning.test.mjs) | 已审拆分：清单和文档链接反例；源码摘要变更检查；跨目录业务归属 |
+| [scripts/learning/check-learning.test.mjs](../../../scripts/learning/check-learning.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/clean-local-artifacts.test.mjs](../../../scripts/learning/clean-local-artifacts.test.mjs) | 已审拆分：创建并清理专属目录夹具；运行真实清理命令；核对文件及目录终态 |
 | [scripts/learning/commission-merge-fixtures.test.mjs](../../../scripts/learning/commission-merge-fixtures.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning/company-template-hash-fault.test.mjs](../../../scripts/learning/company-template-hash-fault.test.mjs) | 已审保留：显式内存端口/完整图样本；七项哈希/未知结果边界；两项原收尾白名单加载与多错误检查 |
@@ -130,7 +130,7 @@
 | [scripts/learning/review-coverage.test.mjs](../../../scripts/learning/review-coverage.test.mjs) | 已审拆分：摘要漂移与覆盖表回归验证 |
 | [scripts/learning/run-order-assessment-local.mjs](../../../scripts/learning/run-order-assessment-local.mjs) | 已审保留：校验并设置本地模拟边界；调度专属页面用例；恢复和核对临时配置 |
 | [scripts/learning/sales-lead-conversion-fixture.test.mjs](../../../scripts/learning/sales-lead-conversion-fixture.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [scripts/learning/scan-module-sources.mjs](../../../scripts/learning/scan-module-sources.mjs) | 已审保留：模块源码与测试路径收集；运行源码结构扫描；迁移历史声明提取 |
+| [scripts/learning/scan-module-sources.mjs](../../../scripts/learning/scan-module-sources.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/learning/settlement-fixture-cleanup.test.mjs](../../../scripts/learning/settlement-fixture-cleanup.test.mjs) | 已审拆分：专属准入与进程反例；真实SDK内存正文合同；抽取真实声明的失败收尾 |
 | [scripts/learning/settlement-repair-receipts.test.mjs](../../../scripts/learning/settlement-repair-receipts.test.mjs) | 已审保留：显式模拟快照；正常与错误凭证回归 |
 | [scripts/learning/shanghai-calendar.test.mjs](../../../scripts/learning/shanghai-calendar.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -171,6 +171,27 @@
 | [scripts/operation-runs.test.mjs](../../../scripts/operation-runs.test.mjs) | 已审拆分：验证成功终态条件；覆盖错配运行与非法计数；验证最后读回的实际状态 |
 | [scripts/operator-reimbursement-receipts.test.mjs](../../../scripts/operator-reimbursement-receipts.test.mjs) | 已审保留：周期报销回执与数值边界 |
 | [scripts/profile-operation-receipts.test.mjs](../../../scripts/profile-operation-receipts.test.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/01-access.test.sql](../../../scripts/pt5-credit/tests/01-access.test.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/02-application.test.sql](../../../scripts/pt5-credit/tests/02-application.test.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/03-orders.test.sql](../../../scripts/pt5-credit/tests/03-orders.test.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/04-history.test.sql](../../../scripts/pt5-credit/tests/04-history.test.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/05-fees.test.sql](../../../scripts/pt5-credit/tests/05-fees.test.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/06-currency.test.sql](../../../scripts/pt5-credit/tests/06-currency.test.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/07-directory.test.sql](../../../scripts/pt5-credit/tests/07-directory.test.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/concurrency.sql](../../../scripts/pt5-credit/tests/concurrency.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/fixtures.sql](../../../scripts/pt5-credit/tests/fixtures.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/run-credit-db.mjs](../../../scripts/pt5-credit/tests/run-credit-db.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/tests/setup.sql](../../../scripts/pt5-credit/tests/setup.sql) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/application.mjs](../../../scripts/pt5-credit/ui-tests/application.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/browser.mjs](../../../scripts/pt5-credit/ui-tests/browser.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/build.mjs](../../../scripts/pt5-credit/ui-tests/build.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/entry.tsx](../../../scripts/pt5-credit/ui-tests/entry.tsx) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/flows.mjs](../../../scripts/pt5-credit/ui-tests/flows.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/isolated-db.mjs](../../../scripts/pt5-credit/ui-tests/isolated-db.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/landing.mjs](../../../scripts/pt5-credit/ui-tests/landing.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/run.mjs](../../../scripts/pt5-credit/ui-tests/run.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/transpile.mjs](../../../scripts/pt5-credit/ui-tests/transpile.mjs) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [scripts/pt5-credit/ui-tests/transport.ts](../../../scripts/pt5-credit/ui-tests/transport.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/public-site-origin.test.mjs](../../../scripts/public-site-origin.test.mjs) | 已审保留：验证生产和本机站点来源选择及配置告警；核对邮箱授权返回路径和飞书失败提示 |
 | [scripts/record-test-run.mjs](../../../scripts/record-test-run.mjs) | 已审保留：启动原命令并记录退出；保存双路日志；写出运行摘要凭证 |
 | [scripts/record-test-run.test.mjs](../../../scripts/record-test-run.test.mjs) | 已审拆分：验证记录和并发隔离；验证失败与篡改；清理专属测试目录 |
@@ -241,7 +262,8 @@
 | [tests/e2e/company-template-production-protocol.spec.ts](../../../tests/e2e/company-template-production-protocol.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/company-template-raw-quotation.spec.ts](../../../tests/e2e/company-template-raw-quotation.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/company-templates.spec.ts](../../../tests/e2e/company-templates.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/e2e/customer-inventory-orders.spec.ts](../../../tests/e2e/customer-inventory-orders.spec.ts) | 已审保留：串行组织库存订单及申请、审核、延期、还款和资格复用流程；管理共享订单夹具的开始、收尾及清理凭证 |
+| [tests/e2e/credit-navigation.spec.ts](../../../tests/e2e/credit-navigation.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/customer-inventory-orders.spec.ts](../../../tests/e2e/customer-inventory-orders.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/dashboard-dialog-close.spec.ts](../../../tests/e2e/dashboard-dialog-close.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/dashboard-framework.spec.ts](../../../tests/e2e/dashboard-framework.spec.ts) | 已审保留：四岗位页面外壳；表单错误保留输入；当前启用页面手机宽度 |
 | [tests/e2e/dashboard-home-customization.spec.ts](../../../tests/e2e/dashboard-home-customization.spec.ts) | 已审拆分：紧凑响应式页面；组件增删及排序；保存失败与重试 |
@@ -250,7 +272,7 @@
 | [tests/e2e/dashboard-home-role-tasks.spec.ts](../../../tests/e2e/dashboard-home-role-tasks.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/dashboard-home-widget-minimums.spec.ts](../../../tests/e2e/dashboard-home-widget-minimums.spec.ts) | 已审拆分：默认尺寸合同；最小尺寸按钮限制；最小尺寸功能可见性 |
 | [tests/e2e/dashboard-my-password-reset.spec.ts](../../../tests/e2e/dashboard-my-password-reset.spec.ts) | 已审保留：账号页重置请求模拟与冷却；桌面/手机宽度断言；请求载荷与溢出读取 |
-| [tests/e2e/dashboard-numbered-pages.spec.ts](../../../tests/e2e/dashboard-numbered-pages.spec.ts) | 已审拆分：专属费用数据与清理凭证；页码筛选及启用列表矩阵；响应式分页底栏 |
+| [tests/e2e/dashboard-numbered-pages.spec.ts](../../../tests/e2e/dashboard-numbered-pages.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/dashboard-responsive-ui.spec.ts](../../../tests/e2e/dashboard-responsive-ui.spec.ts) | 已审保留：首页/顶栏/费用的共同响应式场景；触控、裁切与实色sRGB测量辅助；固定角色的专属执行前置 |
 | [tests/e2e/dashboard-search-input.spec.ts](../../../tests/e2e/dashboard-search-input.spec.ts) | 已审保留：搜索图标与文字几何；输入及页面宽度 |
 | [tests/e2e/dashboard-table-divider.spec.ts](../../../tests/e2e/dashboard-table-divider.spec.ts) | 已审保留：单元格分隔色与令牌；桌面表格及手机卡片 |
@@ -279,7 +301,7 @@
 | [tests/e2e/document-windows-template.spec.ts](../../../tests/e2e/document-windows-template.spec.ts) | 已审拆分：公共模板文档改名；版本冲突与响应丢失重试；正文/草稿/回执限定回收 |
 | [tests/e2e/document-windows-timeout.spec.ts](../../../tests/e2e/document-windows-timeout.spec.ts) | 已审拆分：原等待上限与未确认页面；权威无写入与刷新 |
 | [tests/e2e/document-windows.spec.ts](../../../tests/e2e/document-windows.spec.ts) | 已审拆分：入口/行内命名/输入法与冲突场景；公共协作/移动复制与读取权限；布局/分页及限定资源回收 |
-| [tests/e2e/exchange-rate-boc.spec.ts](../../../tests/e2e/exchange-rate-boc.spec.ts) | 已审拆分：三场景串行调度；原页面动作与独立结果断言；每次运行的四张截图 |
+| [tests/e2e/exchange-rate-boc.spec.ts](../../../tests/e2e/exchange-rate-boc.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/exchange-rate-history.spec.ts](../../../tests/e2e/exchange-rate-history.spec.ts) | 已审拆分：专属报价前提与生命周期；历史补取及响应式场景；报价和运行尝试独立核对 |
 | [tests/e2e/exchange-rate-visibility.spec.ts](../../../tests/e2e/exchange-rate-visibility.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/finance-business-access.spec.ts](../../../tests/e2e/finance-business-access.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -295,7 +317,7 @@
 | [tests/e2e/helpers/boc-suite-fixture.ts](../../../tests/e2e/helpers/boc-suite-fixture.ts) | 已审保留：串行环境生命周期；实际Edge响应登记与透传；关闭页面后捕获及附件 |
 | [tests/e2e/helpers/boc-suite-guard.ts](../../../tests/e2e/helpers/boc-suite-guard.ts) | 已审保留：校验专属DB/Kong与工作目录；复用Edge挂载核验；验证原SDK地址 |
 | [tests/e2e/helpers/business-parameter-data.ts](../../../tests/e2e/helpers/business-parameter-data.ts) | 已审拆分：本地管理员能力前提；参数版本读取与恢复；订单读取与清理 |
-| [tests/e2e/helpers/business-parameter-order-page.ts](../../../tests/e2e/helpers/business-parameter-order-page.ts) | 已审拆分：参数发布页面步骤；订单新建页面步骤；订单结汇页面步骤 |
+| [tests/e2e/helpers/business-parameter-order-page.ts](../../../tests/e2e/helpers/business-parameter-order-page.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/helpers/client-business-fixture.ts](../../../tests/e2e/helpers/client-business-fixture.ts) | 已审拆分：临时客户身份准备；客户与授权独立读回；限定清理和不存在凭证 |
 | [tests/e2e/helpers/commission-merge-fixture.ts](../../../tests/e2e/helpers/commission-merge-fixture.ts) | 已审保留：专属报价/订单/故障生命周期；按依赖顺序回收与未知结果保留；testInfo归属证据输出 |
 | [tests/e2e/helpers/company-expense-fixture.ts](../../../tests/e2e/helpers/company-expense-fixture.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -332,10 +354,10 @@
 | [tests/e2e/helpers/home-resize-editor.ts](../../../tests/e2e/helpers/home-resize-editor.ts) | 已审拆分：编辑动效与减少动效；边缘提示；键盘调整入口与焦点 |
 | [tests/e2e/helpers/home-resize-preview.ts](../../../tests/e2e/helpers/home-resize-preview.ts) | 已审拆分：真实鼠标缩放预览与松手结果 |
 | [tests/e2e/helpers/home-widget-assertions.ts](../../../tests/e2e/helpers/home-widget-assertions.ts) | 已审拆分：卡片定位；尺寸与位置几何；页面与卡片溢出 |
-| [tests/e2e/helpers/inventory-credit-pages.ts](../../../tests/e2e/helpers/inventory-credit-pages.ts) | 已审保留：客户提交与财务整批审核；延期与还款生命周期；刷新及状态筛选 |
-| [tests/e2e/helpers/inventory-order-page-receipts.ts](../../../tests/e2e/helpers/inventory-order-page-receipts.ts) | 已审保留：精确订单定位；点击与目标响应关联；独立数据库凭证附件 |
-| [tests/e2e/helpers/inventory-order-pages.ts](../../../tests/e2e/helpers/inventory-order-pages.ts) | 已审保留：操作管理员库存筛选、建单并核对商品与刷新结果；操作业务员复用额度和维护商品，检查业务组长的维护入口 |
-| [tests/e2e/helpers/inventory-order-read-pages.ts](../../../tests/e2e/helpers/inventory-order-read-pages.ts) | 已审保留：已还清客户资格提示；手机订单与附件只读路径；布局度量 |
+| [tests/e2e/helpers/inventory-credit-pages.ts](../../../tests/e2e/helpers/inventory-credit-pages.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/helpers/inventory-order-page-receipts.ts](../../../tests/e2e/helpers/inventory-order-page-receipts.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/helpers/inventory-order-pages.ts](../../../tests/e2e/helpers/inventory-order-pages.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
+| [tests/e2e/helpers/inventory-order-read-pages.ts](../../../tests/e2e/helpers/inventory-order-read-pages.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/helpers/local-postgres-query.ts](../../../tests/e2e/helpers/local-postgres-query.ts) | 已审拆分：专属目标及有界只读SQL；JSON记录数组凭证；SQL字符串转义 |
 | [tests/e2e/helpers/local-supabase-admin.ts](../../../tests/e2e/helpers/local-supabase-admin.ts) | 受限：只登记路径，不读取内容。 |
 | [tests/e2e/helpers/local-supabase.ts](../../../tests/e2e/helpers/local-supabase.ts) | 已审拆分：每次显式专属目标与真实Docker/API/暂停准入；有写能力的有界stdin SQL执行及错误脱敏；现行目标状态布尔查询 |
@@ -385,7 +407,7 @@
 | [tests/e2e/helpers/wholesale-fee-customer-fixture.ts](../../../tests/e2e/helpers/wholesale-fee-customer-fixture.ts) | 已审拆分：客户及档案初态绑定；专属新旧客户准备；完整版本限定回收 |
 | [tests/e2e/helpers/wholesale-fee-database.ts](../../../tests/e2e/helpers/wholesale-fee-database.ts) | 已审拆分：订单/参数/客户档案完整读取；版本保护清理和故障SQL生成；自有Storage完整前缀只读目录 |
 | [tests/e2e/helpers/wholesale-fee-order-fixture.ts](../../../tests/e2e/helpers/wholesale-fee-order-fixture.ts) | 已审拆分：三种明确原输入样本；创建请求和完整初态绑定；完整版本清理及未知终态保护 |
-| [tests/e2e/helpers/wholesale-fee-order-page.ts](../../../tests/e2e/helpers/wholesale-fee-order-page.ts) | 已审拆分：费用表单与订单行交互；订单写入及凭证编排；页面错误与专属截图 |
+| [tests/e2e/helpers/wholesale-fee-order-page.ts](../../../tests/e2e/helpers/wholesale-fee-order-page.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/helpers/wholesale-fee-order-transitions.ts](../../../tests/e2e/helpers/wholesale-fee-order-transitions.ts) | 已审拆分：通用预登记恢复与版本校验；原CNY结汇账务核对；原成本修改/审计与提成核对 |
 | [tests/e2e/helpers/wholesale-fee-page-route.ts](../../../tests/e2e/helpers/wholesale-fee-page-route.ts) | 已审拆分：路由正文及收尾错误聚合；原写请求转发和待决计数 |
 | [tests/e2e/helpers/wholesale-fee-parameter-fixture.ts](../../../tests/e2e/helpers/wholesale-fee-parameter-fixture.ts) | 已审保留：原请求与完整发布凭证绑定；有锁的原子恢复SQL；提交后独立读回与重复收尾 |
@@ -445,16 +467,16 @@
 | [tests/e2e/wholesale-logistics-lifecycle.spec.ts](../../../tests/e2e/wholesale-logistics-lifecycle.spec.ts) | 已审保留：真实角色页面中途失败场景；独立关闭与上下文剩余核对 |
 | [tests/e2e/wholesale-logistics-sync.spec.ts](../../../tests/e2e/wholesale-logistics-sync.spec.ts) | 已审拆分：页面发起续跑刷新与独立记录；三终态反例；声明源网络与失败收尾 |
 | [tests/e2e/wholesale-logistics.spec.ts](../../../tests/e2e/wholesale-logistics.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/e2e/wholesale-mutation-failures.spec.ts](../../../tests/e2e/wholesale-mutation-failures.spec.ts) | 已审拆分：原四组失败保留输入场景；原表单/选项交互助手；共享月份及响应式检查 |
+| [tests/e2e/wholesale-mutation-failures.spec.ts](../../../tests/e2e/wholesale-mutation-failures.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/wholesale-navigation-order.spec.ts](../../../tests/e2e/wholesale-navigation-order.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/wholesale-order-attachment-receipts.spec.ts](../../../tests/e2e/wholesale-order-attachment-receipts.spec.ts) | 已审拆分：正向页面最终凭证场景；未知登记手机错误场景；专属夹具生命周期调度 |
 | [tests/e2e/wholesale-order-compact-view.spec.ts](../../../tests/e2e/wholesale-order-compact-view.spec.ts) | 已审拆分：常用/完整列切换；上海月份单号定位 |
-| [tests/e2e/wholesale-order-creation-idempotency.spec.ts](../../../tests/e2e/wholesale-order-creation-idempotency.spec.ts) | 已审拆分：专属准入及夹具生命周期；重复提交与刷新时序场景；原表单和移动宽度断言 |
+| [tests/e2e/wholesale-order-creation-idempotency.spec.ts](../../../tests/e2e/wholesale-order-creation-idempotency.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/wholesale-order-date-client.spec.ts](../../../tests/e2e/wholesale-order-date-client.spec.ts) | 已审保留：本进程时钟生命周期；订单/评估日期参数；物流默认及请求参数 |
 | [tests/e2e/wholesale-order-link-options.spec.ts](../../../tests/e2e/wholesale-order-link-options.spec.ts) | 已审保留：真实选项格式断言；稳定排序及输入不变；固定独立选项构造 |
 | [tests/e2e/wholesale-order-month-filter.spec.ts](../../../tests/e2e/wholesale-order-month-filter.spec.ts) | 已审拆分：页面月份筛选与独立数量；客户上下文入口及回收；可见摘要与响应式断言 |
 | [tests/e2e/wholesale-order-pagination.spec.ts](../../../tests/e2e/wholesale-order-pagination.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
-| [tests/e2e/wholesale-order-settlements.spec.ts](../../../tests/e2e/wholesale-order-settlements.spec.ts) | 已审拆分：原两场景及专属生命周期编排；原表单和结汇页面交互；只读种子和响应式检查 |
+| [tests/e2e/wholesale-order-settlements.spec.ts](../../../tests/e2e/wholesale-order-settlements.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/e2e/wholesale-orders-i18n.spec.ts](../../../tests/e2e/wholesale-orders-i18n.spec.ts) | 已审保留：390px英文交互；筛选文案；横向溢出断言 |
 | [tests/e2e/wholesale-salesman-collaboration.spec.ts](../../../tests/e2e/wholesale-salesman-collaboration.spec.ts) | 已审拆分：原协作入口与角色/视口矩阵；局部文本/溢出/当前编号助手；专属准入与手动context资源 |
 | [tests/e2e/wholesale-settlement-monthly-summary.spec.ts](../../../tests/e2e/wholesale-settlement-monthly-summary.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
@@ -564,7 +586,7 @@
 | [tests/test-support/fixtures/wholesale-fee-proof-samples.json](../../../tests/test-support/fixtures/wholesale-fee-proof-samples.json) | 已审保留：合成订单初始凭证样本 |
 | [tests/test-support/fixtures/wholesale-fee-transition-samples.json](../../../tests/test-support/fixtures/wholesale-fee-transition-samples.json) | 已审保留：分次结汇及改单的合成结果样本 |
 | [tests/test-support/inventory-order-fixture-sql.ts](../../../tests/test-support/inventory-order-fixture-sql.ts) | 已审保留：八表快照 SQL；事务锁与版本比对；UUID 删除及行数凭证 |
-| [tests/test-support/inventory-order-fixture.ts](../../../tests/test-support/inventory-order-fixture.ts) | 已审保留：隔离基线及订单范围；事务凭证认领；精确清理编排 |
+| [tests/test-support/inventory-order-fixture.ts](../../../tests/test-support/inventory-order-fixture.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/test-support/lead-sources-fixture.ts](../../../tests/test-support/lead-sources-fixture.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/test-support/logistics-assignment-case.ts](../../../tests/test-support/logistics-assignment-case.ts) | 已审保留：唯一协作人及两表自有事务准备；完整行版本与真实归属变化确认；两表CAS清理及独立查零 |
 | [tests/test-support/logistics-fixture-sql.ts](../../../tests/test-support/logistics-fixture-sql.ts) | 已审拆分：库内私有备份及准确准备；锁后归属与精确原子恢复；指纹及零残留独立读回 |
@@ -610,7 +632,7 @@
 | [scripts/exchange-rate-sync-environment.mjs](../../../../PT5-dropshipping-supabase/scripts/exchange-rate-sync-environment.mjs) | 已审拆分：CLI专属SQL目标与在途请求归属；安全的进程输出；委托实际Edge挂载核验 |
 | [scripts/exchange-rate-sync-fixture.mjs](../../../../PT5-dropshipping-supabase/scripts/exchange-rate-sync-fixture.mjs) | 已审保留：预声明请求与完整行版本快照；原派发及已确认结果采集；锁内限定回收与独立查零 |
 | [scripts/exchange-rate-sync-source.mjs](../../../../PT5-dropshipping-supabase/scripts/exchange-rate-sync-source.mjs) | 已审保留：本次UUID合成凭据与来源校验；有限本机HTTP报价协议与回收；测试启动壳的外部fetch边界 |
-| [scripts/export-learning-schema.mjs](../../../../PT5-dropshipping-supabase/scripts/export-learning-schema.mjs) | 已审保留：本地迁移集合确认；生成系统目录结构索引 |
+| [scripts/export-learning-schema.mjs](../../../../PT5-dropshipping-supabase/scripts/export-learning-schema.mjs) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/import-legacy-leads.test.py](../../../../PT5-dropshipping-supabase/scripts/import-legacy-leads.test.py) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [scripts/learning-lead-fixture-sql.mjs](../../../../PT5-dropshipping-supabase/scripts/learning-lead-fixture-sql.mjs) | 已审拆分：严格参数及固定归属；创建/原子清理事务；独立读回及凭证校验 |
 | [scripts/learning-lead-fixture.mjs](../../../../PT5-dropshipping-supabase/scripts/learning-lead-fixture.mjs) | 已审拆分：参数和固定本项目准入；有界SQL执行与唯一写凭证；提交后独立读回与打印 |

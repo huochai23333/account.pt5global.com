@@ -34,7 +34,8 @@
 | rates | R3 | /@/home /@/settings | 核对首页与完整汇率，按来源日期和牌价更新汇率 | 历史和有效汇率符合单位换算和精度 | 旧日期不得覆盖新值，非管理员不可改 | exchange-rate-history |
 | parameters | R3 | /@/settings /@/wholesale/settings | 在系统设置的业务设置标签变更生效参数后新建订单，旧路径跳转到该标签 | 新单使用新参数，锁定旧单数值保留 | 非管理员调用写入接口失败 | business-parameter-order-lock |
 | orders | R3 | /@/wholesale/orders | 按客户和原始金额创建订单 | 订单、客户视图和月度统计仅增加一次 | 提交超时重试不产生重复单 | wholesale-order-creation-idempotency |
-| inventory | R3 | /@/wholesale/inventory-orders | 按客户原有信贷和本次库存订单核算 | 关联客户、余额变化及明细方向一致 | 非法金额和无权限操作不改余额 | customer-inventory-orders |
+| inventory | R3 | /@/wholesale/inventory-orders | 录入库存订单总额，客户在自己的订单中申请用信 | 订单、申请和自付金额匹配 | 非法金额和无权限操作不改余额 | customer-inventory-orders |
+| credit | R3 | /@/wholesale/credit | 从已授权工作区进入授信额度并刷新，核对角色和客户范围 | 菜单与直接访问权限一致，申请、预留、用信和还款按原单核对 | 运营无入口且直接访问被拒，未授权操作和重复提交不改变余额 | credit-navigation |
 | settlement | R3 | /@/wholesale/settlement-releases /@/wholesale/orders | 按原收款、分配明细和汇率独立计算 | 有效分配加未分配等于收款，逐单与月度汇总一致 | 撤回后排除冲销记录，拒绝超额分配 | wholesale-order-settlements |
 | assistant | R3 | /@/wholesale/settlement-releases | 从助手确认指定收款 | 核对生成的收款编号、币种和金额 | 取消或重复确认不额外入账 | ai-assistant-settlement-release |
 | logistics | R3 | /@/wholesale/logistics | 按店铺和生效日期调整历史归属 | 期间内的业务员、客户和分币种运费汇总准确 | 期间外归属保持原值，取消或失败不改档案 | wholesale-logistics |

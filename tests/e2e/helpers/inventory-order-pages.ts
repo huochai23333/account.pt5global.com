@@ -62,7 +62,7 @@ export async function createOrderFromAdmin(
   await chooseSelectOption(dialog.getByLabel("业务员"), {
     label: "本地业务员",
   });
-  await dialog.getByLabel("购买金额").fill("350");
+  await dialog.getByLabel("订单总额").fill("350");
   await chooseSelectOption(dialog.getByLabel("币种"), { label: "USD" });
   await dialog.getByLabel("第 1 件商品名称").fill("浏览器测试收纳袋");
   await dialog.getByLabel("产品数量").fill("12");
@@ -108,7 +108,7 @@ export async function createOrderFromAdmin(
   await expectNoDocumentHorizontalOverflow(page);
 }
 
-export async function reuseCreditAsSalesmanAndCheckManager(
+export async function maintainAsSalesmanAndCheckManager(
   browser: Browser,
   fixture: InventoryOrderFixture,
 ) {
@@ -131,11 +131,11 @@ export async function reuseCreditAsSalesmanAndCheckManager(
     await chooseSelectOption(createDialog.getByLabel("客户"), {
       label: "Wholesale Beta",
     });
-    await createDialog.getByLabel("购买金额").fill("500");
+    await createDialog.getByLabel("订单总额").fill("500");
     await chooseSelectOption(createDialog.getByLabel("币种"), {
       label: "USD",
     });
-    await createDialog.getByLabel("第 1 件商品名称").fill("固定额度复用商品");
+    await createDialog.getByLabel("第 1 件商品名称").fill("业务员录入商品");
     await createDialog.getByLabel("备注或说明").fill(fixture.note("reuse"));
     await createDialog.getByLabel("产品数量").fill("6");
     const created = await createInventoryOrder(
@@ -146,7 +146,7 @@ export async function reuseCreditAsSalesmanAndCheckManager(
     );
     expect(created.items).toHaveLength(1);
     expect(created.items[0]).toMatchObject({
-      product_name: "固定额度复用商品",
+      product_name: "业务员录入商品",
       quantity: 6,
     });
     await expect(salesmanPage.getByText("库存订单已创建。")).toBeVisible();
@@ -155,81 +155,15 @@ export async function reuseCreditAsSalesmanAndCheckManager(
       salesmanPage,
       orderNumber(fixture, "reuse"),
     );
-    await reuseRow.getByRole("button", { name: "管理信贷" }).click();
-    const manageDialog = salesmanPage.getByRole("dialog", {
-      name: "管理订单信贷",
-    });
-    const fixedSection = manageDialog
-      .locator("section")
-      .filter({ hasText: "安心周转额度" });
-    await expect(fixedSection).toContainText("固定200美元");
-    await chooseSelectOption(fixedSection.getByLabel("是否使用"), {
-      label: "直接使用",
-    });
-    const singleSection = manageDialog
-      .locator("section")
-      .filter({ hasText: "订单助力额度" });
-    await expect(singleSection).toContainText("一单库存订单金额的50%");
-    await chooseSelectOption(singleSection.getByLabel("是否使用"), {
-      label: "直接使用",
-    });
-    await singleSection.getByLabel("批准金额（美元）").fill("100");
-    const allSection = manageDialog
-      .locator("section")
-      .filter({ hasText: "长期合作额度" });
-    await expect(allSection).toContainText("所有订单金额的5%");
-    await chooseSelectOption(allSection.getByLabel("是否使用"), {
-      label: "直接使用",
-    });
-    await allSection.getByLabel("批准金额（美元）").fill("50");
-    await expect(manageDialog.getByLabel("订单剩余实付金额")).toHaveValue(
-      "150",
-    );
-    const paid = await changeInventoryOrder(
-      manageDialog.getByRole("button", { name: "确认并立即生效" }),
-      fixture,
-      "reuse",
-      "credit_managed",
-      "manage_customer_inventory_order_credit",
-    );
-    expect(paid.orders[0]).toMatchObject({
-      actual_payment_amount: 150,
-      credit_offset_amount: 350,
-      payment_status: "paid",
-      remaining_amount: 0,
-      revision: Number(created.orders[0].revision) + 1,
-    });
-    expect(paid.credits).toHaveLength(3);
-    expect(paid.credits).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          tier: "fixed_200_usd",
-          approved_amount_usd: 200,
-          status: "active",
-        }),
-        expect.objectContaining({
-          tier: "single_order_50",
-          approved_amount_usd: 100,
-          status: "active",
-        }),
-        expect.objectContaining({
-          tier: "all_orders_5",
-          approved_amount_usd: 50,
-          status: "active",
-        }),
-      ]),
-    );
-    await expect(
-      salesmanPage.getByText("订单信贷已生效，订单已经结清。"),
-    ).toBeVisible();
-    await expect(reuseRow).toContainText("已付清");
+    await expect(reuseRow).toContainText("待支付");
+    await expect(reuseRow.getByRole("button", { name: /管理信贷|申请使用额度/ })).toHaveCount(0);
 
     await reuseRow.getByRole("button", { name: /维护商品/ }).click();
     const itemDialog = salesmanPage.getByRole("dialog", {
       name: /的商品明细$/,
     });
     await itemDialog.getByRole("button", { name: "增加产品" }).click();
-    await itemDialog.getByLabel("第 2 件商品名称").fill("付款后补充商品");
+    await itemDialog.getByLabel("第 2 件商品名称").fill("后续补充商品");
     await itemDialog.getByLabel("产品数量").nth(1).fill("2");
     const updated = await changeInventoryOrder(
       itemDialog.getByRole("button", { name: "保存商品" }),
@@ -239,28 +173,28 @@ export async function reuseCreditAsSalesmanAndCheckManager(
       "replace_customer_inventory_order_items",
     );
     expect(updated.orders[0]).toMatchObject({
-      payment_status: "paid",
-      revision: Number(paid.orders[0].revision) + 1,
+      payment_status: "awaiting_payment",
+      revision: Number(created.orders[0].revision) + 1,
     });
     expect(updated.items).toHaveLength(2);
     expect(updated.items).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          product_name: "固定额度复用商品",
+          product_name: "业务员录入商品",
           quantity: 6,
         }),
         expect.objectContaining({
-          product_name: "付款后补充商品",
+          product_name: "后续补充商品",
           quantity: 2,
         }),
       ]),
     );
     await expect(salesmanPage.getByText("商品明细已更新。")).toBeVisible();
     await salesmanPage.reload();
-    await expect(reuseRow).toContainText("已付清");
+    await expect(reuseRow).toContainText("待支付");
     await reuseRow.getByRole("button", { name: /维护商品/ }).click();
     await expect(itemDialog.getByLabel("第 2 件商品名称")).toHaveValue(
-      "付款后补充商品",
+      "后续补充商品",
     );
   } finally {
     await salesmanContext.close();

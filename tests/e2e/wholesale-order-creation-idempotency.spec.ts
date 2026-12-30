@@ -202,8 +202,8 @@ async function fillOrderCreateForm(
   await dialog.getByLabel("其他费用").fill("3");
   await dialog.getByLabel("推荐佣金费用").fill("2");
   await dialog.getByLabel("快递公司").fill("DHL");
-  await chooseSelectOption(dialog.getByLabel("客户支付币种"), { value: "USD" });
-  await dialog.getByLabel("客户支付金额").fill("200");
+  await chooseSelectOption(dialog.getByLabel("订单币种"), { value: "USD" });
+  await dialog.getByLabel("订单总额").fill("200");
   await chooseSelectOption(dialog.getByLabel("收款平台"), { label: "Wise" });
   await fillDateControl(
     dialog.getByLabel("订单计入月份"),

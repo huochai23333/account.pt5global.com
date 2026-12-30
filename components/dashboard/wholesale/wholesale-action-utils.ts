@@ -92,6 +92,10 @@ export function toWholesaleActionErrorMessage(error: unknown) {
         : "";
   const normalized = rawMessage.toLowerCase();
 
+  if (normalized.includes("credit_order_locked")) {
+    return "这笔订单已有用信申请或记录，不能修改归属、金额或币种。";
+  }
+
   if (normalized.includes("wholesale_order_settlement_rate_missing")) {
     return "这个结汇日期没有对应汇率，请先到汇率设置中补充。";
   }

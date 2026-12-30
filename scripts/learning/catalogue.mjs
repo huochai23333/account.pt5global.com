@@ -111,6 +111,8 @@ export function suggestModule(repo, file) {
     if (file === "lib/user-todos.ts" || file === "components/dashboard/dashboard-home/dashboard-home-announcements-widget.tsx")
       return "home";
     if (file.startsWith("app/api/assistant/")) return "assistant";
+    if (file.startsWith("components/dashboard/credit/") || file.startsWith("lib/credit-"))
+      return "credit";
     // 团队详情和审核使用同一套成员归属与申请。测试索引也会将文件名映射成 lib 路径。
     if (
       file.startsWith("app/api/wholesale/teams/") ||

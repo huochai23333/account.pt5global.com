@@ -22,7 +22,7 @@ import {
 import { WholesaleOrderDetailsDialog } from "./wholesale-order-details-dialog";
 import { OrderWarning } from "./wholesale-duplicate-panel";
 import { getClientOrderContactName } from "./wholesale-client-contact";
-import type { WholesaleOrderEditAction } from "./wholesale-orders-table";
+import type { WholesaleOrderEditAction, WholesaleOrdersTableProps } from "./wholesale-orders-table";
 type WholesaleOrdersMobileListProps = {
   canMarkOrderSettled: (order: WholesaleOrderListItem) => boolean;
   canManageOrderListAttachments: (order: WholesaleOrderListItem) => boolean;
@@ -36,6 +36,7 @@ type WholesaleOrdersMobileListProps = {
   onUploadOrderListAttachments: (order: WholesaleOrderListItem, files: File[]) => Promise<boolean>;
   orderListAttachmentsByOrderId: Map<string, WholesaleOrderListAttachment[]>;
   orders: WholesaleOrderListItem[];
+  renderCredit?: WholesaleOrdersTableProps["renderCredit"];
   orderSettlementsByOrderId: Map<string, WholesaleOrderSettlement[]>;
   profilesById: Map<string, WholesaleProfile>;
   pendingKey: string | null;
@@ -53,6 +54,7 @@ export function WholesaleOrdersMobileList({
   onUploadOrderListAttachments,
   orderListAttachmentsByOrderId,
   orders,
+  renderCredit,
   orderSettlementsByOrderId,
   profilesById,
   pendingKey,
@@ -71,72 +73,77 @@ export function WholesaleOrdersMobileList({
           0,
         );
         return (
-          <DesignButton
-            className="min-w-0 rounded-control-large border border-border-subtle bg-surface-interactive p-4 text-left shadow-sm transition active:scale-[0.99]"
-            data-testid={`wholesale-order-card-${order.id}`}
+          <article
+            className="min-w-0 rounded-control-large border border-border-subtle bg-surface-interactive p-4 shadow-sm"
             key={order.id}
-            onClick={() => setSelectedOrder(order)}
-            type="button"
           >
-            <div className="flex min-w-0 items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="break-words font-semibold text-content-muted [overflow-wrap:anywhere]">
-                  {order.order_number}
-                </p>
-                {canViewInternalFields ? <OrderWarning orderId={order.id} /> : null}
-                <p className="mt-1 truncate text-sm text-content-muted">
-                  {getCustomerName(customersById, order.customer_id)}
-                </p>
+            <DesignButton
+              className="block w-full min-w-0 text-left transition active:scale-[0.99]"
+              data-testid={`wholesale-order-card-${order.id}`}
+              onClick={() => setSelectedOrder(order)}
+              type="button"
+            >
+              <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="break-words font-semibold text-content-muted [overflow-wrap:anywhere]">
+                    {order.order_number}
+                  </p>
+                  {canViewInternalFields ? <OrderWarning orderId={order.id} /> : null}
+                  <p className="mt-1 truncate text-sm text-content-muted">
+                    {getCustomerName(customersById, order.customer_id)}
+                  </p>
+                </div>
+                {canViewInternalFields ? (
+                  <StatusBadge tone={order.status === "settled" ? "success" : "warning"}>
+                    {t(`statuses.${order.status}`)}
+                  </StatusBadge>
+                ) : null}
               </div>
-              {canViewInternalFields ? (
-                <StatusBadge tone={order.status === "settled" ? "success" : "warning"}>
-                  {t(`statuses.${order.status}`)}
-                </StatusBadge>
-              ) : null}
-            </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <MobileOrderValue
-                label={uiText("attribute001")}
-                value={formatCurrency(
-                  order.customer_payment_amount,
-                  order.customer_payment_currency,
+              <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <MobileOrderValue
+                  label={uiText("attribute001")}
+                  value={formatCurrency(
+                    order.customer_payment_amount,
+                    order.customer_payment_currency,
+                  )}
+                />
+                {canViewInternalFields ? (
+                  <MobileOrderValue
+                    label={uiText("attribute002")}
+                    value={`${formatCurrency(settledAmount, order.customer_payment_currency)} / ${formatCurrency(order.customer_payment_amount, order.customer_payment_currency)}`}
+                  />
+                ) : (
+                  <MobileOrderValue
+                    label={t("clientColumns.courier")}
+                    value={order.courier_company ?? t("fallbacks.notRecorded")}
+                  />
                 )}
-              />
-              {canViewInternalFields ? (
                 <MobileOrderValue
-                  label={uiText("attribute002")}
-                  value={`${formatCurrency(settledAmount, order.customer_payment_currency)} / ${formatCurrency(order.customer_payment_amount, order.customer_payment_currency)}`}
+                  label={uiText("attribute003")}
+                  value={
+                    canViewInternalFields
+                      ? getProfileName(
+                          profilesById,
+                          order.sales_user_id,
+                          t("fallbacks.unassigned"),
+                        )
+                      : getClientOrderContactName(
+                          order,
+                          clientContactsByOrderId,
+                          t("fallbacks.unassigned"),
+                          t("fallbacks.assignedNameUnavailable"),
+                        )
+                  }
                 />
-              ) : (
                 <MobileOrderValue
-                  label={t("clientColumns.courier")}
-                  value={order.courier_company ?? t("fallbacks.notRecorded")}
+                  label={uiText("attribute004")}
+                  value={formatDateTime(order.ordered_at)}
                 />
-              )}
-              <MobileOrderValue
-                label={uiText("attribute003")}
-                value={
-                  canViewInternalFields
-                    ? getProfileName(
-                        profilesById,
-                        order.sales_user_id,
-                        t("fallbacks.unassigned"),
-                      )
-                    : getClientOrderContactName(
-                        order,
-                        clientContactsByOrderId,
-                        t("fallbacks.unassigned"),
-                        t("fallbacks.assignedNameUnavailable"),
-                      )
-                }
-              />
-              <MobileOrderValue
-                label={uiText("attribute004")}
-                value={formatDateTime(order.ordered_at)}
-              />
-            </div>
-          </DesignButton>
+              </div>
+            </DesignButton>
+            {renderCredit?.(order)}
+          </article>
         );
       })}
 
@@ -145,6 +152,7 @@ export function WholesaleOrdersMobileList({
           canMarkOrderSettled={canMarkOrderSettled(selectedOrder)}
           canManageOrderListAttachments={canManageOrderListAttachments(selectedOrder)}
           canViewInternalFields={canViewInternalFields}
+          credit={renderCredit?.(selectedOrder)}
           customerName={getCustomerName(customersById, selectedOrder.customer_id)}
           editAction={getOrderEditAction(selectedOrder)}
           onClose={() => setSelectedOrder(null)}

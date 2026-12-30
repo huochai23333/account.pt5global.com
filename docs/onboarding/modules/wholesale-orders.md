@@ -136,7 +136,7 @@
 | [app/(workspace)/[workspace]/wholesale/[section]/wholesale-section-page.tsx](../../../app/%28workspace%29/%5Bworkspace%5D/wholesale/%5Bsection%5D/wholesale-section-page.tsx) | 待审候选：页面组装或客户端交互入口 |
 | [app/(workspace)/[workspace]/wholesale/[section]/workspace-section-renderer.ts](../../../app/%28workspace%29/%5Bworkspace%5D/wholesale/%5Bsection%5D/workspace-section-renderer.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [app/api/wholesale/order-assessment/route.ts](../../../app/api/wholesale/order-assessment/route.ts) | 已审拆分：验证会话、请求与业务入口；将服务结果转换为 HTTP 响应 |
-| [components/dashboard/wholesale/client-wholesale-orders-table.tsx](../../../components/dashboard/wholesale/client-wholesale-orders-table.tsx) | 已审保留：客户订单桌面投影 |
+| [components/dashboard/wholesale/client-wholesale-orders-table.tsx](../../../components/dashboard/wholesale/client-wholesale-orders-table.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/wholesale/use-duplicate-checks.tsx](../../../components/dashboard/wholesale/use-duplicate-checks.tsx) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-order-duplicate-guard.tsx](../../../components/dashboard/wholesale/use-order-duplicate-guard.tsx) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-wholesale-action-runner.ts](../../../components/dashboard/wholesale/use-wholesale-action-runner.ts) | 已审拆分：批发写入互斥；写入和重读结果提示 |
@@ -179,7 +179,7 @@
 | [components/dashboard/wholesale/wholesale-order-summary.tsx](../../../components/dashboard/wholesale/wholesale-order-summary.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-order-view-data.ts](../../../components/dashboard/wholesale/wholesale-order-view-data.ts) | 已审保留：当前页数据索引 |
 | [components/dashboard/wholesale/wholesale-orders-compact-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-compact-table.tsx) | 待审候选：列表、卡片或页面区块展示 |
-| [components/dashboard/wholesale/wholesale-orders-list-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-list-section.tsx) | 已审保留：组装分页订单列表及读取状态；选择桌面列视图与手机卡片；安放共享评估面板 |
+| [components/dashboard/wholesale/wholesale-orders-list-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-list-section.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/wholesale/wholesale-orders-mobile-list.tsx](../../../components/dashboard/wholesale/wholesale-orders-mobile-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/wholesale/wholesale-orders-section-types.ts](../../../components/dashboard/wholesale/wholesale-orders-section-types.ts) | 已审保留：定义 WholesaleOrdersSectionProps 等1项同模块类型合同 |
 | [components/dashboard/wholesale/wholesale-orders-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

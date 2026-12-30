@@ -273,7 +273,7 @@ async function fillOrderCreateForm(
   await dialog.getByLabel("小单数量").fill("1");
   await dialog.getByLabel("产品采购金额").fill("100");
   await dialog.getByLabel("国际运费").fill("10");
-  await dialog.getByLabel("客户支付金额").fill("200");
+  await dialog.getByLabel("订单总额").fill("200");
   await fillDateControl(
     dialog.getByLabel("订单计入月份"),
     currentShanghaiMonth(),

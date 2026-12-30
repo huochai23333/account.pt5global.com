@@ -10,6 +10,7 @@ import type { WorkspaceBusinessKey } from "@/lib/workspace-business-access";
 type TaskKey =
   | "accounts"
   | "companyExpenses"
+  | "creditFacility"
   | "creditOrders"
   | "exchangeRates"
   | "leads"
@@ -30,7 +31,10 @@ function getRoleTasks(
       return [
         { key: "accounts", path: "/admin/accounts" },
         ...(wholesale
-          ? [{ key: "leads" as const, path: "/admin/wholesale/leads" }]
+          ? [
+              { key: "leads" as const, path: "/admin/wholesale/leads" },
+              { key: "creditFacility" as const, path: "/admin/wholesale/credit" },
+            ]
           : []),
         { key: "mail", path: "/admin/mail" },
       ];
@@ -46,6 +50,7 @@ function getRoleTasks(
                 key: "creditOrders" as const,
                 path: "/finance/wholesale/inventory-orders",
               },
+              { key: "creditFacility" as const, path: "/finance/wholesale/credit" },
             ]
           : []),
         { key: "companyExpenses", path: "/finance/company-expenses" },
@@ -57,6 +62,7 @@ function getRoleTasks(
           ? [
               { key: "leads" as const, path: `/${role}/wholesale/leads` },
               { key: "orders" as const, path: `/${role}/wholesale/orders` },
+              { key: "creditFacility" as const, path: `/${role}/wholesale/credit` },
             ]
           : []),
         { key: "mail", path: `/${role}/mail` },
@@ -66,6 +72,7 @@ function getRoleTasks(
         ? [
             { key: "orders", path: "/client/wholesale/orders" },
             { key: "creditOrders", path: "/client/wholesale/inventory-orders" },
+            { key: "creditFacility", path: "/client/wholesale/credit" },
             { key: "referrals", path: "/client/wholesale/referrals" },
           ]
         : [];

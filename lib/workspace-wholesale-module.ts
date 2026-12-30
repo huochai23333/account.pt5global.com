@@ -12,6 +12,7 @@ const adminNavItems = createNavItems([
   ["customers", "customers"],
   ["orders", "wholesaleOrders"],
   ["inventory-orders", "customerInventoryOrders"],
+  ["credit", "creditFacility"],
   ["settlement-releases", "settlementReleases"],
   ["logistics", "logistics"],
   ["people", "people"],
@@ -25,6 +26,7 @@ const salesmanNavItems = createNavItems([
   ["customers", "customers"],
   ["orders", "wholesaleOrders"],
   ["inventory-orders", "customerInventoryOrders"],
+  ["credit", "creditFacility"],
   ["settlement-releases", "settlementReleases"],
   ["logistics", "logistics"],
   ["vip", "vip"],
@@ -34,6 +36,7 @@ const salesmanNavItems = createNavItems([
 const clientNavItems = createNavItems([
   ["orders", "wholesaleOrders"],
   ["inventory-orders", "customerInventoryOrders"],
+  ["credit", "creditFacility"],
   ["referrals", "referrals"],
   ["commission", "wholesaleCommission"],
 ]);
@@ -45,6 +48,7 @@ const operatorNavItems = createNavItems([["orders", "wholesaleOrders"]]);
 const financeNavItems = createNavItems([
   ["orders", "wholesaleOrders"],
   ["inventory-orders", "customerInventoryOrders"],
+  ["credit", "creditFacility"],
   ["settlement-releases", "settlementReleases"],
   ["logistics", "logistics"],
   ["customers", "customers"],

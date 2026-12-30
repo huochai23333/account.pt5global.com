@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, PencilLine } from "lucide-react";
@@ -23,6 +24,7 @@ type WholesaleOrderDetailsDialogProps = {
   canMarkOrderSettled: boolean;
   canManageOrderListAttachments: boolean;
   canViewInternalFields: boolean;
+  credit?: ReactNode;
   customerName: string;
   editAction: WholesaleOrderEditAction | null;
   onClose: () => void;
@@ -43,6 +45,7 @@ export function WholesaleOrderDetailsDialog({
   canMarkOrderSettled,
   canManageOrderListAttachments,
   canViewInternalFields,
+  credit,
   customerName,
   editAction,
   onClose,
@@ -114,6 +117,7 @@ export function WholesaleOrderDetailsDialog({
           <WholesaleDetailGrid rows={buildWholesaleOrderBasicRows({
             canViewInternalFields, customerName, order, salesName, t,
           })} />
+          {credit}
         </DetailGroup>
 
         {canViewInternalFields ? (

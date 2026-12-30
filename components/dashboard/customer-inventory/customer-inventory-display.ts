@@ -1,7 +1,5 @@
 import type {
-  CustomerInventoryCreditApplication,
   CustomerInventoryCreditTier,
-  CustomerInventoryExtensionRequest,
   CustomerInventoryOrder,
   CustomerInventoryPaymentStatus,
 } from "@/lib/customer-inventory-types";
@@ -77,48 +75,6 @@ export function getPaymentStatusTone(status: CustomerInventoryPaymentStatus) {
   if (status === "paid") return "success" as const;
   if (status === "cancelled") return "neutral" as const;
   return "warning" as const;
-}
-
-export function canEditInventoryFinancials(
-  order: CustomerInventoryOrder,
-  credits: CustomerInventoryCreditApplication[],
-) {
-  return (
-    order.payment_status === "awaiting_payment" &&
-    !order.financial_locked &&
-    !credits.some(
-      (credit) =>
-        credit.order_id === order.id &&
-        ["active", "pending", "repaid"].includes(credit.status),
-    )
-  );
-}
-
-export function hasPendingInventoryCredit(
-  orderId: string,
-  credits: CustomerInventoryCreditApplication[],
-) {
-  return credits.some(
-    (credit) => credit.order_id === orderId && credit.status === "pending",
-  );
-}
-
-export function canRequestInventoryExtension(
-  credit: CustomerInventoryCreditApplication,
-  extensions: CustomerInventoryExtensionRequest[],
-  currentBusinessDate: string,
-) {
-  return (
-    credit.status === "active" &&
-    Boolean(credit.due_on) &&
-    currentBusinessDate <= (credit.due_on ?? "") &&
-    !credit.extended_due_on &&
-    !extensions.some(
-      (extension) =>
-        extension.credit_application_id === credit.id &&
-        extension.status === "pending",
-    )
-  );
 }
 
 export const inventoryTierOrder: CustomerInventoryCreditTier[] = [
