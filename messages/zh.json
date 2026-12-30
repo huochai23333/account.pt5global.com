@@ -791,18 +791,6 @@
         "title": "业务工作台",
         "workspaceLabel": "业务中心"
       },
-      "promoter": {
-        "accountLabel": "地推账号",
-        "subtitle": "地推拓展岗位",
-        "title": "地推工作台",
-        "workspaceLabel": "地推中心"
-      },
-      "recruiter": {
-        "accountLabel": "招聘员账号",
-        "subtitle": "招聘业务员岗位",
-        "title": "招聘工作台",
-        "workspaceLabel": "招聘中心"
-      },
       "manager": {
         "accountLabel": "业务组长账号",
         "subtitle": "销售与团队管理",
@@ -858,8 +846,6 @@
     "finance": "加载中",
     "manager": "加载中",
     "operator": "加载中",
-    "promoter": "加载中",
-    "recruiter": "加载中",
     "salesman": "加载中"
   },
   "AdminSectionPlaceholder": {
@@ -1132,6 +1118,8 @@
       "openLink": "打开1688"
     },
     "orderDialogs": {
+      "previousCustomer": "原客户 {name} 当前不可选。保存修改前请另选客户。",
+      "noCustomer": "暂无可选的已注册客户，请核对客户绑定的账号。",
       "createTitle": "创建库存订单",
       "noSeller": "暂无可分配的在职业务员，请联系管理员核对账号状态。",
       "previousSeller": "原业务员 {name} 当前不可分配。保存修改前请另选业务员。",
@@ -1321,7 +1309,6 @@
       },
       "roles": {
         "manager": "业务组长",
-        "promoter": "地推",
         "salesman": "业务员"
       },
       "statuses": {
@@ -1528,6 +1515,7 @@
         "loading": "正在加载物流订单…"
       },
       "assignmentFeedback": {
+        "chooseCustomer": "原客户已不在可选范围，请重新选择客户或选择暂不关联客户。",
         "assigned": "店铺归属已保存。",
         "changed": "店铺归属已调整。",
         "ended": "店铺归属已结束。",
@@ -1661,17 +1649,9 @@
         "title": "运营工作台",
         "description": "这个页面还在完善中。当前已准备好运营工作台入口，后续会继续补充具体内容。"
       },
-      "recruiter": {
-        "title": "招聘工作台",
-        "description": "这个页面还在完善中。当前已准备好招聘工作台入口，后续会继续补充具体内容。"
-      },
       "salesman": {
         "title": "业务工作台",
         "description": "这个页面还在完善中。当前已准备好业务工作台入口，后续会继续补充具体内容。"
-      },
-      "promoter": {
-        "title": "地推工作台",
-        "description": "这个页面还在完善中。当前已准备好地推工作台入口，后续会继续补充具体内容。"
       }
     },
     "announcements": {
@@ -1914,7 +1894,6 @@
       "exchangeRates": "查看汇率",
       "leads": "跟进线索",
       "mail": "处理邮件",
-      "my": "查看个人资料",
       "orders": "查看批发订单",
       "referrals": "查看推荐关系",
       "settlements": "处理结汇发布"
@@ -2299,8 +2278,6 @@
     "accountSwitcherRoleManager": "业务组长账号",
     "accountSwitcherRoleOperator": "运营账号",
     "accountSwitcherRoleFinance": "财务账号",
-    "accountSwitcherRolePromoter": "地推账号",
-    "accountSwitcherRoleRecruiter": "招聘账号",
     "businessInviteLoadFailed": "暂时无法读取邀请链接，请重试。",
     "businessInviteRetry": "重新读取邀请链接"
   },
@@ -2776,8 +2753,6 @@
       "administrator": "管理员",
       "operator": "运营",
       "manager": "业务组长",
-      "recruiter": "招聘员",
-      "promoter": "地推",
       "salesman": "业务员",
       "finance": "财务",
       "client": "客户",
@@ -3096,8 +3071,6 @@
         "administrator": "管理员",
         "operator": "运营",
         "manager": "业务组长",
-        "recruiter": "招聘",
-        "promoter": "地推",
         "salesman": "业务员",
         "finance": "财务",
         "client": "客户",
@@ -3234,8 +3207,6 @@
       "administrator": "管理员",
       "manager": "业务组长",
       "operator": "运营",
-      "recruiter": "招聘员",
-      "promoter": "地推",
       "salesman": "业务员",
       "finance": "财务",
       "client": "客户"
@@ -3342,6 +3313,7 @@
       "adjustTitle": "调整账号",
       "adjustDescription": "保存后，新的账号信息会在对方下次登录或刷新页面后生效。",
       "nextRole": "调整为身份",
+      "chooseRole": "请选择身份",
       "nextStatus": "调整为状态",
       "nextCity": "城市",
       "cityPlaceholder": "填写城市，留空表示暂不填写",
@@ -3382,8 +3354,6 @@
       "administrator": "管理员",
       "manager": "业务组长",
       "operator": "运营",
-      "recruiter": "招聘员",
-      "promoter": "地推",
       "salesman": "业务员",
       "finance": "财务",
       "client": "客户"
@@ -4210,6 +4180,7 @@
       "remainingAmount": "尚未分配",
       "saveAllocations": "保存全部分配",
       "selectCustomer": "请选择正式客户",
+      "unavailableCustomer": "原客户 {name} 当前不可选，无法向其分配收款。",
       "selectCustomerFirst": "请先选择这笔收款归属的正式客户。",
       "startTitle": "分配收款",
       "suggestionHint": "系统会从最早下单且仍有未结汇金额的订单开始依次分配，生成后仍可逐笔修改。",

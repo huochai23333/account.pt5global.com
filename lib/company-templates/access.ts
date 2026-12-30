@@ -6,7 +6,7 @@ import { getServerSupabaseClient } from "@/lib/supabase-server";
 import { getCurrentWorkspaceBusinessAccess } from "@/lib/workspace-business-access";
 import { getWorkspaceConfigByRouteSegment } from "@/lib/workspace-config";
 
-const STAFF = new Set(["administrator", "manager", "operator", "recruiter", "salesman", "promoter", "finance"]);
+const STAFF = new Set(["administrator", "manager", "operator", "salesman", "finance"]);
 
 /** 公司模板与业务开通状态无关，但必须同时校验当前角色和网址中的工作区。 */
 export async function requireCompanyTemplateWorkspace(workspace: string) {

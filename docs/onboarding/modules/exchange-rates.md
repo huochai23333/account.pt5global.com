@@ -81,7 +81,7 @@
 | [lib/exchange-rate-errors.ts](../../../lib/exchange-rate-errors.ts) | 已审保留：读取 Edge 返回的用户错误说明 |
 | [lib/exchange-rate-manual-mutations.ts](../../../lib/exchange-rate-manual-mutations.ts) | 已审拆分：构造人工报价写入字段；创建、更新或删除原记录；独立读回本次报价 |
 | [lib/exchange-rate-mutations.ts](../../../lib/exchange-rate-mutations.ts) | 已审拆分：保存自动获取配置；触发当天获取并校验；触发历史补充并校验 |
-| [lib/exchange-rate-permissions.ts](../../../lib/exchange-rate-permissions.ts) | 已审拆分：读取当前身份；判断查看与管理范围 |
+| [lib/exchange-rate-permissions.ts](../../../lib/exchange-rate-permissions.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/exchange-rate-queries.ts](../../../lib/exchange-rate-queries.ts) | 已审保留：取得页面权限与初始数据；读取历史、当天及首页最新报价；读取管理员同步配置 |
 | [lib/exchange-rate-recalculation-failures.ts](../../../lib/exchange-rate-recalculation-failures.ts) | 已审保留：映射核算失败原因 |
 | [lib/exchange-rate-recalculation.ts](../../../lib/exchange-rate-recalculation.ts) | 已审保留：读取运行和报价核对条件；请求并读回预览；执行并交叉核对终态 |

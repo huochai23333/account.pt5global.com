@@ -6,6 +6,7 @@ import { DashboardSegmentedTabs } from "@/components/dashboard/dashboard-segment
 import { FeedbackNotice } from "@/components/dashboard/dashboard-shared-ui";
 import { Button } from "@/components/ui/button";
 import type { WholesalePageData } from "@/lib/wholesale";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 import { WholesaleCommissionSection } from "./wholesale-commission-section";
 import { WholesaleReferralCommissionSection } from "./wholesale-referral-commission-section";
 import { useWholesaleCommissionBoard } from "./use-wholesale-commission-board";
@@ -33,6 +34,11 @@ export function WholesaleCommissionPage({
   const profilesById = new Map(
     initialData.profiles.map((row) => [row.user_id, row]),
   );
+  // 客户端不加载员工目录，只能按已核实的本人身份筛选自己的档案。
+  const customerChoices = initialData.currentRole === "client"
+    ? initialData.customers.filter((customer) =>
+        initialData.currentUserId && customer.registered_user_id === initialData.currentUserId)
+    : getCustomerChoices(initialData.customers, profilesById);
 
   return (
     <WholesalePageShell title={t("title")}>
@@ -83,6 +89,7 @@ export function WholesaleCommissionPage({
                 />
               ) : (
                 <WholesaleReferralCommissionSection
+                  customerChoices={customerChoices}
                   customersById={customersById}
                   referralRows={initialData.referralCommissionRows}
                 />

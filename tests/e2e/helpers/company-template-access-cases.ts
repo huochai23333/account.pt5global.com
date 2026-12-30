@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
-import { loginAs, type RegressionRole } from "./auth";
+import { loginAs, loginWithAccount, type RegressionRole } from "./auth";
+import { getNoBusinessOperatorAccount } from "./accounts";
 import {
   publishMultipart,
   requireLocalAdminClient,
@@ -15,9 +16,9 @@ export function registerCompanyTemplateAccessCases(
   test("没有业务工作区的岗位在手机服务说明页不显示模板入口", async ({
     page,
   }) => {
-    await loginAs(page, "recruiter");
+    await loginWithAccount(page, getNoBusinessOperatorAccount());
     await page.goto("/business-unavailable");
-    const templateLink = page.locator('a[href="/recruiter/company-templates"]');
+    const templateLink = page.locator('a[href="/operator/company-templates"]');
     await expect(templateLink).toHaveCount(1);
     await expect(templateLink).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });

@@ -1,0 +1,216 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import vm from "node:vm";
+import ts from "typescript";
+import { inventorySalesSelection } from "../../lib/customer-inventory-salespeople.ts";
+import { getCustomerChoices } from "../../lib/wholesale-customer-choices.ts";
+import { blockedReferralChildren } from "../../lib/wholesale-referral-rules.ts";
+
+const profiles = [
+  ["one", "client"], ["two", "client", "disabled"], ["staff", "administrator"],
+  ["rep", "salesman"], ["lead", "manager"], ["past", "salesman", "disabled"],
+].map(([user_id, role, status = "active"]) => ({ user_id, role, status, name: user_id }));
+const customers = [...profiles.map(({ user_id }) => user_id), "missing", "manual"].map((id) => ({
+  id: "c-" + id, unique_name: "Shop " + id,
+  registered_user_id: id === "manual" ? null : id,
+  customer_kind: ["manual", "staff"].includes(id) ? "sales_created" : "registered_account",
+}));
+const profilesById = new Map(profiles.map((row) => [row.user_id, row]));
+const customersById = new Map(customers.map((row) => [row.id, row]));
+const registered = ["c-one", "c-two"];
+const wholesale = [...registered, "c-manual"];
+
+// 执行组件本身，记录传给控件的 props。保留 hook 状态以便从原有记录进入编辑。
+function mount(file, props, mocks = {}) {
+  const folder = file.startsWith("customer-inventory") ? "customer-inventory" : "wholesale";
+  const url = new URL("../../components/dashboard/" + folder + "/" + file + ".tsx", import.meta.url);
+  const { outputText } = ts.transpileModule(readFileSync(url, "utf8"), {
+    fileName: file + ".tsx",
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  });
+  const exports = {}, state = [], elements = [];
+  let index;
+  function jsx(type, props) {
+    if (typeof type === "function") return type(props);
+    elements.push({ type, props });
+    return props;
+  }
+  const imports = new Proxy({
+    useTranslations: () => (key, values) => values?.name ?? key,
+    useEffect() {}, useMemo: (factory) => factory(), useCallback: (fn) => fn,
+    useRef: (current) => ({ current }),
+    useState(initial) {
+      const slot = index++;
+      if (!(slot in state)) state[slot] = typeof initial === "function" ? initial() : initial;
+      return [state[slot], (value) => {
+        state[slot] = typeof value === "function" ? value(state[slot]) : value;
+      }];
+    },
+    ...mocks,
+  }, { get: (target, key) => target[key] ?? key });
+  const modules = {
+    "react/jsx-runtime": { jsx, jsxs: jsx },
+    "@/lib/wholesale-customer-choices": { getCustomerChoices },
+    "@/lib/customer-inventory-salespeople": { inventorySalesSelection },
+    "@/lib/wholesale-referral-rules": { blockedReferralChildren },
+  };
+  vm.runInNewContext(outputText, { exports, require: (name) => modules[name] ?? imports });
+  const [Component] = Object.values(exports);
+  function render() {
+    index = 0;
+    elements.length = 0;
+    Component(props);
+  }
+  render();
+  return {
+    render,
+    get(type, key, value) {
+      const matches = elements.filter((node) =>
+        (!type || node.type === type) && (!key || node.props[key] === value));
+      assert.equal(matches.length, 1, [file, type, key, value].join(" "));
+      return matches[0].props;
+    },
+  };
+}
+
+function choices(control, expected = wholesale) {
+  const values = Array.from(control.options, ({ value }) => value);
+  assert.deepEqual(values.filter((id) => id !== "" && id !== "all"), expected);
+}
+
+test("order filters, create and edit share customer choices while old orders keep their names", () => {
+  const page = mount("wholesale-orders-section", {
+    customers, customersById, profilesById, canEdit: true, canReassignOrder: true, salesAccounts: [],
+  }, {
+    useWholesaleOrderFilters: () => ({ filters: { searchText: "" } }), useDuplicateChecks: () => ({}),
+    useWholesaleOrderPage: () => ({}), useWholesaleOrderViewData: () => ({}),
+    useWholesaleOrderListHandlers: () => ({}), hasWholesaleOrderInternalFields: () => true,
+  });
+  const list = page.get("WholesaleOrdersListSection").renderProps;
+  assert.equal(list.customersById.get("c-staff").unique_name, "Shop staff");
+  list.onOpenOrderEdit({ id: "original", customer_id: "c-staff" });
+  page.render();
+  const filters = mount("wholesale-order-filters", page.get("WholesaleOrderFiltersPanel"), {
+    useId: () => "search", getDefaultOrderDateRange: () => ({}),
+  });
+  choices(filters.get("Select", "aria-label", "attribute004"));
+  const mocks = {
+    useWholesaleOrderFees: () => ({}), useWholesaleOrderCreateSubmission: () => ({}),
+    useOrderDuplicateGuard: () => ({ select() {} }), useWholesaleOrderDraft: () => ({ markDirty() {} }),
+    buildOrderCurrencyOptions: () => [], dedupeWholesaleCurrencyOptions: (options) => options,
+    WHOLESALE_PAYMENT_PLATFORM_OPTIONS: [], toMonthInputValue: String, formatEditableNumericValue: String,
+  };
+  const create = mount("wholesale-order-form-dialog", page.get("WholesaleOrderFormDialog"), mocks);
+  choices(create.get("Select", "name", "customer_id"));
+  const edit = mount("wholesale-order-edit-dialog", page.get("WholesaleOrderEditDialog"), mocks);
+  const customer = edit.get("Select", "aria-label", "attribute001");
+  choices(customer);
+  assert.equal(customer.placeholder, "Shop staff");
+  assert.equal(customer.value, null);
+  assert.equal(edit.get(null, "name", "customer_id").value, "c-staff");
+  customer.onValueChange("c-one");
+  edit.render();
+  assert.equal(edit.get(null, "name", "customer_id").value, "c-one");
+});
+
+test("logistics assignments keep the full history directory separate from the customer picker", () => {
+  const dialog = mount("wholesale-logistics-assignment-dialog", {
+    customers, profiles, assignments: [], storeOptions: [], open: true,
+  }, { getActiveSalesProfiles: () => [] });
+  choices(dialog.get("Select", "aria-label", "assignments.customer"));
+  const history = dialog.get("WholesaleLogisticsAssignmentHistory");
+  assert.equal(history.customers.find(({ id }) => id === "c-staff").unique_name, "Shop staff");
+  history.onEdit({ customer_id: "c-staff", sales_user_id: "rep" });
+  dialog.render();
+  const original = dialog.get("Select", "aria-label", "assignments.customer");
+  choices(original);
+  assert.equal(original.placeholder, "Shop staff");
+  assert.equal(original.value, null);
+  assert.equal(dialog.get("Button", "variant", "primary").disabled, false);
+  dialog.get("ChoiceField", "checked", false).onChange();
+  dialog.render();
+  dialog.get("DatePicker").onValueChange("2026-01-01");
+  dialog.render();
+  assert.equal(dialog.get("Button", "variant", "primary").disabled, true);
+  dialog.get("Select", "aria-label", "assignments.customer").onValueChange("c-manual");
+  dialog.render();
+  assert.equal(dialog.get("Button", "variant", "primary").disabled, false);
+});
+
+test("inventory order and credit filters use registered clients and only active sales staff", () => {
+  const data = { customers, profiles, orders: [], credits: [], items: [], currencyOptions: ["USD"] };
+  for (const kind of ["order", "credit"]) {
+    const panel = mount("customer-inventory-" + kind + "-filters", { data, filters: {}, isClient: false });
+    choices(panel.get("DashboardFilterField", "label", "fields.customer").children, registered);
+    if (kind === "order") {
+      choices(panel.get("DashboardFilterField", "label", "fields.salesman").children, ["rep", "lead"]);
+    }
+  }
+  const create = mount("customer-inventory-order-dialogs", { data, dialog: { kind: "create" } });
+  choices(create.get("Select", "name", "customerId"), registered);
+  choices(create.get("Select", "name", "salesUserId"), ["rep", "lead"]);
+  const dialog = mount("customer-inventory-order-dialogs", {
+    data, dialog: { kind: "edit", order: { customer_id: "c-staff", sales_user_id: "rep" } },
+  });
+  const picker = dialog.get("Select", "name", "customerId");
+  choices(picker, registered);
+  assert.equal(picker.value, null);
+  assert.equal(dialog.get("Field", "label", "fields.customer").hint, "Shop staff");
+  assert.equal(dialog.get("Button", "type", "submit").disabled, true);
+});
+
+test("referral choices exclude staff on both sides and respect existing links to former clients", () => {
+  const dialog = mount("wholesale-referrals-dialog", {
+    customers, profilesById, open: true,
+    referrals: [{ referrer_customer_id: "c-staff", referred_customer_id: "c-two" }],
+  });
+  const referrer = dialog.get("Select", "name", "referrer_customer_id");
+  choices(referrer);
+  referrer.onValueChange("c-one");
+  dialog.render();
+  const child = dialog.get("Select", "name", "referred_customer_id");
+  assert.equal(child.disabled, false);
+  choices(child, ["c-manual"]);
+});
+
+test("referral commission filters preserve historical names and restrict clients to their own account", () => {
+  for (const currentRole of ["administrator", "client"]) {
+    const client = currentRole === "client";
+    const page = mount("wholesale-commission-page", {
+      initialData: {
+        customers, profiles: client ? [] : profiles, currentRole, currentUserId: client ? "one" : "staff",
+        commissionBoards: ["referrals"], commissionBoardErrors: {}, referralCommissionRows: [],
+      },
+    }, { useWholesaleCommissionBoard: () => ({ board: "referrals" }) });
+    const section = page.get("WholesaleReferralCommissionSection");
+    if (!client) assert.equal(section.customersById.get("c-staff").unique_name, "Shop staff");
+    const panel = mount("wholesale-referral-commission-section", section, {
+      useWholesaleReferralCommissionViewModel: () => ({ months: [], filteredRows: [] }),
+    });
+    choices(panel.get("Select", "aria-label", "attribute007"), client ? ["c-one"] : wholesale);
+  }
+});
+
+test("settlement release creation and manual allocation offer wholesale customers only", () => {
+  const props = { customers, profilesById };
+  const mocks = { useSettlementReleaseReview: () => ({}) };
+  const create = mount("wholesale-settlement-release-dialogs", {
+    ...props, currencyOptions: ["USD"], publication: {},
+  }, { ...mocks, getBeijingDateString: () => "2026-01-01" });
+  choices(create.get("Select", "name", "customer_id"));
+  const form = { history: [], activeAllocationIds: [], customerId: "", canSubmit: true };
+  const allocation = mount("wholesale-settlement-release-allocation-dialog", {
+    ...props, release: { customer_id: null }, pendingAction: null,
+  }, {
+    ...mocks, formatCurrency: String, formatSettlementReleaseSummary: () => "",
+    useWholesaleSettlementReleaseAllocationForm: () => form,
+  });
+  choices(allocation.get("Select", "aria-label", "customerLabel"));
+  form.customerId = "c-staff";
+  allocation.render();
+  assert.equal(allocation.get("Button", "type", "submit").disabled, true);
+  form.customerId = "c-one";
+  allocation.render();
+  assert.equal(allocation.get("Button", "type", "submit").disabled, false);
+});

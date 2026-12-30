@@ -60,23 +60,20 @@ test.describe("registration wizard", () => {
     page,
   }) => {
     await page.goto("/register");
-    // 这两个值是测试数据约定，实际业务归属来自数据库查询，不能由邀请码前缀推断。
+    // 邀请码归属来自数据库查询，不能由邀请码前缀推断。
     await page.getByRole("textbox", { name: "邀请码" }).fill("SALETEST1");
     await page.getByRole("button", { name: "下一步" }).click();
     await expect(page.getByText("填写账号资料")).toBeVisible();
     await expect(page.getByText("选择业务")).toHaveCount(0);
 
-    await page.goto("/register");
-    await page.getByRole("textbox", { name: "邀请码" }).fill("PROMO001");
-    await page.getByRole("button", { name: "下一步" }).click();
-    await expect(
-      page.getByText(
-        /邀请码已过期|邀请码不存在/,
-      ),
-    ).toBeVisible();
-    await expect(page.getByRole("textbox", { name: "邀请码" })).toHaveValue(
-      "PROMO001",
-    );
+    for (const retired of ["PROMO001", "RECTEST01"]) {
+      await page.goto("/register");
+      await page.getByRole("textbox", { name: "邀请码" }).fill(retired);
+      await page.getByRole("button", { name: "下一步" }).click();
+      await expect(page.getByText("邀请码不存在，请确认后重新输入。")).toBeVisible();
+      await expect(page.getByRole("textbox", { name: "邀请码" })).toHaveValue(retired);
+      await expect(page.getByText("填写账号资料")).toHaveCount(0);
+    }
   });
 
   test("mobile width and reduced motion keep every step usable without overflow", async ({

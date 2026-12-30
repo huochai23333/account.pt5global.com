@@ -14,9 +14,7 @@ const INTERNAL_EXCHANGE_RATE_VIEWER_ROLES = new Set<AppRole>([
   "administrator",
   "operator",
   "manager",
-  "recruiter",
   "salesman",
-  "promoter",
   "finance",
 ]);
 

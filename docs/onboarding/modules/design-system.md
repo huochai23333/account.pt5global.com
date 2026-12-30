@@ -46,7 +46,7 @@
 | [app/root.css](../../../app/root.css) | 已审保留：根布局 Tailwind 入口 |
 | [app/theme.css](../../../app/theme.css) | 待审候选：共享主题、布局与样式 |
 | [app/ui-variants.css](../../../app/ui-variants.css) | 已审保留：Tailwind 控件状态变体；折叠动效与滚动条工具 |
-| [app/workspace.css](../../../app/workspace.css) | 已审保留：工作台 Tailwind 入口；首页网格断点 |
+| [app/workspace.css](../../../app/workspace.css) | 待审候选：共享主题、布局与样式 |
 | [components/brand/brand-mark.tsx](../../../components/brand/brand-mark.tsx) | 已审保留：品牌图展示 |
 | [components/dashboard/dashboard-centered-loading-state.tsx](../../../components/dashboard/dashboard-centered-loading-state.tsx) | 已审保留：居中加载说明展示 |
 | [components/dashboard/dashboard-collection-section.tsx](../../../components/dashboard/dashboard-collection-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

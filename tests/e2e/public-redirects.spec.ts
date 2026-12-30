@@ -3,14 +3,23 @@ import { loginAs } from "./helpers/auth";
 
 const authRoutes = ["/api/mail/oauth/google/start", "/api/mail/oauth/google/callback", "/api/mail/oauth/feishu/start", "/api/mail/oauth/feishu/callback"];
 
-test("未登录的授权及八类工作台入口均进入本站登录页", async ({ page, baseURL }) => {
+test("未登录的授权及六类工作台入口均进入本站登录页", async ({ page, baseURL }) => {
   const loginURL = new URL("/login", baseURL).href;
-  for (const path of [...authRoutes, ...["admin", "manager", "recruiter", "salesman", "promoter", "operator", "finance", "client"].map((role) => `/${role}/home`)]) {
+  for (const path of [...authRoutes, ...["admin", "manager", "salesman", "operator", "finance", "client"].map((role) => `/${role}/home`)]) {
     await page.goto(path);
     await expect(page).toHaveURL(loginURL);
     await expect(page.getByRole("button", { name: /^(登录|Sign In)$/ })).toBeVisible();
   }
 });
+
+for (const retired of ["promoter", "recruiter"]) {
+  test(`已移除的工作台 ${retired} 不再进入登录流程或任何现有工作台`, async ({ request }) => {
+    for (const path of ["home", "wholesale/orders", "company-templates", "documents"]) {
+      const response = await request.get(`/${retired}/${path}`, { maxRedirects: 0 });
+      expect(response.status()).toBe(404);
+    }
+  });
+}
 
 test("权限不足的飞书入口进入权限提示页，不把框架跳转写进网址", async ({ page }) => {
   await loginAs(page, "finance");

@@ -18,6 +18,7 @@ import {
   type WholesaleReferralWaybillCount,
 } from "./wholesale-logistics-page";
 import { scopeWholesaleRows } from "./wholesale-scope";
+import { getWholesaleRoleCapabilities } from "./wholesale-role-permissions";
 import {
   type WholesaleReferralCommissionRow,
 } from "./wholesale-referral-commissions";
@@ -185,7 +186,7 @@ async function getWholesaleSectionRows(
   }
 
   if (section === "referrals") {
-    const [customers, referrals] = await Promise.all([
+    const [customers, referrals, clientRoles] = await Promise.all([
       getWholesaleCustomers(supabase),
       queryRows<WholesaleReferral>(
         supabase
@@ -194,9 +195,22 @@ async function getWholesaleSectionRows(
           .order("created_at", { ascending: false }).order("id", { ascending: false }),
         "批发推荐关系",
       ),
+      // 推荐关系编辑只需要核对客户身份，无需读取或传输员工、电话和邮箱。
+      getWholesaleRoleCapabilities(currentRole).canManageEveryOrder
+        ? queryRows<{ user_id: string }>(
+            supabase.from("user_roles_data").select("user_id,user_roles!inner(role)")
+              .eq("user_roles.role", "client").order("user_id"),
+            "推荐客户身份",
+          )
+        : [],
     ]);
 
-    return { ...rows, customers, referrals };
+    const boundIds = new Set(customers.map((item) => item.registered_user_id));
+    const profiles = clientRoles.filter(({ user_id }) => boundIds.has(user_id))
+      .map(({ user_id }): WholesaleProfile => ({
+        user_id, role: "client", name: null, email: null, phone: null, status: null, city: null,
+      }));
+    return { ...rows, customers, referrals, profiles };
   }
 
   if (section === "commission") {

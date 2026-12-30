@@ -9,7 +9,7 @@ import {
   type WorkspaceRouteConfig,
 } from "@/lib/workspace-config";
 import { getWorkspaceBusinessModule } from "@/lib/workspace-business-modules";
-import { isSalesStaffRole, isWholesaleSalesRole } from "@/lib/sales-staff-roles";
+import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 
 const ROLE_LABELS = {
   administrator: "管理员",
@@ -17,8 +17,6 @@ const ROLE_LABELS = {
   finance: "财务",
   manager: "业务组长",
   operator: "运营",
-  promoter: "地推",
-  recruiter: "招聘员",
   salesman: "业务员",
 } as const satisfies Record<AppRole, string>;
 
@@ -167,18 +165,14 @@ function getNavEntryDescription(
     return "核对本人业务员提成和可见的客户推荐佣金，提成结算由管理员处理";
   }
 
-  if (isSalesStaffRole(config.authRole) && item.segment === "orders") {
+  if (isWholesaleSalesRole(config.authRole) && item.segment === "orders") {
     return isWholesaleBusinessNavItem(item)
       ? NAV_ENTRY_DESCRIPTIONS.wholesaleOrders
       : "按当前账号可见范围处理订单；如果页面没有该入口，以当前工作台实际显示为准";
   }
 
-  if (isSalesStaffRole(config.authRole) && item.segment === "customers") {
+  if (isWholesaleSalesRole(config.authRole) && item.segment === "customers") {
     return "按当前账号可见业务范围查看客户；如果页面没有该入口，以当前工作台实际显示为准";
-  }
-
-  if (isSalesStaffRole(config.authRole) && item.segment === "people") {
-    return "按当前账号可见业务范围查看业务人员或承接账号；如果页面没有该入口，以当前工作台实际显示为准";
   }
 
   return NAV_ENTRY_DESCRIPTIONS[item.labelKey];
@@ -307,7 +301,7 @@ function getCustomersGuide(mode: WorkspacePageVariants["customers"]) {
     return "管理员客户管理用于维护当前开放业务的客户资料。";
   }
 
-  return "业务员或地推客户管理用于查看自己可跟进的客户，客户资料不再放在人员管理里。";
+  return "业务员和业务组长可以在客户管理中查看自己可跟进的客户。";
 }
 
 function getVipGuide(mode: WorkspacePageVariants["vip"]) {

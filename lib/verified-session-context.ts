@@ -15,6 +15,11 @@ export const getVerifiedSessionContext = cache(async (supabase: SupabaseClient) 
     // 临时网络故障必须进入可重试错误页，不能把 null 传给上层并触发退出清理。
     if (error && !isDefinitiveSessionFailure(error)) throw error;
     if (error || !user) return { user: null, role: null, status: null };
-    const access = await getCurrentAppAccessContext(supabase);
-    return { user, ...access };
+    try {
+      const access = await getCurrentAppAccessContext(supabase);
+      return { user, ...access };
+    } catch (error) {
+      if (!isDefinitiveSessionFailure(error)) throw error;
+      return { user: null, role: null, status: null };
+    }
   }));

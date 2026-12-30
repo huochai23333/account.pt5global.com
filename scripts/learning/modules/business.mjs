@@ -122,7 +122,7 @@ export const businessModules = [
     purpose: "从批发工作台查看资格和开通、续期记录，为获授权客户办理 VIP。",
     flow: "批发 vip 路由 → 查询函数和显示投影 → 页面操作 Hook → POST /api/business-vip → 批发会员与收费记录",
     // VIP栏目入口、数据库目录读取和收费写入是三处不同边界，不能用侧栏隐藏代替后端检查。
-    permissions: "管理员、财务、业务组长和业务员可进入并开通续期。已开通批发的运营、招聘员可由数据库读取目录，但无 VIP 页面和写入权限。客户仅能读取本人关联，地推的批发未启用。旅游请求先拒绝。",
+    permissions: "管理员、财务、业务组长和业务员可进入并开通续期。已开通批发的运营可由数据库读取目录，但无 VIP 页面和写入权限。客户仅能读取本人关联。旅游请求先拒绝。",
     evidence: "同一客户的会员编号、状态、期限、收费编号和处理人独立读回；响应不明时刷新并核对记录。",
     maintenance: "从[批发 VIP 数据流](../explanation/business-vip-flow.md)定位提交确认、显示格式、记录映射和数据库期限规则。",
     verification: "npm run test:learning:browser -- business-vip-receipts wholesale-vip-access；固定角色或历史数据库测试在隔离实例执行",

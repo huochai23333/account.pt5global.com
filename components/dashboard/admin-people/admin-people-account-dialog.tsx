@@ -45,7 +45,7 @@ export function AdminPeopleAccountDialog({
   canSaveDraft: boolean;
   draftCity: string;
   draftNote: string;
-  draftRole: string;
+  draftRole: AdminPeopleViewModel["draftRole"];
   draftStatus: string;
   locale: Locale;
   onClose: () => void;
@@ -161,6 +161,7 @@ export function AdminPeopleAccountDialog({
                   <Select
                     disabled={leadsTeam || selectedPersonIsCurrentViewer || saving}
                     onValueChange={onDraftRoleChange}
+                    placeholder={t("dialog.chooseRole")}
                     options={roleOptions.map((role) => ({
                       label: roleLabels[role],
                       value: role,

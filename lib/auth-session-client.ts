@@ -2,6 +2,7 @@ import type { Session, SupabaseClient, User } from "@supabase/supabase-js";
 
 import { readAuthClaimsFromAccessToken } from "./auth-access-token";
 import { getAppRoleFromClaims } from "./auth-claims";
+import { AuthFlowError, isDefinitiveSessionFailure } from "./auth-failure";
 import {
   getAppRoleFromMetadataContainer,
   normalizeAppRole,
@@ -34,9 +35,9 @@ function getRoleFromUser(user: User | null | undefined): AppRole | null {
 export function getRoleFromAuthSession(
   session: Pick<Session, "access_token" | "user"> | null | undefined,
 ): AppRole | null {
-  return (
-    getAppRoleFromClaims(readAuthClaimsFromAccessToken(session?.access_token)) ??
-    getRoleFromUser(session?.user)
+  return getAppRoleFromClaims(
+    readAuthClaimsFromAccessToken(session?.access_token),
+    getRoleFromUser(session?.user),
   );
 }
 
@@ -45,27 +46,28 @@ export async function getRoleFromAuthClaims(
   supabase: SupabaseClient,
   fallbackUser?: User | null,
 ): Promise<AppRole | null> {
-  const fallbackRole = getRoleFromUser(fallbackUser);
   const accessContextRole = await getRoleFromCurrentAccessContext(supabase);
 
-  if (accessContextRole) {
+  // 查询成功但没有有效岗位时，不能用旧令牌重新决定工作区。
+  if (accessContextRole !== undefined) {
     return accessContextRole;
   }
 
+  const fallbackRole = getRoleFromUser(fallbackUser);
   const { data, error } = await supabase.auth.getClaims();
 
   if (error) {
-    return fallbackRole;
+    return isDefinitiveSessionFailure(error) ? null : fallbackRole;
   }
 
-  return getAppRoleFromClaims(data?.claims) ?? fallbackRole;
+  return getAppRoleFromClaims(data?.claims, fallbackRole);
 }
 
 async function getRoleFromCurrentAccessContext(
   supabase: SupabaseClient,
-): Promise<AppRole | null> {
+): Promise<AppRole | null | undefined> {
   try {
-    const { data, error } = await withRequestTimeout(
+    const { data, error, status } = await withRequestTimeout(
       supabase.rpc("get_current_app_access_context"),
       {
         timeoutMs: AUTH_CONTEXT_TIMEOUT_MS,
@@ -73,14 +75,15 @@ async function getRoleFromCurrentAccessContext(
       },
     );
 
+    if (status === 401) throw new AuthFlowError("invalidSession");
     if (error) {
       throw error;
     }
 
     const row = Array.isArray(data) ? data[0] : data;
     return normalizeAppRole(readRecord(row)?.role);
-  } catch {
-    return null;
+  } catch (error) {
+    return isDefinitiveSessionFailure(error) ? null : undefined;
   }
 }
 

@@ -29,8 +29,6 @@ for (const role of [
   "client",
   "finance",
   "operator",
-  "promoter",
-  "recruiter",
 ] as const) {
   test(`${role} 没有邮件入口且服务端拒绝`, async ({ page }) => {
     await login(page, role);

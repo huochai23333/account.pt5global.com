@@ -10,9 +10,10 @@ import { DashboardOrderDateToolbar } from "@/components/dashboard/dashboard-orde
 import { DashboardResourceFilterSection } from "@/components/dashboard/dashboard-resource-filter-section";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
+import { inventorySalesSelection } from "@/lib/customer-inventory-salespeople";
 import type { CustomerInventoryPageData } from "@/lib/customer-inventory-types";
-import { isWholesaleSalesRole } from "@/lib/sales-staff-roles";
 import type { OrderDatePreset } from "@/lib/order-date-range";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 
 import type { InventoryOrderFilters } from "./use-customer-inventory-order-filters";
 
@@ -87,7 +88,7 @@ export function CustomerInventoryOrderFilters({
                 onValueChange={(value) => onFilterChange("customerId", value)}
                 options={[
                   { label: t("filters.allCustomers"), value: "all" },
-                  ...data.customers.map((customer) => ({
+                  ...getCustomerChoices(data.customers, data.profiles, true).map((customer) => ({
                     label: customer.unique_name,
                     value: customer.id,
                   })),
@@ -100,14 +101,7 @@ export function CustomerInventoryOrderFilters({
                 onValueChange={(value) => onFilterChange("salesUserId", value)}
                 options={[
                   { label: t("filters.allSalesmen"), value: "all" },
-                  ...data.profiles
-                    .filter((profile) =>
-                      profile.role === "administrator" || isWholesaleSalesRole(profile.role),
-                    )
-                    .map((profile) => ({
-                      label: profile.name ?? profile.email ?? profile.user_id,
-                      value: profile.user_id,
-                    })),
+                  ...inventorySalesSelection(data.profiles, null).options,
                 ]}
                 value={filters.salesUserId}
               />

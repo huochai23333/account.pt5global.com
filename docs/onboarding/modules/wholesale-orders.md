@@ -26,10 +26,11 @@
 
 源码中直接调用的数据库函数：`add_wholesale_order_settlement`、`create_wholesale_order`、`get_wholesale_order_client_contacts`、`get_wholesale_order_page`、`register_wholesale_order_list_attachments`、`update_wholesale_order`。
 
-源码中直接引用的数据表/存储桶：`wholesale_commissions`、`wholesale_customers`、`wholesale_order_change_logs`、`wholesale_order_list_attachments`、`wholesale_order_settlements`、`wholesale_orders`、`wholesale_referrals`、`wholesale_settlement_releases`。
+源码中直接引用的数据表/存储桶：`user_roles_data`、`wholesale_commissions`、`wholesale_customers`、`wholesale_order_change_logs`、`wholesale_order_list_attachments`、`wholesale_order_settlements`、`wholesale_orders`、`wholesale_referrals`、`wholesale_settlement_releases`。
 
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
+- [web: scripts/learning/wholesale-customer-choices.test.mjs](../../../scripts/learning/wholesale-customer-choices.test.mjs)
 - [web: scripts/learning/wholesale-direct-usd-settlement.test.mjs](../../../scripts/learning/wholesale-direct-usd-settlement.test.mjs)
 - [web: scripts/learning/wholesale-duplicate-checks.test.mjs](../../../scripts/learning/wholesale-duplicate-checks.test.mjs)
 - [web: scripts/learning/wholesale-fee-customer-fixture.test.mjs](../../../scripts/learning/wholesale-fee-customer-fixture.test.mjs)
@@ -184,6 +185,7 @@
 | [components/dashboard/wholesale/wholesale-orders-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-orders-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-table.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [lib/order-date-range.ts](../../../lib/order-date-range.ts) | 已审保留：上海日期快捷范围；日历日期与区间边界 |
+| [lib/wholesale-customer-choices.ts](../../../lib/wholesale-customer-choices.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-duplicate-checks.ts](../../../lib/wholesale-duplicate-checks.ts) | 已审保留：按原币金额与订单组成比对重复项；按客户编号或无歧义名称匹配收款；生成订单与提成核对分组 |
 | [lib/wholesale-duplicate-rows.ts](../../../lib/wholesale-duplicate-rows.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-order-assessment-filters.ts](../../../lib/wholesale-order-assessment-filters.ts) | 已审拆分：把未知请求值规范为批发列表筛选 |
@@ -201,9 +203,9 @@
 | [lib/wholesale-order-page-decoders.ts](../../../lib/wholesale-order-page-decoders.ts) | 已审保留：分页结果形状归一；关联查询警告归并 |
 | [lib/wholesale-order-page.ts](../../../lib/wholesale-order-page.ts) | 已审保留：读取订单核心页；按页读取关联结果 |
 | [lib/wholesale-related-query.ts](../../../lib/wholesale-related-query.ts) | 已审保留：跳过关联读取的同形空结果 |
-| [lib/wholesale-role-permissions.ts](../../../lib/wholesale-role-permissions.ts) | 已审保留：将批发岗位映射为页面操作能力与读取范围 |
+| [lib/wholesale-role-permissions.ts](../../../lib/wholesale-role-permissions.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-row-queries.ts](../../../lib/wholesale-row-queries.ts) | 已审保留：完整分页读取；客户来源线索映射；提成页批量订单读取 |
 | [lib/wholesale-scope-related.ts](../../../lib/wholesale-scope-related.ts) | 已审保留：按受益人和角色筛选个人提成；按可见订单或经办人筛选变更日志与结汇记录 |
 | [lib/wholesale-scope.ts](../../../lib/wholesale-scope.ts) | 已审保留：客户与订单集合裁剪；已裁剪关联集合编排 |
 | [lib/wholesale-types.ts](../../../lib/wholesale-types.ts) | 已审保留：批发记录与页面数据类型；内部订单形状守卫 |
-| [lib/wholesale.ts](../../../lib/wholesale.ts) | 已审保留：首屏读取调度；查询分支选择；页面数据形状初始化 |
+| [lib/wholesale.ts](../../../lib/wholesale.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

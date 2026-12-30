@@ -54,7 +54,7 @@
 
 | 文件 | 阅读重点 |
 | --- | --- |
-| [restore-local-seed.ps1](../../../../PT5-dropshipping-supabase/restore-local-seed.ps1) | 已审拆分：校验本机 Docker 和专属临时数据库；在指定容器事务恢复固定种子；查询恢复后的夹具计数 |
+| [restore-local-seed.ps1](../../../../PT5-dropshipping-supabase/restore-local-seed.ps1) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [scripts/repair-local-gateway.mjs](../../../../PT5-dropshipping-supabase/scripts/repair-local-gateway.mjs) | 已审拆分：核对本项目网关配置与暂停条件；预览、热重载及失败回滚 |
 | [scripts/repair-local-job-endpoints.mjs](../../../../PT5-dropshipping-supabase/scripts/repair-local-job-endpoints.mjs) | 已审保留：本地任务端点预览与映射；受保护批量更新和读回 |
 | [scripts/repair-local-vector.mjs](../../../../PT5-dropshipping-supabase/scripts/repair-local-vector.mjs) | 已审拆分：预检项目与日志容器；重建本机日志容器；保存原配置并在失败时尝试回滚 |

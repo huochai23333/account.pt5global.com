@@ -15,13 +15,12 @@ const roles = [
   { role: "salesman", page: true, read: "all" },
   { role: "manager", page: true, read: "all" },
   { role: "operator", page: false, read: "all" },
-  { role: "recruiter", page: false, read: "all" },
   { role: "client", page: false, read: "own" },
-  { role: "promoter", page: false, read: "none" },
+  { role: "operator", page: false, read: "none" },
 ] as const;
 
 for (const rule of roles)
-  test.describe(`批发VIP岗位 ${rule.role}`, () => {
+  test.describe(`批发VIP岗位 ${rule.role} ${rule.read}`, () => {
     test.use({ learningRole: rule.role });
     test("页面与实际数据库范围，双语桌面手机", async ({
       page,
@@ -49,14 +48,15 @@ for (const rule of roles)
         }
       });
       try {
-        // 配置型岗位只给本次账号开通批发，以分离“业务未开通”和“岗位栏目不可用”；推广仍沿用固定规则。
-        if (rule.role !== "promoter")
-          executeLearningSql(`insert into public.user_workspace_business_access(user_id,business_key,is_enabled)
-        values('${learningUser.id}','wholesale',true)on conflict(user_id,business_key)do update set is_enabled=true;`);
+        // 对比运营开通和未开通批发业务时的访问边界，保持两种拒绝路径独立。
+        const enabled = rule.read !== "none";
+        executeLearningSql(`insert into public.user_workspace_business_access(user_id,business_key,is_enabled)
+          values('${learningUser.id}','wholesale',${enabled})
+          on conflict(user_id,business_key) do update set is_enabled=excluded.is_enabled;`);
         const facts = fixture.facts();
         expect(facts).toEqual({
           role: rule.role,
-          business: rule.role !== "promoter",
+          business: enabled,
           staff: rule.page,
           canManage: rule.page,
         });
@@ -71,7 +71,7 @@ for (const rule of roles)
         await loginLearningUser(
           page,
           learningUser,
-          rule.role === "promoter" ? /\/business-unavailable$/ : undefined,
+          enabled ? undefined : /\/business-unavailable$/,
         );
         const signedIn = await login,
           body = await signedIn.json();
@@ -107,7 +107,7 @@ for (const rule of roles)
             await page.goto(route);
             if (!rule.page) {
               const expected =
-                rule.role === "promoter" ? /\/business-unavailable$/ : /\/access-limited$/;
+                enabled ? /\/access-limited$/ : /\/business-unavailable$/;
               await expect(page).toHaveURL(expected);
               await expect(
                 page.getByRole("button", { name: copy.actions.open, exact: true }),

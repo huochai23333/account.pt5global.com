@@ -4,9 +4,9 @@
 
 已启用的内部账号可以在首页查看美元和欧元兑人民币的最新报价，点击「全部汇率」进入该岗位的 `/settings`。管理员侧栏入口为「系统设置」，可维护和同步。其他内部岗位侧栏入口为「汇率」，权限只读。客户没有该模块和入口。`exchange-rates-page.ts` 根据实际账号状态准备管理或只读数据，数据库策略和 Edge 入口再核验对应权限。
 
-[原展示权限测试](../../../tests/e2e/exchange-rate-visibility.spec.ts)按两层条件理解：`exchange-rate-permissions.ts`允许启用的内部岗位只读，而工作台还要求账号具有当前启用的业务。原种子中的管理员、运营、业务员和财务为有业务组；经理、推广员、招聘员为无可用业务组，不表示后三种岗位永远不能读取汇率。客户缺少settings页面能力且不在内部读取岗位集合。
+[汇率展示权限测试](../../../tests/e2e/exchange-rate-visibility.spec.ts)覆盖五个已开通业务的内部岗位。管理员可在系统设置中维护汇率，运营、业务组长、业务员和财务只能查看。客户没有汇率入口，直接访问也会被拒绝。
 
-该文件九个页面场景覆盖四岗位侧栏进入、财务手机导航、三岗位无业务拦截和客户拒绝；管理按钮隐藏仅是展示断言，不能替代API/RLS拒绝证明。本轮只完成完整源码、实际导航/守卫调用链和AST核对，原账号入口仍受限，九例均未执行；不能把既有财务独立学习用例扩展成这份原权限矩阵通过。
+另用[未开通业务的运营账号](../how-to/local-development.md#选择本地测试账号)访问 `/operator/settings`，应停留在无业务说明页。财务还需在 390px 宽度核对只读导航。以上八个页面场景与 API 和数据库权限分别验收。
 
 ## 人工录入与编辑
 
@@ -26,7 +26,7 @@
 
 ## 本地验证
 
-- 数据库读取/维护权限按[后端汇率SQL手册](../../../../PT5-dropshipping-supabase/docs/onboarding/exchange-rate-sql-tests.md)准备九身份和非空夹具；八个活跃岗位读取、停用客户/匿名拒绝及管理员增改删使用真实SQL角色。它不代表上述原页面权限套件已经执行。
+- 数据库权限按[后端汇率 SQL 手册](../../../../PT5-dropshipping-supabase/docs/onboarding/exchange-rate-sql-tests.md)准备当前岗位及非空报价，分别核对读取范围、停用账号和匿名请求的拒绝结果、管理员增改删结果。
 - 人工报价运行 `npm run test:learning:browser -- exchange-rate-manual`，使用专属测试账号和测试币种。页面保存后独立核对原始报价与每百单位牌价，改价保持同一编号，删除后刷新仍为空。
 - 同步回执运行 `npm run test:learning:browser -- exchange-rate-sync-receipt`。通过页面发起请求，模拟函数响应，再用真实本地数据库核对报价编号、行版本、日末标记与刷新结果。
 - 公司换算运行 `npm run test:company-exchange-rate`，真实函数入口编译运行 `npm run check:edge`。后端报价解析和计划任务终态测试见[后端函数指南](../../../../PT5-dropshipping-supabase/docs/onboarding/functions.md)。

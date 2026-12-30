@@ -26,7 +26,6 @@ const workspaceEntries: readonly WorkspaceEntry[] = [
     paths: [
       "/admin/accounts",
       "/admin/announcements",
-      "/admin/feedback",
       "/admin/reviews",
       "/admin/settings",
       "/admin/wholesale/orders",
@@ -90,6 +89,11 @@ test.describe("workspace entrypoint regression", () => {
         await expectWorkspaceShell(page);
         await expectNotForbiddenPage(page);
         await expectWorkspacePageContent(page, workspacePath);
+      }
+      if (entry.role === "administrator") {
+        // 反馈板块已移除，旧书签不能冒充一个可用的工作台入口。
+        const previous = await page.request.get("/admin/feedback", { maxRedirects: 0 });
+        expect(previous.status()).toBe(404);
       }
     });
   }
@@ -298,7 +302,7 @@ test.describe("workspace entrypoint regression", () => {
     await expect(page.getByText("Wholesale Alpha").first()).toBeVisible();
     await expect(page.getByText("Wholesale Beta").first()).toBeVisible();
     // 批发客户是全员协作数据，即使历史客户最初由其他岗位建立，业务员也应能继续跟进。
-    await expect(page.getByText("Promoter Wholesale Shop").first()).toBeVisible();
+    await expect(page.getByText("Legacy Wholesale Shop").first()).toBeVisible();
     await expect(page.getByRole("link", { name: "人员管理" })).toHaveCount(0);
 
     await page.goto("/salesman/wholesale/people");

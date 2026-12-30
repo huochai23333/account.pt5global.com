@@ -67,13 +67,11 @@ export async function getCurrentSessionContext(
   return {
     session,
     user,
-    role:
-      accessContext?.role ??
-      getAppRoleFromClaims(trustedClaims) ??
-      getRoleFromUser(user),
-    status:
-      accessContext?.status ??
-      getUserStatusFromClaims(trustedClaims) ??
-      getStatusFromUser(user),
+    role: accessContext
+      ? accessContext.role
+      : getAppRoleFromClaims(trustedClaims, getRoleFromUser(user)),
+    status: accessContext
+      ? accessContext.status
+      : getUserStatusFromClaims(trustedClaims) ?? getStatusFromUser(user),
   };
 }

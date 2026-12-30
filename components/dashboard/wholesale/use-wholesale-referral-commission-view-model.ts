@@ -12,10 +12,14 @@ const ALL = "all";
 export function useWholesaleReferralCommissionViewModel(
   customersById: Map<string, WholesaleCustomer>,
   referralRows: WholesaleReferralCommissionRow[],
+  customerChoices: readonly WholesaleCustomer[],
 ) {
   const [search, setSearch] = useState("");
   const [month, setMonth] = useState(ALL);
-  const [customerFilter, setCustomerFilter] = useState(ALL);
+  const [selectedCustomer, setCustomerFilter] = useState(ALL);
+  const customerFilter = selectedCustomer !== ALL && customerChoices.some(({ id }) => id === selectedCustomer)
+    ? selectedCustomer
+    : ALL;
   const months = useMemo(
     () =>
       Array.from(new Set(referralRows.map((row) => row.monthKey)))

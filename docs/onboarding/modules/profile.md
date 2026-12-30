@@ -59,7 +59,7 @@
 | [components/dashboard/dashboard-profile-cards.tsx](../../../components/dashboard/dashboard-profile-cards.tsx) | 已审保留：个人资料字段与状态展示 |
 | [components/dashboard/dashboard-shared-my/dashboard-account-center-section.tsx](../../../components/dashboard/dashboard-shared-my/dashboard-account-center-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/dashboard-shared-my/dashboard-account-switcher-confirm-dialog.tsx](../../../components/dashboard/dashboard-shared-my/dashboard-account-switcher-confirm-dialog.tsx) | 已审保留：移除备用账号确认展示 |
-| [components/dashboard/dashboard-shared-my/dashboard-account-switcher-section.tsx](../../../components/dashboard/dashboard-shared-my/dashboard-account-switcher-section.tsx) | 已审保留：备用账号卡片与添加/切换入口展示 |
+| [components/dashboard/dashboard-shared-my/dashboard-account-switcher-section.tsx](../../../components/dashboard/dashboard-shared-my/dashboard-account-switcher-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/dashboard-shared-my/dashboard-business-referral-panel.tsx](../../../components/dashboard/dashboard-shared-my/dashboard-business-referral-panel.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/dashboard-shared-my/dashboard-my-content-sections.tsx](../../../components/dashboard/dashboard-shared-my/dashboard-my-content-sections.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/dashboard-shared-my/dashboard-my-section-ui.tsx](../../../components/dashboard/dashboard-shared-my/dashboard-my-section-ui.tsx) | 已审保留：资料区块与字段基础展示 |
@@ -85,7 +85,7 @@
 | [components/dashboard/dashboard-shared-my/use-dashboard-shared-my-state.tsx](../../../components/dashboard/dashboard-shared-my/use-dashboard-shared-my-state.tsx) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/dashboard-shared-photo-stack-preview.tsx](../../../components/dashboard/dashboard-shared-photo-stack-preview.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/account-switcher-actions.ts](../../../lib/account-switcher-actions.ts) | 已审保留：账号添加/重认/切换领域动作 |
-| [lib/account-switcher-storage.ts](../../../lib/account-switcher-storage.ts) | 已审保留：备用账号本地存储；临时登录意图存储；数据形状与期限校验 |
+| [lib/account-switcher-storage.ts](../../../lib/account-switcher-storage.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/account-switcher.ts](../../../lib/account-switcher.ts) | 已审保留：账号会话快照与恢复；临时登录意图协调 |
 | [lib/profile-change-requests.ts](../../../lib/profile-change-requests.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/profile-operation-receipts.ts](../../../lib/profile-operation-receipts.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |

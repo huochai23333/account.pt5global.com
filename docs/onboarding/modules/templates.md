@@ -127,7 +127,7 @@
 | [components/dashboard/company-templates/use-company-template-publication.ts](../../../components/dashboard/company-templates/use-company-template-publication.ts) | 已审拆分：提交快照及同步锁；发布回执核对 |
 | [components/dashboard/company-templates/use-template-frame.ts](../../../components/dashboard/company-templates/use-template-frame.ts) | 已审保留：窗口加载与重试；就绪消息核对 |
 | [examples/company-template-personal-document.html](../../../examples/company-template-personal-document.html) | 已审保留：个人文档协议示例 |
-| [lib/company-templates/access.ts](../../../lib/company-templates/access.ts) | 已审保留：核对公司模板工作台入口权限；按 API 需求校验内部成员或管理员 |
+| [lib/company-templates/access.ts](../../../lib/company-templates/access.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/company-templates/content-security.ts](../../../lib/company-templates/content-security.ts) | 已审保留：定义模板正文的共享安全响应策略 |
 | [lib/company-templates/display-error.ts](../../../lib/company-templates/display-error.ts) | 已审保留：错误码读取与展示白名单 |
 | [lib/company-templates/documents/api.ts](../../../lib/company-templates/documents/api.ts) | 已审保留：取得有权访问正式文档的当前客户端；有界解析写入请求；把数据库错误映射到可展示的错误键 |

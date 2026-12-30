@@ -17,9 +17,7 @@ const roles = new Set([
   "administrator",
   "manager",
   "operator",
-  "recruiter",
   "salesman",
-  "promoter",
   "finance",
   "client",
 ]);
@@ -154,7 +152,7 @@ export async function createLearningUser(role = "administrator") {
   return { id, runId, email, password, client, cleanup };
 }
 
-export async function loginLearningUser(page, fixture, expectedPath = /\/(admin|manager|operator|recruiter|salesman|promoter|finance|client)\/home/) {
+export async function loginLearningUser(page, fixture, expectedPath = /\/(admin|manager|operator|salesman|finance|client)\/home/) {
   await page.goto("http://localhost:3000/login");
   await page.locator('input[name="email"]').fill(fixture.email);
   await page.locator('input[name="password"]').fill(fixture.password);

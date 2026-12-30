@@ -10,6 +10,7 @@ import { DashboardResourceFilterSection } from "@/components/dashboard/dashboard
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
 import type { CustomerInventoryPageData } from "@/lib/customer-inventory-types";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 
 import type { InventoryCreditFilters } from "./use-customer-inventory-credit-filters";
 
@@ -63,7 +64,7 @@ export function CustomerInventoryCreditFilters({
               onValueChange={(value) => onFilterChange("customerId", value)}
               options={[
                 { label: t("filters.allCustomers"), value: "all" },
-                ...data.customers.map((customer) => ({
+                ...getCustomerChoices(data.customers, data.profiles, true).map((customer) => ({
                   label: customer.unique_name,
                   value: customer.id,
                 })),

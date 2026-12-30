@@ -26,6 +26,14 @@ Windows PowerShell 适合进入目录、检查 Docker 和调用脚本。若选�
 
 原固定账号套件需要可重建的隔离数据库。按[后端种子恢复说明](../../../../PT5-dropshipping-supabase/docs/onboarding/environment.md#恢复固定测试种子)检查容器后，再恢复固定账号及业务夹具。平时用独立学习测试的专属账号，避免影响开发数据。
 
+## 选择本地测试账号
+
+固定种子和[学习夹具](../../../scripts/learning/local-fixture-session.mjs)都使用六个岗位。可选值为管理员 `administrator`、业务组长 `manager`、业务员 `salesman`、运营 `operator`、财务 `finance` 和客户 `client`。组长使用自己的 `/manager` 工作台。
+
+- 验证运营正常进入批发工作台时，用固定种子中的 `local.operator@bs.test`。验证无业务说明页时，调用 [getNoBusinessOperatorAccount](../../../tests/e2e/helpers/accounts.ts) 取得 `local.no-business-operator@bs.test`。该账号在职，批发权限关闭。
+- 验证跨岗位协作时，用 `Legacy Wholesale Shop` 检查业务员仍能查看既有客户档案。无需恢复已删除的员工账号。
+- 旧版八槽账号文件的第 3 和第 8 个位置会跳过。新版六槽文件按管理员、业务员、客户、财务、运营、业务组长排列。保持本机凭据私密，不在测试报告中记录口令。
+
 ## 配置文件分工
 
 - `next.config.ts` 接入双语请求、设置浏览器响应头和图片来源，并把生产页面构建并行度限制为 2。报价单正文的同源嵌入例外紧跟全站响应头。 [Next.js 响应头](https://nextjs.org/docs/app/api-reference/config/next-config-js/headers)

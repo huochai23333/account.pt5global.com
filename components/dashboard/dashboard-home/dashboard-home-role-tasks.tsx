@@ -14,7 +14,6 @@ type TaskKey =
   | "exchangeRates"
   | "leads"
   | "mail"
-  | "my"
   | "orders"
   | "referrals"
   | "settlements";
@@ -76,18 +75,6 @@ function getRoleTasks(
           ? [{ key: "orders" as const, path: "/operator/wholesale/orders" }]
           : []),
         { key: "exchangeRates", path: "/operator/settings" },
-      ];
-    case "recruiter":
-      return [
-        ...(wholesale
-          ? [
-              {
-                key: "referrals" as const,
-                path: "/recruiter/wholesale/referrals",
-              },
-            ]
-          : []),
-        { key: "my", path: "/recruiter/my" },
       ];
     default:
       return [];

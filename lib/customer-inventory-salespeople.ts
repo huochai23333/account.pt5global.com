@@ -4,7 +4,7 @@ import { isWholesaleSalesRole } from "./sales-staff-roles.ts";
 type Profile = Pick<WholesaleProfile, "user_id" | "role" | "status" | "name" | "email">;
 
 // 与 has_salesman_business_access(..., 'wholesale') 的账号状态、角色条件一致。
-// 只筛选创建和编辑的选项，历史订单、操作记录和筛选仍可读取原资料。
+// 创建、编辑和筛选共用候选范围，历史订单、搜索和操作记录保留原资料。
 export function inventorySalesSelection(
   profiles: readonly Profile[],
   preferred: string | null,

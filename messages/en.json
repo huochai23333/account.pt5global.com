@@ -791,18 +791,6 @@
         "title": "Sales Workspace",
         "workspaceLabel": "Sales Center"
       },
-      "promoter": {
-        "accountLabel": "Promoter Account",
-        "subtitle": "Field growth role",
-        "title": "Promoter Workspace",
-        "workspaceLabel": "Promoter Center"
-      },
-      "recruiter": {
-        "accountLabel": "Recruiter Account",
-        "subtitle": "Recruitment role",
-        "title": "Recruiter Workspace",
-        "workspaceLabel": "Recruitment Center"
-      },
       "manager": {
         "accountLabel": "Sales Team Lead Account",
         "subtitle": "Sales and team management",
@@ -858,8 +846,6 @@
     "finance": "loading",
     "manager": "loading",
     "operator": "loading",
-    "promoter": "loading",
-    "recruiter": "loading",
     "salesman": "loading"
   },
   "AdminSectionPlaceholder": {
@@ -1132,6 +1118,8 @@
       "openLink": "Open 1688"
     },
     "orderDialogs": {
+      "previousCustomer": "The original customer {name} is no longer available. Select another customer before saving.",
+      "noCustomer": "No registered customers are available. Check the accounts linked to your customers.",
       "createTitle": "Create inventory order",
       "noSeller": "No active salespeople are available. Ask an administrator to check account status.",
       "previousSeller": "The previous salesperson, {name}, is no longer eligible. Select a different salesperson before saving.",
@@ -1321,7 +1309,6 @@
       },
       "roles": {
         "manager": "Sales Team Lead",
-        "promoter": "Promoter",
         "salesman": "Sales"
       },
       "statuses": {
@@ -1528,6 +1515,7 @@
         "loading": "Loading logistics orders…"
       },
       "assignmentFeedback": {
+        "chooseCustomer": "The previous customer is no longer available. Select a customer or choose not to link one.",
         "assigned": "Store assignment saved.",
         "changed": "Store assignment updated.",
         "ended": "Store assignment ended.",
@@ -1661,17 +1649,9 @@
         "title": "Operations Workspace",
         "description": "This page is still being completed. The operations workspace entry is ready, and detailed content will be added here later."
       },
-      "recruiter": {
-        "title": "Recruiter Workspace",
-        "description": "This page is still being completed. The recruiter workspace entry is ready, and detailed content will be added here later."
-      },
       "salesman": {
         "title": "Sales Workspace",
         "description": "This page is still being completed. The sales workspace entry is ready, and detailed content will be added here later."
-      },
-      "promoter": {
-        "title": "Promoter Workspace",
-        "description": "This page is still being completed. The promoter workspace entry is ready, and detailed content will be added here later."
       }
     },
     "announcements": {
@@ -1914,7 +1894,6 @@
       "exchangeRates": "View exchange rates",
       "leads": "Follow up leads",
       "mail": "Handle mail",
-      "my": "View my profile",
       "orders": "View wholesale orders",
       "referrals": "View referrals",
       "settlements": "Manage settlement releases"
@@ -2299,8 +2278,6 @@
     "accountSwitcherRoleManager": "Sales Team Lead account",
     "accountSwitcherRoleOperator": "Operator account",
     "accountSwitcherRoleFinance": "Finance account",
-    "accountSwitcherRolePromoter": "Promoter account",
-    "accountSwitcherRoleRecruiter": "Recruiter account",
     "businessInviteLoadFailed": "Invite links could not be loaded. Please try again.",
     "businessInviteRetry": "Reload Invite Links"
   },
@@ -2776,8 +2753,6 @@
       "administrator": "Administrator",
       "operator": "Operator",
       "manager": "Sales Team Lead",
-      "recruiter": "Recruiter",
-      "promoter": "Promoter",
       "salesman": "Sales",
       "finance": "Finance",
       "client": "Client",
@@ -3096,8 +3071,6 @@
         "administrator": "Administrator",
         "operator": "Operator",
         "manager": "Sales Team Lead",
-        "recruiter": "Recruiter",
-        "promoter": "Promoter",
         "salesman": "Salesman",
         "finance": "Finance",
         "client": "Client",
@@ -3234,8 +3207,6 @@
       "administrator": "Administrator",
       "manager": "Sales Team Lead",
       "operator": "Operator",
-      "recruiter": "Recruiter",
-      "promoter": "Promoter",
       "salesman": "Salesman",
       "finance": "Finance",
       "client": "Client"
@@ -3342,6 +3313,7 @@
       "adjustTitle": "Adjust Account",
       "adjustDescription": "After saving, the updated account information applies after the person signs in again or refreshes the page.",
       "nextRole": "New Role",
+      "chooseRole": "Choose a role",
       "nextStatus": "New Status",
       "nextCity": "City",
       "cityPlaceholder": "Enter a city, or leave it blank",
@@ -3382,8 +3354,6 @@
       "administrator": "Administrator",
       "manager": "Sales Team Lead",
       "operator": "Operator",
-      "recruiter": "Recruiter",
-      "promoter": "Promoter",
       "salesman": "Sales",
       "finance": "Finance",
       "client": "Client"
@@ -4210,6 +4180,7 @@
       "remainingAmount": "Unallocated",
       "saveAllocations": "Save all allocations",
       "selectCustomer": "Select the official customer",
+      "unavailableCustomer": "The original customer {name} is no longer eligible for payment allocation.",
       "selectCustomerFirst": "Select the official customer for this payment first.",
       "startTitle": "Allocate payment",
       "suggestionHint": "The system starts with the oldest orders that still have an unsettled balance. You can edit every amount afterwards.",

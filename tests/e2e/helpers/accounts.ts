@@ -4,18 +4,17 @@ import path from "node:path";
 export type RegressionRole =
   | "administrator"
   | "salesman"
-  | "promoter"
   | "operator"
   | "client"
   | "finance"
-  | "manager"
-  | "recruiter";
+  | "manager";
 
 export type RegressionAccount = {
   email: string;
   password: string;
   role: RegressionRole;
   workspacePath: string;
+  businessDisabled?: true;
 };
 
 const ROLE_ENV_PREFIX: Record<RegressionRole, string> = {
@@ -24,8 +23,6 @@ const ROLE_ENV_PREFIX: Record<RegressionRole, string> = {
   finance: "E2E_FINANCE",
   manager: "E2E_MANAGER",
   operator: "E2E_OPERATOR",
-  promoter: "E2E_PROMOTER",
-  recruiter: "E2E_RECRUITER",
   salesman: "E2E_SALESMAN",
 };
 
@@ -35,8 +32,6 @@ const ROLE_WORKSPACE_PATH: Record<RegressionRole, string> = {
   finance: "/finance",
   manager: "/manager",
   operator: "/operator",
-  promoter: "/promoter",
-  recruiter: "/recruiter",
   salesman: "/salesman",
 };
 
@@ -46,20 +41,16 @@ const LOCAL_ROLE_EMAIL_PREFIX: Record<RegressionRole, string> = {
   finance: "local.finance@",
   manager: "local.manager@",
   operator: "local.operator@",
-  promoter: "local.promoter@",
-  recruiter: "local.recruiter@",
   salesman: "local.salesman@",
 };
 
 const FALLBACK_ROLE_ORDER: readonly RegressionRole[] = [
   "administrator",
   "salesman",
-  "promoter",
   "client",
   "finance",
   "operator",
   "manager",
-  "recruiter",
 ];
 
 const EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
@@ -83,6 +74,13 @@ export function getRegressionAccount(role: RegressionRole): RegressionAccount {
 
 export function getStaleRoleRegressionAccount(): RegressionAccount | null {
   return getSpecialLocalAccount("local.stale-role-client@", "client");
+}
+
+// 无业务状态独立于岗位。此账号仅用于本地拒绝路径，不改正常运营账号的业务权限。
+export function getNoBusinessOperatorAccount(): RegressionAccount {
+  const account = getSpecialLocalAccount("local.no-business-operator@", "operator");
+  if (!account) throw new Error("missing_local_no_business_operator");
+  return { ...account, businessDisabled: true };
 }
 
 export function getInactiveRegressionAccount(): RegressionAccount | null {
@@ -204,7 +202,13 @@ function loadOrderedAccounts(
     );
   const accounts: Partial<Record<RegressionRole, RegressionAccount>> = {};
 
-  FALLBACK_ROLE_ORDER.forEach((role, index) => {
+  // 旧八槽文件的第 3、8 槽已废弃，不能把后面的账号错配到其他岗位。
+  const layout: readonly (RegressionRole | null)[] = emails.length === 8
+    ? ["administrator", "salesman", null, "client", "finance", "operator", "manager", null]
+    : FALLBACK_ROLE_ORDER;
+  if (emails.length !== layout.length || passwords.length !== layout.length) return accounts;
+  layout.forEach((role, index) => {
+    if (!role) return;
     const email = emails[index];
     const password = passwords[index];
 

@@ -50,7 +50,6 @@ export function getWholesaleRoleCapabilities(
     canReadFullDirectory:
       isAdministrator ||
       role === "operator" ||
-      role === "recruiter" ||
       isWholesaleCollaborator,
     canSettleCommission: isAdministrator,
     // 财务和销售岗位可跨账号协作，个人提成仍只展示本人收益。

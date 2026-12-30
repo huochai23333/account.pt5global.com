@@ -14,9 +14,7 @@ const INTERNAL_ROLES: RegressionRole[] = [
   "administrator",
   "manager",
   "operator",
-  "recruiter",
   "salesman",
-  "promoter",
   "finance",
 ];
 

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loginAs, setTestLocale } from "./helpers/auth";
-import { getRegressionAccount } from "./helpers/accounts";
+import { loginAs, loginWithAccount, setTestLocale } from "./helpers/auth";
+import { getNoBusinessOperatorAccount, getRegressionAccount } from "./helpers/accounts";
 import { createCommissionMergeFixture } from "./helpers/commission-merge-fixture";
 import { stabilizeVisualPage } from "./helpers/design-system-visual";
 import {
@@ -313,9 +313,9 @@ test("管理员从合并页结算提成，刷新及重复访问保持同一最�
   console.log("commission settlement receipt", receipt);
 });
 
-test("promoter 保持现有批发访问边界", async ({ page }) => {
-  await loginAs(page, "promoter");
-  await page.goto("/promoter/wholesale/commission");
+test("未开通批发业务的运营不能查看提成", async ({ page }) => {
+  await loginWithAccount(page, getNoBusinessOperatorAccount());
+  await page.goto("/operator/wholesale/commission");
   await expect(page).toHaveURL(/\/business-unavailable$/);
   await expect(
     page.getByRole("heading", { name: "当前没有可使用的业务", exact: true }),

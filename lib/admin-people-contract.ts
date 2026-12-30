@@ -9,9 +9,7 @@ export const ADMIN_PEOPLE_ROLE_OPTIONS = [
   "administrator",
   "manager",
   "operator",
-  "recruiter",
   "salesman",
-  "promoter",
   "finance",
   "client",
 ] as const satisfies readonly AppRole[];

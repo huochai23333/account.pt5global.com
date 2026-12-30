@@ -147,6 +147,7 @@ export function WholesaleClient({
           customersById={customersById}
           onCreateReferral={actions.createReferral}
           pendingKey={actions.pendingKey}
+          profilesById={profilesById}
           referrals={initialData.referrals}
         />
       ) : null}

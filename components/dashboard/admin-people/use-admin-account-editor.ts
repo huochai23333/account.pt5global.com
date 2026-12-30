@@ -35,7 +35,7 @@ export function useAdminAccountEditor({
 }) {
   const t = useTranslations("AdminPeople");
   const [selectedPerson, setSelectedPerson] = useState<AdminPersonRow | null>(null);
-  const [draftRole, setDraftRole] = useState<AdminPeopleRole>("client");
+  const [draftRole, setDraftRole] = useState<AdminPeopleRole | null>(null);
   const [draftStatus, setDraftStatus] = useState<AdminPeopleStatus>("inactive");
   const [draftCity, setDraftCity] = useState("");
   const [draftNote, setDraftNote] = useState("");
@@ -48,7 +48,7 @@ export function useAdminAccountEditor({
   const selectedPersonIsCurrentViewer = selectedPerson?.user_id === currentViewerId;
   const selectedPersonAuthSyncPending = selectedPerson !== null &&
     pendingAuthSyncUserIds.includes(selectedPerson.user_id);
-  const canSaveDraft = selectedPerson !== null && !selectedPersonIsCurrentViewer && !saving && (
+  const canSaveDraft = selectedPerson !== null && draftRole !== null && !selectedPersonIsCurrentViewer && !saving && (
     selectedPerson.role !== draftRole || selectedPerson.status !== draftStatus ||
     (selectedPerson.city ?? "").trim() !== draftCity.trim()
   );
@@ -58,7 +58,8 @@ export function useAdminAccountEditor({
     setFeedback(null);
     // 打开时的快照随保存提交，让数据库可以发现其他管理员的先行变更。
     setSelectedPerson(person);
-    setDraftRole(person.role ?? "client");
+    // 未分配或已撤销的岗位需明确重选，不能随城市或状态修改自动转为客户。
+    setDraftRole(isAdminPeopleRole(person.role) ? person.role : null);
     setDraftStatus(person.status);
     setDraftCity(person.city ?? "");
     setDraftNote("");

@@ -9,7 +9,7 @@
 | 修改内容 | 入口与职责 |
 | --- | --- |
 | 草稿、地址错误和正文超限 | [mail.spec.ts](../../../tests/e2e/mail.spec.ts)，保留原四个场景。 |
-| 入口与岗位拒绝 | [mail-permissions](../../../tests/e2e/mail-permissions.spec.ts)，原八个岗位场景。 |
+| 入口与岗位拒绝 | [mail-permissions](../../../tests/e2e/mail-permissions.spec.ts) 核对管理员、业务员、业务组长能进入邮件工作台，组长不能读取他人会话或管理收件规则。运营、财务和客户无入口，服务端也应拒绝访问。 |
 | 发信、AI 建议、安全附件、首次发件建档、SENT 核对 | [mail-outbound](../../../tests/e2e/mail-outbound.spec.ts)。供应商返回编号后，还须核对已发送标记和后台凭证。 |
 | 本人与管理员发件设置 | [mail-sender-settings](../../../tests/e2e/mail-sender-settings.spec.ts)，核对归属、版本和刷新。 |
 | 隔离、恢复、删除与零影响 | [mail-quarantine](../../../tests/e2e/mail-quarantine.spec.ts)，保留部分失败和无正文审计断言。 |

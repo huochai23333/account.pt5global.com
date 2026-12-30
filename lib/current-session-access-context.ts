@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { AuthFlowError, isDefinitiveSessionFailure } from "./auth-failure";
 import { normalizeAppRole, normalizeUserStatus } from "./auth-metadata";
 import {
   ensureSessionTracking,
@@ -43,25 +44,24 @@ export async function getCurrentAppAccessContext(
 
 async function fetchCurrentAppAccessContext(supabase: SupabaseClient) {
   try {
-    const { data, error } = await withRequestTimeout(
+    const { data, error, status } = await withRequestTimeout(
       supabase.rpc("get_current_app_access_context"),
       {
         timeoutMs: ACCESS_CONTEXT_TIMEOUT_MS,
         message: ACCESS_CONTEXT_TIMEOUT_MESSAGE,
       },
     );
+    if (status === 401) throw new AuthFlowError("invalidSession");
     if (error) throw error;
 
     const row = Array.isArray(data) ? data[0] : data;
     const record = readRecord(row);
-    return record
-      ? {
-          role: normalizeAppRole(record.role),
-          status: normalizeUserStatus(record.status),
-        }
-      : null;
-  } catch {
-    return null;
+    return {
+      role: normalizeAppRole(record?.role),
+      status: normalizeUserStatus(record?.status),
+    };
+  } catch (error) {
+    return isDefinitiveSessionFailure(error) ? { role: null, status: null } : null;
   }
 }
 

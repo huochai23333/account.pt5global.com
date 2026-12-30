@@ -74,12 +74,6 @@ const homeNavItems = [
   { segment: "home", labelKey: "home" },
 ] as const satisfies readonly WorkspaceNavItem[];
 
-const internalGlobalNavItems = [
-  { segment: "home", labelKey: "home" },
-  { segment: "company-templates", labelKey: "companyTemplates" },
-  { segment: "settings", labelKey: "exchangeRates" },
-] as const satisfies readonly WorkspaceNavItem[];
-
 const salesGlobalNavItems = [
   { segment: "home", labelKey: "home" },
   { segment: "mail", labelKey: "mail" },
@@ -202,16 +196,6 @@ const WORKSPACE_ROUTE_CONFIG_BY_SEGMENT = {
     initials: "OP",
     routeSegment: "operator",
   }),
-  recruiter: createWorkspaceRouteConfig({
-    authRole: "recruiter",
-    basePath: "/recruiter",
-    globalNavItems: internalGlobalNavItems,
-    globalPageVariants: {
-      settings: true,
-    },
-    initials: "RC",
-    routeSegment: "recruiter",
-  }),
   salesman: createWorkspaceRouteConfig({
     authRole: "salesman",
     basePath: "/salesman",
@@ -222,16 +206,6 @@ const WORKSPACE_ROUTE_CONFIG_BY_SEGMENT = {
     initials: "YW",
     routeSegment: "salesman",
   }),
-  promoter: createWorkspaceRouteConfig({
-    authRole: "promoter",
-    basePath: "/promoter",
-    globalNavItems: internalGlobalNavItems,
-    globalPageVariants: {
-      settings: true,
-    },
-    initials: "DT",
-    routeSegment: "promoter",
-  }),
 } as const satisfies Record<WorkspaceRouteSegment, WorkspaceRouteConfig>;
 
 const WORKSPACE_ROUTE_CONFIG_BY_BASE_PATH = {
@@ -240,8 +214,6 @@ const WORKSPACE_ROUTE_CONFIG_BY_BASE_PATH = {
   "/finance": WORKSPACE_ROUTE_CONFIG_BY_SEGMENT.finance,
   "/manager": WORKSPACE_ROUTE_CONFIG_BY_SEGMENT.manager,
   "/operator": WORKSPACE_ROUTE_CONFIG_BY_SEGMENT.operator,
-  "/promoter": WORKSPACE_ROUTE_CONFIG_BY_SEGMENT.promoter,
-  "/recruiter": WORKSPACE_ROUTE_CONFIG_BY_SEGMENT.recruiter,
   "/salesman": WORKSPACE_ROUTE_CONFIG_BY_SEGMENT.salesman,
 } as const satisfies Record<WorkspaceBasePath, WorkspaceRouteConfig>;
 

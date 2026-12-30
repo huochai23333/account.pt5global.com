@@ -17,10 +17,7 @@ import {
   getDefaultWorkspaceBasePath,
   getWorkspaceBasePath,
 } from "@/lib/auth-routing";
-import {
-  getRoleFromAuthClaims,
-  getRoleFromAuthSession,
-} from "@/lib/auth-session-client";
+import { getRoleFromAuthClaims } from "@/lib/auth-session-client";
 import { getBrowserSupabaseClient } from "@/lib/supabase";
 import { useBrowserCloudSyncRecovery } from "@/lib/use-browser-cloud-sync-recovery";
 import { useResumeRecovery } from "@/lib/use-resume-recovery";
@@ -53,6 +50,7 @@ export function WorkspaceSessionProvider({
   const { recoverCloudSync, syncGeneration } = useBrowserCloudSyncRecovery();
   const [syncVersion, setSyncVersion] = useState(0);
   const hasHandledInitialReadyRef = useRef(false);
+  const authEventVersion = useRef(0);
 
   const bumpSyncVersion = useCallback(() => {
     setSyncVersion((current) => current + 1);
@@ -78,6 +76,7 @@ export function WorkspaceSessionProvider({
         return;
       }
 
+      const version = ++authEventVersion.current;
       if (!session?.user) {
         router.replace("/login");
         return;
@@ -90,19 +89,20 @@ export function WorkspaceSessionProvider({
       const currentBasePath = getWorkspaceBasePath(pathname);
 
       if (currentBasePath) {
-        // 浏览器角色仅用于把页面带回正确工作区，目标页及数据接口仍须验证当前数据库权限。
-        const role =
-          (await getRoleFromAuthClaims(supabase, session.user)) ??
-          getRoleFromAuthSession(session);
+        const role = await getRoleFromAuthClaims(supabase, session.user);
+        // 查询期间可能已切换账号或退出，旧会话的结果不能决定新页面的去向。
+        if (!isMounted() || version !== authEventVersion.current) return;
+        if (!role) {
+          // 交给服务端复核当前岗位，避免用旧会话里的岗位覆盖数据库结果。
+          router.refresh();
+          return;
+        }
 
-        if (role) {
-          const desiredBasePath = getDefaultWorkspaceBasePath(role);
-
-          if (currentBasePath !== desiredBasePath) {
-            const suffix = pathname.slice(currentBasePath.length) || "/home";
-            router.replace(`${desiredBasePath}${suffix}`);
-            return;
-          }
+        const desiredBasePath = getDefaultWorkspaceBasePath(role);
+        if (currentBasePath !== desiredBasePath) {
+          const suffix = pathname.slice(currentBasePath.length) || "/home";
+          router.replace(`${desiredBasePath}${suffix}`);
+          return;
         }
       }
 

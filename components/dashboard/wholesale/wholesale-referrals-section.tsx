@@ -13,7 +13,7 @@ import {
   DashboardListSection,
 } from "@/components/dashboard/dashboard-section-panel";
 import { Button } from "@/components/ui/button";
-import type { WholesaleCustomer, WholesaleReferral } from "@/lib/wholesale";
+import type { WholesaleCustomer, WholesaleProfile, WholesaleReferral } from "@/lib/wholesale";
 import { formatDate } from "./wholesale-display";
 import {
   buildWholesaleReferralTree,
@@ -31,6 +31,7 @@ type WholesaleReferralsSectionProps = {
   customersById: Map<string, WholesaleCustomer>;
   onCreateReferral: SubmitWholesaleReferral;
   pendingKey: string | null;
+  profilesById: ReadonlyMap<string, WholesaleProfile>;
   referrals: WholesaleReferral[];
 };
 export function WholesaleReferralsSection({
@@ -39,6 +40,7 @@ export function WholesaleReferralsSection({
   customersById,
   onCreateReferral,
   pendingKey,
+  profilesById,
   referrals,
 }: WholesaleReferralsSectionProps) {
   const uiText = useTranslations(
@@ -125,6 +127,7 @@ export function WholesaleReferralsSection({
 
       <WholesaleReferralsDialog
         customers={customers}
+        profilesById={profilesById}
         referrals={referrals}
         onCreateReferral={onCreateReferral}
         onOpenChange={setDialogOpen}

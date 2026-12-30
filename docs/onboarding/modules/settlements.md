@@ -53,12 +53,13 @@
 | [components/dashboard/wholesale/use-wholesale-settlement-release-allocation-form.ts](../../../components/dashboard/wholesale/use-wholesale-settlement-release-allocation-form.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/wholesale/use-wholesale-settlement-release-publication.ts](../../../components/dashboard/wholesale/use-wholesale-settlement-release-publication.ts) | 已审拆分：按账号和标签页管理待确认编号；调度发布、只读核对与双语失败反馈 |
 | [components/dashboard/wholesale/use-wholesale-settlement-release-review.tsx](../../../components/dashboard/wholesale/use-wholesale-settlement-release-review.tsx) | 待审候选：交互状态、请求调度或恢复 Hook |
+| [components/dashboard/wholesale/wholesale-settlement-release-allocation-amount.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-amount.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/wholesale/wholesale-settlement-release-client.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-client.tsx) | 待审候选：页面组装或客户端交互入口 |
-| [components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx) | 已审保留：按绑定账号身份提供发布客户选项；维护正式客户和临时名称输入；提交前核对并支持恢复回执 |
+| [components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-settlement-release-display.ts](../../../components/dashboard/wholesale/wholesale-settlement-release-display.ts) | 已审保留：整理列表索引与当前业务员归属；派生分配余额、状态和最近处理时间；构造搜索文本与简要描述 |
-| [components/dashboard/wholesale/wholesale-settlement-release-section.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-section.tsx) | 已审保留：协调业务员、日期、状态筛选与分页；呈现全局汇总和待核对入口；连接收款发布与分配弹窗 |
+| [components/dashboard/wholesale/wholesale-settlement-release-section.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-settlement-release-summary.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-summary.tsx) | 已审保留：展示收款统计及按币种余额 |
 | [components/dashboard/wholesale/wholesale-settlement-release-table.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-table.tsx) | 已审保留：展示结汇明细、客户归属及经办历史；按角色与状态提供分配、调整和取消操作 |
 | [lib/ai-assistant/settlement-release-command.ts](../../../lib/ai-assistant/settlement-release-command.ts) | 已审保留：识别单笔可验证的结汇指令；解析客户、金额、日期和备注 |

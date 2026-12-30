@@ -26,12 +26,11 @@ const roles: {
   { role: "manager", scope: "all", manage: true },
   { role: "operator", scope: "all", manage: false },
   { role: "client", scope: "own", manage: false },
-  { role: "recruiter", scope: "none", manage: false },
-  { role: "promoter", scope: "none", manage: false },
+  { role: "operator", scope: "none", manage: false },
 ];
 
 for (const { role, scope, manage } of roles) {
-  test.describe(`订单附件岗位 ${role}`, () => {
+  test.describe(`订单附件岗位 ${role} ${scope}`, () => {
     test.use({ learningRole: role });
     test("真实页面与Storage读取范围，双语桌面手机", async ({
       page,
@@ -58,10 +57,10 @@ for (const { role, scope, manage } of roles) {
       });
       let cleanup;
       try {
-        // 只给本次测试账号声明批发业务，用于分离岗位栏目权限；推广沿用当前未开通状态。
-        if (role !== "promoter")
-          executeLearningSql(`insert into public.user_workspace_business_access(user_id,business_key,is_enabled)
-          values('${learningUser.id}','wholesale',true)on conflict(user_id,business_key)do update set is_enabled=true;`);
+        // 同一运营岗位分别验证开通与未开通批发时，页面和附件的访问边界。
+        executeLearningSql(`insert into public.user_workspace_business_access(user_id,business_key,is_enabled)
+          values('${learningUser.id}','wholesale',${scope !== "none"})
+          on conflict(user_id,business_key) do update set is_enabled=excluded.is_enabled;`);
         const initial = await fixture.upload(browser);
         const registrations = fixture.orders.map((id) =>
           initial.attachments.find(
@@ -103,7 +102,7 @@ for (const { role, scope, manage } of roles) {
         await loginLearningUser(
           page,
           learningUser,
-          role === "promoter" ? /\/business-unavailable$/ : undefined,
+          scope === "none" ? /\/business-unavailable$/ : undefined,
         );
         const response = await loginResponse,
           body = await response.json();
@@ -133,9 +132,7 @@ for (const { role, scope, manage } of roles) {
             await page.goto(route);
             const expectedUrl =
               scope === "none"
-                ? role === "promoter"
-                  ? /\/business-unavailable$/
-                  : /\/access-limited$/
+                ? /\/business-unavailable$/
                 : new RegExp(route + "$");
             // 栏目拒绝可能触发跳转；先等目标文档加载，避免在被销毁的页面中发请求。
             await expect(page).toHaveURL(expectedUrl);
@@ -201,11 +198,7 @@ for (const { role, scope, manage } of roles) {
             }
             expect(fixture.capture()).toEqual(before);
             if (scope === "none") {
-              await expect(page).toHaveURL(
-                role === "promoter"
-                  ? /\/business-unavailable$/
-                  : /\/access-limited$/,
-              );
+              await expect(page).toHaveURL(/\/business-unavailable$/);
               await expect(
                 page.getByRole("button", {
                   name: fixture.filenames[0],

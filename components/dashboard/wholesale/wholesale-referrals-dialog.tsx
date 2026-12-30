@@ -6,14 +6,16 @@ import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { DashboardFilterField } from "@/components/dashboard/dashboard-section-panel";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { Select } from "@/components/ui/select";
-import type { WholesaleCustomer, WholesaleReferral } from "@/lib/wholesale";
+import type { WholesaleCustomer, WholesaleProfile, WholesaleReferral } from "@/lib/wholesale";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 import { blockedReferralChildren } from "@/lib/wholesale-referral-rules";
 import type { SubmitWholesaleReferral } from "./wholesale-business-actions";
 import { WholesaleSubmitButton } from "./wholesale-ui";
 
 // 推荐关系由上层执行并核对保存结果。失败时留在弹窗，保留原来的两项选择。
-export function WholesaleReferralsDialog({ customers, referrals, onCreateReferral, onOpenChange, open, pending }: {
+export function WholesaleReferralsDialog({ customers, profilesById, referrals, onCreateReferral, onOpenChange, open, pending }: {
   customers: WholesaleCustomer[];
+  profilesById: ReadonlyMap<string, WholesaleProfile>;
   referrals: WholesaleReferral[];
   onCreateReferral: SubmitWholesaleReferral;
   onOpenChange: (open: boolean) => void;
@@ -25,7 +27,8 @@ export function WholesaleReferralsDialog({ customers, referrals, onCreateReferra
   const [referrer, setReferrer] = useState("");
   const [child, setChild] = useState("");
   const [error, setError] = useState("");
-  const customerOptions = customers.map((customer) => ({
+  // 仅限制新关系的候选人，原有关系全部参与防循环和已有上级检查。
+  const customerOptions = getCustomerChoices(customers, profilesById).map((customer) => ({
     label: customer.unique_name,
     value: customer.id,
   }));

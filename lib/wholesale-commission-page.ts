@@ -32,6 +32,8 @@ export async function getWholesaleCommissionPageRows(
     ]);
     return { customers, referralCommissionRows, commissionBoardErrors };
   }
+  // 推荐佣金筛选也要核对账号身份，订单或提成查询失败时仍保留可用的身份结果。
+  const profilesRequest = getWholesaleProfiles(supabase, false);
   const incentives = Promise.all([
     getAllWholesaleOrders(supabase, true),
     queryWholesaleRows<WholesaleCommission>(
@@ -42,7 +44,7 @@ export async function getWholesaleCommissionPageRows(
         .order("id", { ascending: false }),
       "批发提成",
     ),
-    getWholesaleProfiles(supabase, false),
+    profilesRequest,
     getCommissionRuleSettings(supabase),
   ])
     .then(([orders, commissions, profiles, commissionRuleSettings]) => ({
@@ -51,9 +53,10 @@ export async function getWholesaleCommissionPageRows(
       profiles,
       commissionRuleSettings,
     }))
-    .catch(() => {
+    .catch(async () => {
       commissionBoardErrors.salesman = "salesmanError";
-      return { orders: [], commissions: [], profiles: [], commissionRuleSettings: [] };
+      const profiles = await profilesRequest.catch(() => []);
+      return { orders: [], commissions: [], profiles, commissionRuleSettings: [] };
     });
   const [customers, incentiveRows, referralCommissionRows] = await Promise.all([
     getWholesaleCustomers(supabase),

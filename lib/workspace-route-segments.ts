@@ -1,8 +1,6 @@
 export const workspaceRouteSegments = [
   "admin",
   "salesman",
-  "promoter",
-  "recruiter",
   "manager",
   "operator",
   "finance",

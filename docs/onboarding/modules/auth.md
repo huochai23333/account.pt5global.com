@@ -101,20 +101,20 @@ Auth 验证身份，数据库验证岗位和状态；用户可编辑的 metadata
 | [components/auth/use-login-recovery.ts](../../../components/auth/use-login-recovery.ts) | 已审保留：登录恢复器 React 生命周期；Auth/网络事件与导航接合 |
 | [components/auth/use-register-wizard.ts](../../../components/auth/use-register-wizard.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [lib/auth-access-token.ts](../../../lib/auth-access-token.ts) | 已审保留：浏览器令牌载荷解码 |
-| [lib/auth-claims.ts](../../../lib/auth-claims.ts) | 已审保留：认证声明字段提取 |
-| [lib/auth-failure.ts](../../../lib/auth-failure.ts) | 已审保留：认证故障分类与重试判定 |
-| [lib/auth-metadata.ts](../../../lib/auth-metadata.ts) | 已审保留：岗位与状态白名单规范化；服务端 metadata 容器读取 |
+| [lib/auth-claims.ts](../../../lib/auth-claims.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/auth-failure.ts](../../../lib/auth-failure.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/auth-metadata.ts](../../../lib/auth-metadata.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/auth-operation-receipts.ts](../../../lib/auth-operation-receipts.ts) | 已审保留：Auth 请求接受凭证；目标用户身份返回凭证；空会话退出凭证 |
 | [lib/auth-request-transport.ts](../../../lib/auth-request-transport.ts) | 已审保留：认证请求有界传输；客户端传输绑定与互斥调用；等待取消与迟到拒绝订阅 |
-| [lib/auth-routing.ts](../../../lib/auth-routing.ts) | 已审保留：岗位工作区映射；工作区路径识别 |
-| [lib/auth-session-client.ts](../../../lib/auth-session-client.ts) | 已审保留：浏览器会话读取；恢复导航角色读取 |
+| [lib/auth-routing.ts](../../../lib/auth-routing.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/auth-session-client.ts](../../../lib/auth-session-client.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/auth-shell-content.ts](../../../lib/auth-shell-content.ts) | 已审保留：认证公开文案组装 |
 | [lib/browser-auth-session.ts](../../../lib/browser-auth-session.ts) | 已审保留：主动注销调度；本地认证存储与 Cookie 清理 |
-| [lib/current-app-access-context.ts](../../../lib/current-app-access-context.ts) | 已审保留：严格当前数据库权限读取 |
-| [lib/current-session-access-context.ts](../../../lib/current-session-access-context.ts) | 已审拆分：读取并规范化当前数据库岗位；复用同代次请求 |
+| [lib/current-app-access-context.ts](../../../lib/current-app-access-context.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/current-session-access-context.ts](../../../lib/current-session-access-context.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/current-session-auth.ts](../../../lib/current-session-auth.ts) | 已审拆分：读取会话、用户及声明；合并重复请求；有界处理短时超时 |
 | [lib/current-session-cache.ts](../../../lib/current-session-cache.ts) | 已审拆分：按客户端保存快照和请求；跟踪 Auth 事件及显式重置；阻止旧代次发布和清理 |
-| [lib/current-session-context.ts](../../../lib/current-session-context.ts) | 已审拆分：区分服务器和浏览器读取；组合身份、声明和数据库岗位 |
+| [lib/current-session-context.ts](../../../lib/current-session-context.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/login-context.ts](../../../lib/login-context.ts) | 已审保留：登录身份与岗位业务一致性核对 |
 | [lib/login-recovery.ts](../../../lib/login-recovery.ts) | 已审保留：有界登录恢复状态机；会话与网络事件协调 |
 | [lib/password-recovery-session.ts](../../../lib/password-recovery-session.ts) | 已审保留：恢复会话状态核验；绑定 session_id 的恢复证明 |
@@ -124,7 +124,7 @@ Auth 验证身份，数据库验证岗位和状态；用户可编辑的 metadata
 | [lib/supabase-server.ts](../../../lib/supabase-server.ts) | 已审保留：请求内服务端 Supabase 客户端工厂 |
 | [lib/supabase.ts](../../../lib/supabase.ts) | 已审保留：公开 Supabase 连接配置；浏览器单例工厂与传输注册 |
 | [lib/use-supabase-auth-sync.ts](../../../lib/use-supabase-auth-sync.ts) | 已审保留：Auth 订阅与回调生命周期；可见性等待与卸载取消 |
-| [lib/verified-session-context.ts](../../../lib/verified-session-context.ts) | 已审保留：经 Auth 验证的严格身份与数据库权限组合 |
+| [lib/verified-session-context.ts](../../../lib/verified-session-context.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 
 ### Supabase
 

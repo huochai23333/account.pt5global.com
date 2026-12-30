@@ -3,7 +3,7 @@
 import * as FormControls from "@/components/ui/form-controls";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select } from "@/components/ui/select";
@@ -30,6 +30,7 @@ import { WholesaleOrderFeeFields } from "./wholesale-order-fee-fields";
 type WholesaleOrderEditDialogProps = {
   canReassignOrder: boolean;
   customers: WholesaleCustomer[];
+  originalCustomerName?: string;
   exchangeRates: ExchangeRateRow[];
   onOpenChange: (open: boolean) => void;
   onUpdateOrder: (formData: FormData) => Promise<boolean>;
@@ -41,6 +42,7 @@ type WholesaleOrderEditDialogProps = {
 export function WholesaleOrderEditDialog({
   canReassignOrder,
   customers,
+  originalCustomerName,
   exchangeRates,
   onOpenChange,
   onUpdateOrder,
@@ -59,6 +61,7 @@ export function WholesaleOrderEditDialog({
   );
   const review = useOrderDuplicateGuard();
   const formRef = useRef<HTMLFormElement>(null);
+  const [nextCustomerId, setNextCustomerId] = useState<string | null>(null);
   const draft = useWholesaleOrderDraft({
     open,
     pending: pending || review.checking,
@@ -75,6 +78,10 @@ export function WholesaleOrderEditDialog({
   if (!order) {
     return null;
   }
+  // 旧客户转岗后只回显原名称。用户明确改选前保留原关联，不把旧客户补回候选。
+  const customerId = nextCustomerId ?? order.customer_id;
+  const selectable = customers.some((customer) => customer.id === customerId);
+  const keepOriginal = !canReassignOrder || (!selectable && customerId === order.customer_id);
   return (
     <DashboardDialog
       description={uiText("description")}
@@ -103,24 +110,22 @@ export function WholesaleOrderEditDialog({
         }}
       >
         <FormControls.Input name="order_id" type="hidden" value={order.id} />
+        {keepOriginal ? (
+          <FormControls.Input name="customer_id" type="hidden" value={order.customer_id} />
+        ) : null}
         {!canReassignOrder ? (
-          <>
-            <FormControls.Input name="customer_id" type="hidden" value={order.customer_id} />
-            <FormControls.Input
-              name="sales_user_id"
-              type="hidden"
-              value={order.sales_user_id ?? ""}
-            />
-          </>
+          <FormControls.Input name="sales_user_id" type="hidden" value={order.sales_user_id ?? ""} />
         ) : null}
 
         <DashboardFilterField label={uiText("attribute001")}>
           <Select
             aria-label={uiText("attribute001")}
-            defaultValue={order.customer_id}
+            value={selectable ? customerId : null}
+            placeholder={keepOriginal ? originalCustomerName ?? "—" : uiText("text001")}
             disabled={!canReassignOrder}
-            name="customer_id"
+            name={keepOriginal ? undefined : "customer_id"}
             onValueChange={(customerId) => {
+              setNextCustomerId(customerId);
               draft.markDirty();
               review.select(formRef.current, "customer_id", customerId);
             }}
@@ -136,7 +141,7 @@ export function WholesaleOrderEditDialog({
                 value: customer.id,
               })),
             ]}
-            required
+            required={!keepOriginal}
           />
         </DashboardFilterField>
         <DashboardFilterField label={uiText("attribute002")} required>

@@ -19,6 +19,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { validateDatePickers } from "@/components/ui/date-picker-validation";
 import { Select } from "@/components/ui/select";
 import type { WholesaleCustomer, WholesaleProfile } from "@/lib/wholesale";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 import type {
   WholesaleLogisticsStoreAssignment,
   WholesaleLogisticsStoreOption,
@@ -73,6 +74,10 @@ export function WholesaleLogisticsAssignmentDialog({
   const [splitInterval, setSplitInterval] = useState(false);
   const [openedAt, setOpenedAt] = useState(0);
   const salesProfiles = getActiveSalesProfiles(profiles);
+  const customerChoices = useMemo(
+    () => getCustomerChoices(customers, profiles),
+    [customers, profiles],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -115,6 +120,10 @@ export function WholesaleLogisticsAssignmentDialog({
   };
 
   const splitting = Boolean(editing && splitInterval);
+  // 整段调整可保留原客户。拆分会新建归属区间，不能沿用已不再可选的客户。
+  const missingChoice = Boolean(customerId) && !customerChoices.some((c) => c.id === customerId);
+  const needsCustomerChoice = missingChoice && (splitting || editing?.customer_id !== customerId);
+  const originalName = missingChoice ? customers.find((c) => c.id === customerId)?.unique_name : null;
   const splitTime = splitting && splitFromDate
     ? Date.parse(`${splitFromDate}T00:00:00+08:00`)
     : null;
@@ -125,7 +134,7 @@ export function WholesaleLogisticsAssignmentDialog({
     (editing?.effective_to && splitTime >= Date.parse(editing.effective_to))
   );
   const save = async () => {
-    if (!salesUserId || outside || (splitting && splitTime === null)) return;
+    if (!salesUserId || needsCustomerChoice || outside || (splitting && splitTime === null)) return;
 
     if (!editing) {
       if (selectedStores.length === 0) return;
@@ -175,6 +184,7 @@ export function WholesaleLogisticsAssignmentDialog({
             disabled={
               saving ||
               !salesUserId ||
+              needsCustomerChoice ||
               (!editing && selectedStores.length === 0) ||
               (splitting && (!splitFromDate || Boolean(outside)))
             }
@@ -291,16 +301,23 @@ export function WholesaleLogisticsAssignmentDialog({
             <DashboardFilterField label={t("assignments.customer")}>
               <Select
                 aria-label={t("assignments.customer")}
+                aria-invalid={needsCustomerChoice}
                 onValueChange={(id) => setOwner((owner) => ({ ...owner, customerId: id }))}
                 options={[
                   { label: t("assignments.noCustomer"), value: "" },
-                  ...customers.map((customer) => ({
+                  ...customerChoices.map((customer) => ({
                     label: customer.unique_name,
                     value: customer.id,
                   })),
                 ]}
-                value={customerId}
+                placeholder={originalName ?? "—"}
+                value={missingChoice ? null : customerId}
               />
+              {needsCustomerChoice && (
+                <p className="mt-2 text-sm text-status-danger" role="alert">
+                  {t("assignmentFeedback.chooseCustomer")}
+                </p>
+              )}
             </DashboardFilterField>
           </div>
 

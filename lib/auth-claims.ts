@@ -11,8 +11,8 @@ export function getAuthClaimsUserId(claims: unknown) {
   return normalizeOptionalString(readRecord(claims)?.sub);
 }
 
-export function getAppRoleFromClaims(claims: unknown): AppRole | null {
-  return getAppRoleFromMetadataContainer(claims);
+export function getAppRoleFromClaims(claims: unknown, fallbackRole: AppRole | null = null): AppRole | null {
+  return getAppRoleFromMetadataContainer(claims, fallbackRole);
 }
 
 export function getUserStatusFromClaims(claims: unknown): UserStatus | null {

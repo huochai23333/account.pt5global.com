@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import * as utils from "../../components/dashboard/customer-inventory/customer-inventory-dialog-utils.ts";
 import { inventorySalesSelection } from "../../lib/customer-inventory-salespeople.ts";
+import { getCustomerChoices } from "../../lib/wholesale-customer-choices.ts";
 
 const account = (user_id, role, status = "active") => ({
   user_id, role, status, name: user_id, email: null,
@@ -67,6 +68,7 @@ function orderDialog(kind, original) {
   let fields, index;
   function element(type, props) {
     if (props.name === "customerId") fields.customer = props;
+    if (props.label === "fields.customer") fields.customerHint = props.hint;
     if (props.type === "submit") fields.save = props;
     if (type === "form") fields.submit = () => props.onSubmit({ preventDefault() {} });
   }
@@ -76,8 +78,9 @@ function orderDialog(kind, original) {
       return [state[slot], (value) => { state[slot] = value; }];
     } },
     "react/jsx-runtime": { jsx: element, jsxs: element },
-    "next-intl": { useTranslations: () => (key) => key },
+    "next-intl": { useTranslations: () => (key, values) => values?.name ?? key },
     "@/lib/customer-inventory-salespeople": { inventorySalesSelection },
+    "@/lib/wholesale-customer-choices": { getCustomerChoices },
     "./customer-inventory-dialog-utils": utils,
   };
   vm.runInNewContext(dialogCode, {
@@ -92,11 +95,15 @@ function orderDialog(kind, original) {
   });
   return {
     calls,
-    render(ids) {
+    render(ids, otherCustomers = []) {
       fields = {};
       index = 0;
+      const registered = ids.map((id) => ({
+        id, unique_name: id, customer_kind: "registered_account", registered_user_id: "client-" + id,
+      }));
       exports.CustomerInventoryOrderDialogs({
-        data: { customers: ids.map((id) => ({ id, unique_name: id })), profiles,
+        data: { customers: [...registered, ...otherCustomers],
+          profiles: [...profiles, ...registered.map((customer) => account(customer.registered_user_id, "client"))],
           currentUserId: "one", currencyOptions: ["USD"], items: [] },
         dialog: { kind, order: { id: "order", customer_id: original, sales_user_id: "one" } },
         runAction: async (key, message, perform) => perform({
@@ -143,4 +150,23 @@ test("inventory edits preserve the original customer and never silently switch a
     ["update_customer_inventory_order", "second"],
     ["update_customer_inventory_order", "first"],
   ]);
+});
+
+test("inventory keeps a former customer's name visible without offering a staff account for selection", () => {
+  const dialog = orderDialog("edit", "legacy");
+  const excluded = [
+    { id: "legacy", unique_name: "Original customer", customer_kind: "registered_account", registered_user_id: "admin" },
+    { id: "unlinked", unique_name: "Manual", customer_kind: "sales_created", registered_user_id: null },
+    { id: "unknown", unique_name: "Unknown", customer_kind: "registered_account", registered_user_id: "missing" },
+  ];
+  const form = dialog.render(["eligible"], excluded);
+  assert.equal(form.customerHint, "Original customer");
+  assert.deepEqual(Array.from(form.customer.options, (option) => option.value), ["eligible"]);
+  assert.equal(form.customer.value, null);
+  assert.equal(form.save.disabled, true);
+  form.submit();
+  assert.deepEqual(dialog.calls, []);
+  form.customer.onValueChange("eligible");
+  dialog.render(["eligible"], excluded).submit();
+  assert.deepEqual(dialog.calls, [["update_customer_inventory_order", "eligible"]]);
 });

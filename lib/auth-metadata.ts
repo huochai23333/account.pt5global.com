@@ -7,9 +7,7 @@ export const APP_ROLES = [
   "administrator",
   "operator",
   "manager",
-  "recruiter",
   "salesman",
-  "promoter",
   "finance",
   "client",
 ] as const satisfies readonly AppRole[];
@@ -35,8 +33,13 @@ export function normalizeUserStatus(value: unknown): UserStatus | null {
     : null;
 }
 
-export function getAppRoleFromMetadataContainer(value: unknown): AppRole | null {
-  return normalizeAppRole(getAppMetadata(value)?.role);
+export function getAppRoleFromMetadataContainer(
+  value: unknown,
+  fallbackRole: AppRole | null = null,
+): AppRole | null {
+  const metadata = getAppMetadata(value);
+  // 声明明确包含无效岗位时，不能从更旧的用户快照补回权限。
+  return metadata && Object.hasOwn(metadata, "role") ? normalizeAppRole(metadata.role) : fallbackRole;
 }
 
 export function getUserStatusFromMetadataContainer(value: unknown): UserStatus | null {

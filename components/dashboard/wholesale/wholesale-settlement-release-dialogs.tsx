@@ -13,6 +13,7 @@ import {
   dashboardFilterInputClassName,
 } from "@/components/dashboard/dashboard-section-panel";
 import type { WholesaleCustomer, WholesaleProfile } from "@/lib/wholesale";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 import { getBeijingDateString } from "@/lib/exchange-rates";
 import { WholesaleSubmitButton, WholesaleTextarea } from "./wholesale-ui";
 import type { SettlementReleasePublicationActions } from "./use-wholesale-settlement-release-publication";
@@ -43,12 +44,10 @@ export function WholesaleSettlementReleaseCreateDialog({
   const [needsCheck, setNeedsCheck] = useState(publication.hasPending);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
-  // 客户档案可能仍绑定已转岗的员工。只认绑定账号当前的客户身份，手建客户无需注册。
-  const customers = useMemo(() => visibleCustomers.filter((customer) =>
-    customer.registered_user_id === null
-      ? customer.customer_kind === "sales_created"
-      : profilesById.get(customer.registered_user_id)?.role === "client",
-  ), [visibleCustomers, profilesById]);
+  const customers = useMemo(
+    () => getCustomerChoices(visibleCustomers, profilesById),
+    [visibleCustomers, profilesById],
+  );
   const selectedCustomer = useMemo(
     () =>
       customers.find((customer) => customer.id === selectedCustomerId) ?? null,

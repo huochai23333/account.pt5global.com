@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, LoaderCircle, Sparkles, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { DashboardDialog } from "@/components/dashboard/dashboard-dialog";
@@ -12,7 +12,9 @@ import type {
   WholesaleCustomer,
   WholesaleOrder,
   WholesaleOrderSettlement,
+  WholesaleProfile,
 } from "@/lib/wholesale";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 import type {
   WholesaleSettlementRelease,
   WholesaleSettlementReleaseAllocation,
@@ -23,6 +25,7 @@ import { formatSettlementReleaseSummary } from "./wholesale-settlement-release-d
 import type { SettlementReleaseAllocationSubmission } from "./use-wholesale-settlement-release-actions";
 import { useWholesaleSettlementReleaseAllocationForm } from "./use-wholesale-settlement-release-allocation-form";
 import { useSettlementReleaseReview } from "./use-wholesale-settlement-release-review";
+import { AmountSummary } from "./wholesale-settlement-release-allocation-amount";
 import { WholesaleSettlementReleaseAllocationOrderList } from "./wholesale-settlement-release-allocation-order-list";
 
 type AllocationDialogProps = {
@@ -32,6 +35,7 @@ type AllocationDialogProps = {
   onRefreshOrders: () => void;
   allocations: WholesaleSettlementReleaseAllocation[];
   customers: WholesaleCustomer[];
+  profilesById: ReadonlyMap<string, WholesaleProfile>;
   onClearAllocations: (
     submission: SettlementReleaseClearSubmission,
     onError: (message: string) => void,
@@ -53,6 +57,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
   onRefreshOrders,
   allocations,
   customers,
+  profilesById,
   onClearAllocations,
   onOpenChange,
   onSaveAllocations,
@@ -76,8 +81,16 @@ export function WholesaleSettlementReleaseAllocationDialog({
   });
   const [clearAllocationIds] = useState(() => form.activeAllocationIds);
   const hasFixedCustomer = Boolean(release.customer_id);
+  const choices = useMemo(() => getCustomerChoices(customers, profilesById), [customers, profilesById]);
+  const unavailable = Boolean(form.customerId) && !choices.some((item) => item.id === form.customerId);
+  const originalName = unavailable
+    ? customers.find((item) => item.id === form.customerId)?.unique_name ?? release.customer_name
+    : null;
   const busy = pendingAction !== null || refreshing;
-  const blocked = stale || form.incomplete;
+  const blocked = stale || form.incomplete || unavailable;
+  const warning = unavailable
+    ? uiText("unavailableCustomer", { name: originalName ?? "—" })
+    : uiText("stale");
   const review = useSettlementReleaseReview({
     ...release, customer_id: form.customerId || null,
   }, busy || blocked, {
@@ -117,7 +130,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
               <span className="text-status-danger">{money(amount)} → {money(next)}</span>
             </div>
           ))}
-          {blocked ? <InlineWarning text={uiText("stale")} /> : null}
+          {blocked ? <InlineWarning text={warning} /> : null}
           {!blocked && review.warning}
           <div className="flex flex-wrap justify-end gap-2">
             <Button type="button" variant="outline" disabled={isPending}
@@ -171,16 +184,16 @@ export function WholesaleSettlementReleaseAllocationDialog({
             onValueChange={(id) => { review.reset(); form.setCustomerId(id); }}
             options={[
               { label: uiText("selectCustomer"), value: "" },
-              ...customers.map((customer) => ({
+              ...choices.map((customer) => ({
                 label: customer.unique_name,
                 value: customer.id,
               })),
             ]}
-            value={form.customerId}
+            value={unavailable ? "" : form.customerId}
           />
         </FormControls.Field>
 
-        {blocked ? <InlineWarning text={uiText("stale")} /> : null}
+        {blocked ? <InlineWarning text={warning} /> : null}
         {form.history.length > 0 ? (
           <section className="grid min-w-0 gap-2 rounded-record-card border border-border-subtle bg-surface-inset p-4">
             <h3 className="flex flex-wrap justify-between gap-2 font-semibold">
@@ -230,7 +243,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
             </p>
           </div>
           <Button
-            disabled={!form.customerId || isPending}
+            disabled={!form.customerId || unavailable || isPending}
             onClick={() => { review.reset(); form.fillSuggestion(); }}
             type="button"
             variant="outline"
@@ -248,7 +261,7 @@ export function WholesaleSettlementReleaseAllocationDialog({
             {uiText(refreshing ? "refreshing" : "refreshOrders")}
           </Button>
         </div>
-        {form.customerId ? (
+        {form.customerId && !unavailable ? (
           <WholesaleSettlementReleaseAllocationOrderList
             currency={release.release_currency}
             onAmountChange={(id, value) => { review.reset(); form.setAllocationAmount(id, value); }}
@@ -348,36 +361,6 @@ export function WholesaleSettlementReleaseAllocationDialog({
         </div>
       </form>
     </DashboardDialog>
-  );
-}
-
-function AmountSummary({
-  label,
-  tone = "neutral",
-  value,
-}: {
-  label: string;
-  tone?: "neutral" | "success" | "warning";
-  value: string;
-}) {
-  return (
-    <div
-      className="min-w-0 rounded-metric-card border border-border-subtle bg-surface-panel p-4"
-      data-tone={tone}
-    >
-      <p className="text-xs font-semibold text-content-muted">{label}</p>
-      <p
-        className={
-          tone === "success"
-            ? "mt-1 break-words text-lg font-bold text-status-success [overflow-wrap:anywhere]"
-            : tone === "warning"
-              ? "mt-1 break-words text-lg font-bold text-status-warning [overflow-wrap:anywhere]"
-              : "mt-1 break-words text-lg font-bold text-content-strong [overflow-wrap:anywhere]"
-        }
-      >
-        {value}
-      </p>
-    </div>
   );
 }
 

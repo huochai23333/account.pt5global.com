@@ -119,9 +119,14 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       expect(saved.files).toHaveLength(1);
       expect(saved.operations).toHaveLength(1);
 
-      // 只变更本次账号的真实数据库岗位。账号仍有效，但推广岗位在本地无客户目录权限。
-      executeLearningSql(`update public.user_roles_data set role_id=(select id from public.user_roles where role='promoter')
-        where user_id='${learningStaff.id}';`);
+      // 只撤回本次夹具的客户目录权限。运营仍能使用自己的资料库，但未开通批发业务。
+      executeLearningSql(`begin;
+        update public.user_roles_data set role_id=(select id from public.user_roles where role='operator')
+          where user_id='${learningStaff.id}';
+        insert into public.user_workspace_business_access(user_id,business_key,is_enabled)
+          values ('${learningStaff.id}','wholesale',false)
+          on conflict (user_id,business_key) do update set is_enabled=false;
+        commit;`);
       const pending = page.getByRole("button", { name: copy.reconcile, exact: true });
       const [response] = await Promise.all([checkOriginalOperation(page), pending.click()]);
       expect(response.status()).toBe(403);
@@ -131,7 +136,7 @@ for (const [locale, width] of [["zh", 1440], ["en", 390]] as const) {
       await expect(page.locator(`[data-document-file="${saved.files[0].id}"]`)).toHaveCount(0);
       expect(fixture.read()).toEqual(saved);
       expect(await fixture.download(saved.files[0].storage_path)).toEqual(bytes);
-      await page.goto(`/promoter/documents${location}`);
+      await page.goto(`/operator/documents${location}`);
       await expect(page.getByRole("alert").filter({ hasText: copy.errors.forbidden })).toBeVisible();
       await expect(page.getByText(fixture.filename, { exact: true })).toHaveCount(0);
       expect(fixture.read()).toEqual(saved);

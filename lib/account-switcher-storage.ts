@@ -1,4 +1,5 @@
-import type { AppRole } from "./auth-routing";
+import { APP_ROLES } from "./auth-metadata";
+import { getDefaultSignedInPathForRole, type AppRole } from "./auth-routing";
 
 const ACCOUNT_SWITCHER_STORAGE_VERSION = 2 as const;
 const ACCOUNT_SWITCHER_STORAGE_KEY =
@@ -8,17 +9,6 @@ const ACCOUNT_SWITCHER_PENDING_KEY =
 
 export const ACCOUNT_SWITCHER_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const PENDING_LOGIN_TTL_MS = 30 * 60 * 1000;
-
-const APP_ROLES: readonly AppRole[] = [
-  "administrator",
-  "client",
-  "finance",
-  "manager",
-  "operator",
-  "promoter",
-  "recruiter",
-  "salesman",
-];
 
 export type AccountSwitcherAccountIdentity = {
   defaultPath: string;
@@ -282,7 +272,7 @@ function isAccountIdentity(
     typeof account.email === "string" &&
     typeof account.displayName === "string" &&
     isAppRole(account.role) &&
-    typeof account.defaultPath === "string"
+    account.defaultPath === getDefaultSignedInPathForRole(account.role)
   );
 }
 

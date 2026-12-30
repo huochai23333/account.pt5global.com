@@ -15,9 +15,9 @@ const scenarios = [
   { role: "finance", access: "link", locale: "en", width: 390 },
   { role: "manager", access: "record", locale: "zh", width: 1440 },
   { role: "operator", access: "section-denied", locale: "en", width: 390 },
-  { role: "recruiter", access: "section-denied", locale: "zh", width: 1440 },
+  { role: "client", access: "section-denied", locale: "zh", width: 1440 },
   { role: "client", access: "section-denied", locale: "en", width: 390 },
-  { role: "promoter", access: "business-denied", locale: "zh", width: 1440 },
+  { role: "operator", access: "business-denied", locale: "zh", width: 1440 },
 ] as const satisfies ReadonlyArray<{
   role: AppRole;
   access: "record" | "link" | "section-denied" | "business-denied";
@@ -62,11 +62,11 @@ for (const { role, access, locale, width } of scenarios) {
           values ('${id}','${name}');`);
         const initial = read();
         expect(initial).toMatchObject({ customer: { id }, archiveCount: 1 });
-        if (access === "section-denied") {
-          // 先给专属账号开通批发，才能区分整个业务不可用与客户栏目不向该岗位开放。
+        if (access === "section-denied" || access === "business-denied") {
+          // 用本次账号的真实业务授权区分整项业务停用和仅客户栏目不可用。
           executeLearningSql(`insert into public.user_workspace_business_access(user_id,business_key,is_enabled)
-            values ('${actorId}','wholesale',true)
-            on conflict (user_id,business_key) do update set is_enabled=true;`);
+            values ('${actorId}','wholesale',${access === "section-denied"})
+            on conflict (user_id,business_key) do update set is_enabled=excluded.is_enabled;`);
         }
         expect(queryAsUser(actorId, `select public.current_app_role() || '|' || public.current_user_has_wholesale_access();`))
           .toBe(`${role}|${access !== "business-denied"}`);

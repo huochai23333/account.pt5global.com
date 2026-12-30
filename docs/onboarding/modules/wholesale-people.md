@@ -63,7 +63,7 @@
 | [components/dashboard/wholesale/wholesale-referrals-section.tsx](../../../components/dashboard/wholesale/wholesale-referrals-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/business-referrals.ts](../../../lib/business-referrals.ts) | 已审保留：生成注册推荐链接 |
 | [lib/client-business-access.ts](../../../lib/client-business-access.ts) | 已审拆分：分批读取管理员业务候选；提交开通并核对档案和授权 |
-| [lib/sales-staff-roles.ts](../../../lib/sales-staff-roles.ts) | 已审保留：定义批发销售岗位和包含推广员的销售人员范围，提供对应类型守卫 |
+| [lib/sales-staff-roles.ts](../../../lib/sales-staff-roles.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/salesman-business-access.ts](../../../lib/salesman-business-access.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-people-scope.ts](../../../lib/wholesale-people-scope.ts) | 已审拆分：按客户与创建人筛选推荐关系；从可见业务对象确定所需人员资料 |
 | [lib/wholesale-profiles.ts](../../../lib/wholesale-profiles.ts) | 已审保留：批发资料与身份查询；可关联账号候选 |

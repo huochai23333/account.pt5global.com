@@ -13,7 +13,9 @@ import {
   expectNotForbiddenPage,
   expectWorkspaceShell,
   loginAs,
+  loginWithAccount,
 } from "./helpers/auth";
+import { getNoBusinessOperatorAccount } from "./helpers/accounts";
 import {
   chooseSelectOption,
   expectSelectValue,
@@ -262,22 +264,21 @@ test.describe("店小秘物流永久档案", () => {
   for (const [role, path] of [
     ["client", "/client/wholesale/logistics"],
     ["operator", "/operator/wholesale/logistics"],
-    ["promoter", "/promoter/wholesale/logistics"],
   ] as const) {
     test(`${role} 不显示物流入口`, async ({ page }) => {
       await loginAs(page, role);
       await page.goto(path);
 
-      // 地推当前没有启用业务，路由守卫会先把账号带回业务停用说明；
-      // 客户和运营仍有可用工作区，因此访问物流页面时应进入权限提示页。
-      if (role === "promoter") {
-        await expect(page).toHaveURL(/\/business-unavailable(?:[?#].*)?$/);
-        await expect(
-          page.getByRole("heading", { name: "当前没有可使用的业务" }),
-        ).toBeVisible();
-      } else {
-        await expectForbiddenPage(page);
-      }
+      await expectForbiddenPage(page);
     });
   }
+
+  test("运营没有启用业务时不能绕过说明页查看物流", async ({ page }) => {
+    await loginWithAccount(page, getNoBusinessOperatorAccount());
+    await page.goto("/operator/wholesale/logistics");
+    await expect(page).toHaveURL(/\/business-unavailable(?:[?#].*)?$/);
+    await expect(
+      page.getByRole("heading", { name: "当前没有可使用的业务" }),
+    ).toBeVisible();
+  });
 });

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import {
   getRegressionAccount,
+  getNoBusinessOperatorAccount,
   getInactiveRegressionAccount,
   getStaleRoleRegressionAccount,
 } from "./helpers/accounts";
@@ -21,11 +22,6 @@ const workspaceRoles: readonly RegressionRole[] = [
   "finance",
 ];
 
-const rolesWithoutEnabledBusiness: readonly RegressionRole[] = [
-  "promoter",
-  "recruiter",
-];
-
 test.describe("authentication regression", () => {
   for (const role of workspaceRoles) {
     test(`${role} can sign in and reach its home workspace`, async ({
@@ -35,13 +31,9 @@ test.describe("authentication regression", () => {
     });
   }
 
-  for (const role of rolesWithoutEnabledBusiness) {
-    test(`${role} signs in and sees the current no-service page`, async ({
-      page,
-    }) => {
-      await loginAndExpectUnavailable(page, getRegressionAccount(role));
-    });
-  }
+  test("operator without any enabled business lands on the no-service page", async ({ page }) => {
+    await loginAndExpectUnavailable(page, getNoBusinessOperatorAccount());
+  });
 
   test("restored session uses the database role instead of stale Auth metadata", async ({
     page,

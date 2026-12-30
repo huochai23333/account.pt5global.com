@@ -20,14 +20,6 @@ const adminNavItems = createNavItems([
   ["referrals", "referrals"],
   ["commission", "wholesaleCommission"],
 ]);
-const salesNavItems = createNavItems([
-  ["orders", "wholesaleOrders"],
-  ["customers", "customers"],
-  ["people", "people"],
-  ["vip", "vip"],
-  ["referrals", "referrals"],
-  ["commission", "wholesaleCommission"],
-]);
 const salesmanNavItems = createNavItems([
   ["leads", "salesLeads"],
   ["customers", "customers"],
@@ -48,7 +40,6 @@ const clientNavItems = createNavItems([
 // 业务组长继承所有业务员入口，团队管理只在组长和管理员的菜单中追加。
 const managerNavItems = [...salesmanNavItems, ...createNavItems([["team", "team"]])];
 const operatorNavItems = createNavItems([["orders", "wholesaleOrders"]]);
-const recruiterNavItems = createNavItems([["referrals", "referrals"]]);
 
 // 财务继续参与订单、物流等日常协作，但客户联系方式和联系历史只向业务员开放。
 const financeNavItems = createNavItems([
@@ -71,8 +62,6 @@ export const wholesaleWorkspaceBusinessModule: WorkspaceBusinessModule = {
     finance: financeNavItems,
     manager: managerNavItems,
     operator: operatorNavItems,
-    promoter: salesNavItems,
-    recruiter: recruiterNavItems,
     salesman: salesmanNavItems,
   },
   pageEntry: "wholesale",
@@ -99,8 +88,6 @@ export const wholesaleWorkspaceBusinessModule: WorkspaceBusinessModule = {
     finance: createPageVariants(financeNavItems),
     manager: createPageVariants(managerNavItems),
     operator: createPageVariants(operatorNavItems),
-    promoter: createPageVariants(salesNavItems),
-    recruiter: createPageVariants(recruiterNavItems),
     salesman: createPageVariants(salesmanNavItems),
   },
 };

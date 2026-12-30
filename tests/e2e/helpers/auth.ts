@@ -31,8 +31,8 @@ export async function loginWithAccount(
   await page.locator('input[name="password"]').fill(account.password);
   await page.locator('form button[type="submit"]').click();
 
-  // 地推和招聘种子账号没有已启用业务，业务组长与业务员都进入各自的批发工作台。
-  if (["promoter", "recruiter"].includes(account.role)) {
+  // 同一岗位可以有不同的业务授权，只有专属无业务夹具才应落到说明页。
+  if (account.businessDisabled) {
     await expect(page).toHaveURL(/\/business-unavailable(?:[?#].*)?$/, {
       timeout: 30_000,
     });

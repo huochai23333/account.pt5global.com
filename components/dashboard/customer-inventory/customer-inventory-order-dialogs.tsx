@@ -14,6 +14,7 @@ import type {
   CustomerInventoryOrderItem,
   CustomerInventoryPageData,
 } from "@/lib/customer-inventory-types";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 
 import { CustomerInventoryOrderItemEditor } from "./customer-inventory-order-item-editor";
 import type { RunInventoryAction } from "./use-customer-inventory-actions";
@@ -56,13 +57,16 @@ export function CustomerInventoryOrderDialogs({
   const formId = `inventory-order-${dialog.kind}-form`;
   const order = dialog.kind === "create" ? null : dialog.order;
   const actionKey = `${dialog.kind}:${order?.id ?? "new"}`;
-  const customerOptions = data.customers.map((customer) => ({
+  const customerOptions = getCustomerChoices(data.customers, data.profiles, true).map((customer) => ({
     label: customer.unique_name,
     value: customer.id,
   }));
   // 显式传 null，避免 Select 在新增或原客户已不可选时自行选中首项。
   const requestedCustomerId = pickedCustomerId ?? order?.customer_id;
   const customerId = customerOptions.find(({ value }) => value === requestedCustomerId)?.value ?? null;
+  const previousCustomer = order && !customerOptions.some(({ value }) => value === order.customer_id)
+    ? data.customers.find((customer) => customer.id === order.customer_id)?.unique_name ?? order.customer_id
+    : null;
   const sales = inventorySalesSelection(
     data.profiles,
     order ? order.sales_user_id : data.currentUserId,
@@ -191,7 +195,12 @@ export function CustomerInventoryOrderDialogs({
       >
         {dialog.kind === "create" || dialog.kind === "edit" ? (
           <>
-            <FormControls.Field label={t("fields.customer")} required>
+            <FormControls.Field
+              label={t("fields.customer")}
+              hint={previousCustomer ? t("orderDialogs.previousCustomer", { name: previousCustomer }) : undefined}
+              error={!customerOptions.length ? t("orderDialogs.noCustomer") : undefined}
+              required
+            >
               <Select
                 disabled={!customerOptions.length || pendingKey === actionKey}
                 name="customerId"

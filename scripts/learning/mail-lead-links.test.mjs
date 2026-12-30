@@ -144,7 +144,7 @@ test("列表回执缺失或收件记录无法核对时拒绝返回内容", async
 });
 
 test("会话失效、停用或非邮件岗位在读取请求体和访问服务端 RPC 前被拦截", async () => {
-  for (const auth of [{ userId: null }, { status: "suspended" }, { role: "promoter" }]) {
+  for (const auth of [{ userId: null }, { status: "suspended" }, { role: "promoter" }, { role: "recruiter" }]) {
     const f = fixture(auth);
     assert.equal((await f.get()).status, 401);
     assert.equal((await f.post("{")).status, 401);

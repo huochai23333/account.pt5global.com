@@ -36,9 +36,11 @@ import { useWholesaleReferralCommissionViewModel } from "./use-wholesale-referra
 
 const ALL = "all";
 export function WholesaleReferralCommissionSection({
+  customerChoices,
   customersById,
   referralRows,
 }: {
+  customerChoices: readonly WholesaleCustomer[];
   customersById: Map<string, WholesaleCustomer>;
   referralRows: WholesaleReferralCommissionRow[];
 }) {
@@ -58,7 +60,7 @@ export function WholesaleReferralCommissionSection({
     filteredRows,
     totals,
     activeCount,
-  } = useWholesaleReferralCommissionViewModel(customersById, referralRows);
+  } = useWholesaleReferralCommissionViewModel(customersById, referralRows, customerChoices);
   return (
     <DashboardListSection
       ariaLabel={uiText("attribute004")}
@@ -101,7 +103,7 @@ export function WholesaleReferralCommissionSection({
                 ),
                 value: ALL,
               },
-              ...[...customersById.values()].map((customer) => ({
+              ...customerChoices.map((customer) => ({
                 label: customer.unique_name,
                 value: customer.id,
               })),

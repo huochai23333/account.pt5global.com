@@ -36,7 +36,7 @@ JWT 载荷解码只是读取 JSON，不验证签名。`auth-claims.ts`、`auth-m
 
 原 [注册向导测试](../../../tests/e2e/registration-wizard.spec.ts) 的五例分别检查资料返回后保留、无效邀请码反馈、批发邀请码与已失效邀请码、390px 减少动画和显式英文选择。没有点击「立即注册」，所以不证明账号创建、注册触发器、推荐绑定、邮件投递或重复提交安全。空邀请码在浏览器内得到 optional 上下文；非空值由 `get_signup_invite_context` 读取数据库的 `referral_code`、实际岗位和业务启用配置，不按邀请码前缀判断。
 
-`SALETEST1`、`PROMO001` 是既有专属种子数据约定，不是可硬编码的业务规则；以后运行前须确认专属隔离实例已准备对应归属、有效期和使用次数。语言助手设置的是 `bs-locale` Cookie，此例未显式切换浏览器语言，标题已改为「英文选择生效」。中文/英文、桌面/手机没有形成完整交叉矩阵，也没有覆盖离线、空数据或权限终态。原受限助手仍禁止加载，注册/推荐重复业务验证按用户要求跳过，五例保持 `not_run`。[源码核对与限定验证记录](../reference/verification-2026-11-06-classification-access-e2e-review.md#2026-11-10推荐目录与注册向导原源码)
+在[本地固定种子](../how-to/local-development.md#选择本地测试账号)中，`SALETEST1` 应进入填写账号资料步骤。已删除账号的旧邀请码 `PROMO001` 和 `RECTEST01` 应显示「邀请码不存在，请确认后重新输入。」，保留原输入并停留在邀请码步骤。英文用例通过 `bs-locale` Cookie 显式选择语言。历史执行范围见[源码核对与限定验证记录](../reference/verification-2026-11-06-classification-access-e2e-review.md#2026-11-10推荐目录与注册向导原源码)。
 
 找回页区分普通请求和经过验证的恢复会话。地址参数 `type=recovery` 不代表已验证。`app/auth/confirm/route.ts` 完成 OTP 验证；本地 Auth 的恢复证明绑定 session_id 并使用 HttpOnly Cookie。表单状态在 `use-forgot-password-view-model.ts`，更新密码后还读取空会话凭证。
 

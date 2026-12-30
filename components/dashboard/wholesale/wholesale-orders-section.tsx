@@ -1,11 +1,12 @@
 "use client";
 import { UiMessage } from "@/components/i18n/ui-message";
 import { useTranslations } from "next-intl";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hasWholesaleOrderInternalFields } from "@/lib/wholesale";
 import type { WholesaleOrderListItem } from "@/lib/wholesale";
+import { getCustomerChoices } from "@/lib/wholesale-customer-choices";
 import { useWholesaleOrderFilters } from "./use-wholesale-order-filters";
 import { useWholesaleOrderPage } from "./use-wholesale-order-page";
 import { useWholesaleOrderListHandlers } from "./use-wholesale-order-list-handlers";
@@ -54,6 +55,11 @@ function OrderContent({
     "UiText.components_dashboard_wholesale_wholesale_orders_section",
   );
   const t = useTranslations("WholesaleBusiness.ordersUi");
+  // 三处客户选择框共用候选名单。历史订单、变更记录及权限判断仍读取原档案。
+  const customerChoices = useMemo(
+    () => getCustomerChoices(customers, profilesById),
+    [customers, profilesById],
+  );
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [selectedEditOrder, setSelectedEditOrder] =
     useState<WholesaleOrderListItem | null>(null);
@@ -138,7 +144,7 @@ function OrderContent({
     >
       <DuplicatePanel mode="orders" onInspect={filterState.inspectOrder} />
       <WholesaleOrderFiltersPanel
-        customers={customers}
+        customers={customerChoices}
         filters={filterState.filters}
         hasActiveFilters={filterState.hasActiveFilters}
         // 客户的订单数据已经由数据库限制为本人范围，所以前端隐藏无意义的客户筛选框。
@@ -190,7 +196,7 @@ function OrderContent({
       ) : null}
 
       <WholesaleOrderFormDialog
-        customers={customers}
+        customers={customerChoices}
         exchangeRates={exchangeRates}
         onCreateOrder={(formData) =>
           onCreateOrder(formData, refreshOrderAndChecks)
@@ -205,7 +211,8 @@ function OrderContent({
       hasWholesaleOrderInternalFields(selectedEditOrder) ? (
         <WholesaleOrderEditDialog
           canReassignOrder={canReassignOrder}
-          customers={customers}
+          customers={customerChoices}
+          originalCustomerName={customersById.get(selectedEditOrder.customer_id)?.unique_name}
           exchangeRates={exchangeRates}
           key={selectedEditOrder.id}
           onOpenChange={(open) => {

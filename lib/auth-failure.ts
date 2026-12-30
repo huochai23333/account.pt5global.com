@@ -27,7 +27,7 @@ export function classifyAuthFailure(error: unknown): AuthFailureKind {
   if (code === "request_timeout" || status === 408 || status === 504 || name === "TimeoutError" ||
     (name === "AuthRetryableFetchError" && message === "timeout")) return "timeout";
   if (name === "AuthSessionMissingError" || status === 401 || [
-    "session_not_found", "session_missing", "bad_jwt", "jwt_expired",
+    "user_not_found", "session_not_found", "session_missing", "bad_jwt", "jwt_expired",
     "refresh_token_not_found", "refresh_token_already_used", "invalid_refresh_token",
   ].includes(code)) return "invalidSession";
   if ((name === "AuthRetryableFetchError" && status === 0) ||

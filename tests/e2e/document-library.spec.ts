@@ -1,6 +1,7 @@
 import { openItemMenu, createFolder } from "./helpers/document-explorer";
 import { expect, test } from "@playwright/test";
-import { setTestLocale } from "./helpers/auth";
+import { loginWithAccount, setTestLocale } from "./helpers/auth";
+import { getNoBusinessOperatorAccount } from "./helpers/accounts";
 import { authoritativeFiles, checkDocumentViewport, chooseDocumentFolder, cleanupDocuments, confirmFileObjects, documentAdmin, documentLogin, documentPdf, documentUser, readLibrary, uploadDocumentFiles } from "./helpers/document-library";
 import { readStorageObjectPresence } from "@/lib/storage-operation-object-presence";
 import { requireDocumentFixtureDatabase } from "./helpers/document-write-lock";
@@ -138,8 +139,9 @@ test("员工与管理员管理同一个资料文件夹，无业务员工也能�
         await expect(page.getByRole("dialog")).toHaveCount(0);
         expect(await authoritativeFiles([`${prefix}员工.txt`])).toHaveLength(0);
         expect(await readStorageObjectPresence(documentAdmin().storage.from("document-library"), own.storage_path)).toBe(false);
-        await documentLogin(page, "promoter");
-        await page.goto("/promoter/documents?scope=folder");
+        await page.context().clearCookies();
+        await loginWithAccount(page, getNoBusinessOperatorAccount());
+        await page.goto("/operator/documents?scope=folder");
         await uploadDocumentFiles(page, [`${prefix}无业务.txt`]);
         await confirmFileObjects(await authoritativeFiles([`${prefix}无业务.txt`]));
         await page.reload();

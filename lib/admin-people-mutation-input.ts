@@ -100,5 +100,5 @@ function normalizeInputWorkspaceBusinessAccess(
 
 function isFixedWorkspaceBusinessAccessRole(role: string) {
   // 这些角色的业务范围由产品规则固定，不能用表单提交的数组绕过。
-  return role === "administrator" || isWholesaleSalesRole(role) || role === "promoter";
+  return role === "administrator" || isWholesaleSalesRole(role);
 }

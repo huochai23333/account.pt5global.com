@@ -1,6 +1,41 @@
 import assert from "node:assert/strict";
 import { expect, test } from "@playwright/test";
+import { APP_ROLES, getAppRoleFromMetadataContainer, normalizeAppRole } from "../../lib/auth-metadata";
+import {
+  getAllowedWorkspaceBasePaths, getDefaultSignedInPathForRole, getWorkspaceBasePath, type AppRole,
+} from "../../lib/auth-routing";
+import { getCurrentAppAccessContext } from "../../lib/current-app-access-context";
 import { expectWorkspacePageContent } from "../e2e/helpers/workspace-page-contracts";
+
+test("六个现有岗位只能进入各自工作台", () => {
+  const workspaces = {
+    administrator: "/admin", operator: "/operator", manager: "/manager",
+    salesman: "/salesman", finance: "/finance", client: "/client",
+  } satisfies Record<AppRole, string>;
+  expect([...APP_ROLES].sort()).toEqual(Object.keys(workspaces).sort());
+  for (const role of APP_ROLES) {
+    expect(normalizeAppRole(role)).toBe(role);
+    expect(getAllowedWorkspaceBasePaths(role)).toEqual([workspaces[role]]);
+    expect(getDefaultSignedInPathForRole(role)).toBe(workspaces[role] + "/home");
+  }
+});
+
+for (const removed of ["recruiter", "promoter"]) {
+  test(`历史岗位 ${removed} 不授予客户或员工权限`, async () => {
+    const role = normalizeAppRole(removed);
+    expect(role).toBeNull();
+    expect(getAllowedWorkspaceBasePaths(role)).toEqual([]);
+    expect(() => getDefaultSignedInPathForRole(role)).toThrow();
+    expect(getWorkspaceBasePath(`/${removed}/home`)).toBeNull();
+    // 明确失效的岗位不能按旧缓存兜底。数据库仍返回旧岗位时应拒绝恢复会话。
+    const metadata = { app_metadata: { role: removed }, user_metadata: { role: "administrator" } };
+    expect(getAppRoleFromMetadataContainer(metadata, "client")).toBeNull();
+    expect(getAppRoleFromMetadataContainer(metadata, "administrator")).toBeNull();
+    const db = { rpc: async () => ({ data: [{ role: removed, status: "active" }], error: null }) };
+    await expect(getCurrentAppAccessContext(db as unknown as Parameters<typeof getCurrentAppAccessContext>[0]))
+      .rejects.toMatchObject({ kind: "invalidSession" });
+  });
+}
 
 // 独立手写页面夹具，不从被测约定表生成正文；正例先确认标题与控件能通过。
 const fixtures = [

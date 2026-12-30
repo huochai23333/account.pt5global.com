@@ -1,5 +1,5 @@
 import { appendFileSync } from "node:fs";
-import { getRegressionAccount, type RegressionRole } from "./accounts";
+import { getNoBusinessOperatorAccount, getRegressionAccount, type RegressionRole } from "./accounts";
 import { documentAdmin, documentReader } from "./document-access";
 import { createDocumentFixtureStore } from "../../test-support/document-fixture-store";
 import { cleanupDocumentFixtures } from "../../test-support/document-fixture-cleanup";
@@ -17,17 +17,16 @@ async function readerForActor(actorId: string) {
     "administrator",
     "manager",
     "operator",
-    "recruiter",
     "salesman",
-    "promoter",
     "finance",
     "client",
   ];
   const role = roles.find(
     (candidate) => getRegressionAccount(candidate).email === profile.data.email,
   );
-  if (!role) throw new Error("fixture_batch_actor_not_seeded");
-  const reader = await documentReader(role);
+  const account = role ? getRegressionAccount(role) : getNoBusinessOperatorAccount();
+  if (account.email !== profile.data.email) throw new Error("fixture_batch_actor_not_seeded");
+  const reader = await documentReader(account);
   const identity = await reader.auth.getUser();
   if (identity.error) throw identity.error;
   if (identity.data.user?.id !== actorId)

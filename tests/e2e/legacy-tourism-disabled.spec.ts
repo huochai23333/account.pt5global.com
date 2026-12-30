@@ -1,28 +1,26 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { getRegressionAccount } from "./helpers/accounts";
-import { loginAs, setTestLocale } from "./helpers/auth";
+import { getNoBusinessOperatorAccount } from "./helpers/accounts";
+import { loginAs, loginWithAccount, setTestLocale } from "./helpers/auth";
 
 test.describe("legacy tourism business shutdown", () => {
-  for (const role of ["recruiter", "promoter"] as const) {
-    test(`${role} 停留说明页后保持登录，主动退出才清除会话`, async ({ page }) => {
-      await loginAs(page, role);
-      await expect(page.getByRole("button", { name: "退出登录" })).toBeVisible();
-      await page.waitForTimeout(1200);
-      expect((await page.context().cookies()).filter((cookie) => /sb-.*-auth-token/.test(cookie.name)).length).toBeGreaterThan(0);
-      await page.getByRole("link", { name: "公司模板" }).click();
-      await expect(page).toHaveURL(new RegExp(`/${role}/company-templates`));
-      await page.goBack();
-      await page.getByRole("button", { name: "退出登录" }).click();
-      await expect(page).toHaveURL(/\/login(?:[?#].*)?$/);
-      expect((await page.context().cookies()).filter((cookie) => /sb-.*-auth-token/.test(cookie.name))).toHaveLength(0);
-    });
-  }
+  test("未开通业务的运营停留说明页后保持登录，主动退出才清除会话", async ({ page }) => {
+    await loginWithAccount(page, getNoBusinessOperatorAccount());
+    await expect(page.getByRole("button", { name: "退出登录" })).toBeVisible();
+    await page.waitForTimeout(1200);
+    expect((await page.context().cookies()).filter((cookie) => /sb-.*-auth-token/.test(cookie.name)).length).toBeGreaterThan(0);
+    await page.getByRole("link", { name: "公司模板" }).click();
+    await expect(page).toHaveURL(/\/operator\/company-templates$/);
+    await page.goBack();
+    await page.getByRole("button", { name: "退出登录" }).click();
+    await expect(page).toHaveURL(/\/login(?:[?#].*)?$/);
+    expect((await page.context().cookies()).filter((cookie) => /sb-.*-auth-token/.test(cookie.name))).toHaveLength(0);
+  });
 
-  test("tourism-only account signs in to the service notice and can sign out", async ({
+  test("operator without an enabled business signs in to the service notice and can sign out", async ({
     page,
   }) => {
-    const account = getRegressionAccount("promoter");
+    const account = getNoBusinessOperatorAccount();
 
     await setTestLocale(page, "zh");
     await page.goto("/login");
@@ -133,7 +131,7 @@ test.describe("legacy tourism business shutdown", () => {
 
   test("service notice and registration stay usable at 390px", async ({ page }) => {
     await page.setViewportSize({ height: 844, width: 390 });
-    const account = getRegressionAccount("promoter");
+    const account = getNoBusinessOperatorAccount();
 
     await setTestLocale(page, "zh");
     await page.goto("/login");

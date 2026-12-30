@@ -1,6 +1,6 @@
 import { type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { getRegressionAccount, type RegressionRole } from "./accounts";
+import { getRegressionAccount, type RegressionAccount, type RegressionRole } from "./accounts";
 import {
   getLocalSupabaseAdminClient,
   readLocalEnvValue,
@@ -42,7 +42,7 @@ export async function documentUser(role: RegressionRole) {
   return result.data.user_id as string;
 }
 
-export async function documentReader(role: RegressionRole) {
+export async function documentReader(actor: RegressionRole | RegressionAccount) {
   const url = readLocalEnvValue("NEXT_PUBLIC_SUPABASE_URL")!;
   if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(url))
     throw new Error("local_supabase_required");
@@ -52,7 +52,7 @@ export async function documentReader(role: RegressionRole) {
       readLocalEnvValue("NEXT_PUBLIC_SUPABASE_ANON_KEY")!,
     { auth: { persistSession: false } },
   );
-  const account = getRegressionAccount(role);
+  const account = typeof actor === "string" ? getRegressionAccount(actor) : actor;
   const result = await client.auth.signInWithPassword({
     email: account.email,
     password: account.password,

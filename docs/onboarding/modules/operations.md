@@ -55,7 +55,7 @@
 | [components/dashboard/admin-operation-records/admin-operation-records-display.ts](../../../components/dashboard/admin-operation-records/admin-operation-records-display.ts) | 已审保留：格式化上海时间与身份；映射岗位和账号状态；匹配可搜索的历史字段 |
 | [components/dashboard/admin-operation-records/admin-operation-records-row.tsx](../../../components/dashboard/admin-operation-records/admin-operation-records-row.tsx) | 已审拆分：展示单条记录的时间与参与者；展示名称、城市和权限变化 |
 | [components/dashboard/admin-operation-records/admin-operation-records-sections.tsx](../../../components/dashboard/admin-operation-records/admin-operation-records-sections.tsx) | 已审拆分：展示标题与权限提示；展示筛选控件；组装空状态与分页列表 |
-| [components/dashboard/admin-operation-records/use-admin-operation-records-view-model.ts](../../../components/dashboard/admin-operation-records/use-admin-operation-records-view-model.ts) | 已审拆分：建立双语标签；管理筛选与分页重置；匹配可见记录 |
+| [components/dashboard/admin-operation-records/use-admin-operation-records-view-model.ts](../../../components/dashboard/admin-operation-records/use-admin-operation-records-view-model.ts) | 待审候选：交互状态、请求调度或恢复 Hook |
 | [components/dashboard/dashboard-operational-summary.tsx](../../../components/dashboard/dashboard-operational-summary.tsx) | 已审保留：展示首要指标；展示来源或时间说明；展示辅助指标 |
 | [lib/admin-operation-records-contract.ts](../../../lib/admin-operation-records-contract.ts) | 已审拆分：定义操作记录和筛选合同 |
 | [lib/admin-operation-records-mapping.ts](../../../lib/admin-operation-records-mapping.ts) | 已审拆分：转换账号日志快照；转换资料审核记录与参与者 |

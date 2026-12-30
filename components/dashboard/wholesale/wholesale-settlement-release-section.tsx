@@ -359,6 +359,7 @@ export function WholesaleSettlementReleaseSection({
             currentRelease?.status !== selectedAllocationRelease.status}
           allocations={allocations}
           customers={customers}
+          profilesById={profilesById}
           onClearAllocations={onClearAllocations}
           onOpenChange={(open) => {
             if (!open) setSelection(null);
