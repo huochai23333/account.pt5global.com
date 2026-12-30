@@ -37,6 +37,7 @@ import { WholesaleSettlementReleaseAllocationDialog } from "./wholesale-settleme
 import { WholesaleSettlementReleaseCreateDialog } from "./wholesale-settlement-release-dialogs";
 import {
   getSettlementReleaseSearchText,
+  indexSettlementReleaseRows,
   WHOLESALE_SETTLEMENT_RELEASE_STATUSES,
 } from "./wholesale-settlement-release-display";
 import { WholesaleSettlementReleaseTable } from "./wholesale-settlement-release-table";
@@ -117,6 +118,11 @@ export function WholesaleSettlementReleaseSection({
   const selectedAllocationRelease = selection?.release;
   const currentRelease = releases.find((item) => item.id === selectedAllocationRelease?.id);
   const [searchText, setSearchText] = useState("");
+  const [searchAllFields, setSearchAllFields] = useState(false);
+  function changeSearch(value: string, allFields = false) {
+    setSearchText(value);
+    setSearchAllFields(allFields);
+  }
   const [statusFilter, setStatusFilter] = useState(ALL);
   const [receivedFrom, setReceivedFrom] = useState("");
   const [receivedTo, setReceivedTo] = useState("");
@@ -126,28 +132,15 @@ export function WholesaleSettlementReleaseSection({
     setReceivedFrom("");
     setReceivedTo("");
   }
-  const ordersById = useMemo(
-    () => new Map(orders.map((order) => [order.id, order])),
-    [orders],
+  const {
+    allocationsByReleaseId, customersById, ordersById, profilesById, salesReps,
+  } = useMemo(
+    () => indexSettlementReleaseRows({ allocations, customers, orders, profiles, releases }),
+    [allocations, customers, orders, profiles, releases],
   );
-  const customersById = useMemo(
-    () => new Map(customers.map((customer) => [customer.id, customer])),
-    [customers],
-  );
-  const profilesById = useMemo(
-    () => new Map(profiles.map((profile) => [profile.user_id, profile])),
-    [profiles],
-  );
-  const allocationsByReleaseId = useMemo(() => {
-    // 列表的进度、订单摘要和搜索都需要同一组分配记录，集中分组可以避免每行反复扫描完整数组。
-    const grouped = new Map<string, WholesaleSettlementReleaseAllocation[]>();
-    for (const allocation of allocations) {
-      const rows = grouped.get(allocation.release_id) ?? [];
-      rows.push(allocation);
-      grouped.set(allocation.release_id, rows);
-    }
-    return grouped;
-  }, [allocations]);
+  const searchValue = normalizeSearchText(searchText);
+  const matchesRepName = salesReps.names.has(searchValue);
+  const salesRepOnly = matchesRepName && !searchAllFields;
   const currencyOptions = useMemo(() => {
     const values = new Set([
       ...FALLBACK_CURRENCIES,
@@ -157,7 +150,6 @@ export function WholesaleSettlementReleaseSection({
     return Array.from(values).filter(Boolean).sort();
   }, [orders, releases]);
   const filteredReleases = useMemo(() => {
-    const searchValue = normalizeSearchText(searchText);
     return releases.filter((release) => {
       // 收款日与日历控件都是 YYYY-MM-DD，直接比较即可包含首尾两天，避免时区偏移。
       if (receivedFrom && release.received_on < receivedFrom) return false;
@@ -166,6 +158,10 @@ export function WholesaleSettlementReleaseSection({
         if (!directNumbers.has(release.id)) return false;
       } else if (statusFilter !== ALL && release.status !== statusFilter) return false;
       if (!searchValue) return true;
+      const salesRep = normalizeSearchText(salesReps.byRelease.get(release.id));
+      // 完整姓名优先查名下客户，避免把替别人处理的收款算进来。仍可切换为全字段搜索。
+      if (salesRepOnly) return salesRep === searchValue;
+      if (salesRep.includes(searchValue)) return true;
       if (directNumbers.get(release.id)?.some((number) => normalizeSearchText(number).includes(searchValue))) return true;
       return normalizeSearchText(
         getSettlementReleaseSearchText({
@@ -185,7 +181,9 @@ export function WholesaleSettlementReleaseSection({
     receivedFrom,
     receivedTo,
     releases,
-    searchText,
+    salesRepOnly,
+    salesReps,
+    searchValue,
     statusFilter,
     tableText,
   ]);
@@ -215,7 +213,7 @@ export function WholesaleSettlementReleaseSection({
         // 待核对提醒覆盖全部收款，跳转时不能被前一次日期范围挡住。
         clearReceivedRange();
         setStatusFilter(REVIEW);
-        setSearchText(number);
+        changeSearch(number, true);
       }} />
       <WholesaleSettlementReleaseSummary
         allocations={allocations}
@@ -229,7 +227,7 @@ export function WholesaleSettlementReleaseSection({
           <DashboardSearchInput
             ariaLabel={uiText("attribute006")}
             className="max-md:col-span-2"
-            onChange={setSearchText}
+            onChange={changeSearch}
             placeholder={uiText("attribute007")}
             value={searchText}
           />
@@ -251,7 +249,7 @@ export function WholesaleSettlementReleaseSection({
             size="compact"
             disabled={!hasActiveFilters}
             onClick={() => {
-              setSearchText("");
+              changeSearch("");
               setStatusFilter(ALL);
               clearReceivedRange();
             }}
@@ -288,14 +286,27 @@ export function WholesaleSettlementReleaseSection({
               {uiText("invalidReceivedRange")}
             </p>
           ) : hasActiveFilters && (
-            <span aria-live="polite" className="col-span-full text-xs text-content-muted">
-              {uiText("listCount", { count: filteredReleases.length, total: releases.length })}
-            </span>
+            <div className="col-span-full flex flex-wrap items-center gap-x-2 text-xs text-content-muted">
+              <span aria-live="polite">
+                {salesRepOnly && uiText("salesRepScope")}
+                {uiText("listCount", { count: filteredReleases.length, total: releases.length })}
+              </span>
+              {matchesRepName && (
+                <Button
+                  onClick={() => setSearchAllFields(!searchAllFields)}
+                  size="compact"
+                  type="button"
+                  variant="link"
+                >
+                  {uiText(salesRepOnly ? "allFields" : "salesRepOnly")}
+                </Button>
+              )}
+            </div>
           )}
         </div>
 
         {!invalidRange && <DashboardPagedRecords items={filteredReleases}
-          queryKey={JSON.stringify([searchText, statusFilter, receivedFrom, receivedTo])}>
+          queryKey={JSON.stringify([searchText, salesRepOnly, statusFilter, receivedFrom, receivedTo])}>
           {(pageRows) => (
             <>
             {filteredReleases.length > 0 ? (
@@ -314,6 +325,7 @@ export function WholesaleSettlementReleaseSection({
                 pendingKey={pendingKey}
                 profilesById={profilesById}
                 releases={pageRows}
+                salesRepByRelease={salesReps.byRelease}
               />
             ) : (
               <WholesaleEmptyState
@@ -331,6 +343,7 @@ export function WholesaleSettlementReleaseSection({
         <WholesaleSettlementReleaseCreateDialog
           currencyOptions={currencyOptions}
           customers={customers}
+          profilesById={profilesById}
           publication={publication}
           onOpenChange={setCreateDialogOpen}
           pending={refreshing || pendingKey === "settlement-release:create"}

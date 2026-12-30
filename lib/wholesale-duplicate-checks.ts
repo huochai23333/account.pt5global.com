@@ -77,7 +77,7 @@ export function findOrderMatches(data: DuplicateData, draft: OrderCandidate): Ch
     order.id !== draft.id && orderKey(order, order.packing_fee) === key);
 }
 
-function indexCustomerNames(customers: CheckCustomer[]) {
+export function indexCustomerNames(customers: CheckCustomer[]) {
   const names = new Map<string, string | null>();
   for (const customer of customers) {
     for (const value of [customer.unique_name, ...(customer.other_names ?? [])]) {

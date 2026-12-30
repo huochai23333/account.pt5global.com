@@ -48,6 +48,7 @@ type WholesaleSettlementReleaseTableProps = {
   pendingKey: string | null;
   profilesById: Map<string, WholesaleProfile>;
   releases: WholesaleSettlementRelease[];
+  salesRepByRelease: Map<string, string>;
 };
 
 export function WholesaleSettlementReleaseTable({
@@ -61,6 +62,7 @@ export function WholesaleSettlementReleaseTable({
   pendingKey,
   profilesById,
   releases,
+  salesRepByRelease,
 }: WholesaleSettlementReleaseTableProps) {
   const uiText = useTranslations(
     "UiText.components_dashboard_wholesale_wholesale_settlement_release_table",
@@ -117,6 +119,7 @@ export function WholesaleSettlementReleaseTable({
             const officialCustomer = release.allocation_customer_id
               ? customersById.get(release.allocation_customer_id)
               : null;
+            const salesRep = salesRepByRelease.get(release.id);
 
             return (
               <tr
@@ -129,6 +132,12 @@ export function WholesaleSettlementReleaseTable({
                     <p className="font-semibold [overflow-wrap:anywhere]">
                       {officialCustomer?.unique_name ?? release.customer_name}
                     </p>
+                    {salesRep && (
+                      <p className="text-xs text-content-muted">
+                        {uiText(release.allocation_customer_id || release.customer_id
+                          ? "salesRep" : "salesRepByName", { name: salesRep })}
+                      </p>
+                    )}
                     <ReleaseWarning releaseId={release.id} />
                     {officialCustomer &&
                     officialCustomer.unique_name !== release.customer_name ? (

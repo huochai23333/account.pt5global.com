@@ -4247,7 +4247,10 @@
       "attribute005": "搜索收款",
       "attribute004": "结汇收款列表",
       "attribute006": "搜索收款",
-      "attribute007": "搜索客户、订单、发布人或备注",
+      "attribute007": "搜索业务员、客户、订单、发布人或备注",
+      "salesRepScope": "业务员名下客户 · ",
+      "allFields": "搜索全部字段",
+      "salesRepOnly": "仅查名下客户",
       "attribute009": "当前没有符合条件的结汇收款。",
       "allAllocated": "已全部分配",
       "statMonthlyAllocatedUsd": "本月已分配金额",
@@ -4261,6 +4264,8 @@
       "statWaiting": "共 {count} 笔待分配"
     },
     "components_dashboard_wholesale_wholesale_settlement_release_table": {
+      "salesRep": "业务员 · {name}",
+      "salesRepByName": "业务员 · {name}（按客户名称匹配）",
       "text002": "状态",
       "text003": "收款日期",
       "text006": "发布与处理人",

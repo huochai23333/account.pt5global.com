@@ -1991,7 +1991,7 @@
       "permissions": "管理员和财务可发布及取消待分配收款。管理员、业务组长、业务员和财务可分配及清空。已发放提成的关联订单受数据库保护。",
       "evidence": "核对收款编号、下一修订号、有效分配和关联结汇；清空后保留原冲销行，活动分配与关联结汇均归零。",
       "maintenance": "见[结汇收款数据流](../explanation/wholesale-settlement-release-flow.md)。分别维护订单分配、清空核对、月度已分配与未分配口径。",
-      "verification": "先用 npm run test:contracts -- settlement-release-received-date 核对收款日期范围与全局统计，再用 npm run test:settlement-unallocated 核对余额。收款发布与清空回归用 npm run test:learning:browser -- wholesale-settlement-release-publication-recovery wholesale-settlement-release-clear-recovery。后端结汇 SQL 在隔离环境执行",
+      "verification": "先用 npm run test:contracts -- settlement-release-received-date 核对发布客户选项、客户当前业务员、收款日期范围与全局统计，再用 npm run test:settlement-unallocated 核对余额。收款发布与清空回归用 npm run test:learning:browser -- wholesale-settlement-release-publication-recovery wholesale-settlement-release-clear-recovery。后端结汇 SQL 在隔离环境执行",
       "guide": "docs/onboarding/modules/settlements.md",
       "sources": {
         "web": [

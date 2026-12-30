@@ -13039,16 +13039,23 @@
       "repo": "web",
       "file": "lib/wholesale-duplicate-checks.ts",
       "module": "wholesale-orders",
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "a28a2864a273aa87b26f6def7942e18727b511bd6cc82f771e5bf834efa475b8",
+      "responsibilities": [
+        "按原币金额与订单组成比对重复项",
+        "按客户编号或无歧义名称匹配收款",
+        "生成订单与提成核对分组"
+      ],
+      "reason": "导出既有名称索引以复用客户别名与重名判断，保留原金额及重复核对规则。",
+      "dataFlow": "客户唯一名和别名按去除首尾空格、忽略大小写建索引，跨客户冲突标记为空，仅供已授权数据比对。",
+      "permissionBoundary": "只读取调用方传入的数据，无持久化操作。",
+      "verification": [
+        "node --test scripts/learning/wholesale-duplicate-checks.test.mjs",
+        "npm run test:contracts -- settlement-release-received-date"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件核对来源、调用链、筛选与权限边界，并核对本地浏览器结果"
     },
     {
       "repo": "web",
@@ -15113,37 +15120,64 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "9112c976ecf79942caa83336cad29f97bfe9ca48a9e2b0e2fae12bc81a75abb5",
+      "responsibilities": [
+        "按绑定账号身份提供发布客户选项",
+        "维护正式客户和临时名称输入",
+        "提交前核对并支持恢复回执"
+      ],
+      "reason": "客户选择与输入、检查、表单提交均从同一份可选档案派生，刷新后不沿用失效的客户编号。",
+      "dataFlow": "只列未绑定的手建客户以及已确认客户角色的绑定档案。通过当前有效选项生成表单，发布和恢复交给原操作。",
+      "permissionBoundary": "仅限制新发布的下拉选项，保留原发布权限和数据库校验。",
+      "verification": [
+        "npm run test:contracts -- settlement-release-received-date"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件核对来源、调用链、筛选与权限边界，并核对本地浏览器结果"
     },
     {
       "repo": "web",
       "file": "components/dashboard/wholesale/wholesale-settlement-release-display.ts",
       "module": "settlements",
+      "previousReview": {
+        "repo": "web",
+        "file": "components/dashboard/wholesale/wholesale-settlement-release-display.ts",
+        "module": "settlements",
+        "status": "retained",
+        "sha256": "114b146318f1c280db8fec8304d3c7fa88d408d4bf745028d6668366c4b74cba",
+        "responsibilities": [
+          "派生分配余额、展示状态和最近处理",
+          "构造搜索文本及简要描述"
+        ],
+        "reason": "纯展示逻辑在列表和弹窗间复用，状态文案由当前语言词典提供。",
+        "dataFlow": "收款、活动分配、历史和名称索引 → 金额、状态、时间与搜索。",
+        "permissionBoundary": "只处理已经授权的快照。",
+        "verification": [
+          "npm run test:learning:browser -- wholesale-settlement-release-clear-recovery",
+          "隔离实例 wholesale_settlement_releases.sql"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      },
       "status": "retained",
-      "sha256": "114b146318f1c280db8fec8304d3c7fa88d408d4bf745028d6668366c4b74cba",
+      "sha256": "cbe9bcaa90e660c176f8c3498cc285a7edb2cecb70f7518fa063df3c940ea3d9",
       "responsibilities": [
-        "派生分配余额、展示状态和最近处理",
-        "构造搜索文本及简要描述"
+        "整理列表索引与当前业务员归属",
+        "派生分配余额、状态和最近处理时间",
+        "构造搜索文本与简要描述"
       ],
-      "reason": "纯展示逻辑在列表和弹窗间复用，状态文案由当前语言词典提供。",
-      "dataFlow": "收款、活动分配、历史和名称索引 → 金额、状态、时间与搜索。",
-      "permissionBoundary": "只处理已经授权的快照。",
+      "reason": "筛选和每行显示共用归属结果，不从经办人或订单历史推断当前业务员。",
+      "dataFlow": "先用分配或发布的客户编号，再按唯一名称及别名定位未绑定客户。客户当前负责人关联到可见资料。",
+      "permissionBoundary": "仅使用当前账号可见的快照。档案缺失或重名歧义时不补猜归属。",
       "verification": [
-        "npm run test:learning:browser -- wholesale-settlement-release-clear-recovery",
-        "隔离实例 wholesale_settlement_releases.sql"
+        "npm run test:contracts -- settlement-release-received-date"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+      "reviewMethod": "逐文件核对来源、调用链、筛选与权限边界，并核对本地浏览器结果"
     },
     {
       "repo": "web",
@@ -15153,40 +15187,61 @@
         "repo": "web",
         "file": "components/dashboard/wholesale/wholesale-settlement-release-section.tsx",
         "module": "settlements",
+        "previousReview": {
+          "repo": "web",
+          "file": "components/dashboard/wholesale/wholesale-settlement-release-section.tsx",
+          "module": "settlements",
+          "status": "retained",
+          "sha256": "2622b72f97c71283681a6afc0500664be3abedf65e0cb6761d130308227a2b70",
+          "responsibilities": [
+            "组装收款筛选、分页和汇总",
+            "调度发布与分配弹窗"
+          ],
+          "reason": "数据查询、写入及每行展示在外层或同层独立组件，区块仅协调。 发布回调对象沿页面区块传给弹窗。",
+          "dataFlow": "页面数据 → 筛选与分页 → 对应收款弹窗。",
+          "permissionBoundary": "当前角色能力决定可见按钮，数据库决定写入。",
+          "verification": [
+            "npm run test:learning:browser -- wholesale-settlement-release-clear-recovery",
+            "隔离实例 wholesale_settlement_releases.sql",
+            "npm run test:learning:browser -- wholesale-settlement-release-publication-recovery"
+          ],
+          "unresolved": [],
+          "reviewer": "Codex",
+          "reviewMethod": "source_read_and_direct_call_chain_inspection"
+        },
         "status": "retained",
-        "sha256": "2622b72f97c71283681a6afc0500664be3abedf65e0cb6761d130308227a2b70",
+        "sha256": "417f876c778a31afc8e4c171bc625ae647c47ed3ed5d0a34313a1015db4407c4",
         "responsibilities": [
-          "组装收款筛选、分页和汇总",
-          "调度发布与分配弹窗"
+          "组织收款筛选与分页",
+          "展示全部可见收款汇总及待核对入口",
+          "连接发布和分配弹窗"
         ],
-        "reason": "数据查询、写入及每行展示在外层或同层独立组件，区块仅协调。 发布回调对象沿页面区块传给弹窗。",
-        "dataFlow": "页面数据 → 筛选与分页 → 对应收款弹窗。",
-        "permissionBoundary": "当前角色能力决定可见按钮，数据库决定写入。",
+        "reason": "列表先按收款日、状态及文本过滤，再分页。提醒和统计继续使用未筛选集合。",
+        "dataFlow": "从页面数据按 received_on 比较首尾日。日期倒置显示错误，检查重复收款时重置日期。弹窗仍交由原有操作处理。",
+        "permissionBoundary": "只筛选服务端授权返回的数据，不扩大可见范围，不改变发布、分配或取消权限。",
         "verification": [
-          "npm run test:learning:browser -- wholesale-settlement-release-clear-recovery",
-          "隔离实例 wholesale_settlement_releases.sql",
-          "npm run test:learning:browser -- wholesale-settlement-release-publication-recovery"
+          "npm run test:contracts -- settlement-release-received-date"
         ],
         "unresolved": [],
         "reviewer": "Codex",
-        "reviewMethod": "source_read_and_direct_call_chain_inspection"
+        "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
       },
       "status": "retained",
-      "sha256": "417f876c778a31afc8e4c171bc625ae647c47ed3ed5d0a34313a1015db4407c4",
+      "sha256": "d5608581a423abc96f4a4cd8556e457937294e4e46ab95f2c14d512365883769",
       "responsibilities": [
-        "组织收款筛选与分页",
-        "展示全部可见收款汇总及待核对入口",
-        "连接发布和分配弹窗"
+        "协调业务员、日期、状态筛选与分页",
+        "呈现全局汇总和待核对入口",
+        "连接收款发布与分配弹窗"
       ],
-      "reason": "列表先按收款日、状态及文本过滤，再分页。提醒和统计继续使用未筛选集合。",
-      "dataFlow": "从页面数据按 received_on 比较首尾日。日期倒置显示错误，检查重复收款时重置日期。弹窗仍交由原有操作处理。",
-      "permissionBoundary": "只筛选服务端授权返回的数据，不扩大可见范围，不改变发布、分配或取消权限。",
+      "reason": "页面整合筛选状态，索引和行视图独立维护，统计仍基于全部可见记录。",
+      "dataFlow": "姓名完整匹配优先按当前归属过滤，可选择搜索全部字段。筛选范围变更重置分页，核对入口保持订单号搜索。",
+      "permissionBoundary": "使用服务端已授权数据，发布和分配仍走原能力和数据校验。",
       "verification": [
         "npm run test:contracts -- settlement-release-received-date"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
+      "reviewMethod": "逐文件核对来源、调用链、筛选与权限边界，并核对本地浏览器结果"
     },
     {
       "repo": "web",
@@ -15248,16 +15303,21 @@
         "reviewer": "Codex",
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
-      "status": "pending",
-      "sha256": null,
-      "responsibilities": [],
-      "reason": "",
-      "dataFlow": "",
-      "permissionBoundary": "",
-      "verification": [],
+      "status": "retained",
+      "sha256": "600ed0658717d0da6b1ef21bbc7afcd96f4659e6804de0081cf2f2e670ece44b",
+      "responsibilities": [
+        "展示结汇明细、客户归属及经办历史",
+        "按角色与状态提供分配、调整和取消操作"
+      ],
+      "reason": "客户业务员和操作人分列显示，按客户名称推断的业务员带有提示。",
+      "dataFlow": "读取分页结果和归属索引，金额、状态和最近处理仍由显示层计算。",
+      "permissionBoundary": "不新增查询，沿用原有页面能力及写入授权。",
+      "verification": [
+        "npm run test:contracts -- settlement-release-received-date"
+      ],
       "unresolved": [],
-      "reviewer": "",
-      "reviewMethod": ""
+      "reviewer": "Codex",
+      "reviewMethod": "逐文件核对来源、调用链、筛选与权限边界，并核对本地浏览器结果"
     },
     {
       "repo": "web",
@@ -28285,12 +28345,12 @@
         "reviewMethod": "source_read_and_direct_call_chain_inspection"
       },
       "status": "retained",
-      "sha256": "f956f9fac45d7f1428fbc1951c43916a5b9620aaa36cc6c1cc2082ecf4144ba6",
+      "sha256": "49b8c1902f72070f70ee7717d85e3890433e3d8be6ffd0d9bb845c4fa6cd1c20",
       "responsibilities": [
         "维护业务模块说明",
         "指向数据库核验及页面测试入口"
       ],
-      "reason": "同一份模块定义为维护说明与学习索引提供一致的验证路径。",
+      "reason": "同一份模块定义为维护说明与学习索引提供一致的验证路径。结汇模块涵盖客户选项、归属和日期查询。",
       "dataFlow": "刷新地图时读取各模块的流程、权限、证据及命令，生成对应模块指南。",
       "permissionBoundary": "仅提供文档，不能改变账号或业务权限。",
       "verification": [
@@ -30466,21 +30526,42 @@
       "repo": "web",
       "file": "tests/contracts/helpers/settlement-release-received-screen.tsx",
       "module": "verification",
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/contracts/helpers/settlement-release-received-screen.tsx",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "47d8f9675fbc51339bb09329814591b840add897adb69a23b3a46614e3d9a861",
+        "responsibilities": [
+          "构造跨年、跨页和不同状态的模拟收款",
+          "加载真实财务收款组件"
+        ],
+        "reason": "同一发布日期配以不同收款日，可以辨别日期字段是否取错。",
+        "dataFlow": "传入 22 条合成收款和固定汇总，通过本地路由及双语上下文渲染财务页面。",
+        "permissionBoundary": "模拟路由拒绝导航和刷新，所有资料为测试构造。",
+        "verification": [
+          "npm run test:contracts -- settlement-release-received-date"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
+      },
       "status": "retained",
-      "sha256": "47d8f9675fbc51339bb09329814591b840add897adb69a23b3a46614e3d9a861",
+      "sha256": "42dc30e4b6bc5e5f868150974c4230a2a343541c9e26f292d4d87bd37f3efecb",
       "responsibilities": [
-        "构造跨年、跨页和不同状态的模拟收款",
-        "加载真实财务收款组件"
+        "构造跨年跨页的收款和不同业务员归属",
+        "模拟已绑定与手建客户、员工及不可见角色",
+        "加载财务收款组件"
       ],
-      "reason": "同一发布日期配以不同收款日，可以辨别日期字段是否取错。",
-      "dataFlow": "传入 22 条合成收款和固定汇总，通过本地路由及双语上下文渲染财务页面。",
-      "permissionBoundary": "模拟路由拒绝导航和刷新，所有资料为测试构造。",
+      "reason": "分开准备搜索和弹窗用例，仅允许打开弹窗时模拟路由刷新。",
+      "dataFlow": "在双语上下文加载合成财务页面，查询、订单、分配与人员输入均为本地样例。",
+      "permissionBoundary": "模拟刷新只计次，阻止实际导航。",
       "verification": [
         "npm run test:contracts -- settlement-release-received-date"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
+      "reviewMethod": "逐文件核对来源、调用链、筛选与权限边界，并核对本地浏览器结果"
     },
     {
       "repo": "web",
@@ -30721,22 +30802,43 @@
       "repo": "web",
       "file": "tests/contracts/settlement-release-received-date.spec.ts",
       "module": "verification",
+      "previousReview": {
+        "repo": "web",
+        "file": "tests/contracts/settlement-release-received-date.spec.ts",
+        "module": "verification",
+        "status": "retained",
+        "sha256": "46ed78ec26fea9d918f4d0f048a18ffc27dc212f353b0fe534de676874fe9371",
+        "responsibilities": [
+          "核对起止日与组合筛选",
+          "验证分页、清空和反向日期",
+          "检查中英文桌面和手机显示"
+        ],
+        "reason": "可用同一组可见记录同时比较筛选前后的分页与统计口径。",
+        "dataFlow": "在真实组件里用键盘和日历输入日期，比对返回行编号、统计卡和空状态。",
+        "permissionBoundary": "仅操作受控文档，阻断外部请求，不发布或分配收款。",
+        "verification": [
+          "npm run test:contracts -- settlement-release-received-date"
+        ],
+        "unresolved": [],
+        "reviewer": "Codex",
+        "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
+      },
       "status": "retained",
-      "sha256": "46ed78ec26fea9d918f4d0f048a18ffc27dc212f353b0fe534de676874fe9371",
+      "sha256": "1d467fe8485c212ed62146afff156cd3b89f99ebbc0f12fb7959630e82c6efa2",
       "responsibilities": [
-        "核对起止日与组合筛选",
-        "验证分页、清空和反向日期",
-        "检查中英文桌面和手机显示"
+        "核对发布弹窗可选档案及临时名称",
+        "核对名下客户、经办人及全字段切换",
+        "验证日期、状态、分页与顶部汇总"
       ],
-      "reason": "可用同一组可见记录同时比较筛选前后的分页与统计口径。",
-      "dataFlow": "在真实组件里用键盘和日历输入日期，比对返回行编号、统计卡和空状态。",
-      "permissionBoundary": "仅操作受控文档，阻断外部请求，不发布或分配收款。",
+      "reason": "以确定的客户与收款编号断言选择和筛选结果，覆盖手机与桌面两种界面。",
+      "dataFlow": "在真实组件使用下拉、搜索、键盘和日历，核对选项集合、行编号、统计卡及空状态。",
+      "permissionBoundary": "拦截所有外部请求，不点击提交，不操作真实收款。",
       "verification": [
         "npm run test:contracts -- settlement-release-received-date"
       ],
       "unresolved": [],
       "reviewer": "Codex",
-      "reviewMethod": "核对改动、调用入口、权限边界及对应的本地测试结果"
+      "reviewMethod": "逐文件核对来源、调用链、筛选与权限边界，并核对本地浏览器结果"
     },
     {
       "repo": "web",

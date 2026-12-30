@@ -20,7 +20,7 @@
 
 见[结汇收款数据流](../explanation/wholesale-settlement-release-flow.md)。分别维护订单分配、清空核对、月度已分配与未分配口径。
 
-验证入口：先用 npm run test:contracts -- settlement-release-received-date 核对收款日期范围与全局统计，再用 npm run test:settlement-unallocated 核对余额。收款发布与清空回归用 npm run test:learning:browser -- wholesale-settlement-release-publication-recovery wholesale-settlement-release-clear-recovery。后端结汇 SQL 在隔离环境执行。具体测试路径见下方源码表或[测试手册](../how-to/verification.md)。
+验证入口：先用 npm run test:contracts -- settlement-release-received-date 核对发布客户选项、客户当前业务员、收款日期范围与全局统计，再用 npm run test:settlement-unallocated 核对余额。收款发布与清空回归用 npm run test:learning:browser -- wholesale-settlement-release-publication-recovery wholesale-settlement-release-clear-recovery。后端结汇 SQL 在隔离环境执行。具体测试路径见下方源码表或[测试手册](../how-to/verification.md)。
 
 ## 数据库调用与关联测试
 
@@ -56,11 +56,11 @@
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-dialog.tsx) | 待审候选：弹窗或表单展示与字段关联 |
 | [components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-allocation-order-list.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [components/dashboard/wholesale/wholesale-settlement-release-client.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-client.tsx) | 待审候选：页面组装或客户端交互入口 |
-| [components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx) | 待审候选：弹窗或表单展示与字段关联 |
-| [components/dashboard/wholesale/wholesale-settlement-release-display.ts](../../../components/dashboard/wholesale/wholesale-settlement-release-display.ts) | 已审保留：派生分配余额、展示状态和最近处理；构造搜索文本及简要描述 |
-| [components/dashboard/wholesale/wholesale-settlement-release-section.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-section.tsx) | 已审保留：组织收款筛选与分页；展示全部可见收款汇总及待核对入口；连接发布和分配弹窗 |
+| [components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-dialogs.tsx) | 已审保留：按绑定账号身份提供发布客户选项；维护正式客户和临时名称输入；提交前核对并支持恢复回执 |
+| [components/dashboard/wholesale/wholesale-settlement-release-display.ts](../../../components/dashboard/wholesale/wholesale-settlement-release-display.ts) | 已审保留：整理列表索引与当前业务员归属；派生分配余额、状态和最近处理时间；构造搜索文本与简要描述 |
+| [components/dashboard/wholesale/wholesale-settlement-release-section.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-section.tsx) | 已审保留：协调业务员、日期、状态筛选与分页；呈现全局汇总和待核对入口；连接收款发布与分配弹窗 |
 | [components/dashboard/wholesale/wholesale-settlement-release-summary.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-summary.tsx) | 已审保留：展示收款统计及按币种余额 |
-| [components/dashboard/wholesale/wholesale-settlement-release-table.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-table.tsx) | 待审候选：列表、卡片或页面区块展示 |
+| [components/dashboard/wholesale/wholesale-settlement-release-table.tsx](../../../components/dashboard/wholesale/wholesale-settlement-release-table.tsx) | 已审保留：展示结汇明细、客户归属及经办历史；按角色与状态提供分配、调整和取消操作 |
 | [lib/ai-assistant/settlement-release-command.ts](../../../lib/ai-assistant/settlement-release-command.ts) | 已审保留：识别单笔可验证的结汇指令；解析客户、金额、日期和备注 |
 | [lib/ai-assistant/settlement-release-server.ts](../../../lib/ai-assistant/settlement-release-server.ts) | 已审保留：查找客户并生成确认数据；复核确认输入并发布 |
 | [lib/wholesale-settlement-release-clear.ts](../../../lib/wholesale-settlement-release-clear.ts) | 已审保留：提交带原版本的清空请求；独立核对原冲销记录及零关联结汇 |

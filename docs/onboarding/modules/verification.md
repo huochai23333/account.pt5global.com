@@ -198,7 +198,7 @@
 | [tests/contracts/helpers/mail-signature-screen.tsx](../../../tests/contracts/helpers/mail-signature-screen.tsx) | 已审保留：挂载真实邮件工作台并传入合成的初始资料 |
 | [tests/contracts/helpers/render-home-editor.ts](../../../tests/contracts/helpers/render-home-editor.ts) | 已审拆分：受控 TSX 及依赖加载；固定五卡编辑器渲染 |
 | [tests/contracts/helpers/sales-lead-screen.tsx](../../../tests/contracts/helpers/sales-lead-screen.tsx) | 已审保留：挂载双语线索列表和查询状态 |
-| [tests/contracts/helpers/settlement-release-received-screen.tsx](../../../tests/contracts/helpers/settlement-release-received-screen.tsx) | 已审保留：构造跨年、跨页和不同状态的模拟收款；加载真实财务收款组件 |
+| [tests/contracts/helpers/settlement-release-received-screen.tsx](../../../tests/contracts/helpers/settlement-release-received-screen.tsx) | 已审保留：构造跨年跨页的收款和不同业务员归属；模拟已绑定与手建客户、员工及不可见角色；加载财务收款组件 |
 | [tests/contracts/home-editor-geometry.spec.ts](../../../tests/contracts/home-editor-geometry.spec.ts) | 已审拆分：实际卡片标记和几何检查；删除、错放与碰撞反例 |
 | [tests/contracts/logistics-paging-oracle.spec.ts](../../../tests/contracts/logistics-paging-oracle.spec.ts) | 已审拆分：独立分页集合与身份反例；微秒和时区排序边界；夹具清单输入拒绝 |
 | [tests/contracts/mail-lead-links.spec.ts](../../../tests/contracts/mail-lead-links.spec.ts) | 已审保留：核对本人发件的候选选择、二次确认和保存后重读；检查跨页忽略、恢复、重复项只读和管理员入口隐藏 |
@@ -207,7 +207,7 @@
 | [tests/contracts/quotation-field-paths.spec.ts](../../../tests/contracts/quotation-field-paths.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/quotation-restore.spec.ts](../../../tests/contracts/quotation-restore.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/contracts/sales-lead-email.spec.ts](../../../tests/contracts/sales-lead-email.spec.ts) | 已审保留：验证已认领线索排序与邮件状态；核对分来源上限及退回条件的双语显示 |
-| [tests/contracts/settlement-release-received-date.spec.ts](../../../tests/contracts/settlement-release-received-date.spec.ts) | 已审保留：核对起止日与组合筛选；验证分页、清空和反向日期；检查中英文桌面和手机显示 |
+| [tests/contracts/settlement-release-received-date.spec.ts](../../../tests/contracts/settlement-release-received-date.spec.ts) | 已审保留：核对发布弹窗可选档案及临时名称；核对名下客户、经办人及全字段切换；验证日期、状态、分页与顶部汇总 |
 | [tests/contracts/workspace-page-contracts.spec.ts](../../../tests/contracts/workspace-page-contracts.spec.ts) | 已审拆分：十三页正文正反例；错误页与结构故障；双宽度刷新和手机筛选 |
 | [tests/e2e/account-switcher.spec.ts](../../../tests/e2e/account-switcher.spec.ts) | 已审拆分：账号切换生命周期用例；身份与刷新终态核对 |
 | [tests/e2e/admin-auth-sync-recovery.spec.ts](../../../tests/e2e/admin-auth-sync-recovery.spec.ts) | 已审保留：旧 Auth 同步补偿场景；种子状态快照与恢复 |

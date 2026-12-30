@@ -12,7 +12,7 @@ import {
   DashboardFilterField,
   dashboardFilterInputClassName,
 } from "@/components/dashboard/dashboard-section-panel";
-import type { WholesaleCustomer } from "@/lib/wholesale";
+import type { WholesaleCustomer, WholesaleProfile } from "@/lib/wholesale";
 import { getBeijingDateString } from "@/lib/exchange-rates";
 import { WholesaleSubmitButton, WholesaleTextarea } from "./wholesale-ui";
 import type { SettlementReleasePublicationActions } from "./use-wholesale-settlement-release-publication";
@@ -20,13 +20,15 @@ import { useSettlementReleaseReview } from "./use-wholesale-settlement-release-r
 type CreateDialogProps = {
   currencyOptions: string[];
   customers: WholesaleCustomer[];
+  profilesById: ReadonlyMap<string, WholesaleProfile>;
   publication: SettlementReleasePublicationActions;
   onOpenChange: (open: boolean) => void;
   pending: boolean;
 };
 export function WholesaleSettlementReleaseCreateDialog({
   currencyOptions,
-  customers,
+  customers: visibleCustomers,
+  profilesById,
   publication,
   onOpenChange,
   pending,
@@ -41,13 +43,19 @@ export function WholesaleSettlementReleaseCreateDialog({
   const [needsCheck, setNeedsCheck] = useState(publication.hasPending);
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
+  // 客户档案可能仍绑定已转岗的员工。只认绑定账号当前的客户身份，手建客户无需注册。
+  const customers = useMemo(() => visibleCustomers.filter((customer) =>
+    customer.registered_user_id === null
+      ? customer.customer_kind === "sales_created"
+      : profilesById.get(customer.registered_user_id)?.role === "client",
+  ), [visibleCustomers, profilesById]);
   const selectedCustomer = useMemo(
     () =>
       customers.find((customer) => customer.id === selectedCustomerId) ?? null,
     [customers, selectedCustomerId],
   );
   const review = useSettlementReleaseReview({
-    customer_id: selectedCustomerId || null,
+    customer_id: selectedCustomer?.id ?? null,
     customer_name: selectedCustomer?.unique_name ?? manualCustomerName,
     release_amount: Number(amount),
     release_currency: currency ?? "",
@@ -83,6 +91,8 @@ export function WholesaleSettlementReleaseCreateDialog({
           if (busy || review.needsReview) return;
           const form = event.currentTarget;
           const input = new FormData(form);
+          // 打开弹窗时会刷新名单，过期选择不能随隐藏字段提交。
+          input.set("customer_id", selectedCustomer?.id ?? "");
           setFeedback(null);
           if (!await review.verify() || !form.isConnected) return;
           // 回执不明时，发布仍由原请求编号和内容指纹保护。单独查回执无需通过写入前核对。
@@ -139,7 +149,7 @@ export function WholesaleSettlementReleaseCreateDialog({
                 value: customer.id,
               })),
             ]}
-            value={selectedCustomerId}
+            value={selectedCustomer?.id ?? ""}
           />
         </DashboardFilterField>
 
@@ -150,6 +160,7 @@ export function WholesaleSettlementReleaseCreateDialog({
             name="customer_name"
             onChange={(event) => {
               review.reset();
+              setSelectedCustomerId("");
               setManualCustomerName(event.target.value);
             }}
             placeholder={uiText("attribute005")}

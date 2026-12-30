@@ -4247,7 +4247,10 @@
       "attribute005": "Search for payments",
       "attribute004": "Foreign exchange settlement and collection list",
       "attribute006": "Search for payments",
-      "attribute007": "Search for customers, orders, publishers or notes",
+      "attribute007": "Sales rep, customer, order, publisher or note",
+      "salesRepScope": "Sales rep’s customers · ",
+      "allFields": "Search all fields",
+      "salesRepOnly": "Only this rep’s customers",
       "attribute009": "There are currently no eligible foreign exchange settlement collections.",
       "allAllocated": "Fully allocated",
       "statMonthlyAllocatedUsd": "Allocated this month (USD)",
@@ -4261,6 +4264,8 @@
       "statWaiting": "{count, plural, one {# payment pending} other {# payments pending}}"
     },
     "components_dashboard_wholesale_wholesale_settlement_release_table": {
+      "salesRep": "Sales rep · {name}",
+      "salesRepByName": "Sales rep · {name} (matched by customer name)",
       "text002": "State",
       "text003": "Payment date",
       "text006": "Posted and handled by",

@@ -184,7 +184,7 @@
 | [components/dashboard/wholesale/wholesale-orders-section.tsx](../../../components/dashboard/wholesale/wholesale-orders-section.tsx) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [components/dashboard/wholesale/wholesale-orders-table.tsx](../../../components/dashboard/wholesale/wholesale-orders-table.tsx) | 待审候选：列表、卡片或页面区块展示 |
 | [lib/order-date-range.ts](../../../lib/order-date-range.ts) | 已审保留：上海日期快捷范围；日历日期与区间边界 |
-| [lib/wholesale-duplicate-checks.ts](../../../lib/wholesale-duplicate-checks.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
+| [lib/wholesale-duplicate-checks.ts](../../../lib/wholesale-duplicate-checks.ts) | 已审保留：按原币金额与订单组成比对重复项；按客户编号或无歧义名称匹配收款；生成订单与提成核对分组 |
 | [lib/wholesale-duplicate-rows.ts](../../../lib/wholesale-duplicate-rows.ts) | 待审候选：领域服务或共享实现；从导出与调用方追踪职责 |
 | [lib/wholesale-order-assessment-filters.ts](../../../lib/wholesale-order-assessment-filters.ts) | 已审拆分：把未知请求值规范为批发列表筛选 |
 | [lib/wholesale-order-assessment-messages.ts](../../../lib/wholesale-order-assessment-messages.ts) | 已审保留：按汇总、客户样例与订单样例构造供应商输入 |
