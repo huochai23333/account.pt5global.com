@@ -169,8 +169,8 @@ begin
     "credit_eligible":true,"applied":true,"lines":["starter","earned"],"limits":{"starter":200,"earned":250},
     "available":{"starter":140,"earned":230},"used":{"starter":60},"pending":3,"unpaid":1,
     "frozen":false,"overdue":false,"hold":false,"over_limit":false}';
-  assert reply#>'{rows,1}' @> '{"name":"Credit Test 7","applied":true,"pending":0}';
-  assert reply#>'{rows,2}' @> '{"name":"Credit Test 9","applied":true,"pending":1}';
+  assert reply#>'{rows,1}' @> '{"name":"Credit Test 9","applied":true,"pending":1}';
+  assert reply#>'{rows,2}' @> '{"name":"Credit Test 7","applied":true,"pending":0}';
   assert reply::text !~ 'application_id|applicant|private note|adjustments|files|details|reason|agreement';
   assert public.credit_directory('Manual',true)='{"total":0,"rows":[]}'::jsonb;
   assert public.credit_directory('  cREDIT TEST 7  ',true)->>'total'='1';
@@ -184,6 +184,82 @@ begin
   reset role;
 end $$;
 \echo PASS registered-only admin directory, name, alias and ID, all application states, page bounds and balances
+
+-- Pick customers from the last page by name. Each has a different source of
+-- work, so a pending application cannot mask a missing draw or extension sort.
+savepoint directory_priority;
+set local session_replication_role=replica;
+insert into public.user_profiles(user_id,name,email,status,city)
+select id,'Page client',email,'active','Shanghai' from auth.users
+where id in (pg_temp.ref('a',151),pg_temp.ref('a',152));
+insert into public.user_roles_data(user_id,role_id)
+select pg_temp.ref('a',n),r.id from generate_series(151,152) n
+cross join public.user_roles r where r.role='client';
+insert into public.user_workspace_business_access(user_id,business_key,is_enabled)
+select pg_temp.ref('a',n),'wholesale',true from generate_series(151,152) n;
+insert into public.wholesale_orders(id,order_number,customer_id,sales_user_id,created_by_user_id,order_month,
+  customer_payment_currency,customer_payment_amount,status,ordered_at,
+  salesman_commission_parameter_version_id,referral_amount_parameter_version_id)
+select pg_temp.ref('d',n),'DIRECTORY-'||n,pg_temp.ref('c',customer),pg_temp.ref('a',4),pg_temp.ref('a',1),
+  date_trunc('month',now())::date,'USD',120,'unsettled',now(),gen_random_uuid(),gen_random_uuid()
+from (values (151,151),(152,152),(153,151)) orders(n,customer);
+set local session_replication_role=origin;
+insert into credit_private.accounts(customer_id,lines)
+select pg_temp.ref('c',n),array['starter'] from generate_series(151,152) n;
+insert into credit_private.applications(id,customer_id,applicant,lines,status,approved)
+select gen_random_uuid(),pg_temp.ref('c',n),pg_temp.ref('a',n),array['starter'],state,
+  case when state='approved' then array['starter'] else '{}'::text[] end
+from (values (149,'rejected'),(150,'pending'),(151,'approved'),(152,'approved')) apps(n,state);
+
+create function pg_temp.check_directory(q text, applied boolean, start_at int, expected_total int, ids int[])
+returns void language plpgsql as $$
+declare reply jsonb; actual uuid[]; expected uuid[];
+begin
+  perform pg_temp.jwt(1);
+  set local role authenticated;
+  reply:=public.credit_directory(q,applied,start_at,cardinality(ids));
+  reset role;
+  assert (reply->>'total')::int=expected_total, 'incorrect filtered count';
+  actual:=array(select (item->>'id')::uuid
+    from jsonb_array_elements(reply->'rows') with ordinality as r(item,n) order by n);
+  expected:=array(select pg_temp.ref('c',i) from unnest(ids) with ordinality as t(i,n) order by n);
+  assert actual=expected, format('directory offset %s expected %s, got %s',start_at,ids,actual);
+end $$;
+
+do $$
+declare app uuid; first_draw uuid; second_draw uuid; other_draw uuid; bill uuid;
+begin
+  select id into strict app from credit_private.applications where customer_id=pg_temp.ref('c',150);
+  first_draw:=(pg_temp.act(151,'draw',pg_temp.draw('d',151,'{"starter":10}'),null,151)->>'id')::uuid;
+  second_draw:=(pg_temp.act(151,'draw',pg_temp.draw('d',153,'{"starter":15}'),null,151)->>'id')::uuid;
+  other_draw:=(pg_temp.act(152,'draw',pg_temp.draw('d',152,'{"starter":20}'),null,152)->>'id')::uuid;
+  perform pg_temp.act(5,'review_draw',pg_temp.review(other_draw,'{"starter":20}'),null,152);
+  select id into strict bill from credit_private.invoices where draw_id=other_draw;
+  perform pg_temp.act(152,'extend',jsonb_build_object('invoice_id',bill,'days',7,'version',1),null,152);
+
+  -- Within the pending group use name order, not number of tasks. Customer 151
+  -- has two tasks while 150 and 152 have one each. Page boundaries split groups.
+  perform pg_temp.check_directory('',false,0,55,array[6,9,150,151]);
+  perform pg_temp.check_directory('',false,4,55,array[152,7,149,101]);
+  perform pg_temp.check_directory('',true,0,7,array[6,9,150,151,152,7,149]);
+  perform pg_temp.check_directory(' pAgE ',false,0,52,array[150,151,152,149,101]);
+  perform pg_temp.check_directory('Page',false,50,52,array[147,148]);
+  perform pg_temp.check_directory('Linked',true,0,4,array[150,151]);
+  perform pg_temp.check_directory('Linked',true,2,4,array[152,149]);
+
+  -- Closing only one of two draws keeps 151 pending. Resolving all tasks
+  -- restores the history group, even with unpaid principal still outstanding.
+  perform pg_temp.act(5,'review_application',jsonb_build_object('id',app,'approved','[]'::jsonb),null,150);
+  perform pg_temp.act(151,'withdraw',jsonb_build_object('id',first_draw),null,151);
+  perform pg_temp.check_directory('Page',true,0,4,array[151,152,149,150]);
+  perform pg_temp.act(1,'review_draw',pg_temp.review(second_draw,'{"starter":15}'),null,151);
+  perform pg_temp.check_directory('Page',true,0,4,array[152,149,150,151]);
+  perform pg_temp.act(5,'review_extension',jsonb_build_object('invoice_id',bill,'approve',false,'version',2),null,152);
+  perform pg_temp.check_directory('Page',false,0,52,array[149,150,151,152,101]);
+  perform pg_temp.check_directory('',true,0,7,array[6,9,7,149,150,151,152]);
+end $$;
+rollback to directory_priority;
+\echo PASS global pending-first priority, prior applications, filtered pagination and reordering after decisions
 
 -- Simulate inconsistent historical records without touching live account links.
 -- Suppress the normalization trigger only to stage each combination, never for
@@ -204,8 +280,8 @@ begin
     perform pg_temp.assert_credit_unavailable();
     perform pg_temp.jwt(1);
     set local role authenticated;
-    assert public.credit_directory('',true,0,1) @> '{"total":2,"rows":[{"name":"Credit Test 7","credit_eligible":true}]}';
-    assert public.credit_directory('',true,1,1) @> '{"total":2,"rows":[{"name":"Credit Test 9","credit_eligible":true}]}';
+    assert public.credit_directory('',true,0,1) @> '{"total":2,"rows":[{"name":"Credit Test 9","credit_eligible":true}]}';
+    assert public.credit_directory('',true,1,1) @> '{"total":2,"rows":[{"name":"Credit Test 7","credit_eligible":true}]}';
     assert public.credit_directory('',true,2,1)='{"total":2,"rows":[]}'::jsonb;
     reset role;
     foreach actor in array array[1,2,5] loop

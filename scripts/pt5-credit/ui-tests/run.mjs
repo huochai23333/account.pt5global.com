@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import { setup } from "./browser.mjs";
 import { isolated } from "./isolated-db.mjs";
 import { application, approveApplication, button } from "./application.mjs";
-import { directory, clientHome } from "./landing.mjs";
+import {
+  directory,
+  clientHome,
+  applicationPriority,
+  orderPriority,
+} from "./landing.mjs";
 import {
   threshold,
   documents,
@@ -24,14 +29,16 @@ async function apply(b, db) {
   await expect(button(s.page, /查看签署资料/)).toBeVisible();
   await s.capture("submitted");
   assert.equal(
-    db.inspect("select count(*),max(status) from credit_private.applications"),
-    "1|pending",
+    db.inspect(
+      "select count(*),count(*) filter (where status='pending') from credit_private.applications",
+    ),
+    "2|1",
   );
   assert.equal(
     db.inspect(
       "select count(*) from storage.objects where bucket_id='credit-evidence'",
     ),
-    "3",
+    "6",
   );
   await s.finish();
 }
@@ -44,9 +51,9 @@ async function review(b, db) {
   await s.capture("approved");
   assert.equal(
     db.inspect(
-      "select count(*),max(status),max(cardinality(approved)) from credit_private.applications",
+      "select count(*),bool_and(status='approved'),max(cardinality(approved)) from credit_private.applications",
     ),
-    "1|approved|3",
+    "2|t|3",
   );
   await s.finish();
 }
@@ -57,6 +64,7 @@ try {
   db = isolated();
   await recovery(b, db);
   await threshold(b, db);
+  await applicationPriority(b, db);
   await apply(b, db);
   await documents(b, db);
   await review(b, db);
@@ -74,6 +82,7 @@ try {
   await overlay(b, db, false);
   await extend(b, db);
   await adjust(b, db);
+  await orderPriority(b, db);
   assert.deepEqual(
     db.log.filter((c) => c.failure),
     [],

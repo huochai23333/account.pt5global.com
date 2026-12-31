@@ -8,12 +8,13 @@
 node scripts/pt5-credit/tests/run-credit-db.mjs
 ```
 
-默认读取同级仓库中的 `PT5-dropshipping-supabase/supabase/migrations/20261230113000_pt5_credit_facility.sql`，再依次应用同目录的 `20261230120254_publish_pt5_credit_agreement.sql`、`20261231051528_restrict_credit_to_registered_customers.sql` 和 `20261231062720_show_only_registered_credit_customers.sql`。也可用 `--migration=文件路径` 指定本地授信迁移文件，后续三项迁移放在同一目录。源数据库应提供授信迁移之前的 Global 结构。
+默认读取同级仓库中的 `PT5-dropshipping-supabase/supabase/migrations/20261230113000_pt5_credit_facility.sql`，再依次应用同目录的 `20261230120254_publish_pt5_credit_agreement.sql`、`20261231051528_restrict_credit_to_registered_customers.sql`、`20261231062720_show_only_registered_credit_customers.sql` 和 `20261231071037_prioritize_credit_directory_reviews.sql`。也可用 `--migration=文件路径` 指定本地授信迁移文件，后续四项迁移放在同一目录。源数据库应提供授信迁移之前的 Global 结构。
 
 脚本仅读取本地容器的结构、角色名和所需的函数定义。它从同一镜像启动独立容器，关闭网络、端口映射和定时任务，数据目录使用临时内存盘。所有迁移、测试账号、订单、签署文件元数据和账务变动都在新容器内完成。默认在测试结束后停止并自动删除临时容器。
 
 ## 验收范围
 
+- 验证开通、用信或延期待审客户跨页置顶，已申请客户优先于未申请客户。核对搜索和筛选顺序，以及多项待审逐笔处理后客户的排序。
 - 核实授信列表、搜索、已申请筛选、总数及分页只包含已绑定的注册账号。业务员登记档案、缺少用户绑定或类别不匹配的档案不能申请、审批、用信或调额。完成注册绑定后按原规则计算历史有效订单。
 - 核实待审或未结账单不会因解绑而无法处理，检查并发解绑后等待中的调额被拒绝且无写入。
 - 通过 authenticated 角色与合成账号调用 RPC，检查跨客户、跨组、业务员和管理员的权限边界，核实旧授信入口停用。

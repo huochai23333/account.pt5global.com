@@ -32,6 +32,10 @@ const directory = readFileSync(
   join(dirname(migrationPath), "20261231062720_show_only_registered_credit_customers.sql"),
   "utf8",
 ).replace(/^\uFEFF/, "");
+const priority = readFileSync(
+  join(dirname(migrationPath), "20261231071037_prioritize_credit_directory_reviews.sql"),
+  "utf8",
+).replace(/^\uFEFF/, "");
 const data = "/var/lib/postgresql/data";
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sqlFile = (name) =>
@@ -282,6 +286,9 @@ try {
   verify(target);
   psql(target, "set role postgres;\n" + directory);
   console.log("Applied registered-only credit directory.");
+  verify(target);
+  psql(target, "set role postgres;\n" + priority);
+  console.log("Applied credit directory priority.");
   if (!process.argv.includes("--skip-tests")) {
     const { creditAgreement } =
       await import("../../../lib/credit-agreement.ts");
