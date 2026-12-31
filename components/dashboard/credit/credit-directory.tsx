@@ -30,7 +30,7 @@ type CreditAccountRow = Omit<CreditCustomer, "role"> &
 
 const pageSize = 20;
 const columns =
-  "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)_repeat(3,minmax(0,1fr))_1rem] lg:items-center lg:gap-4";
+  "lg:grid lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))_1rem] lg:items-center lg:gap-4";
 
 function Balance({ row, line }: { row: CreditAccountRow; line: CreditLine }) {
   const { money, t } = creditText(useLocale());
@@ -68,7 +68,7 @@ function CustomerRow({ row, onSelect }: { row: CreditAccountRow; onSelect: (id: 
         }
         onClick={() => onSelect(row.id)}
       >
-        <span className="flex min-w-0 items-center justify-between gap-2">
+        <span className="mb-1 flex min-w-0 items-center justify-between gap-2 border-b border-border-subtle pb-2 lg:mb-0 lg:border-0 lg:pb-0">
           <span className="grid min-w-0 gap-1">
             <span className="font-semibold text-primary [overflow-wrap:anywhere]">{row.name}</span>
             <span className="flex flex-wrap items-center gap-1.5 text-xs text-content-muted">
@@ -86,10 +86,6 @@ function CustomerRow({ row, onSelect }: { row: CreditAccountRow; onSelect: (id: 
             aria-hidden="true"
             className="size-4 shrink-0 text-content-subtle lg:hidden"
           />
-        </span>
-        <span className="mb-1 flex flex-wrap justify-between gap-1 border-b border-border-subtle pb-2 text-xs text-content-muted lg:mb-0 lg:border-0 lg:pb-0">
-          <span className="lg:hidden">{t("category")}</span>
-          <span>{t(row.customer_type)}</span>
         </span>
         {creditLines.map((line) => (
           <Balance key={line} line={line} row={row} />
@@ -219,7 +215,6 @@ export function CreditDirectory({
                 }
               >
                 <span>{t("customer")}</span>
-                <span>{t("category")}</span>
                 {creditLines.map((line) => (
                   <span key={line}>{t(line)}</span>
                 ))}

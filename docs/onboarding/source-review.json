@@ -4173,9 +4173,9 @@
       "repo": "web",
       "file": "components/dashboard/credit/credit-copy.ts",
       "module": "credit",
-      "sha256": "e7ad28e9c6f805a7bb4731cb071ff35f6e94679f30a5d9d06c42a613172401a7",
-      "lines": 156,
-      "longestLine": 127,
+      "sha256": "d8b73a23f6afdfb3eab303992cf1a66683406ff1b32d68345673ead9ee54ee30",
+      "lines": 160,
+      "longestLine": 109,
       "parseErrors": 0,
       "declarations": [
         "creditText"
@@ -4204,9 +4204,9 @@
       "repo": "web",
       "file": "components/dashboard/credit/credit-directory.tsx",
       "module": "credit",
-      "sha256": "9060b56d831ec0fc9507651e7604c3c5f187e6199b957bc2487096dd022b84e8",
-      "lines": 249,
-      "longestLine": 158,
+      "sha256": "883309f8b55d486fe2e929c65abd79ccfdf422f23324d6ea2ac1ad8ab6875383",
+      "lines": 244,
+      "longestLine": 142,
       "parseErrors": 0,
       "declarations": [
         "Balance",

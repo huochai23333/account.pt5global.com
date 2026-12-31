@@ -64,9 +64,10 @@ export async function directory(b, db, lang, width) {
   const manual = page.getByTestId("credit-customer-" + manualId);
   await expect(manual).toHaveCount(0);
   await expect(page.getByText("Manual 01", { exact: true })).toHaveCount(0);
-  await expect(
-    row(page, 6).getByText(lang === "zh" ? "已注册账号" : "Registered Account"),
-  ).toBeVisible();
+  const categoryText = page.getByText(
+    /客户类别|已注册账号|Customer type|Registered account/i,
+  );
+  await expect(categoryText).toHaveCount(0);
   await s.capture("all-customers");
   const missing = await queryDirectory(page, false, "Manual 01");
   assert.equal(missing.total, 0);
@@ -101,6 +102,8 @@ export async function directory(b, db, lang, width) {
   await expect(row(page, 7)).toHaveCount(0);
   await expect(row(page, 6)).toBeVisible();
   await expect(manual).toHaveCount(0);
+  await expect(categoryText).toHaveCount(0);
+  await lineLabels(page);
   for (const amount of [/\b200(?:\.00)?\b/, /\b250(?:\.00)?\b/]) {
     await expect(page.locator("main").first()).toContainText(amount, {
       useInnerText: true,
@@ -112,6 +115,7 @@ export async function directory(b, db, lang, width) {
   assert(restored.rows.some((r) => r.id === customer(7) && !r.applied));
   await expect(manual).toHaveCount(0);
   await expect(row(page, 7)).toBeVisible();
+  await expect(categoryText).toHaveCount(0);
   await adminDetail(page);
   await expect(
     page.getByRole("heading", { name: "Credit Test 6" }),

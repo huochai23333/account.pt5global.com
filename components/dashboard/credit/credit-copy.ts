@@ -12,8 +12,6 @@ const copy = {
   applied: ["已申请授信", "Applied for credit"],
   notApplied: ["未申请", "Not applied"],
   back: ["返回客户列表", "Back to customers"],
-  category: ["客户类别", "Customer type"],
-  registered_account: ["已注册账号", "Registered Account"],
   stockCap: ["每单最高 50%", "Up to 50% per order"],
   usedOrders: ["已用信订单", "Orders using credit"],
   usedOrdersEmpty: ["暂无已用信订单", "No orders using credit yet"],
@@ -67,7 +65,10 @@ const copy = {
   adjust: ["调整额度", "Adjust limit"],
   freeze: ["冻结新增用信", "Freeze new credit"],
   unfreeze: ["解除冻结", "Unfreeze"],
-  warning: ["冻结期间仍正常累计额度和登记还款。", "Accruals and repayments continue during a freeze."],
+  warning: [
+    "冻结期间仍正常累计额度和登记还款。",
+    "Accruals and repayments continue during a freeze.",
+  ],
   history: ["管理记录", "Account history"],
   apply: ["申请使用额度", "Apply credit"],
   request: ["提交申请", "Submit request"],
@@ -117,7 +118,10 @@ const copy = {
     "请重新阅读并确认最新协议和个人担保。",
     "Read and accept the current agreement and guarantee.",
   ],
-  credit_agreement_pending: ["授信协议正在更新，暂未开放签署。", "The credit agreement is being updated. Signing is temporarily unavailable."],
+  credit_agreement_pending: [
+    "授信协议正在更新，暂未开放签署。",
+    "The credit agreement is being updated. Signing is temporarily unavailable.",
+  ],
   credit_evidence: ["请核对申请人资料及附件。", "Check the applicant details and attachments."],
   credit_frequency: [
     "该类授信在过去 12 个月内已申请两次。",
