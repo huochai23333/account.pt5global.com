@@ -37,6 +37,12 @@ select ('6c000000-0000-4000-8000-' || lpad(idx::text, 12,'0'))::uuid,id,
        case when idx=7 then '6a000000-0000-4000-8000-000000000003'::uuid else '6a000000-0000-4000-8000-000000000004'::uuid end,
        '6a000000-0000-4000-8000-000000000001','registered_account','Credit Test '||idx,'existing'
 from actors where idx in (6,7,9);
+insert into public.wholesale_customers(
+  id,customer_kind,unique_name,other_names,assigned_sales_user_id,created_by_user_id,salesman_commission_cohort
+) values (
+  '6f000000-0000-4000-8000-000000000001','sales_created','Manual 01',array['Alias 1'],
+  '6a000000-0000-4000-8000-000000000004','6a000000-0000-4000-8000-000000000001','existing'
+);
 insert into public.wholesale_orders(id,order_number,customer_id,sales_user_id,created_by_user_id,order_month,
    customer_payment_currency,customer_payment_amount,status,settled_at,settlement_exchange_rate,ordered_at,
    salesman_commission_parameter_version_id,referral_amount_parameter_version_id)

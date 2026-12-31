@@ -6,6 +6,7 @@ const customer = (n) => "6c000000-0000-4000-8000-00000000000" + n;
 const applied = /^(已申请授信|Applied for credit)/i;
 const all = /^(全部客户|All customers)/i;
 const back = /^(返回客户列表|Back to customers)/i;
+const manualId = "6f000000-0000-4000-8000-000000000001";
 const row = (page, n) =>
   page.getByTestId("credit-customer-" + customer(n)).filter({ visible: true });
 
@@ -52,6 +53,26 @@ export async function directory(b, db, lang, width) {
   await expect(row(page, 6)).toBeVisible();
   await expect(row(page, 7)).toBeVisible();
   await lineLabels(page);
+  const manual = page.getByTestId("credit-customer-" + manualId);
+  await expect(manual).toHaveRole("listitem");
+  await expect(manual.getByText("Manual 01", { exact: true })).toBeVisible();
+  await expect(
+    manual.getByText(lang === "zh" ? "业务员登记" : "Added by Sales"),
+  ).toBeVisible();
+  await expect(
+    manual.getByText(
+      lang === "zh"
+        ? "仅注册账号可授信"
+        : "Only registered accounts are eligible for credit.",
+    ),
+  ).toBeVisible();
+  await expect(manual).not.toContainText(/USD|\$|%|\d+\.\d{2}/);
+  await expect(
+    manual.locator("button, a, [role=button], [tabindex], svg"),
+  ).toHaveCount(0);
+  await manual.getByText("Manual 01", { exact: true }).click();
+  await expect(button(page, back)).toHaveCount(0);
+  await expect(manual).toBeVisible();
   await s.capture("all-customers");
   const result = await filter(page, true);
   assert.equal(result.total, 1);
@@ -60,12 +81,15 @@ export async function directory(b, db, lang, width) {
     [customer(6)],
   );
   const [account] = result.rows;
+  assert.equal(account.customer_type, "registered_account");
+  assert.equal(account.credit_eligible, true);
   assert.equal(account.applied, true);
   assert.equal(account.limits.starter, 200);
   assert.equal(account.limits.earned, 250);
   assert.equal(account.used.stock, 0);
   await expect(row(page, 7)).toHaveCount(0);
   await expect(row(page, 6)).toBeVisible();
+  await expect(manual).toHaveCount(0);
   for (const amount of [/\b200(?:\.00)?\b/, /\b250(?:\.00)?\b/]) {
     await expect(page.locator("main").first()).toContainText(amount, {
       useInnerText: true,
@@ -74,6 +98,10 @@ export async function directory(b, db, lang, width) {
   await s.capture("applied-only");
   const restored = await filter(page, false);
   assert(restored.rows.some((r) => r.id === customer(7) && !r.applied));
+  const profile = restored.rows.find((r) => r.id === manualId);
+  assert.equal(profile?.customer_type, "sales_created");
+  assert.equal(profile.credit_eligible, false);
+  await expect(manual).toBeVisible();
   await expect(row(page, 7)).toBeVisible();
   await adminDetail(page);
   await expect(

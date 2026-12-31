@@ -4525,6 +4525,7 @@
           "supabase/migrations/20261230052928_retire_recruiter_and_promoter.sql",
           "supabase/migrations/20261230113000_pt5_credit_facility.sql",
           "supabase/migrations/20261230120254_publish_pt5_credit_agreement.sql",
+          "supabase/migrations/20261231051528_restrict_credit_to_registered_customers.sql",
           "supabase/rollbacks/logistics-page-date-range.sql",
           "supabase/rollbacks/logistics-sync.sql",
           "supabase/rollbacks/logistics-sync/claim_wholesale_logistics_sync.sql",

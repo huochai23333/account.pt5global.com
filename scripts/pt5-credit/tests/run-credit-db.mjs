@@ -24,6 +24,10 @@ const publication = readFileSync(
   join(dirname(migrationPath), "20261230120254_publish_pt5_credit_agreement.sql"),
   "utf8",
 ).replace(/^\uFEFF/, "");
+const registration = readFileSync(
+  join(dirname(migrationPath), "20261231051528_restrict_credit_to_registered_customers.sql"),
+  "utf8",
+).replace(/^\uFEFF/, "");
 const data = "/var/lib/postgresql/data";
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sqlFile = (name) =>
@@ -268,6 +272,9 @@ try {
     rollback;
   `);
   console.log("PASS confirmed agreement is available after publication");
+  verify(target);
+  psql(target, "set role postgres;\n" + registration);
+  console.log("Applied registered-customer credit restriction.");
   if (!process.argv.includes("--skip-tests")) {
     const { creditAgreement } =
       await import("../../../lib/credit-agreement.ts");
@@ -288,7 +295,7 @@ try {
     }
     const races = sqlFile("concurrency.sql").split(/^-- @session.*$/m);
     const initialize = races.shift();
-    assert.equal(races.length, 6);
+    assert.equal(races.length, 8);
     psql(target, setup + "\n" + initialize + "\ncommit;");
     while (races.length)
       await checkRace(target, setup, races.shift(), races.shift());
@@ -305,7 +312,7 @@ try {
       "1|1|55.00|1|3",
     );
     console.log(
-      "PASS concurrent reservations, competing approvals and duplicate repayment in separate sessions",
+      "PASS concurrent reservations, competing approvals, duplicate repayment and registration removal",
     );
   }
   keep = process.argv.includes("--keep");

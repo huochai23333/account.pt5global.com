@@ -15,6 +15,7 @@ const copy = {
   category: ["客户类别", "Customer type"],
   registered_account: ["已注册账号", "Registered Account"],
   sales_created: ["业务员登记", "Added by Sales"],
+  registeredOnly: ["仅注册账号可授信", "Only registered accounts are eligible for credit."],
   stockCap: ["每单最高 50%", "Up to 50% per order"],
   usedOrders: ["已用信订单", "Orders using credit"],
   usedOrdersEmpty: ["暂无已用信订单", "No orders using credit yet"],

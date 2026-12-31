@@ -7,26 +7,43 @@ import { Button, InteractiveButton } from "@/components/ui/button";
 import { FeedbackNotice } from "@/components/ui/feedback-notice";
 import { Input } from "@/components/ui/form-controls";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { creditLines, type CreditCustomer, type CreditData, type CreditLine } from "@/lib/credit-types";
+import {
+  creditLines,
+  type CreditCustomer,
+  type CreditData,
+  type CreditLine,
+} from "@/lib/credit-types";
 import { getSupabaseClient } from "@/lib/supabase";
 import { DashboardPaginationFooter } from "../dashboard-collection-section";
 import { WholesalePanel } from "../wholesale/wholesale-ui";
 import { creditText } from "./credit-copy";
 
-type DirectoryRow = Omit<CreditCustomer, "role"> &
+type CreditAccountRow = Omit<CreditCustomer, "role"> &
   Pick<
     CreditData,
     "lines" | "limits" | "available" | "used" | "overdue" | "hold" | "over_limit" | "frozen"
   > & {
-    customer_type: "registered_account" | "sales_created";
+    customer_type: "registered_account";
+    credit_eligible: true;
     applied: boolean;
   };
+
+type DirectoryRow =
+  | CreditAccountRow
+  | (Pick<CreditCustomer, "id" | "name"> & {
+      customer_type: "registered_account" | "sales_created";
+      credit_eligible: false;
+    });
+
+function canUseCredit(row: DirectoryRow): row is CreditAccountRow {
+  return row.customer_type === "registered_account" && row.credit_eligible === true;
+}
 
 const pageSize = 20;
 const columns =
   "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)_repeat(3,minmax(0,1fr))_1rem] lg:items-center lg:gap-4";
 
-function Balance({ row, line }: { row: DirectoryRow; line: CreditLine }) {
+function Balance({ row, line }: { row: CreditAccountRow; line: CreditLine }) {
   const { money, t } = creditText(useLocale());
   const enabled = row.lines.includes(line);
   const stock = line === "stock";
@@ -51,13 +68,35 @@ function Balance({ row, line }: { row: DirectoryRow; line: CreditLine }) {
 
 function CustomerRow({ row, onSelect }: { row: DirectoryRow; onSelect: (id: string) => void }) {
   const { t } = creditText(useLocale());
+  const category = (
+    <span className="mb-1 flex flex-wrap justify-between gap-1 border-b border-border-subtle pb-2 text-xs text-content-muted lg:mb-0 lg:border-0 lg:pb-0">
+      <span className="lg:hidden">{t("category")}</span>
+      <span>{t(row.customer_type)}</span>
+    </span>
+  );
+  if (!canUseCredit(row)) {
+    return (
+      <li
+        data-testid={"credit-customer-" + row.id}
+        className={columns + " grid min-w-0 gap-2 px-3 py-4"}
+      >
+        <span className="font-semibold text-content-strong [overflow-wrap:anywhere]">
+          {row.name}
+        </span>
+        {category}
+        <span className="text-sm text-content-muted lg:col-span-3">{t("registeredOnly")}</span>
+      </li>
+    );
+  }
   const paused = row.frozen || row.hold || row.overdue || row.over_limit;
   return (
     <li className="min-w-0">
       <InteractiveButton
         type="button"
         data-testid={"credit-customer-" + row.id}
-        className={columns + " grid w-full gap-2 rounded-xl px-3 py-4 text-left hover:bg-surface-inset"}
+        className={
+          columns + " grid w-full gap-2 rounded-xl px-3 py-4 text-left hover:bg-surface-inset"
+        }
         onClick={() => onSelect(row.id)}
       >
         <span className="flex min-w-0 items-center justify-between gap-2">
@@ -74,12 +113,12 @@ function CustomerRow({ row, onSelect }: { row: DirectoryRow; onSelect: (id: stri
               {paused && <StatusBadge tone="danger">{t("restricted")}</StatusBadge>}
             </span>
           </span>
-          <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-content-subtle lg:hidden" />
+          <ChevronRight
+            aria-hidden="true"
+            className="size-4 shrink-0 text-content-subtle lg:hidden"
+          />
         </span>
-        <span className="mb-1 flex flex-wrap justify-between gap-1 border-b border-border-subtle pb-2 text-xs text-content-muted lg:mb-0 lg:border-0 lg:pb-0">
-          <span className="lg:hidden">{t("category")}</span>
-          <span>{t(row.customer_type)}</span>
-        </span>
+        {category}
         {creditLines.map((line) => (
           <Balance key={line} line={line} row={row} />
         ))}
@@ -124,12 +163,19 @@ export function CreditDirectory({
             p_limit: pageSize,
           });
           if (ignore) return;
-          if (error || !Array.isArray(data?.rows) || !Number.isInteger(data.total)) throw new Error();
+          if (error || !Array.isArray(data?.rows) || !Number.isInteger(data.total))
+            throw new Error();
           if (page > 1 && data.total <= offset) {
             setPage(Math.max(1, Math.ceil(data.total / pageSize)));
             return;
           }
-          setResult({ key, rows: data.rows, total: data.total, failed: false });
+          const rows: DirectoryRow[] = data.rows;
+          setResult({
+            key,
+            rows: applied ? rows.filter((row) => canUseCredit(row) && row.applied) : rows,
+            total: data.total,
+            failed: false,
+          });
         } catch {
           if (!ignore) setResult({ key, rows: [], total: 0, failed: true });
         }
