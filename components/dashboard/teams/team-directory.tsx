@@ -1,7 +1,7 @@
 import { AlarmClock, ArrowRight, Crown, UserRound, UsersRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, InteractiveButton } from "@/components/ui/button";
 import { MetaGrid, MetaItem, RecordCard } from "@/components/ui/data-display";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { Team, TeamBoard, TeamPerson, TeamStats } from "@/lib/wholesale-teams";
@@ -146,7 +146,7 @@ type PeopleProps = {
   team?: Team;
   query: string;
   onEdit: (editor: TeamEditor) => void;
-  onDetail: (id: string) => void;
+  onDetail: (id: string, filter?: "overdue") => void;
 };
 
 export function TeamPeople({ board, people, team, query, onEdit, onDetail }: PeopleProps) {
@@ -248,12 +248,21 @@ export function TeamPeople({ board, people, team, query, onEdit, onDetail }: Peo
                 {person.stats && (
                   <MetaGrid className="grid-cols-2 border-t border-border-subtle pt-3 md:grid-cols-3 xl:grid-cols-6">
                     <MetaItem label={t("leads")}>{person.stats.leads}</MetaItem>
-                    <MetaItem label={t("overdue")}>
-                      <span
-                        className={person.stats.overdue ? "font-semibold text-status-warning" : undefined}
-                      >
-                        {person.stats.overdue}
-                      </span>
+                    <MetaItem label={t("overdue")} className="relative">
+                      {person.stats.overdue > 0 ? (
+                        <InteractiveButton
+                          aria-label={t("viewOverdue", { name: person.name, count: person.stats.overdue })}
+                          className="inline-flex items-center gap-1 rounded-sm font-semibold text-status-warning underline-offset-4 after:absolute after:inset-0 hover:underline"
+                          data-testid={`team-overdue-${person.user_id}`}
+                          onClick={() => onDetail(person.user_id, "overdue")}
+                          type="button"
+                        >
+                          {person.stats.overdue}
+                          <ArrowRight aria-hidden className="size-3.5" />
+                        </InteractiveButton>
+                      ) : (
+                        0
+                      )}
                     </MetaItem>
                     <MetaItem label={t("customers")}>{person.stats.customers}</MetaItem>
                     <MetaItem label={t("orders")}>{person.stats.orders}</MetaItem>

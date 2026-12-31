@@ -16,11 +16,13 @@ type Section = (typeof sections)[number];
 
 export function MemberDialog({
   person,
+  initialLeadFilter,
   onClose,
   start,
   end,
 }: {
   person: TeamPerson;
+  initialLeadFilter?: "overdue";
   onClose: () => void;
   start?: string;
   end?: string;
@@ -28,6 +30,8 @@ export function MemberDialog({
   const t = useTranslations("Teams.member");
   const locale = useLocale();
   const [section, setSection] = useState<Section>("leads");
+  // 从逾期数字进入后，切换分类再回来时保留用户最后选择的状态筛选。
+  const [leadFilter, setLeadFilter] = useState<string>(initialLeadFilter ?? "");
   const load = useCallback(
     () => loadTeamMember(person.user_id, start, end),
     [person.user_id, start, end],
@@ -78,7 +82,9 @@ export function MemberDialog({
             {(section === "orders" || section === "commissions") && (
               <p className="text-sm leading-6 text-content-muted">{range}</p>
             )}
-            {section === "leads" && <MemberLeads data={data} person={person} />}
+            {section === "leads" && (
+              <MemberLeads data={data} person={person} filter={leadFilter} onFilterChange={setLeadFilter} />
+            )}
             {section === "customers" && <MemberCustomers data={data} person={person} />}
             {section === "orders" && <MemberOrders data={data} person={person} />}
             {section === "commissions" && <MemberCommissions data={data} person={person} />}

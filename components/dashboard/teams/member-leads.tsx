@@ -1,6 +1,8 @@
+import { AlarmClock, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useMemo, useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { classifyFollowups } from "@/lib/sales-lead-followup";
@@ -60,16 +62,40 @@ function memberSchedule({ data, person }: Props) {
     mailStale: false,
     mailUnavailable: true,
   });
-  return new Map(rows.map((row) => [row.id, row]));
+  // 明细和名单分开读取。计数、筛选和排序都以这次明细的时间为准，在分页前把逾期最久的排在前面。
+  const schedule = new Map(rows.map((row) => [row.id, row]));
+  const overdue = [];
+  const remaining = [];
+  for (const lead of data.leads) {
+    const row = schedule.get(lead.id);
+    if (row?.overdue && row.next) overdue.push({ lead, due: Date.parse(row.next) });
+    else remaining.push(lead);
+  }
+  overdue.sort((a, b) => a.due - b.due);
+  return {
+    schedule,
+    overdueCount: overdue.length,
+    leads: [...overdue.map(({ lead }) => lead), ...remaining],
+  };
 }
 
-export function MemberLeads({ data, person }: Props) {
+export function MemberLeads({
+  data,
+  person,
+  filter,
+  onFilterChange,
+}: Props & { filter: string; onFilterChange: (value: string) => void }) {
   const t = useTranslations("Teams.member");
+  const teamText = useTranslations("Teams.ui");
   const leadText = useTranslations("SalesLeads");
   const locale = useLocale();
-  const [filter, setFilter] = useState("");
   const [source, setSource] = useState("");
-  const schedule = useMemo(() => memberSchedule({ data, person }), [data, person]);
+  const { schedule, overdueCount, leads } = useMemo(
+    () => memberSchedule({ data, person }),
+    [data, person],
+  );
+  const onlyOverdue = filter === "overdue";
+  const overdueLabel = teamText("overdueCount", { count: overdueCount });
   const filters = [
     { value: "", label: t("allLeads") },
     ...["claimed", "converted"].map((value) => ({
@@ -78,14 +104,14 @@ export function MemberLeads({ data, person }: Props) {
     })),
     { value: "today", label: leadText("followup.today") },
     { value: "late", label: t("late") },
-    { value: "overdue", label: t("overdue") },
+    { value: "overdue", label: overdueLabel },
     { value: "expiring", label: t("expiring") },
     { value: "reply", label: t("reply") },
   ];
 
   return (
     <MemberRecords
-      records={data.leads}
+      records={leads}
       placeholder={t("searchLeads")}
       fields={(lead) => [
         lead.name,
@@ -117,14 +143,36 @@ export function MemberLeads({ data, person }: Props) {
               ]}
             />
           </div>
-          <div className="min-w-0 flex-1 basis-56">
+          <div className="flex min-w-0 flex-1 basis-56 flex-wrap items-center gap-2 sm:basis-80">
             <Select
               aria-label={t("filterFollowUp")}
+              className={onlyOverdue ? "flex-1 [&_[data-slot=select]]:text-status-danger" : "flex-1 basis-48"}
               controlSize="compact"
               value={filter}
-              onValueChange={setFilter}
+              onValueChange={onFilterChange}
               options={filters}
             />
+            {(overdueCount > 0 || onlyOverdue) && (
+              <Button
+                aria-label={onlyOverdue ? t("clearOverdue") : undefined}
+                className={onlyOverdue ? undefined : "max-sm:w-full"}
+                data-testid="team-member-overdue"
+                onClick={() => onFilterChange(onlyOverdue ? "" : "overdue")}
+                size={onlyOverdue ? "icon-compact" : "compact"}
+                title={onlyOverdue ? t("clearOverdue") : undefined}
+                type="button"
+                variant="outline"
+              >
+                {onlyOverdue ? (
+                  <X aria-hidden />
+                ) : (
+                  <>
+                    <AlarmClock aria-hidden />
+                    {overdueLabel}
+                  </>
+                )}
+              </Button>
+            )}
           </div>
         </>
       }
@@ -133,7 +181,7 @@ export function MemberLeads({ data, person }: Props) {
         const row = schedule.get(lead.id);
         if (!filter || lead.status === filter) return true;
         if (!row) return false;
-        if (filter === "overdue") return row.overdue;
+        if (onlyOverdue) return row.overdue;
         return Object.entries(row.flags).some(([key, value]) => key === filter && value);
       }}
       render={(lead) => {
@@ -141,6 +189,7 @@ export function MemberLeads({ data, person }: Props) {
         return {
           title: lead.name,
           subtitle: [
+            `${leadText("fields.sourceId")} ${lead.primary_source_lead_id}`,
             lead.country,
             leadText("priority", { priority: lead.priority }),
             lead.last_contact_at &&
@@ -151,6 +200,7 @@ export function MemberLeads({ data, person }: Props) {
             .join(" · "),
           badges: (
             <>
+              {row?.overdue && <StatusBadge tone="danger">{t("overdue")}</StatusBadge>}
               <StatusBadge>{leadText(`sources.${lead.source_kind}`)}</StatusBadge>
               <StatusBadge tone={lead.status === "converted" ? "success" : "info"}>
                 {leadText(`status.${lead.status}`)}
@@ -177,9 +227,9 @@ export function MemberLeads({ data, person }: Props) {
                     row.overdue ? "font-semibold text-status-danger" : "text-content-strong"
                   }
                 >
-                  {leadText(row.overdue ? "followup.overdue" : "followup.next", {
-                    time: formatLeadDate(row.next, locale),
-                  })}
+                  {row.overdue
+                    ? t("scheduledFollowUp", { time: formatLeadDate(row.next, locale) })
+                    : leadText("followup.next", { time: formatLeadDate(row.next, locale) })}
                 </span>
               )}
               <span
@@ -187,7 +237,7 @@ export function MemberLeads({ data, person }: Props) {
                   row.flags.expiring ? "font-semibold text-status-warning" : "text-content-muted"
                 }
               >
-                {leadText("followup.end", { time: formatLeadDate(row.expires, locale) })}
+                {t("claimExpires", { time: formatLeadDate(row.expires, locale) })}
               </span>
             </span>
           ),

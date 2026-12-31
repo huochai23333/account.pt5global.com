@@ -76,7 +76,7 @@ function TeamsWorkspace({ initialData, initialDates }: TeamsProps) {
   );
   const [tab, setTab] = useState<Tab>("directory");
   const [query, setQuery] = useState("");
-  const [memberId, setMemberId] = useState<string | null>(null);
+  const [member, setMember] = useState<{ id: string; filter?: "overdue" } | null>(null);
 
   function selectTab(next: Tab) {
     setTab(next);
@@ -101,7 +101,7 @@ function TeamsWorkspace({ initialData, initialDates }: TeamsProps) {
     : board.teams.find((row) => row.leader_id === board.viewer_id);
   const unassigned = admin ? board.people.filter((person) => !person.team_id) : [];
   const members = team ? board.people.filter((person) => person.team_id === team.id) : unassigned;
-  const person = members.find((row) => row.user_id === memberId && row.stats);
+  const person = members.find((row) => row.user_id === member?.id && row.stats);
   const requests = team
     ? board.requests.filter((row) => row.from_team_id === team.id || row.to_team_id === team.id)
     : board.requests;
@@ -233,7 +233,7 @@ function TeamsWorkspace({ initialData, initialDates }: TeamsProps) {
                 team={team}
                 query={query}
                 onEdit={edit}
-                onDetail={setMemberId}
+                onDetail={(id, filter) => setMember({ id, filter })}
               />
             </>
           )}
@@ -252,7 +252,13 @@ function TeamsWorkspace({ initialData, initialDates }: TeamsProps) {
         />
       )}
       {person && (
-        <MemberDialog person={person} start={dates.start} end={dates.end} onClose={() => setMemberId(null)} />
+        <MemberDialog
+          person={person}
+          initialLeadFilter={member?.filter}
+          start={dates.start}
+          end={dates.end}
+          onClose={() => setMember(null)}
+        />
       )}
     </DashboardPageShell>
   );

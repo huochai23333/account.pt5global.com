@@ -11320,13 +11320,13 @@
       "file": "components/dashboard/teams/member-dialog.tsx",
       "module": "wholesale-teams",
       "status": "retained",
-      "sha256": "e03ea7b14c1026cb5c10bbc0d12e63b5594ba8f8532da682541dbf7084fc08c5",
+      "sha256": "461638f7e48e3669c1ff1f314c0d33ead82236fbf2d410255d2b8030a9e037b4",
       "responsibilities": [
         "在共享工作台弹窗内显示所选成员身份和只读范围",
         "将同一次成员查询的四类记录交给相应明细视图"
       ],
-      "reason": "四个分类共用同一人员和日期范围。成员弹窗只管理当前分类，异步读取、线索展示和财务展示已由各自组件处理。",
-      "dataFlow": "team-directory.tsx 中的 TeamPeople 传出人员编号，teams-client.tsx 从当前名单找到人员并传入起止日期。MemberRead 以人员及日期为键调用 loadTeamMember，返回的数组决定分类计数。日期范围说明仅显示在订单和提成分类。",
+      "reason": "四个分类共用成员查询。弹窗保留当前分类和跟进筛选，使切换分类时不会重复应用初始筛选。异步读取和各类记录展示由子组件负责。",
+      "dataFlow": "TeamsWorkspace 传入人员、日期和可选的逾期筛选。MemberRead 按人员及日期调用 loadTeamMember，返回的数组决定分类计数。只有 MemberLeads 使用跟进筛选。",
       "permissionBoundary": "TeamsWorkspace 只为当前名单中带有统计权限的人员挂载弹窗。GET /api/wholesale/teams 先核对账号状态和岗位，get_wholesale_team_member 再核对当前团队关系。组件没有业务写入回调。",
       "verification": [
         "npm run test:learning:browser -- wholesale-teams.spec.ts",
@@ -11341,16 +11341,17 @@
       "file": "components/dashboard/teams/member-leads.tsx",
       "module": "wholesale-teams",
       "status": "retained",
-      "sha256": "6024d938e57a23ea9ebb194e4adf1984685aef17fe633a7778b9e6dfb1872704",
+      "sha256": "57b624cbcec9e118adf869f04d4c10e0913caf5ed04eb0ffaba69a0dfd785427",
       "responsibilities": [
         "按来源和跟进状态筛选成员线索并展示联系历史",
         "展示成员负责的客户档案和获准查看的关联线索"
       ],
       "reason": "客户建档前后的数据同属一个成员快照。两处展开入口共用 LeadDetails，首联和到期规则复用 classifyFollowups，无需复制线索大厅的操作表单。",
-      "dataFlow": "MemberDialog 提供的 as_of、当前认领周期和手动回复标记用于计算跟进队列。客户按 customer_id 在同一份线索列表中查找关联项。展开时 loadTeamLead 同时提交人员与线索编号，联系记录、认领历史和联系方式交给现有线索展示组件。",
+      "dataFlow": "用成员明细的 as_of 和有效认领信息计算逾期数量、筛选和标记。按原定时间把逾期线索排在前面，其余保持接口顺序，再交给 MemberRecords 搜索和分页。客户按 customer_id 在同一份线索列表中查找关联项。展开时 loadTeamLead 同时提交人员与线索编号。",
       "permissionBoundary": "get_wholesale_team_lead 复核团队和线索归属，已转客户按客户现任负责人取数。团队页的待回复只取手动标记，邮件结果沿用 SalesLeadHistorySection 的发送凭证说明，不读邮箱正文和附件，也没有认领、分派或代填入口。",
       "verification": [
         "npm run test:learning:browser -- wholesale-teams.spec.ts",
+        "npm run test:learning:browser -- wholesale-teams-overdue.spec.ts",
         "检查国际站中英文标签、联系备注、完整邮箱和跨组旧地址的拒绝结果。用 48 小时首联、逾期、72 小时内到期和手动待回复记录分别核对筛选。"
       ],
       "unresolved": [],
@@ -11569,14 +11570,14 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "37a4585a447eebacc02d69d470d112168fd7749f6a021775f0c515055392dbd9",
+      "sha256": "cda5aec1c0da89d9221cea3702bf70427426f70b48eac382e879097578dd0c19",
       "responsibilities": [
         "检索并分页展示团队和成员",
         "汇总当前可见业绩",
         "提供业务员调组及移除入口"
       ],
       "reason": "目录和搜索均用当前可见名单。重复的名称单独列出团队编号及可见邮箱，便于选择正确团队。",
-      "dataFlow": "按团队编号汇总名单和业绩，结合受限的目标组列表识别重名。按名称、编号或成员检索后展示并按团队编号打开详情。",
+      "dataFlow": "按团队编号汇总名单和业绩，结合受限的目标组列表识别重名。成员详情和非零逾期数字共用 onDetail，点击逾期数字时另传初始筛选。",
       "permissionBoundary": "业务明细按钮要求已获授权的统计数据。只有管理员可从未分组人员中建组或分配成员，组长使用本组操作入口。",
       "verification": [
         "npm run test:learning:browser -- wholesale-teams.spec.ts"
@@ -11730,14 +11731,14 @@
         "reviewMethod": "source_read"
       },
       "status": "retained",
-      "sha256": "5c9eccc9e26579a39b67cec0362cf400efae7040bcd4ff8b6f8970bc4f80a6f1",
+      "sha256": "96730da1752f73a77a3812424319c35da412a3f824d13f22592714d78630c6b8",
       "responsibilities": [
         "切换团队目录和本组成员视图",
         "组织直接人员变更、编辑与历史申请入口",
         "处理账号切换及成员详情"
       ],
       "reason": "详情标题和目录使用一致的同名提示，单独标注编号。保留团队选择、列表与弹窗状态在客户端入口协调。",
-      "dataFlow": "按登录身份确定所带团队或管理员选择的团队，结合日期和关键词展示成员与变更历史。保存后更新选择，仅向管理员显示待处理数量。",
+      "dataFlow": "按登录身份确定所带团队或管理员选择的团队，结合日期和关键词展示成员与变更历史。按成员编号从当前可查名单取得人员，关闭明细时同时清空编号和初始跟进筛选。",
       "permissionBoundary": "账号不匹配时隐藏页面并重读。仅管理员可建组、交接、解散，组长未带队时不能查看成员业务。",
       "verification": [
         "npm run test:learning:browser -- wholesale-teams.spec.ts"
@@ -42039,6 +42040,26 @@
       "permissionBoundary": "限定本机测试地址与本轮人员、团队及业务编号。发现非测试成员或意外归属时中止清理。",
       "verification": [
         "npm run test:learning:browser -- wholesale-teams.spec.ts"
+      ],
+      "unresolved": [],
+      "reviewer": "Codex",
+      "reviewMethod": "source_read_and_direct_call_chain_inspection"
+    },
+    {
+      "repo": "web",
+      "file": "tests/learning/wholesale-teams-overdue.spec.ts",
+      "module": "verification",
+      "status": "retained",
+      "sha256": "9571d5c7a3963a4855bd7e119de9c78cec7e7c45bc98fc5e9235e3fe86d41753",
+      "responsibilities": [
+        "用专属线索核对逾期统计、排序、筛选和展开",
+        "检查组长读取重试及成员离组后的明细隐藏"
+      ],
+      "reason": "两个入口需要同一组已知跟进时间和编号。只准备有效认领，避免引入订单和提成数据。",
+      "dataFlow": "15 条测试线索含 5 条逾期和 1 条仅首联超时。对照名单、成员接口、页面编号与原定时间，核对中英文布局、搜索和跨页筛选。组长首次读取模拟失败，重试和撤权后展开使用本机服务。",
+      "permissionBoundary": "复用本机隔离检查及专属登录账号。只写本次随机团队、成员关系和线索，按编号和归属核对后清理，确认无残留。",
+      "verification": [
+        "npm run test:learning:browser -- wholesale-teams-overdue.spec.ts"
       ],
       "unresolved": [],
       "reviewer": "Codex",

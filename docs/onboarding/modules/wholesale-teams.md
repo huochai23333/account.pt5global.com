@@ -18,7 +18,7 @@
 
 ## 常见维护
 
-先查 wholesale-team-server.ts 与 wholesale-team-client.ts。创建和编辑均不传 name，编辑时传入团队版本。同名团队按团队编号区分。调动时明确填写 from_team_id 和 to_team_id，未分组一侧用 null。断线后以原请求号重试，遇到归属冲突先刷新名单。日期按上海时区下单日筛选订单与对应提成，历史不按入组日截断。当前客户和有效认领按负责人统计。
+先查 wholesale-team-server.ts 与 wholesale-team-client.ts。创建和编辑均不传 name，编辑时传入团队版本。同名团队按团队编号区分。调动时明确填写 from_team_id 和 to_team_id，未分组一侧用 null。断线后以原请求号重试，遇到归属冲突先刷新名单。日期按上海时区下单日筛选订单与对应提成，历史不按入组日截断。当前客户和有效认领按负责人统计。点成员的逾期数字直接筛选线索。明细按本次返回的 as_of 判断逾期，仅计原定跟进时间已过的有效认领。分页前将逾期线索按原定跟进时间从早到晚置顶，单独核对首联超时和认领到期。
 
 验证入口：npm run test:followup 核对个人提成范围。在隔离环境运行 npm run test:learning:browser -- wholesale-teams 和后端 supabase/tests/wholesale_teams.sql、supabase/tests/wholesale_team_views.sql，验证自动命名、拒绝自定义名称、双向调动、旧申请处理、交接、停用、解散及越权拒绝。具体测试路径见下方源码表或[测试手册](../how-to/verification.md)。
 
@@ -31,6 +31,7 @@
 这些引用由源码字面量提取，动态调用与授权仍需沿完整链路核对；历史定义见[后端索引](../../../../PT5-dropshipping-supabase/docs/onboarding/database-index.json)。
 
 - [web: tests/learning/wholesale-teams-fixture.ts](../../../tests/learning/wholesale-teams-fixture.ts)
+- [web: tests/learning/wholesale-teams-overdue.spec.ts](../../../tests/learning/wholesale-teams-overdue.spec.ts)
 - [web: tests/learning/wholesale-teams-profile.ts](../../../tests/learning/wholesale-teams-profile.ts)
 - [web: tests/learning/wholesale-teams.spec.ts](../../../tests/learning/wholesale-teams.spec.ts)
 - [supabase: supabase/tests/wholesale_leader_sales_parity.sql](../../../../PT5-dropshipping-supabase/supabase/tests/wholesale_leader_sales_parity.sql)

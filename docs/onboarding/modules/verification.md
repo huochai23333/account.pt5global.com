@@ -563,6 +563,7 @@
 | [tests/learning/wholesale-settlement-release-clear-recovery.spec.ts](../../../tests/learning/wholesale-settlement-release-clear-recovery.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-settlement-release-publication-recovery.spec.ts](../../../tests/learning/wholesale-settlement-release-publication-recovery.spec.ts) | 待审候选：验证源码；执行前核对夹具与访问准入 |
 | [tests/learning/wholesale-teams-fixture.ts](../../../tests/learning/wholesale-teams-fixture.ts) | 已审保留：准备隔离团队、业务资料和历史申请；从底表核对归属与两侧变更记录；检查页面布局并清理专用数据 |
+| [tests/learning/wholesale-teams-overdue.spec.ts](../../../tests/learning/wholesale-teams-overdue.spec.ts) | 已审保留：用专属线索核对逾期统计、排序、筛选和展开；检查组长读取重试及成员离组后的明细隐藏 |
 | [tests/learning/wholesale-teams-profile.ts](../../../tests/learning/wholesale-teams-profile.ts) | 已审保留：验证建组、固定名称预览及简介编辑；在有效权限和版本下验证夹带名称的请求会被拒绝 |
 | [tests/learning/wholesale-teams.spec.ts](../../../tests/learning/wholesale-teams.spec.ts) | 已审保留：验证组长改名、双向调动、移除和冲突提示；核对调组前后的业务明细访问权限；覆盖管理员处理旧申请、交接和解散 |
 | [tests/learning/wholesale-vip-access-fixture.ts](../../../tests/learning/wholesale-vip-access-fixture.ts) | 已审拆分：准备两个专属客户并保留本人关联档案；读取会员、收费、权限和实际日历年凭证；锁住准确范围、比较整行版本并限定回收 |
