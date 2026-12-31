@@ -28,6 +28,10 @@ const registration = readFileSync(
   join(dirname(migrationPath), "20261231051528_restrict_credit_to_registered_customers.sql"),
   "utf8",
 ).replace(/^\uFEFF/, "");
+const directory = readFileSync(
+  join(dirname(migrationPath), "20261231062720_show_only_registered_credit_customers.sql"),
+  "utf8",
+).replace(/^\uFEFF/, "");
 const data = "/var/lib/postgresql/data";
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sqlFile = (name) =>
@@ -275,6 +279,9 @@ try {
   verify(target);
   psql(target, "set role postgres;\n" + registration);
   console.log("Applied registered-customer credit restriction.");
+  verify(target);
+  psql(target, "set role postgres;\n" + directory);
+  console.log("Applied registered-only credit directory.");
   if (!process.argv.includes("--skip-tests")) {
     const { creditAgreement } =
       await import("../../../lib/credit-agreement.ts");

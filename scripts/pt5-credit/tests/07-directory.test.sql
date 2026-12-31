@@ -1,12 +1,23 @@
 -- Synthetic applicants include multiple attempts for the same customer.
--- Sales-created profiles remain searchable but never confer credit access.
+-- Interleave manual and registered profiles in name order. Page boundaries must
+-- be calculated after excluding every unregistered or unlinked customer.
 set local session_replication_role=replica;
 insert into public.wholesale_customers(
   id,customer_kind,unique_name,other_names,assigned_sales_user_id,created_by_user_id,salesman_commission_cohort
 )
-select pg_temp.ref('f',i),'sales_created','Manual '||lpad(i::text,2,'0'),
+select pg_temp.ref('f',i),'sales_created','Page '||lpad((2*i-3)::text,3,'0')||' Manual',
   array['Alias '||i],pg_temp.ref('a',4),pg_temp.ref('a',1),'existing'
 from generate_series(2,52) i;
+insert into auth.users(id,aud,role,email,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,email_confirmed_at)
+select pg_temp.ref('a',100+i),'authenticated','authenticated','page'||i||'@example.invalid',
+  '{"role":"client","status":"active"}','{}',now(),now(),now()
+from generate_series(1,52) i;
+insert into public.wholesale_customers(
+  id,registered_user_id,customer_kind,unique_name,other_names,assigned_sales_user_id,created_by_user_id,salesman_commission_cohort
+)
+select pg_temp.ref('c',100+i),pg_temp.ref('a',100+i),'registered_account','Page '||lpad((2*i)::text,3,'0'),
+  array['Linked '||i],pg_temp.ref('a',4),pg_temp.ref('a',1),'existing'
+from generate_series(1,52) i;
 set local session_replication_role=origin;
 
 -- Force the deferred guard to run inside the test transaction.
@@ -37,6 +48,10 @@ begin
   update public.wholesale_customers set registered_user_id=null where id=c;
   set constraints public.credit_keep_active_registration immediate;
   perform pg_temp.snap(1,6,'credit_forbidden');
+  perform pg_temp.jwt(1);
+  set local role authenticated;
+  assert public.credit_directory(c::text)='{"total":0,"rows":[]}'::jsonb;
+  reset role;
   assert (select paid_principal=principal from credit_private.invoices where id=bill);
 end $$;
 rollback to registration_lifecycle;
@@ -45,15 +60,14 @@ rollback to registration_lifecycle;
 -- Customer 6 has settled wholesale and paid inventory history. A missing login
 -- or inconsistent registration must hide both history and previously open lines.
 create function pg_temp.assert_credit_unavailable() returns void language plpgsql as $$
-declare c uuid:=pg_temp.ref('c',6); actor int; reply jsonb;
+declare c uuid:=pg_temp.ref('c',6); actor int;
   orphan text:=pg_temp.ref('a',6)||'/'||gen_random_uuid()||'/identity.png';
 begin
   perform pg_temp.jwt(1);
   set local role authenticated;
-  reply:=public.credit_directory(c::text);
-  assert reply @> '{"total":1,"rows":[{"credit_eligible":false,"applied":false,"lines":[],
-    "limits":{"starter":0,"earned":0,"stock":0},"used":{"starter":0,"earned":0,"stock":0},
-    "available":{"starter":0,"earned":0,"stock":0}}]}';
+  assert public.credit_directory(c::text)='{"total":0,"rows":[]}'::jsonb;
+  assert public.credit_directory('Credit Test 6')='{"total":0,"rows":[]}'::jsonb;
+  assert public.credit_directory()->>'total'='54';
   assert public.credit_directory(c::text,true)='{"total":0,"rows":[]}'::jsonb;
   reset role;
   foreach actor in array array[1,2,3,4,5,6] loop
@@ -96,22 +110,25 @@ begin
   set local role authenticated;
   reply:=public.credit_directory();
   assert reply->>'total'='55' and jsonb_array_length(reply->'rows')=20;
+  assert not exists(select from jsonb_array_elements(reply->'rows') r
+    where not r @> '{"customer_type":"registered_account","credit_eligible":true}');
   assert public.credit_directory('',true)='{"total":0,"rows":[]}'::jsonb;
-  reply:=public.credit_directory('   mANual  ',false,-3,999);
+  assert public.credit_directory('   mANual  ',false,-3,999)='{"total":0,"rows":[]}'::jsonb;
+  assert public.credit_directory('alias 52')='{"total":0,"rows":[]}'::jsonb;
+  assert public.credit_directory(pg_temp.ref('f',1)::text)='{"total":0,"rows":[]}'::jsonb;
+  assert public.credit_directory('Linked 52')#>>'{rows,0,name}'='Page 104';
+  reply:=public.credit_directory('  pAGe  ',false,-3,999);
   assert reply->>'total'='52' and jsonb_array_length(reply->'rows')=50;
-  assert reply#>>'{rows,0,name}'='Manual 01' and reply#>>'{rows,49,name}'='Manual 50';
-  reply:=public.credit_directory('Manual',false,50,50);
+  assert not exists(select from jsonb_array_elements(reply->'rows') with ordinality as r(item,n)
+    where (r.item->>'id')::uuid is distinct from pg_temp.ref('c',100+n::int)
+      or not r.item @> '{"customer_type":"registered_account","credit_eligible":true}');
+  reply:=public.credit_directory('Page',false,50,50);
   assert reply->>'total'='52' and jsonb_array_length(reply->'rows')=2;
-  assert reply#>>'{rows,0,name}'='Manual 51';
-  assert public.credit_directory('Manual',false,100,50)='{"total":52,"rows":[]}'::jsonb;
+  assert reply#>>'{rows,0,name}'='Page 102' and reply#>>'{rows,1,name}'='Page 104';
+  assert public.credit_directory('Page',false,52,50)='{"total":52,"rows":[]}'::jsonb;
   assert public.credit_directory('zzzz')='{"total":0,"rows":[]}'::jsonb;
-  assert public.credit_directory('alias 52')#>>'{rows,0,name}'='Manual 52';
   assert public.credit_directory('Credit Test 9')#>'{rows,0}' @>
     '{"customer_type":"registered_account","credit_eligible":true}';
-  reply:=public.credit_directory(pg_temp.ref('f',1)::text);
-  assert reply @> '{"total":1,"rows":[{"name":"Manual 01","customer_type":"sales_created",
-    "credit_eligible":false,"applied":false,"lines":[],"pending":0,"unpaid":0}]}';
-  assert public.credit_directory('',true)='{"total":0,"rows":[]}'::jsonb;
   reset role;
 
   -- Exercise the actual customer linkage trigger, then confirm existing paid
@@ -166,7 +183,7 @@ begin
   assert position('internal detail' in reply::text)=0;
   reset role;
 end $$;
-\echo PASS admin-only directory, manual profiles, name and ID, all application states, page bounds and balances
+\echo PASS registered-only admin directory, name, alias and ID, all application states, page bounds and balances
 
 -- Simulate inconsistent historical records without touching live account links.
 -- Suppress the normalization trigger only to stage each combination, never for
@@ -185,6 +202,12 @@ begin
       registered_user_id=case when kind='sales_created' then pg_temp.ref('a',6) end where id=c;
     set local session_replication_role=origin;
     perform pg_temp.assert_credit_unavailable();
+    perform pg_temp.jwt(1);
+    set local role authenticated;
+    assert public.credit_directory('',true,0,1) @> '{"total":2,"rows":[{"name":"Credit Test 7","credit_eligible":true}]}';
+    assert public.credit_directory('',true,1,1) @> '{"total":2,"rows":[{"name":"Credit Test 9","credit_eligible":true}]}';
+    assert public.credit_directory('',true,2,1)='{"total":2,"rows":[]}'::jsonb;
+    reset role;
     foreach actor in array array[1,2,5] loop
       perform pg_temp.act(actor,'review_application',
         jsonb_build_object('id',app_id,'approved',jsonb_build_array('stock')),'credit_forbidden');

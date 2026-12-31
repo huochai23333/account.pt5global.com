@@ -4,7 +4,7 @@ import { button } from "./application.mjs";
 
 const customer = (n) => "6c000000-0000-4000-8000-00000000000" + n;
 const applied = /^(已申请授信|Applied for credit)/i;
-const all = /^(全部客户|All customers)/i;
+const all = /^(全部注册客户|All registered customers)/i;
 const back = /^(返回客户列表|Back to customers)/i;
 const manualId = "6f000000-0000-4000-8000-000000000001";
 const row = (page, n) =>
@@ -29,19 +29,27 @@ async function lineLabels(page) {
 
 // Inspect the actual RPC response. Hiding unqualified rows on the client
 // would otherwise pass the same visual assertions.
-async function filter(page, onlyApplied) {
+async function queryDirectory(page, onlyApplied, search) {
   const response = page.waitForResponse((r) => {
     if (r.request().method() !== "POST") return false;
     const call = r.request().postDataJSON();
     return (
       call.method === "credit_directory" &&
-      call.params.p_applied === onlyApplied
+      call.params.p_applied === onlyApplied &&
+      call.params.p_search === (search ?? "")
     );
   });
-  await button(page, onlyApplied ? applied : all).click();
+  if (search === undefined)
+    await button(page, onlyApplied ? applied : all).click();
+  else await page.getByRole("searchbox").fill(search);
   const { data, error } = await (await response).json();
   assert.equal(error, null);
-  assert(data.rows.every((r) => Boolean(r.customer_type)));
+  assert(
+    data.rows.every(
+      (r) =>
+        r.customer_type === "registered_account" && r.credit_eligible === true,
+    ),
+  );
   return data;
 }
 
@@ -54,27 +62,30 @@ export async function directory(b, db, lang, width) {
   await expect(row(page, 7)).toBeVisible();
   await lineLabels(page);
   const manual = page.getByTestId("credit-customer-" + manualId);
-  await expect(manual).toHaveRole("listitem");
-  await expect(manual.getByText("Manual 01", { exact: true })).toBeVisible();
+  await expect(manual).toHaveCount(0);
+  await expect(page.getByText("Manual 01", { exact: true })).toHaveCount(0);
   await expect(
-    manual.getByText(lang === "zh" ? "业务员登记" : "Added by Sales"),
+    row(page, 6).getByText(lang === "zh" ? "已注册账号" : "Registered Account"),
   ).toBeVisible();
+  await s.capture("all-customers");
+  const missing = await queryDirectory(page, false, "Manual 01");
+  assert.equal(missing.total, 0);
+  assert.deepEqual(missing.rows, []);
   await expect(
-    manual.getByText(
-      lang === "zh"
-        ? "仅注册账号可授信"
-        : "Only registered accounts are eligible for credit.",
+    page.getByText(
+      lang === "zh" ? "没有符合条件的客户" : "No matching customers",
     ),
   ).toBeVisible();
-  await expect(manual).not.toContainText(/USD|\$|%|\d+\.\d{2}/);
-  await expect(
-    manual.locator("button, a, [role=button], [tabindex], svg"),
-  ).toHaveCount(0);
-  await manual.getByText("Manual 01", { exact: true }).click();
-  await expect(button(page, back)).toHaveCount(0);
-  await expect(manual).toBeVisible();
-  await s.capture("all-customers");
-  const result = await filter(page, true);
+  await expect(page.getByTestId(/^credit-customer-/)).toHaveCount(0);
+  await s.capture("manual-excluded");
+  const registered = await queryDirectory(page, false, "");
+  await expect(row(page, 6)).toBeVisible();
+  await expect(row(page, 7)).toBeVisible();
+  await expect(manual).toHaveCount(0);
+  await expect(page.getByTestId(/^credit-customer-/)).toHaveCount(
+    registered.rows.length,
+  );
+  const result = await queryDirectory(page, true);
   assert.equal(result.total, 1);
   assert.deepEqual(
     result.rows.map((r) => r.id),
@@ -96,12 +107,10 @@ export async function directory(b, db, lang, width) {
     });
   }
   await s.capture("applied-only");
-  const restored = await filter(page, false);
+  const restored = await queryDirectory(page, false);
+  assert.equal(restored.total, registered.total);
   assert(restored.rows.some((r) => r.id === customer(7) && !r.applied));
-  const profile = restored.rows.find((r) => r.id === manualId);
-  assert.equal(profile?.customer_type, "sales_created");
-  assert.equal(profile.credit_eligible, false);
-  await expect(manual).toBeVisible();
+  await expect(manual).toHaveCount(0);
   await expect(row(page, 7)).toBeVisible();
   await adminDetail(page);
   await expect(

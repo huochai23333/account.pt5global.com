@@ -28,17 +28,6 @@ type CreditAccountRow = Omit<CreditCustomer, "role"> &
     applied: boolean;
   };
 
-type DirectoryRow =
-  | CreditAccountRow
-  | (Pick<CreditCustomer, "id" | "name"> & {
-      customer_type: "registered_account" | "sales_created";
-      credit_eligible: false;
-    });
-
-function canUseCredit(row: DirectoryRow): row is CreditAccountRow {
-  return row.customer_type === "registered_account" && row.credit_eligible === true;
-}
-
 const pageSize = 20;
 const columns =
   "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)_repeat(3,minmax(0,1fr))_1rem] lg:items-center lg:gap-4";
@@ -66,28 +55,8 @@ function Balance({ row, line }: { row: CreditAccountRow; line: CreditLine }) {
   );
 }
 
-function CustomerRow({ row, onSelect }: { row: DirectoryRow; onSelect: (id: string) => void }) {
+function CustomerRow({ row, onSelect }: { row: CreditAccountRow; onSelect: (id: string) => void }) {
   const { t } = creditText(useLocale());
-  const category = (
-    <span className="mb-1 flex flex-wrap justify-between gap-1 border-b border-border-subtle pb-2 text-xs text-content-muted lg:mb-0 lg:border-0 lg:pb-0">
-      <span className="lg:hidden">{t("category")}</span>
-      <span>{t(row.customer_type)}</span>
-    </span>
-  );
-  if (!canUseCredit(row)) {
-    return (
-      <li
-        data-testid={"credit-customer-" + row.id}
-        className={columns + " grid min-w-0 gap-2 px-3 py-4"}
-      >
-        <span className="font-semibold text-content-strong [overflow-wrap:anywhere]">
-          {row.name}
-        </span>
-        {category}
-        <span className="text-sm text-content-muted lg:col-span-3">{t("registeredOnly")}</span>
-      </li>
-    );
-  }
   const paused = row.frozen || row.hold || row.overdue || row.over_limit;
   return (
     <li className="min-w-0">
@@ -118,7 +87,10 @@ function CustomerRow({ row, onSelect }: { row: DirectoryRow; onSelect: (id: stri
             className="size-4 shrink-0 text-content-subtle lg:hidden"
           />
         </span>
-        {category}
+        <span className="mb-1 flex flex-wrap justify-between gap-1 border-b border-border-subtle pb-2 text-xs text-content-muted lg:mb-0 lg:border-0 lg:pb-0">
+          <span className="lg:hidden">{t("category")}</span>
+          <span>{t(row.customer_type)}</span>
+        </span>
         {creditLines.map((line) => (
           <Balance key={line} line={line} row={row} />
         ))}
@@ -143,7 +115,7 @@ export function CreditDirectory({
   const [page, setPage] = useState(1);
   const [result, setResult] = useState<{
     key: string;
-    rows: DirectoryRow[];
+    rows: CreditAccountRow[];
     total: number;
     failed: boolean;
   }>();
@@ -169,10 +141,16 @@ export function CreditDirectory({
             setPage(Math.max(1, Math.ceil(data.total / pageSize)));
             return;
           }
-          const rows: DirectoryRow[] = data.rows;
+          // 仅展示服务端明确确认已注册且绑定账号的客户，旧响应缺少资格字段时也不展示。
+          const rows = data.rows.filter(
+            (row: Partial<CreditAccountRow> | null): row is CreditAccountRow =>
+              row?.customer_type === "registered_account" &&
+              row.credit_eligible === true &&
+              (!applied || row.applied === true),
+          );
           setResult({
             key,
-            rows: applied ? rows.filter((row) => canUseCredit(row) && row.applied) : rows,
+            rows,
             total: data.total,
             failed: false,
           });
